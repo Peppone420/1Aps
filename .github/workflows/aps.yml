@@ -66,6 +66,6 @@ jobs:
           mkdir -p docs/data && touch docs/.gitkeep
           cp index.html docs/index.html
           cp dashboard/public/data/state.json docs/data/state.json
-          git add -A data dashboard/public/data docs products
+          git add -A data dashboard/public/data docs\n          if [ -d products ]; then git add -A products; fi
           # In caso di conflitto sui soli file generati, mantieni l’export del ciclo corrente.
           git diff --cached --quiet || (git commit -m "state [skip ci]" && git pull --rebase -X theirs && git push)
