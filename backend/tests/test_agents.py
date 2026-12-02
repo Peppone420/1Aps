@@ -40,6 +40,22 @@ class T(unittest.TestCase):
         self.assertEqual(events[0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"], 2.5)
         self.assertEqual(events[0]["source_url"], "https://public.example/odds")
 
+    def test_scanodds_visible_average_parser(self):
+        html = """
+        <html><body>
+          <div>North America: NBA</div>
+          <div>7:00 PM Philadelphia 76ers vs Denver Nuggets</div>
+          <div>Philadelphia 76ers: +192</div>
+          <div>Denver Nuggets: -250</div>
+        </body></html>
+        """
+        events = parse_public_page(html, "https://scanodds.com/en-us/basketball/")
+        self.assertEqual(len(events), 1)
+        self.assertTrue(events[0]["aggregate_odds"])
+        self.assertEqual(events[0]["bookmakers"][0]["title"],
+                         "ScanOdds average (multiple sportsbooks; not a single bookmaker)")
+        self.assertAlmostEqual(events[0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"], 2.92, 2)
+
     def test_paper_bet_open_and_settle(self):
         calls = []
         def fetch(url):
@@ -51,7 +67,7 @@ class T(unittest.TestCase):
         r = ag.run(self.conn)
         self.assertEqual(r["opened"], 1)
         b = self.conn.execute("SELECT * FROM paper_bets").fetchone()
-        self.assertEqual((b["selection"], b["odds"], b["stake"]), ("A", 1.75, 1.0))
+        self.assertEqual((b["selection"], b["odds"], b["stake"]), ("A [target>=1.69]", 1.75, 1.0))
         self.assertGreaterEqual(b["p_est"] * b["odds"] - 1, 0.03)
         self.assertEqual(ag.run(self.conn)["opened"], 0)  # nessun duplicato
         b = self.conn.execute("SELECT * FROM paper_bets").fetchone()
