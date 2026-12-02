@@ -383,8 +383,83 @@ def parse_public_page(html, source_url, observed_at=None):
     return list(unique.values())
 
 
+
+def parse_odds_api_response(payload, source_url="https://odss-api.com/api/v1/odds", observed_at=None):
+    """Normalize ODSS API rows, retaining Bet365 as a named bookmaker (never an aggregate)."""
+    observed_at = observed_at or datetime.now(timezone.utc).isoformat()
+    events = {}
+    for row in payload.get("odds", []) if isinstance(payload, dict) else []:
+        if not isinstance(row, dict):
+            continue
+        home, away = row.get("home_team"), row.get("away_team")
+        if not home or not away or row.get("event_type") == "special":
+            continue
+        event_id = str(row.get("event_id") or "")
+        if not event_id:
+            continue
+        event = events.setdefault(event_id, {
+            "id": event_id, "league": "basketball_nba",
+            "home_team": str(home), "away_team": str(away),
+            "commence_time": row.get("commence_time"), "bookmakers": [],
+            "source_url": source_url, "source_observed_at": observed_at,
+            "source_state": row.get("state"),
+        })
+        market_key = str(row.get("market") or "").lower()
+        market_key = {"moneyline": "h2h", "ml": "h2h"}.get(market_key, market_key)
+        for book in row.get("bookmakers", []):
+            if str(book.get("key", "")).lower() != "bet365":
+                continue
+            raw = book.get("outcomes") or {}
+            outcomes = []
+            for key, label in (("HOME", home), ("AWAY", away), ("OVER", "Over"), ("UNDER", "Under")):
+                price = raw.get(key)
+                if isinstance(price, (int, float)) and price > 1.01:
+                    item = {"name": label, "price": float(price)}
+                    if row.get("line") is not None and key in ("OVER", "UNDER"):
+                        item["point"] = float(row["line"])
+                    outcomes.append(item)
+            if len(outcomes) >= 2:
+                event["bookmakers"].append({
+                    "title": "Bet365",
+                    "markets": [{
+                        "key": market_key, "outcomes": outcomes,
+                        "last_update": book.get("last_update") or observed_at,
+                    }],
+                })
+    return [event for event in events.values() if event["bookmakers"]]
+
+
+def fetch_odds_api_events(api_key, sport="basket", league="NBA"):
+    """Read Bet365 prices via ODSS documented licensed feed; one request per run."""
+    from urllib.parse import urlencode
+    from urllib.request import Request, urlopen
+    query = urlencode({
+        "sport": sport, "league": league, "bookmakers": "bet365",
+        "state": "all", "content": "match", "limit": 500,
+    })
+    url = "https://odss-api.com/api/v1/odds?" + query
+    req = Request(url, headers={
+        "x-api-key": api_key,
+        "Accept": "application/json",
+        "User-Agent": USER_AGENT,
+    })
+    with urlopen(req, timeout=25) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    return parse_odds_api_response(payload, url)
+
 def fetch_public_events(url=None):
     """Fetch configured public pages and return only explicitly parsed bookmaker odds."""
+    # Preferred Bet365 source: ODSS API Free plan, internal use only.
+    # No Bet365 website scraping, private endpoints, or account credentials.
+    api_key = os.environ.get("ODSS_API_KEY", "").strip()
+    if api_key and url is None:
+        try:
+            api_events = fetch_odds_api_events(api_key)
+            print(f"[basketball-source] ODSS/Bet365: {len(api_events)} eventi")
+            if api_events:
+                return api_events
+        except Exception as exc:
+            print(f"[basketball-source] ODSS/Bet365 non disponibile: {exc}")
     configured = url or os.environ.get("BASKET_ODDS_PAGES", "")
     pages = [item.strip() for item in configured.split(",") if item.strip()] if configured else DEFAULT_PAGES
     events = []
