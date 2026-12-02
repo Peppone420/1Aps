@@ -16,9 +16,11 @@ from urllib.robotparser import RobotFileParser
 from ..core import http
 
 DEFAULT_PAGES = [
-    "https://scanodds.com/en-us/basketball/",\n    "https://scanodds.com/en/basketball/",
+    "https://scanodds.com/en-us/basketball/",
+    "https://scanodds.com/en/basketball/",
     "https://www.covers.com/sport/basketball/nba/odds",
-    "https://betwatch.io/odds/nba",\n    "https://betwatch.io/live-board",
+    "https://betwatch.io/odds/nba",
+    "https://betwatch.io/live-board",
 ]
 USER_AGENT = "APS-public-odds-monitor/1.0 (+https://github.com/Peppone420/1Aps)"
 _ROBOTS_CACHE = {}
