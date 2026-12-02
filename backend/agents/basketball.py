@@ -352,3 +352,8 @@ class BasketballAgent(Agent):
         if n:
             conn.commit()
         return n
+
+
+# Compatibilità per i test e gli strumenti che valutano il mercato H2H.
+def consensus(event):
+    return _market_consensus(event, "h2h")
