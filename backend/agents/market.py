@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import requests
 
 from .product_factory import create_product_draft
+from .gemini_builder import GeminiProductBuilder
 
 logger = logging.getLogger(__name__)
 
@@ -125,10 +126,12 @@ class MarketResearchAgent:
         conn.execute("PRAGMA journal_mode = WAL;")
         return conn
 
-    def _ensure_table(self) -> None:
-        """Crea la tabella se non esiste e aggiunge eventuali colonne utili in modo sicuro."""
-        with self._get_conn() as conn:
-            conn.execute(
+    def _ensure_table(self, conn: Optional[sqlite3.Connection] = None) -> None:
+        """Prepara lo schema anche quando l'orchestratore passa la connessione condivisa."""
+        own_conn = conn is None
+        target = self._get_conn() if own_conn else conn
+        try:
+            target.execute(
                 """
                 CREATE TABLE IF NOT EXISTS opportunities (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -147,7 +150,7 @@ class MarketResearchAgent:
                 """
             )
             existing_cols = {
-                row["name"] for row in conn.execute("PRAGMA table_info(opportunities)").fetchall()
+                row["name"] for row in target.execute("PRAGMA table_info(opportunities)").fetchall()
             }
             extra_columns = {
                 "external_id": "TEXT",
@@ -162,11 +165,14 @@ class MarketResearchAgent:
             }
             for col_name, col_def in extra_columns.items():
                 if col_name not in existing_cols:
-                    conn.execute(f"ALTER TABLE opportunities ADD COLUMN {col_name} {col_def}")
-            conn.execute(
+                    target.execute(f"ALTER TABLE opportunities ADD COLUMN {col_name} {col_def}")
+            target.execute(
                 "CREATE INDEX IF NOT EXISTS idx_opportunities_score ON opportunities(monetization_score DESC)"
             )
-            conn.commit()
+            target.commit()
+        finally:
+            if own_conn:
+                target.close()
 
     def _fetch_hits(self, query: str, min_timestamp: int) -> List[Dict[str, Any]]:
         params = {
@@ -247,6 +253,7 @@ class MarketResearchAgent:
 
     def run(self, conn: Optional[sqlite3.Connection] = None) -> Dict[str, Any]:
         """Collect monetization signals and persist them in the shared APS DB."""
+        self._ensure_table(conn)
         now_ts = int(time.time())
         min_ts = now_ts - (self.lookback_days * 86400)
         seen_ids = set()
@@ -314,20 +321,17 @@ class MarketResearchAgent:
             if own_conn:
                 target.close()
 
-        # Find paid contract opportunities alongside product-market signals.\n        paid_work = PaidWorkScout(db_path=self.db_path).run(conn)\n\n        # Build at most one distinct product draft for each of the top three niches.
+        # Una sola chiamata AI al giorno, sul miglior segnale: niente chiamate per ogni risultato.
         product_drafts = []
-        seen_niches = set()
-        for candidate in candidates:
-            niche = candidate["niche"]
-            if niche in seen_niches:
-                continue
-            seen_niches.add(niche)
+        if candidates:
+            builder = GeminiProductBuilder()
             try:
-                product_drafts.append(create_product_draft(candidate, self.product_output_dir))
+                if builder.enabled:
+                    product_drafts.append(builder.build(candidates[0], self.product_output_dir))
+                else:
+                    product_drafts.append(create_product_draft(candidates[0], self.product_output_dir))
             except Exception as exc:
-                logger.warning("Creazione bozza prodotto per %s non riuscita: %s", niche, exc)
-            if len(product_drafts) >= 3:
-                break
+                logger.warning("AI Builder non disponibile; nessuna bozza AI creata: %s", exc)
         product_draft = product_drafts[0] if product_drafts else None
         logger.info("MarketResearchAgent: %d nuove opportunità su %d segnali validi; %d bozze prodotto", new_count, len(candidates), len(product_drafts))
         if conn is not None:
