@@ -1,7 +1,7 @@
 import os
 from datetime import datetime, timezone
 from .base import Agent
-from ..core import db, http, metrics
+from ..core import db, metrics
 from .public_odds import fetch_public_events
 
 MIN_ODDS = 1.55
@@ -12,8 +12,7 @@ STAKE = 1.0           # stake fisso, mai martingala
 STALE_DAYS = 7
 
 PREMATCH_MARKETS = ["h2h", "spreads", "totals"]
-# The Odds API standard markets are the portable baseline. Quarter-specific
-# keys are not consistently available across leagues/books and are not assumed.
+# Public-page adapters normalize only markets actually exposed by the source.
 LIVE_MARKETS = ["h2h", "spreads", "totals"]
 
 
@@ -241,7 +240,8 @@ class BasketballAgent(Agent):
         reason = (
             f"[PRONOSTICO | {c['mkey']}] Scelta unica evento (score R/R {c['rr_score']}): "
             f"p={c['prob']:.1%}, quota migliore {c['odds']:.2f} ({c['bookmaker']}), "
-            f"target >= {t_odds:.2f}, edge {c['edge']*100:+.1f}%, book {c['books']}"
+            f"target >= {t_odds:.2f}, edge {c['edge']*100:+.1f}%, book {c['books']}; "
+            f"fonte {ev.get('source_url', 'feed test')} rilevata {ev.get('source_observed_at', 'timestamp non disponibile')}"
         )
         self._insert_bet(
             conn,
@@ -291,7 +291,7 @@ class BasketballAgent(Agent):
                 reason = (
                     f"[LIVE {quarter} | {mkey}] {entry_status}: p={prob:.1%}, "
                     f"quota migliore {odds:.2f} ({bk}), target >= {t_odds:.2f}, edge {edge*100:+.1f}%; "
-                    f"fonte {ev.get('source_url', 'feed test')}"
+                    f"fonte {ev.get('source_url', 'feed test')} rilevata {ev.get('source_observed_at', 'timestamp non disponibile')}"
                 )
                 self._insert_bet(
                     conn,
