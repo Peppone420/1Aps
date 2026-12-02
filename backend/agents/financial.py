@@ -53,7 +53,7 @@ def classify_news(item):
         asset_class = "stocks_etfs"
     else:
         asset_class = "macro"
-    severity = "high" if re.search(r"fraud|hack|breach|sanction|enforcement|default|insolvency|rejected|ban", headline, re.I) else "medium"
+    severity = "high" if re.search(r"fraud|hack|breach|sanction|charged|charges|default|insolvency|rejected|ban", headline, re.I) else "medium"
     return {"asset_class": asset_class, "severity": severity, "horizon": "breve/medio termine",
             "signal": "Notizia ufficiale da verificare nel contesto; non costituisce da sola un segnale di acquisto."}
 
@@ -85,7 +85,7 @@ def technical_snapshot(history):
     ret30 = (last / values[-31] - 1) * 100 if len(values) >= 31 else None
     ret90 = (last / values[-91] - 1) * 100 if len(values) >= 91 else None
     trend = "positive" if last > sma20 > sma50 else ("negative" if last < sma20 < sma50 else "mixed")
-    risk = "elevated" if rsi >= 75 or rsi <= 25 else "normal"
+    risk = "elevated" if trend == "negative" or rsi >= 75 or rsi <= 25 else "normal"
     if trend == "positive" and 35 <= rsi <= 65 and (ret30 is None or ret30 > 0):
         assessment = "SETUP_INTERESSANTE_DA_APPROFONDIRE"
         rationale = "Prezzo sopra SMA20 e SMA50, RSI non estremo e momentum recente non negativo."
