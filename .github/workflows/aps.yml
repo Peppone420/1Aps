@@ -62,4 +62,4 @@ jobs:
           git config user.name aps-bot && git config user.email aps-bot@users.noreply.github.com
           mkdir -p docs && touch docs/.gitkeep
           git add -A data dashboard/public/data docs
-          git diff --cached --quiet || (git commit -m "state [skip ci]" && git pull --rebase && git push)
+          # Il commit contiene solo output generati: in caso di collisione mantieni lo stato\n          # prodotto da questo ciclo, senza bloccare il workflow sui file JSON/SQLite.\n          git diff --cached --quiet || (git commit -m "state [skip ci]" && git pull --rebase -X theirs && git push)
