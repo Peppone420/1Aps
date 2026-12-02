@@ -6,7 +6,7 @@ APS coordina agenti di strategia, mercato, basket, finanza, automazione e sicure
 
 L'agente basket **non usa The Odds API e non richiede ODDS_API_KEY**. Legge soltanto pagine HTML pubbliche configurate in `backend/agents/public_odds.py`:
 
-- [ScanOdds — basket, risultati e quote medie](https://scanodds.com/en-us/basketball/)
+- [ScanOdds — basket, risultati e quote medie](https://scanodds.com/en/basketball/)
 - [Covers — NBA odds](https://www.covers.com/sport/basketball/nba/odds)
 - [Betwatch — NBA odds](https://betwatch.io/odds/nba)
 
