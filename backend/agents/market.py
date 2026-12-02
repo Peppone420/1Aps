@@ -1,4 +1,5 @@
 import logging
+import os
 import re
 import sqlite3
 import time
@@ -86,7 +87,7 @@ class MarketResearchAgent:
 
     def __init__(
         self,
-        db_path: str = "app.db",
+        db_path: str = os.environ.get("APS_DB", "data/aps.db"),
         min_points: int = 15,
         lookback_days: int = 45,
         results_per_query: int = 20,
