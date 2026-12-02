@@ -45,18 +45,20 @@ Per leggere le quote Bet365 senza credenziali Bet365, è disponibile l'adapter O
 Nessun accesso al conto Bet365 e nessuna giocata automatica.
 
 
-## Market Agent: opportunità di lavoro pagate
+## Market Agent: ricerca quotidiana di entrate online
 
-Il Market Agent ora affianca alla ricerca di nicchie/prodotti una ricerca di incarichi remoti a contratto o part-time in:
-- copywriting, SEO e contenuti;
-- traduzione, localizzazione e proofreading;
-- assistenza virtuale, data entry e operations;
-- ricerca di mercato, web research e lead generation;
-- customer support e gestione community;
-- newsletter, social media ed email marketing.
+Il Market Agent **non è un cercalavoro**: non cerca annunci di impiego, turni, contratti o tariffe orarie e non usa Fiverr/Upwork come obiettivo. Una volta al giorno analizza discussioni e casi pubblici su Hacker News per individuare modelli alternativi di monetizzazione, problemi per cui le persone pagano e nicchie commerciali.
 
-Fonti automatiche: API pubbliche di Remotive e Arbeitnow. Remotive viene interrogata al massimo ogni 6 ore (4 volte al giorno), con attribuzione e collegamento alla scheda originale; le condizioni della fonte restano vincolanti. Le offerte sono filtrate per competenza, natura freelance/contract/part-time e compenso: quando la tariffa oraria è dichiarata viene normalizzata indicativamente in EUR; le offerte sotto €18/ora vengono scartate. Le offerte senza compenso verificabile non entrano nella shortlist prioritaria. Il punteggio è euristico, non una garanzia di pagamento o di idoneità.
+Aree di ricerca:
+- prodotti digitali, template, guide, risorse e asset con licenza;
+- affiliazioni e siti di nicchia;
+- newsletter, community e membership;
+- micro-SaaS, API, plugin, estensioni e strumenti no-code;
+- contenuti monetizzabili, UGC e canali editoriali;
+- lead generation, directory e database verticali;
+- servizi digitali standardizzabili e automatizzabili;
+- print-on-demand e altri modelli emergenti, valutati anche per costi e margini.
 
-Fiverr, Upwork, Freelancer e PeoplePerHour sono disponibili come link di ricerca manuale: APS non effettua scraping, non usa credenziali, non invia candidature o messaggi e non automatizza click o accettazioni. Fiverr vieta bot e scraping non autorizzati; Upwork richiede autorizzazione/API per l'automazione e vieta scraping e invii automatizzati non approvati. Nessun account viene aperto o modificato da APS.
+Il sistema cerca prove e casi reali (ricavi dichiarati, clienti paganti, prezzi, vendite e discussioni), ma distingue sempre le dichiarazioni degli autori dai risultati verificati. Ogni idea va valutata per capitale iniziale, costi ricorrenti, tempo di avvio, competenze, concorrenza, margine potenziale, rischi, dipendenza dalle piattaforme e possibilità di automazione. Il punteggio è euristico e non costituisce una previsione di guadagno.
 
-**Autonomia e limiti:** APS può scoprire, classificare, confrontare compensi, preparare bozze di proposta e di consegna in una fase successiva. Non può garantire incarichi o incassi e non accetta contratti, svolge lavoro per conto di clienti, consegna contenuti, fattura o comunica con clienti senza una tua approvazione esplicita. Non sono previste spese, abbonamenti o acquisti automatici.
+L'agente può preparare bozze di prodotti digitali e piani di validazione. Non apre account, non pubblica, non compra traffico, non paga servizi, non firma contratti e non effettua transazioni senza approvazione esplicita. Nessun reddito è garantito.
