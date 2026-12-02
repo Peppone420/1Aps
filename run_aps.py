@@ -100,9 +100,9 @@ def export_state(conn, out_path: Path):
         "SELECT id, ts, agent, level, msg FROM logs ORDER BY id DESC LIMIT 120",
     )
 
-    payload = {
+    market_quotes = rows_to_dicts(conn, "SELECT * FROM market_quotes ORDER BY symbol")\n\n    payload = {
         "generated_at": db.now(),
-        "finance": fin,
+        "finance": fin,\n        "market_quotes": market_quotes,
         "strategies": strategies,
         "agents": agents,
         "opportunities": opportunities,
