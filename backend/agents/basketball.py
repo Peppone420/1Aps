@@ -92,7 +92,7 @@ def _target_odds(prob, edge=MIN_EDGE):
 class BasketballAgent(Agent):
     """Paper analysis of pre-match and live full-game markets from public sources."""
     name = "basketball"
-    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "30"))
+    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "0"))
 
     def __init__(self, fetch=None, key=None, leagues=None):
         # Production uses public HTML pages; custom fetch is only a test seam.
