@@ -14,7 +14,9 @@ class MarketResearchAgent:
     """Ricerca nicchie e attività con segnali concreti di monetizzazione da Hacker News."""
 
     ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
-    INTERVAL_MINUTES = 1440  # 24 ore
+    INTERVAL_MINUTES = 360  # 6 ore
+    name = "market"
+    interval_min = 360
 
     MONETIZATION_QUERIES = [
         "MRR ARR revenue",
@@ -103,9 +105,12 @@ class MarketResearchAgent:
         self.request_delay_sec = max(0.0, request_delay_sec)
         self._session = requests.Session()
         self._session.headers.update({"User-Agent": "MarketResearchAgent/1.1"})
-        self._ensure_table()
+        if self.db_path:
+            self._ensure_table()
 
     def _get_conn(self) -> sqlite3.Connection:
+        if not self.db_path:
+            raise RuntimeError("MarketResearchAgent richiede la connessione APS condivisa")
         conn = sqlite3.connect(self.db_path, timeout=self.db_timeout)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA busy_timeout = 30000;")
@@ -229,10 +234,10 @@ class MarketResearchAgent:
             "monetization_score": score,
         }
 
-    def run(self) -> Dict[str, Any]:
+    def run(self, conn: Optional[sqlite3.Connection] = None) -> Dict[str, Any]:
+        """Collect monetization signals and persist them in the shared APS DB."""
         now_ts = int(time.time())
         min_ts = now_ts - (self.lookback_days * 86400)
-
         seen_ids = set()
         candidates: List[Dict[str, Any]] = []
 
@@ -240,78 +245,61 @@ class MarketResearchAgent:
             hits = self._fetch_hits(query, min_ts)
             if idx < len(self.MONETIZATION_QUERIES) - 1 and self.request_delay_sec > 0:
                 time.sleep(self.request_delay_sec)
-
             for hit in hits:
                 if not isinstance(hit, dict):
                     continue
                 object_id = str(hit.get("objectID") or "").strip()
-                title = re.sub(r"\s+", " ", str(hit.get("title") or "").strip())
+                title = re.sub(r"\\s+", " ", str(hit.get("title") or "").strip())
                 if not object_id or not title or object_id in seen_ids:
                     continue
                 seen_ids.add(object_id)
-
                 raw_url = str(hit.get("url") or "").strip()
                 url = raw_url if raw_url.startswith(("http://", "https://")) else f"https://news.ycombinator.com/item?id={object_id}"
                 points = max(0, int(hit.get("points") or 0))
                 comments = max(0, int(hit.get("num_comments") or 0))
                 created_at = int(hit.get("created_at_i") or now_ts)
-
                 evaluation = self._evaluate_monetization(title, url, points, comments)
                 if not evaluation:
                     continue
-
-                candidates.append(
-                    {
-                        "external_id": f"hn_{object_id}",
-                        "title": title,
-                        "url": url,
-                        "source": "hacker_news",
-                        "niche": evaluation["niche"],
-                        "monetization_signal": evaluation["monetization_signal"],
-                        "monetization_score": evaluation["monetization_score"],
-                        "points": points,
-                        "num_comments": comments,
-                        "created_at": created_at,
-                        "discovered_at": now_ts,
-                    }
-                )
+                candidates.append({
+                    "external_id": f"hn_{object_id}", "title": title, "url": url,
+                    "source": "hacker_news", "niche": evaluation["niche"],
+                    "monetization_signal": evaluation["monetization_signal"],
+                    "monetization_score": evaluation["monetization_score"],
+                    "points": points, "num_comments": comments,
+                    "created_at": created_at, "discovered_at": now_ts,
+                })
 
         candidates.sort(key=lambda x: (-x["monetization_score"], -x["points"]))
-
-        new_count = 0
-        with self._get_conn() as conn:
+        own_conn = conn is None
+        target = self._get_conn() if own_conn else conn
+        try:
+            new_count = 0
             for item in candidates:
-                cursor = conn.execute(
-                    """
-                    INSERT OR IGNORE INTO opportunities (
-                        external_id, title, url, source, niche,
-                        monetization_signal, monetization_score,
-                        points, num_comments, created_at, discovered_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        item["external_id"],
-                        item["title"],
-                        item["url"],
-                        item["source"],
-                        item["niche"],
-                        item["monetization_signal"],
-                        item["monetization_score"],
-                        item["points"],
-                        item["num_comments"],
-                        item["created_at"],
-                        item["discovered_at"],
-                    ),
+                cursor = target.execute(
+                    """INSERT OR IGNORE INTO opportunities (
+                        external_id, title, url, source, niche, monetization_signal,
+                        monetization_score, points, num_comments, created_at, discovered_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (item["external_id"], item["title"], item["url"], item["source"],
+                     item["niche"], item["monetization_signal"], item["monetization_score"],
+                     item["points"], item["num_comments"], item["created_at"], item["discovered_at"]),
                 )
                 if cursor.rowcount and cursor.rowcount > 0:
                     new_count += 1
-            conn.commit()
+            target.commit()
+        finally:
+            if own_conn:
+                target.close()
 
-        logger.info(
-            "MarketResearchAgent completato: %d nuove opportunità monetizzate salvate (su %d valide).",
-            new_count,
-            len(candidates),
-        )
+        logger.info("MarketResearchAgent: %d nuove opportunità su %d segnali validi", new_count, len(candidates))
+        if conn is not None:
+            try:
+                from ..core import db
+                db.log(conn, self.name, "info",
+                       f"Ricerca completata: {len(candidates)} segnali monetizzazione validi, {new_count} nuovi")
+            except Exception:
+                pass
         return {
             "new": new_count,
             "matched": len(candidates),
