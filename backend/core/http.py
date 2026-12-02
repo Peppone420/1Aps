@@ -20,8 +20,8 @@ def _request(url, accept, timeout=20, user_agent="aps-bot/1.1"):
         raise RuntimeError(f"Errore di rete su {url}: {exc.reason}") from exc
 
 
-def get_json(url, timeout=20):
-    raw = _request(url, "application/json", timeout=timeout)
+def get_json(url, timeout=20, user_agent="aps-bot/1.1"):
+    raw = _request(url, "application/json", timeout=timeout, user_agent=user_agent)
     try:
         return json.loads(raw)
     except json.JSONDecodeError as exc:
