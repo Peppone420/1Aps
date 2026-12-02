@@ -314,11 +314,15 @@ def fetch_public_events(url=None):
             continue
         try:
             if not _robots_allows(page):
+                print(f"[basketball-source] robots.txt non consente: {page}")
                 continue
             html = http.get_text(page, timeout=20, user_agent=USER_AGENT)
-            events.extend(parse_public_page(html, page))
-        except Exception:
+            parsed = parse_public_page(html, page)
+            print(f"[basketball-source] {page}: {len(parsed)} eventi con quote riconosciute")
+            events.extend(parsed)
+        except Exception as exc:
             # One unavailable source must not prevent other public sources.
+            print(f"[basketball-source] fonte non disponibile {page}: {exc}")
             continue
     # Merge the same matchup across independent public pages so bookmaker
     # coverage is not accidentally discarded when event IDs differ by provider.
