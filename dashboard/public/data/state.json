@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T19:59:18+00:00",
+  "generated_at": "2026-12-02T20:05:44+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -51,8 +51,8 @@
     {
       "name": "MarketResearchAgent",
       "enabled": 1,
-      "last_run": "2026-12-02T19:59:18+00:00",
-      "last_status": "error: MarketResearchAgent.run() takes 1 positional argument but 2 were given",
+      "last_run": "2026-12-02T20:05:44+00:00",
+      "last_status": "ok",
       "errors": 1
     },
     {
@@ -72,7 +72,7 @@
     {
       "name": "financial",
       "enabled": 1,
-      "last_run": "2026-12-02T19:59:18+00:00",
+      "last_run": "2026-12-02T20:05:44+00:00",
       "last_status": "ok",
       "errors": 0
     },
@@ -86,16 +86,16 @@
     {
       "name": "security",
       "enabled": 1,
-      "last_run": "2026-12-02T19:59:18+00:00",
+      "last_run": "2026-12-02T20:05:44+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "strategy",
       "enabled": 1,
-      "last_run": "2026-12-02T19:59:18+00:00",
+      "last_run": "2026-12-02T20:05:44+00:00",
       "last_status": "error: table strategies has no column named updated_at",
-      "errors": 1
+      "errors": 2
     }
   ],
   "opportunities": [
@@ -120,6 +120,34 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 32,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 3 agenti eseguiti"
+    },
+    {
+      "id": 31,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 30,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 29,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "strategy",
+      "level": "error",
+      "msg": "me/runner/work/1Aps/1Aps/backend/orchestrator.py\", line 40, in _call_agent_run\n    return run_fn(conn)\n           ^^^^^^^^^^^^\n  File \"/home/runner/work/1Aps/1Aps/backend/agents/strategy.py\", line 90, in run\n    conn.execute(\nsqlite3.OperationalError: table strategies has no column named updated_at\n"
+    },
     {
       "id": 28,
       "ts": "2026-12-02T19:59:18+00:00",
