@@ -112,6 +112,32 @@ class T(unittest.TestCase):
         self.assertEqual(market["outcomes"][0]["name"], "Boston Celtics")
         self.assertEqual(market["outcomes"][1]["price"], 2.1)
 
+
+    def test_unit_economics_counts_tokens_and_human_time(self):
+        from backend.core.unit_economics import evaluate_project
+        result = evaluate_project({
+            "price_eur": 29.0, "expected_sales_30d": 10,
+            "probability_of_sale": 0.25, "platform_fee_pct": 0.10,
+            "payment_fee_eur_per_sale": 0.35, "fixed_cost_eur": 2.0,
+            "human_build_minutes": 120, "human_ops_minutes_30d": 30,
+            "human_support_minutes_per_sale": 10,
+            "input_tokens": 100000, "output_tokens": 20000,
+            "input_eur_per_million_tokens": 2.0,
+            "output_eur_per_million_tokens": 8.0,
+            "target_hourly_eur": 15.0,
+        })
+        self.assertAlmostEqual(result["expected_sales_30d"], 2.5)
+        self.assertAlmostEqual(result["token_cost_eur"], 0.0004, places=4)
+        self.assertGreater(result["human_hours_30d"], 2.0)
+        self.assertIn(result["decision"], {"PILOT_WITH_APPROVAL", "REWORK_TIME_OR_PRICE", "REJECT_OR_REDESIGN"})
+
+    def test_unit_economics_rejects_zero_demand_and_invalid_probability(self):
+        from backend.core.unit_economics import evaluate_project
+        result = evaluate_project({"price_eur": 20, "expected_sales_30d": 0, "probability_of_sale": 0})
+        self.assertEqual(result["decision"], "NEEDS_DEMAND_EVIDENCE")
+        with self.assertRaises(ValueError):
+            evaluate_project({"price_eur": 20, "expected_sales_30d": 1, "probability_of_sale": 1.5})
+
     def test_product_factory_creates_unpublished_payhip_package(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
