@@ -113,7 +113,11 @@ class T(unittest.TestCase):
                 return market.run()
         out = os.path.join(tmp, "r.md")
         agents = [MarketTestAdapter(), AutomationAgent(out)]
-        self.assertEqual(run_cycle(self.conn, agents)["market"]["new"], 1)
+        cycle = run_cycle(self.conn, agents)
+        if "market" not in cycle:
+            last = self.conn.execute("SELECT msg FROM logs WHERE agent='market' ORDER BY id DESC LIMIT 1").fetchone()
+            self.fail("Market agent did not run: " + (last["msg"] if last else "no diagnostic log"))
+        self.assertEqual(cycle["market"]["new"], 1)
         self.assertIn("Report APS", open(out).read())
         self.assertNotIn("market", run_cycle(self.conn, agents))  # throttle 24h
 
