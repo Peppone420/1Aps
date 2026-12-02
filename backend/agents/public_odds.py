@@ -163,6 +163,85 @@ def _walk(value, source_url, observed_at, found):
             _walk(child, source_url, observed_at, found)
 
 
+class _VisibleText(HTMLParser):
+    BLOCKS = {"br", "p", "li", "tr", "td", "div", "section", "article", "h2", "h3"}
+
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() in self.BLOCKS:
+            self.parts.append("\\n")
+
+    def handle_endtag(self, tag):
+        if tag.lower() in self.BLOCKS:
+            self.parts.append("\\n")
+
+    def handle_data(self, data):
+        value = " ".join((data or "").split())
+        if value:
+            self.parts.append(value)
+
+    def lines(self):
+        return [line.strip() for line in re.split(r"\\n+", " ".join(self.parts)) if line.strip()]
+
+
+def _scanodds_text_events(html, source_url, observed_at):
+    """Read ScanOdds' visible two-way market averages; never label them as a single book."""
+    parser = _VisibleText()
+    parser.feed(html or "")
+    lines = parser.lines()
+    events = []
+    for index, line in enumerate(lines):
+        match = re.search(
+            r"^(?:(?:\\d{1,2}:\\d{2}\\s*(?:AM|PM))\\s+)?"
+            r"(?P<home>[A-Za-zÀ-ÿ0-9.'’()&\\- ]+?)\\s+vs\\.?\\s+"
+            r"(?P<away>[A-Za-zÀ-ÿ0-9.'’()&\\- ]+?)$",
+            line,
+            re.I,
+        )
+        if not match:
+            continue
+        home, away = match.group("home").strip(), match.group("away").strip()
+        prices = {}
+        for candidate in lines[index + 1:index + 12]:
+            price_match = re.match(r"^(.+?):\\s*([+\\-−]?\\d+(?:[.,]\\d+)?)$", candidate)
+            if not price_match:
+                continue
+            team = " ".join(price_match.group(1).lower().split())
+            price = _number(price_match.group(2).replace("−", "-"))
+            if price:
+                prices[team] = price
+            if len(prices) >= 2:
+                break
+        home_key, away_key = " ".join(home.lower().split()), " ".join(away.lower().split())
+        if home_key not in prices or away_key not in prices:
+            continue
+        live_context = " ".join(lines[max(0, index - 3):index]).lower()
+        is_live = "live" in live_context
+        event_id = "scanodds-" + re.sub(r"[^a-z0-9]+", "-", f"{home}-{away}".lower()).strip("-")
+        events.append({
+            "id": event_id,
+            "home_team": home,
+            "away_team": away,
+            "commence_time": observed_at if is_live else None,
+            "bookmakers": [{
+                "title": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
+                "markets": [{
+                    "key": "h2h",
+                    "outcomes": [{"name": home, "price": prices[home_key]},
+                                 {"name": away, "price": prices[away_key]}],
+                    "last_update": observed_at,
+                }],
+            }],
+            "aggregate_odds": True,
+            "source_url": source_url,
+            "source_observed_at": observed_at,
+        })
+    return events
+
+
 def parse_public_page(html, source_url, observed_at=None):
     observed_at = observed_at or datetime.now(timezone.utc).isoformat()
     parser = _ScriptJSON()
@@ -184,6 +263,10 @@ def parse_public_page(html, source_url, observed_at=None):
             except (ValueError, TypeError):
                 continue
             _walk(payload, source_url, observed_at, found)
+    # ScanOdds publishes visible average prices from several books rather than
+    # a bookmaker-by-bookmaker table; keep those explicitly labelled as averages.
+    if not found and "scanodds.com" in (urlparse(source_url).hostname or ""):
+        found.extend(_scanodds_text_events(html, source_url, observed_at))
     # De-duplicate the same event embedded in multiple script blocks.
     unique = {}
     for event in found:
