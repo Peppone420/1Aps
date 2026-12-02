@@ -14,7 +14,7 @@ from urllib.parse import urlparse
 from ..core import http
 
 DEFAULT_PAGES = [
-    "https://scanodds.com/en-us/basketball/",
+    "https://scanodds.com/en/basketball/",
     "https://www.covers.com/sport/basketball/nba/odds",
     "https://betwatch.io/odds/nba",
 ]
