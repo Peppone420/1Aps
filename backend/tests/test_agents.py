@@ -3,6 +3,7 @@ from backend.core import db
 from backend.agents.basketball import BasketballAgent, consensus
 from backend.agents.public_odds import parse_public_page, parse_odds_api_response
 from backend.agents.market import MarketResearchAgent
+from backend.agents.product_factory import create_product_draft
 from backend.agents.financial import FinancialAgent, technical_snapshot, classify_news, parse_news_feed
 from backend.agents.automation import AutomationAgent
 from backend.orchestrator import run_cycle
@@ -109,6 +110,22 @@ class T(unittest.TestCase):
         self.assertEqual(market["key"], "h2h")
         self.assertEqual(market["outcomes"][0]["name"], "Boston Celtics")
         self.assertEqual(market["outcomes"][1]["price"], 2.1)
+
+    def test_product_factory_creates_unpublished_payhip_package(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            result = create_product_draft({
+                "title": "SaaS billing founders discuss recurring revenue",
+                "url": "https://news.ycombinator.com/item?id=123",
+                "niche": "FinTech, Billing & SaaS Ops",
+                "monetization_score": 72,
+                "monetization_signal": "MRR, paying customers",
+            }, tmp)
+            self.assertEqual(result["status"], "draft_unpublished")
+            self.assertTrue(os.path.exists(os.path.join(result["path"], "payhip_listing.md")))
+            self.assertTrue(os.path.exists(os.path.join(result["path"], "validation_tracker.csv")))
+            with open(os.path.join(result["path"], "payhip_listing.md"), encoding="utf-8") as f:
+                self.assertIn("€9.90", f.read())
 
     def test_financial_agent_persists_public_quotes(self):
         agent = FinancialAgent(symbols=["SPY"], feeds=[])
