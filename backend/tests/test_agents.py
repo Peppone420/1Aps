@@ -7,7 +7,7 @@ from backend.orchestrator import run_cycle
 
 def ev(id_="e1", prices=None):
     prices = prices or [(1.55, 2.60), (1.50, 2.50), (1.60, 2.40), (1.52, 2.55)]
-    return {"id": id_, "home_team": "A", "away_team": "B", "commence_time": "2026-12-02T00:00:00Z",
+    return {"id": id_, "home_team": "A", "away_team": "B", "commence_time": "2099-12-02T00:00:00Z",
             "bookmakers": [{"title": f"bk{i}", "markets": [{"key": "h2h", "outcomes": [
                 {"name": "A", "price": a}, {"name": "B", "price": b}]}]} for i, (a, b) in enumerate(prices)]}
 
@@ -43,7 +43,7 @@ class T(unittest.TestCase):
         self.assertEqual((b["status"], round(b["pnl"], 2)), ("won", 0.75))
 
     def test_market_and_automation_and_throttle(self):
-        fake = lambda u: {"hits": [{"title": "T", "url": "http://x", "points": 50, "objectID": "1"}]}
+        fake = lambda u: {"hits": [{"title": "SaaS MRR paying customers", "url": "http://x", "points": 50, "objectID": "1"}]}
         out = os.path.join(tempfile.mkdtemp(), "r.md")
         agents = [MarketResearchAgent(fake), AutomationAgent(out)]
         self.assertEqual(run_cycle(self.conn, agents)["market"]["new"], 1)
