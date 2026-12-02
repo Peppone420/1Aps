@@ -452,7 +452,7 @@ def fetch_public_events(url=None):
     # Preferred Bet365 source: ODSS API Free plan, internal use only.
     # No Bet365 website scraping, private endpoints, or account credentials.
     api_key = os.environ.get("ODSS_API_KEY", "").strip()
-    if api_key and url is None:
+    if api_key and os.environ.get("ODSS_PRIVATE_MODE", "").strip() == "1" and url is None:
         try:
             api_events = fetch_odds_api_events(api_key)
             print(f"[basketball-source] ODSS/Bet365: {len(api_events)} eventi")
