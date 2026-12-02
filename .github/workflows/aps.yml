@@ -47,6 +47,8 @@ jobs:
         run: python -m unittest discover -s backend/tests -t .
 
       - name: Run APS cycle and export state.json
+        env:
+          ODSS_API_KEY: ${{ secrets.ODSS_API_KEY }}
         run: |
           if [ -f run_aps.py ]; then
             python run_aps.py
