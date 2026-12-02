@@ -138,6 +138,61 @@ class T(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_project({"price_eur": 20, "expected_sales_30d": 1, "probability_of_sale": 1.5})
 
+    def test_gemini_builder_creates_unpublished_brief_and_zero_demand_gate(self):
+        import json
+        import tempfile
+        from backend.agents.gemini_builder import GeminiProductBuilder
+
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {
+                    "candidates": [{"content": {"parts": [{"text": json.dumps({
+                        "concept_name": "Invoice Follow-up Mini Tool",
+                        "target_customer": "Small agencies",
+                        "problem": "Late invoice follow-ups",
+                        "solution": "A reusable reminder workflow",
+                        "deliverables": ["Email templates"],
+                        "mvp_steps": ["Draft templates", "Test with users"],
+                        "differentiation": "Narrow agency focus",
+                        "price_eur": 12,
+                        "human_build_minutes": 120,
+                        "validation_experiment": "Interview five agencies",
+                        "evidence_needed": ["Three repeated pain examples"],
+                        "risks": ["Existing invoicing tools"]
+                    })}]} }],
+                    "usageMetadata": {"promptTokenCount": 500, "candidatesTokenCount": 300, "totalTokenCount": 800}
+                }
+
+        class FakeSession:
+            def __init__(self):
+                self.calls = 0
+            def post(self, *args, **kwargs):
+                self.calls += 1
+                return FakeResponse()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            session = FakeSession()
+            builder = GeminiProductBuilder(api_key="test-key", session=session)
+            result = builder.build({
+                "title": "SaaS founders discuss MRR and paying customers",
+                "url": "https://news.ycombinator.com/item?id=123",
+                "niche": "FinTech, Billing & SaaS Ops",
+                "monetization_score": 70,
+                "monetization_signal": "MRR, paying customers",
+                "points": 30,
+                "num_comments": 10
+            }, tmp)
+            self.assertEqual(session.calls, 1)
+            self.assertTrue(result["ai_generated"])
+            self.assertEqual(result["status"], "draft_unpublished")
+            self.assertEqual(result["decision"], "NEEDS_DEMAND_EVIDENCE")
+            with open(os.path.join(result["path"], "unit_economics.json"), encoding="utf-8") as fh:
+                economics = json.load(fh)
+            self.assertEqual(economics["usage"]["total_tokens"], 800)
+            self.assertEqual(economics["inputs"]["expected_sales_30d"], 0)
+
     def test_product_factory_creates_unpublished_payhip_package(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
