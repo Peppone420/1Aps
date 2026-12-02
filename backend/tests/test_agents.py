@@ -2,7 +2,7 @@ import unittest, tempfile, os
 from backend.core import db
 from backend.agents.basketball import BasketballAgent, consensus
 from backend.agents.public_odds import parse_public_page
-from backend.agents.market import MarketResearchAgent
+from backend.agents.market import MarketResearchAgent\nfrom backend.agents.financial import FinancialAgent
 from backend.agents.automation import AutomationAgent
 from backend.orchestrator import run_cycle
 
@@ -55,6 +55,32 @@ class T(unittest.TestCase):
         self.assertEqual(events[0]["bookmakers"][0]["title"],
                          "ScanOdds average (multiple sportsbooks; not a single bookmaker)")
         self.assertAlmostEqual(events[0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"], 2.92, 2)
+
+    def test_betwatch_visible_consensus_parser(self):
+        html = """
+        <html><body>
+          <div>Boston Celtics vs New York Knicks</div>
+          <div>Boston Celtics +125</div>
+          <div>New York Knicks -140</div>
+        </body></html>
+        """
+        events = parse_public_page(html, "https://betwatch.io/live-board")
+        self.assertEqual(len(events), 1)
+        self.assertTrue(events[0]["aggregate_odds"])
+        self.assertIn("Betwatch", events[0]["bookmakers"][0]["title"])
+
+    def test_financial_agent_persists_public_quotes(self):
+        agent = FinancialAgent(symbols=["SPY"])
+        agent._fetch_quote = lambda symbol: {
+            "symbol": symbol, "label": "S&P 500 ETF", "price": 600.0,
+            "previous_close": 590.0, "change_pct": 1.6949, "currency": "USD",
+            "quote_time": "2026-12-02T00:00:00+00:00", "source": "test", "status": "ok",
+            "updated_at": db.now(),
+        }
+        result = agent.run(self.conn)
+        self.assertEqual(result["quotes_updated"], 1)
+        row = self.conn.execute("SELECT price FROM market_quotes WHERE symbol='SPY'").fetchone()
+        self.assertEqual(row["price"], 600.0)
 
     def test_paper_bet_open_and_settle(self):
         calls = []
