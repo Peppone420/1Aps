@@ -1,3 +1,31 @@
-# APS - Autonomous Profit System
-Fase 2: core, DB, budget guard, agenti strategy/financial/security, export JSON.
-Nessuna spesa senza approvazione. Budget: 10 EUR riserva + 10 EUR esperimenti.
+# APS — Autonomous Profit System
+
+APS coordina agenti di strategia, mercato, basket, finanza, automazione e sicurezza.
+
+## Basket: fonti gratuite, nessuna API a pagamento
+
+L'agente basket **non usa The Odds API e non richiede ODDS_API_KEY**. Legge soltanto pagine HTML pubbliche configurate in `backend/agents/public_odds.py`:
+
+- [Covers — NBA odds](https://www.covers.com/sport/basketball/nba/odds)
+- [Betwatch — NBA odds](https://betwatch.io/odds/nba)
+
+Il parser legge esclusivamente dati strutturati effettivamente presenti nella pagina. Non usa endpoint privati, non aggira login, CAPTCHA o protezioni e non inventa quote. Se una pagina non espone una struttura riconoscibile, l'agente registra un avviso e non crea segnali da quella fonte.
+
+Per cambiare le pagine consultate, impostare `BASKET_ODDS_PAGES` come lista di URL separati da virgola. Sono ammessi soltanto domini esplicitamente autorizzati nel collector (`covers.com`, `betwatch.io`, `scanodds.com`). Il formato di pagina può cambiare: controllare i log dopo gli aggiornamenti dei siti.
+
+**Limiti importanti:** la presenza di quote su una pagina pubblica non garantisce che siano esposte in HTML strutturato o che siano live. La pagina Covers descrive aggiornamenti con ritardo di alcuni minuti; il Live Board Betwatch richiede un account gratuito. APS non tenta di aggirare queste condizioni. Se non riesce a leggere quote live verificabili, lo segnala e non le sostituisce con stime.
+
+Ogni segnale include fonte e orario di rilevazione quando disponibili. Il consenso richiede almeno due bookmaker riconosciuti. I risultati delle scommesse simulate non vengono indovinati: se non c'è una fonte risultati verificabile, le posizioni irrisolte vengono chiuse come `void` dopo la finestra di sicurezza.
+
+## Costi e sicurezza
+
+- Nessuna spesa automatica, nessun deposito e nessuna scommessa reale automatica.
+- Il basket usa puntate simulate fisse per le analisi; l'utente decide ogni eventuale azione esterna.
+- Nessuna API key o abbonamento per le quote.
+- Il budget e le approvazioni per le spese restano vincolati alle regole APS.
+
+## Configurazione
+
+- `BASKET_INTERVAL_MIN`: intervallo minimo tra le esecuzioni dell'agente (default 5 minuti).
+- `BASKET_LEAGUES`: etichette lega da usare per l'analisi (default NBA).
+- `BASKET_ODDS_PAGES`: URL pubblici consentiti, separati da virgola.
