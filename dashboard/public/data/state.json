@@ -45,27 +45,60 @@
   {
    "name": "strategy",
    "enabled": 1,
-   "last_run": "2026-12-01T22:14:56+00:00",
+   "last_run": "2026-12-02T14:42:48+00:00",
    "last_status": "ok",
    "errors": 0
   },
   {
    "name": "financial",
    "enabled": 1,
-   "last_run": "2026-12-01T22:14:56+00:00",
+   "last_run": "2026-12-02T14:42:48+00:00",
    "last_status": "ok",
    "errors": 0
   },
   {
    "name": "security",
    "enabled": 1,
-   "last_run": "2026-12-01T22:14:56+00:00",
+   "last_run": "2026-12-02T14:42:48+00:00",
+   "last_status": "ok",
+   "errors": 0
+  },
+  {
+   "name": "market",
+   "enabled": 1,
+   "last_run": "2026-12-02T14:42:48+00:00",
+   "last_status": "ok",
+   "errors": 0
+  },
+  {
+   "name": "basketball",
+   "enabled": 1,
+   "last_run": "2026-12-02T14:42:48+00:00",
+   "last_status": "ok",
+   "errors": 0
+  },
+  {
+   "name": "automation",
+   "enabled": 1,
+   "last_run": "2026-12-02T14:42:48+00:00",
    "last_status": "ok",
    "errors": 0
   }
  ],
  "approvals": [],
  "paper_bets": [],
+ "opportunities": [
+  {
+   "id": 1,
+   "ts": "2026-12-02T14:42:48+00:00",
+   "source": "hackernews",
+   "keyword": "gumroad",
+   "title": "Why platform teams fail (and AI makes it worse)",
+   "url": "https://willdady.com/why-platform-teams-fail",
+   "points": 24,
+   "status": "new"
+  }
+ ],
  "basketball_performance": {
   "bets": 0,
   "roi": null,
@@ -74,6 +107,48 @@
   "max_drawdown": 0.0
  },
  "logs": [
+  {
+   "id": 10,
+   "ts": "2026-12-02T14:42:48+00:00",
+   "agent": "orchestrator",
+   "level": "info",
+   "msg": "Ciclo completato: 6 agenti eseguiti"
+  },
+  {
+   "id": 9,
+   "ts": "2026-12-02T14:42:48+00:00",
+   "agent": "security",
+   "level": "info",
+   "msg": "Audit OK"
+  },
+  {
+   "id": 8,
+   "ts": "2026-12-02T14:42:48+00:00",
+   "agent": "financial",
+   "level": "info",
+   "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
+  },
+  {
+   "id": 7,
+   "ts": "2026-12-02T14:42:48+00:00",
+   "agent": "strategy",
+   "level": "info",
+   "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+  },
+  {
+   "id": 6,
+   "ts": "2026-12-02T14:42:48+00:00",
+   "agent": "basketball",
+   "level": "warn",
+   "msg": "ODDS_API_KEY mancante: nessun dato recuperato"
+  },
+  {
+   "id": 5,
+   "ts": "2026-12-02T14:42:48+00:00",
+   "agent": "market",
+   "level": "info",
+   "msg": "1 nuovi segnali raccolti da 5 ricerche"
+  },
   {
    "id": 4,
    "ts": "2026-12-01T22:14:56+00:00",
