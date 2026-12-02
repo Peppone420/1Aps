@@ -3,71 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>APS — Autonomous Profit System</title>
+  <title>APS — Command Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #12151c;
-      --surface-2: #181c26;
+      --bg: #07090e;
+      --surface: #0f131c;
+      --surface-2: #151b28;
+      --surface-3: #1b2232;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f3f5f8;
-      --muted: #8b95a5;
+      --text: #f4f6fb;
+      --muted: #8a96ad;
       --accent: #ff5e3a;
-      --accent-soft: rgba(255, 94, 58, 0.14);
+      --accent-soft: rgba(255, 94, 58, 0.15);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-soft: rgba(34, 197, 94, 0.15);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-soft: rgba(245, 158, 11, 0.15);
       --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
-      --radius: 14px;
+      --blue-soft: rgba(56, 189, 248, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.15);
+      --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(255, 94, 58, 0.07), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.06), transparent 40%);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 94, 58, 0.09), transparent 38%),
+        radial-gradient(circle at 90% 5%, rgba(56, 189, 248, 0.08), transparent 42%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.45;
       min-height: 100vh;
-      padding-bottom: 40px;
+      line-height: 1.45;
+      padding-bottom: 48px;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
 
-    .container {
-      max-width: 1280px;
+    .app-shell {
+      max-width: 1320px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* TOP BAR */
-    header {
+    /* TOP HEADER */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
-      background: var(--surface);
+      padding: 16px 20px;
+      background: rgba(15, 19, 28, 0.9);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand {
@@ -76,82 +75,157 @@
       gap: 12px;
     }
 
-    .logo-dot {
+    .brand-pulse {
       width: 12px;
       height: 12px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      box-shadow: 0 0 14px var(--accent);
     }
 
     .brand h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    .brand span {
-      font-size: 0.78rem;
+    .brand p {
+      font-size: 0.76rem;
       color: var(--muted);
-      display: block;
     }
 
-    .top-controls {
+    .top-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .badge {
+    .pill-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
 
-    .badge.live {
-      color: var(--green);
-      background: var(--green-soft);
-      border-color: rgba(34, 197, 94, 0.3);
-    }
+    .pill-badge.live { color: var(--green); background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); }
+    .pill-badge.warn { color: var(--amber); background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); }
+    .pill-badge.err  { color: var(--accent); background: var(--accent-soft); border-color: rgba(255, 94, 58, 0.35); }
 
-    .badge.fallback {
-      color: var(--amber);
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-
-    button {
+    .btn {
       font-family: inherit;
       cursor: pointer;
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 9px;
+      padding: 8px 13px;
+      border-radius: 10px;
       font-size: 0.8rem;
-      font-weight: 500;
-      transition: all 0.15s ease;
+      font-weight: 600;
+      transition: all 0.16s ease;
     }
 
-    button:hover {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.06);
+    .btn:hover { border-color: var(--accent); background: var(--surface-3); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* NAVIGATION TABS (ONE SCREEN PER AGENT) */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    button.active {
-      background: var(--accent);
-      border-color: var(--accent);
+    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+
+    .tab-btn.active {
       color: #fff;
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
 
-    /* FINANCE KPI BAR */
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .tab-count {
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    /* VIEWS */
+    .view-section { display: none; animation: fadeIn 0.18s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* AGENT HERO BANNER */
+    .agent-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .agent-hero h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .agent-hero p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+      max-width: 720px;
+    }
+
+    /* GRIDS & CARDS */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -159,521 +233,483 @@
       margin-bottom: 16px;
     }
 
-    @media (max-width: 900px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 16px;
     }
 
     .kpi-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      margin-bottom: 8px;
     }
 
-    .kpi-value {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.77rem; color: var(--muted); margin-top: 5px; }
 
-    .kpi-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .progress-bar {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--green);
-      border-radius: 999px;
-      transition: width 0.4s ease;
-    }
-
-    /* MAIN LAYOUT: 3D + INSPECTOR */
-    .hero-grid {
+    .grid-2 {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 920px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .panel {
+    @media (max-width: 920px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
+      padding: 18px;
     }
 
-    .panel-header {
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .panel-title {
-      font-size: 0.9rem;
-      font-weight: 600;
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    #canvas-wrap {
-      position: relative;
-      width: 100%;
-      height: 290px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: radial-gradient(circle at center, #171c28 0%, #0a0c10 100%);
+    /* AGENT OVERVIEW CARDS */
+    .agent-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-    }
-
-    #three-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .node-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .node-pill {
-      font-size: 0.74rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .node-pill.selected {
-      color: #fff;
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* INSPECTOR */
-    .inspector-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      flex: 1;
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .inspector-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+    .agent-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
 
-    .inspector-name {
-      font-size: 1.1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .inspector-desc {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .inspector-metrics {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .metric-mini {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-
-    .metric-mini span {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .metric-mini strong {
-      font-size: 0.9rem;
-    }
-
-    .guard-banner {
-      font-size: 0.78rem;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: rgba(255, 94, 58, 0.09);
-      border: 1px solid rgba(255, 94, 58, 0.25);
-      color: #ff9d87;
-    }
-
-    /* OPERATIONAL GRID */
-    .ops-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 920px) {
-      .ops-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .strategy-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .strategy-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      transition: border-color 0.15s ease;
-    }
-
-    .strategy-item.is-active {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.07), var(--surface-2));
-    }
-
-    .strategy-head {
+    .agent-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
     }
 
-    .strategy-title {
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .score-pill {
-      font-size: 0.78rem;
+    .agent-card-name {
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.07);
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .status-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-left: 6px;
-    }
-
-    .status-active { background: var(--green-soft); color: var(--green); }
-    .status-candidate { background: var(--blue-soft); color: var(--blue); }
-    .status-paper_only { background: var(--amber-soft); color: var(--amber); }
-
-    .strategy-desc {
+    .agent-card-desc {
       font-size: 0.82rem;
       color: var(--muted);
     }
 
-    /* OPPORTUNITIES & AGENTS */
-    .opp-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
-    }
-
-    .opp-meta {
+    .agent-card-foot {
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
+      align-items: center;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
-    .opp-title {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-      display: block;
-      margin-bottom: 4px;
+    /* LIST ITEMS */
+    .item-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .item-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
     }
 
-    .opp-title:hover {
-      color: var(--accent);
+    .item-box.highlight-green { border-color: rgba(34, 197, 94, 0.4); background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), var(--surface-2)); }
+    .item-box.highlight-purple { border-color: rgba(168, 85, 247, 0.4); background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), var(--surface-2)); }
+    .item-box.highlight-amber { border-color: rgba(245, 158, 11, 0.4); background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), var(--surface-2)); }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
-    .agents-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+    .item-title { font-weight: 700; font-size: 0.92rem; }
+    .item-meta { font-size: 0.76rem; color: var(--muted); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .tag-green  { background: var(--green-soft); color: var(--green); }
+    .tag-amber  { background: var(--amber-soft); color: var(--amber); }
+    .tag-blue   { background: var(--blue-soft); color: var(--blue); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-red    { background: var(--accent-soft); color: var(--accent); }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
       margin-top: 8px;
     }
 
-    .agent-chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-    }
-
-    .dot-ok {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
       background: var(--green);
-      display: inline-block;
-      margin-right: 6px;
-    }
-
-    .dot-warn {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--amber);
-      display: inline-block;
-      margin-right: 6px;
+      transition: width 0.35s ease;
     }
 
     /* LOGS */
-    .log-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .log-list {
-      max-height: 290px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-right: 4px;
-    }
-
     .log-row {
       display: grid;
-      grid-template-columns: 74px 96px 56px 1fr;
+      grid-template-columns: 78px 104px 62px 1fr;
       gap: 8px;
       align-items: center;
       font-size: 0.78rem;
-      padding: 8px 10px;
+      padding: 9px 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
     @media (max-width: 640px) {
-      .log-row {
-        grid-template-columns: 1fr;
-        gap: 3px;
-      }
+      .log-row { grid-template-columns: 1fr; gap: 3px; }
     }
 
-    .lvl-warn {
-      color: var(--amber);
-      font-weight: 700;
+    .lvl-info  { color: var(--blue); font-weight: 600; }
+    .lvl-warn  { color: var(--amber); font-weight: 700; }
+    .lvl-error { color: var(--accent); font-weight: 700; }
+
+    pre.md-preview {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #dbe3f3;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      line-height: 1.55;
     }
 
-    .lvl-info {
+    a.ext-link {
       color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.8rem;
     }
-
-    .lvl-error {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    a.ext-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- HEADER -->
-    <header>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
       <div class="brand">
-        <div class="logo-dot"></div>
+        <div class="brand-pulse"></div>
         <div>
           <h1>APS · Autonomous Profit System</h1>
-          <span id="last-sync" class="mono">Sincronizzazione in corso...</span>
+          <p class="mono" id="sync-label">Sincronizzazione stato...</p>
         </div>
       </div>
-      <div class="top-controls">
-        <span id="source-badge" class="badge fallback">Caricamento...</span>
-        <button id="btn-warn-quick" onclick="toggleQuickWarn()">Solo Warn (<span id="warn-count">0</span>)</button>
-        <button onclick="loadState(true)">Aggiorna dati</button>
+      <div class="top-actions">
+        <span id="conn-badge" class="pill-badge warn">Caricamento...</span>
+        <button class="btn" onclick="switchTab('security')">Audit (<span id="top-warn-count">0</span>)</button>
+        <button class="btn primary" onclick="loadState()">Aggiorna</button>
       </div>
     </header>
 
-    <!-- FINANCE & BUDGET GUARD -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Capitale Totale</span><span class="mono">EUR</span></div>
-        <div class="kpi-value mono" id="kpi-capital">20.00 €</div>
-        <div class="kpi-sub">Iniziale: <span id="kpi-initial">20.00 €</span> · Net Profit: <span id="kpi-profit">0.00 €</span></div>
+    <!-- NAVIGATION BAR: 1 TAB PER AGENT -->
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+        <span class="tab-dot" style="background: var(--accent);"></span> Panoramica
+      </button>
+      <button class="tab-btn" data-tab="basketball" onclick="switchTab('basketball')">
+        <span class="tab-dot" style="background: var(--purple);"></span> Basket (Pronostici & Live)
+        <span class="tab-count mono" id="badge-bets">0</span>
+      </button>
+      <button class="tab-btn" data-tab="market" onclick="switchTab('market')">
+        <span class="tab-dot" style="background: var(--amber);"></span> Market Research
+        <span class="tab-count mono" id="badge-opps">0</span>
+      </button>
+      <button class="tab-btn" data-tab="strategy" onclick="switchTab('strategy')">
+        <span class="tab-dot" style="background: var(--blue);"></span> Strategy
+      </button>
+      <button class="tab-btn" data-tab="financial" onclick="switchTab('financial')">
+        <span class="tab-dot" style="background: var(--green);"></span> Financial & Budget
+      </button>
+      <button class="tab-btn" data-tab="automation" onclick="switchTab('automation')">
+        <span class="tab-dot" style="background: var(--teal);"></span> Automation & Report
+      </button>
+      <button class="tab-btn" data-tab="security" onclick="switchTab('security')">
+        <span class="tab-dot" style="background: #f43f5e;"></span> Security & Log
+      </button>
+    </nav>
+
+    <!-- ==================== 1. PANORAMICA ==================== -->
+    <section id="view-overview" class="view-section active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Capitale Reale</span><span class="mono">EUR</span></div>
+          <div class="kpi-val mono" id="ov-capital">20.00 €</div>
+          <div class="kpi-sub">Iniziale: <span id="ov-initial">20.00 €</span> · Netto: <span id="ov-net">+0.00 €</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Budget Esperimenti</span><span>⚡ TEST</span></div>
+          <div class="kpi-val mono" id="ov-exp" style="color: var(--green);">10.00 €</div>
+          <div class="progress-track"><div class="progress-bar" id="ov-exp-bar" style="width:100%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Strategia Top</span><span>🏆 RANK #1</span></div>
+          <div class="kpi-val" id="ov-top-strat" style="font-size:1.15rem; padding-top:4px;">digital_products</div>
+          <div class="kpi-sub" id="ov-top-score">Score 7.36 · active</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Basket Paper (Simulazione)</span><span>🏀 PAPER</span></div>
+          <div class="kpi-val mono" id="ov-bets-open">0 aperte</div>
+          <div class="kpi-sub" id="ov-bets-perf">Chiuse: 0 · PnL: +0.00</div>
+        </div>
       </div>
 
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Riserva Bloccata</span><span>🔒 GUARD</span></div>
-        <div class="kpi-value mono" id="kpi-reserve">10.00 €</div>
-        <div class="kpi-sub">Protetta da Security & Budget Guard</div>
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-head">
+          <div class="card-title">Moduli Attivi — Tocca un agente per aprire la sua schermata</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">6 Agenti</span>
+        </div>
+        <div class="grid-3" id="overview-agents-grid"></div>
       </div>
 
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Budget Esperimenti</span><span>⚡ TEST</span></div>
-        <div class="kpi-value mono" id="kpi-exp" style="color: var(--green);">10.00 €</div>
-        <div class="progress-bar"><div class="progress-fill" id="exp-bar" style="width: 100%;"></div></div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label"><span>Strategia Principale</span><span>🏆 TOP</span></div>
-        <div class="kpi-value" id="kpi-top-strategy" style="font-size: 1.15rem; padding-top: 4px;">digital_products</div>
-        <div class="kpi-sub" id="kpi-top-score">Score 7.36 · Stato: active</div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Ultimi Eventi di Sistema</div>
+          <button class="btn" onclick="switchTab('security')">Tutti i log →</button>
+        </div>
+        <div class="item-stack" id="overview-logs"></div>
       </div>
     </section>
 
-    <!-- 3D SYSTEM MAP + INSPECTOR -->
-    <section class="hero-grid">
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Topologia 3D Sistema APS</div>
-          <div style="display:flex; gap:6px;">
-            <button id="mode-orbit" class="active" onclick="setLayoutMode('orbit')">Orbit</button>
-            <button id="mode-grid" onclick="setLayoutMode('grid')">Grid</button>
-          </div>
+    <!-- ==================== 2. BASKETBALL AGENT ==================== -->
+    <section id="view-basketball" class="view-section">
+      <div class="agent-hero">
+        <div>
+          <h2>🏀 BasketballAgent <span class="tag tag-purple">SOLO PAPER BETTING</span></h2>
+          <p>Diviso in due motori: <strong>Pronostici Pre-match</strong> (1 sola quota per evento con miglior rapporto rischio/quota su h2h, spreads, totals) e <strong>Live Quarti</strong> (giocate su Q1–Q4 con quota migliore e quota target minima d'ingresso).</p>
         </div>
-        <div id="canvas-wrap">
-          <canvas id="three-canvas"></canvas>
-        </div>
-        <div class="node-pills" id="node-pills"></div>
+        <span class="pill-badge" id="basket-api-status">Verifica ODDS_API_KEY...</span>
       </div>
 
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Module Inspector</div>
-          <span class="mono" style="font-size:0.74rem; color:var(--muted);">Tocca un nodo o pill</span>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Pronostici Aperti</span><span>PRE-MATCH</span></div>
+          <div class="kpi-val mono" id="bk-pre-open">0</div>
+          <div class="kpi-sub">1 selezione per evento (R/R ott.)</div>
         </div>
-        <div class="inspector-box">
-          <div>
-            <div class="inspector-top">
-              <div>
-                <div class="inspector-name" id="ins-name">STRATEGY</div>
-                <div class="inspector-desc" id="ins-desc">Valutazione e ranking continuo delle nicchie a basso costo.</div>
-              </div>
-              <span class="badge live" id="ins-status">OK</span>
-            </div>
-          </div>
-
-          <div class="inspector-metrics" id="ins-metrics">
-            <div class="metric-mini"><span>Ultimo Run</span><strong class="mono" id="ins-run">—</strong></div>
-            <div class="metric-mini"><span>Errori Rilevati</span><strong class="mono" id="ins-err">0</strong></div>
-            <div class="metric-mini"><span>Focus Attuale</span><strong id="ins-focus">digital_products</strong></div>
-            <div class="metric-mini"><span>Rischio Spesa</span><strong style="color:var(--green);">0.00 €</strong></div>
-          </div>
-
-          <div class="guard-banner">
-            <strong>Regola attiva:</strong> Nessuna spesa senza tua approvazione esplicita. Budget massimo esperimenti: <span class="mono" id="ins-budget">10.00 EUR</span>.
-          </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Setup Live Quarti</span><span>Q1–Q4</span></div>
+          <div class="kpi-val mono" id="bk-live-open">0</div>
+          <div class="kpi-sub">Con target quota d'ingresso</div>
         </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Hit Rate & Yield</span><span>CHIUSE</span></div>
+          <div class="kpi-val mono" id="bk-hitrate">—</div>
+          <div class="kpi-sub" id="bk-yield">Yield: — · ROI: —</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>PnL Simulato</span><span>STAKE FISSO</span></div>
+          <div class="kpi-val mono" id="bk-pnl">+0.00</div>
+          <div class="kpi-sub" id="bk-dd">Max Drawdown: 0.00</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- SEZIONE PRE-MATCH -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🎯 Pronostici Pre-match (1 scelta / evento)</div>
+            <span class="tag tag-blue">Rischio / Quota</span>
+          </div>
+          <div class="item-stack" id="bk-prematch-list"></div>
+        </div>
+
+        <!-- SEZIONE LIVE QUARTI -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">⚡ Live — Singoli Quarti (Q1–Q4)</div>
+            <span class="tag tag-purple">Quota Target</span>
+          </div>
+          <div class="item-stack" id="bk-live-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Storico Ultime Giocate Chiuse</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Nessuna martingala · Stake 1.0</span>
+        </div>
+        <div class="item-stack" id="bk-closed-list"></div>
       </div>
     </section>
 
-    <!-- STRATEGIES + OPPORTUNITIES & AGENTS -->
-    <section class="ops-grid">
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Ranking Strategie & Nicchie</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Ordinate per Score</span>
+    <!-- ==================== 3. MARKET RESEARCH AGENT ==================== -->
+    <section id="view-market" class="view-section">
+      <div class="agent-hero">
+        <div>
+          <h2>📡 MarketResearchAgent <span class="tag tag-amber">HACKER NEWS SIGNALS</span></h2>
+          <p>Scansiona post con segnali concreti di monetizzazione (MRR, ARR, clienti paganti, Gumroad, Stripe), filtra il rumore open-source/postmortem e calcola un <strong>Monetization Score (0–100)</strong> classificando la nicchia.</p>
         </div>
-        <div class="strategy-list" id="strategy-list"></div>
+        <span class="pill-badge live" id="mkt-total-badge">0 opportunità</span>
       </div>
 
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">Segnali & Opportunità</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);" id="opp-count">1 segnale</span>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Opportunità Monetizzate Rilevate (ordinate per Score)</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Top Signals</span>
         </div>
-        <div id="opp-list"></div>
-
-        <div class="panel-header" style="margin-top: 12px; margin-bottom: 6px;">
-          <div class="panel-title">Stato Agenti</div>
-        </div>
-        <div class="agents-mini-grid" id="agents-grid"></div>
+        <div class="item-stack" id="mkt-opp-list"></div>
       </div>
     </section>
 
-    <!-- LOGS -->
-    <section class="panel">
-      <div class="panel-header">
-        <div class="panel-title">Log Operativi & Audit</div>
-        <div class="log-filters">
-          <button class="active" data-filter="all" onclick="setLogFilter('all', this)">Tutti</button>
-          <button data-filter="warn" onclick="setLogFilter('warn', this)">Warn & Error</button>
-          <button data-filter="strategy" onclick="setLogFilter('strategy', this)">Strategy</button>
-          <button data-filter="market" onclick="setLogFilter('market', this)">Market</button>
-          <button data-filter="security" onclick="setLogFilter('security', this)">Security</button>
+    <!-- ==================== 4. STRATEGY AGENT ==================== -->
+    <section id="view-strategy" class="view-section">
+      <div class="agent-hero">
+        <div>
+          <h2>🧭 StrategyAgent <span class="tag tag-blue">SCORING & NICCHIE</span></h2>
+          <p>Valuta ogni modello di business su 7 criteri pesati (capitale, tempo, facilità, potenziale, rischio, automazione, sostenibilità) e integra un bonus dinamico dai segnali reali di mercato.</p>
+        </div>
+        <span class="pill-badge live" id="str-top-badge">Top: —</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Classifica Strategie</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Scala 0 – 10</span>
+        </div>
+        <div class="item-stack" id="str-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FINANCIAL AGENT ==================== -->
+    <section id="view-financial" class="view-section">
+      <div class="agent-hero">
+        <div>
+          <h2>💶 FinancialAgent & Budget Guard <span class="tag tag-green">DENARO REALE</span></h2>
+          <p>Controlla la cassa reale separata dalle simulazioni. La riserva da 10.00 EUR resta intoccabile e nessuna spesa sul budget esperimenti avviene senza approvazione esplicita.</p>
+        </div>
+        <span class="pill-badge live" id="fin-guard-badge">Riserva Protetta</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Capitale Iniziale</span><span>LEDGER</span></div>
+          <div class="kpi-val mono" id="fin-init">20.00 €</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Capitale Attuale</span><span>DISPONIBILE</span></div>
+          <div class="kpi-val mono" id="fin-curr">20.00 €</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Ricavi / Costi</span><span>REALI</span></div>
+          <div class="kpi-val mono" id="fin-rev-cost">0.00 / 0.00 €</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Riserva Intoccabile</span><span>🔒 LOCKED</span></div>
+          <div class="kpi-val mono" id="fin-res" style="color: var(--blue);">10.00 €</div>
         </div>
       </div>
-      <div class="log-list" id="log-list"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Richieste di Approvazione Spesa</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Tabella approvals</span>
+        </div>
+        <div class="item-stack" id="fin-approvals-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. AUTOMATION AGENT ==================== -->
+    <section id="view-automation" class="view-section">
+      <div class="agent-hero">
+        <div>
+          <h2>⚙️ AutomationAgent <span class="tag tag-blue">REPORT IPHONE</span></h2>
+          <p>Genera automaticamente il riepilogo leggibile su iPhone in <span class="mono">docs/report.md</span> combinando cassa reale, ranking strategie, simulazioni basket e segnali di mercato.</p>
+        </div>
+        <button class="btn" onclick="copyReportMd()">Copia Markdown</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Anteprima Live <span class="mono" style="color:var(--muted);">docs/report.md</span></div>
+          <span class="mono" id="auto-copy-status" style="font-size:0.75rem; color:var(--green);"></span>
+        </div>
+        <pre class="md-preview" id="auto-md-preview"></pre>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SECURITY AGENT ==================== -->
+    <section id="view-security" class="view-section">
+      <div class="agent-hero">
+        <div>
+          <h2>🛡️ SecurityAgent & Audit Log <span class="tag tag-red">INTEGRITÀ SISTEMA</span></h2>
+          <p>Verifica che non esistano costi senza approvazione, che la riserva non sia intaccata e che nessun agente accumuli errori consecutivi.</p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn primary" data-sec-filter="all" onclick="setSecFilter('all', this)">Tutti</button>
+          <button class="btn" data-sec-filter="warn" onclick="setSecFilter('warn', this)">Warn & Error</button>
+          <button class="btn" data-sec-filter="basketball" onclick="setSecFilter('basketball', this)">Basketball</button>
+          <button class="btn" data-sec-filter="market" onclick="setSecFilter('market', this)">Market</button>
+          <button class="btn" data-sec-filter="security" onclick="setSecFilter('security', this)">Security</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Registro Operazioni & Audit</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);" id="sec-log-count">0 righe</span>
+        </div>
+        <div class="item-stack" id="sec-logs-list"></div>
+      </div>
     </section>
   </div>
 
@@ -681,9 +717,9 @@
     const FALLBACK_STATE = {
       finance: {
         initial_capital: 20.0,
-        costs: 0,
-        revenue: 0,
-        net_profit: 0,
+        costs: 0.0,
+        revenue: 0.0,
+        net_profit: 0.0,
         current_capital: 20.0,
         roi_pct: null,
         reserve_locked: 10.0,
@@ -697,18 +733,30 @@
         { name: "basketball_paper", description: "Analisi basket (solo paper betting, ricerca)", score: 5.18, status: "paper_only" }
       ],
       agents: [
+        { name: "basketball", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
+        { name: "market", enabled: 1, last_run: "2026-12-02T14:42:48+00:00", last_status: "ok", errors: 0 },
         { name: "strategy", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
         { name: "financial", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
-        { name: "security", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
-        { name: "market", enabled: 1, last_run: "2026-12-02T14:42:48+00:00", last_status: "ok", errors: 0 },
-        { name: "basketball", enabled: 1, last_run: "2026-12-02T14:42:48+00:00", last_status: "ok", errors: 0 },
-        { name: "automation", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 }
+        { name: "automation", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
+        { name: "security", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 }
       ],
       opportunities: [
-        { id: 1, ts: "2026-12-02T14:42:48+00:00", source: "hackernews", keyword: "gumroad", title: "Why platform teams fail (and AI makes it worse)", url: "https://willdady.com/why-platform-teams-fail", points: 24, status: "new" }
+        {
+          id: 1,
+          source: "hacker_news",
+          niche: "AI & Automations",
+          monetization_score: 68,
+          monetization_signal: "gumroad, revenue",
+          title: "Why platform teams fail (and AI makes it worse)",
+          url: "https://willdady.com/why-platform-teams-fail",
+          points: 24,
+          status: "new"
+        }
       ],
+      paper_bets: [],
+      approvals: [],
       logs: [
-        { id: 22, ts: "2026-12-02T15:42:50+00:00", agent: "orchestrator", level: "info", msg: "Ciclo completato: 4 agenti eseguiti" },
+        { id: 22, ts: "2026-12-02T15:42:50+00:00", agent: "orchestrator", level: "info", msg: "Ciclo completato: 6 agenti eseguiti" },
         { id: 21, ts: "2026-12-02T15:42:50+00:00", agent: "security", level: "info", msg: "Audit OK" },
         { id: 20, ts: "2026-12-02T15:42:50+00:00", agent: "financial", level: "info", msg: "Capitale 20.00 EUR, costi 0.00, ricavi 0.00" },
         { id: 19, ts: "2026-12-02T15:42:50+00:00", agent: "strategy", level: "info", msg: "Ranking aggiornato, migliore: digital_products (7.36)" },
@@ -716,311 +764,294 @@
       ]
     };
 
-    const MODULE_META = {
-      strategy: { color: 0xff5e3a, desc: "Analizza nicchie e assegna punteggi alle strategie in base a margine e costo zero." },
-      financial: { color: 0x22c55e, desc: "Monitora capitale iniziale, costi, ricavi e soglia esperimenti." },
-      security: { color: 0x38bdf8, desc: "Applica il blocco spese senza approvazione e controlla l'integrità dei cicli." },
-      market: { color: 0xf59e0b, desc: "Scansiona fonti esterne per intercettare opportunità e bisogni di mercato." },
-      basketball: { color: 0xa855f7, desc: "Modulo paper-only per analisi quote e simulazioni senza esposizione reale." },
-      automation: { color: 0x14b8a6, desc: "Coordina esecuzione dei workflow e salvataggio dello stato JSON." }
+    const AGENT_CARDS_META = {
+      basketball: { icon: "🏀", title: "BasketballAgent", color: "#a855f7", desc: "Pronostici pre-match (1 quota/evento R/R) + Live singoli quarti Q1–Q4 con quota target." },
+      market:     { icon: "📡", title: "MarketResearchAgent", color: "#f59e0b", desc: "Scansione segnali monetizzati su Hacker News con score 0–100 e filtro nicchie." },
+      strategy:   { icon: "🧭", title: "StrategyAgent", color: "#38bdf8", desc: "Ranking pesato delle iniziative con bonus dinamico dai segnali di mercato." },
+      financial:  { icon: "💶", title: "FinancialAgent", color: "#22c55e", desc: "Controllo cassa reale, riserva intoccabile e approvazioni spese." },
+      automation: { icon: "⚙️", title: "AutomationAgent", color: "#14b8a6", desc: "Generazione report Markdown per iPhone e sincronizzazione stato." },
+      security:   { icon: "🛡️", title: "SecurityAgent", color: "#f43f5e", desc: "Audit integrità ledger, controllo soglie e monitoraggio errori agenti." }
     };
 
-    let currentState = FALLBACK_STATE;
-    let selectedModule = "strategy";
-    let currentLogFilter = "all";
-    let layoutMode = "orbit";
+    let state = FALLBACK_STATE;
+    let secFilter = "all";
 
     function fmtTime(iso) {
       if (!iso) return "—";
       try {
-        const d = new Date(iso);
-        return d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        return new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       } catch {
         return iso;
       }
     }
 
-    async function loadState(manual = false) {
-      const badge = document.getElementById("source-badge");
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === "view-" + tabName));
+    }
+
+    async function loadState() {
+      const badge = document.getElementById("conn-badge");
       try {
         const res = await fetch("./dashboard/public/data/state.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        currentState = data;
+        state = await res.json();
         badge.textContent = "LIVE · state.json";
-        badge.className = "badge live";
-      } catch (e) {
-        currentState = FALLBACK_STATE;
-        badge.textContent = "FALLBACK · locale";
-        badge.className = "badge fallback";
+        badge.className = "pill-badge live";
+      } catch {
+        state = FALLBACK_STATE;
+        badge.textContent = "LOCALE · fallback";
+        badge.className = "pill-badge warn";
       }
       renderAll();
     }
 
     function renderAll() {
-      const f = currentState.finance || FALLBACK_STATE.finance;
-      document.getElementById("kpi-capital").textContent = Number(f.current_capital ?? 20).toFixed(2) + " €";
-      document.getElementById("kpi-initial").textContent = Number(f.initial_capital ?? 20).toFixed(2) + " €";
-      document.getElementById("kpi-profit").textContent = Number(f.net_profit ?? 0).toFixed(2) + " €";
-      document.getElementById("kpi-reserve").textContent = Number(f.reserve_locked ?? 10).toFixed(2) + " €";
-      document.getElementById("kpi-exp").textContent = Number(f.experiment_budget_left ?? 10).toFixed(2) + " €";
-      document.getElementById("ins-budget").textContent = Number(f.experiment_budget_left ?? 10).toFixed(2) + " EUR";
+      const f = state.finance || FALLBACK_STATE.finance;
+      const strategies = [...(state.strategies || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+      const opps = [...(state.opportunities || [])].sort((a, b) => (b.monetization_score || b.points || 0) - (a.monetization_score || a.points || 0));
+      const bets = state.paper_bets || [];
+      const logs = state.logs || [];
+      const agents = state.agents || [];
 
-      const expPct = Math.max(0, Math.min(100, ((f.experiment_budget_left ?? 10) / 10) * 100));
-      document.getElementById("exp-bar").style.width = expPct + "%";
+      const openBets = bets.filter(b => b.status === "open");
+      const closedBets = bets.filter(b => b.status === "won" || b.status === "lost");
+      const prematchOpen = openBets.filter(b => String(b.market || "").startsWith("prematch:") || !String(b.market || "").startsWith("live:"));
+      const liveOpen = openBets.filter(b => String(b.market || "").startsWith("live:"));
 
-      // Strategies
-      const strategies = [...(currentState.strategies || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
-      if (strategies.length > 0) {
-        document.getElementById("kpi-top-strategy").textContent = strategies[0].name;
-        document.getElementById("kpi-top-score").textContent = `Score ${strategies[0].score} · Stato: ${strategies[0].status}`;
-      }
-
-      const stratWrap = document.getElementById("strategy-list");
-      stratWrap.innerHTML = strategies.map(s => `
-        <div class="strategy-item ${s.status === 'active' ? 'is-active' : ''}">
-          <div class="strategy-head">
-            <div>
-              <span class="strategy-title">${s.name}</span>
-              <span class="status-tag status-${s.status}">${s.status}</span>
-            </div>
-            <span class="score-pill mono">${Number(s.score).toFixed(2)}</span>
-          </div>
-          <div class="strategy-desc">${s.description}</div>
-        </div>
-      `).join("");
-
-      // Opportunities
-      const opps = currentState.opportunities || [];
-      document.getElementById("opp-count").textContent = `${opps.length} segnal${opps.length === 1 ? 'e' : 'i'}`;
-      document.getElementById("opp-list").innerHTML = opps.length ? opps.map(o => `
-        <div class="opp-item">
-          <div class="opp-meta">
-            <span class="mono">${o.source} · #${o.keyword}</span>
-            <span class="mono">${o.points || 0} pts · ${o.status}</span>
-          </div>
-          <a class="opp-title" href="${o.url}" target="_blank" rel="noopener">${o.title} ↗</a>
-        </div>
-      `).join("") : `<div class="kpi-sub">Nessuna nuova opportunità salvata.</div>`;
-
-      // Agents
-      const agents = currentState.agents || [];
-      const logs = currentState.logs || [];
       const warnCount = logs.filter(l => l.level === "warn" || l.level === "error").length;
-      document.getElementById("warn-count").textContent = warnCount;
-
-      if (agents.length > 0) {
-        document.getElementById("last-sync").textContent = "Ultimo ciclo: " + fmtTime(agents[0].last_run);
+      document.getElementById("top-warn-count").textContent = warnCount;
+      document.getElementById("badge-bets").textContent = openBets.length;
+      document.getElementById("badge-opps").textContent = opps.length;
+      if (agents.length) {
+        document.getElementById("sync-label").textContent = "Ultimo sync: " + fmtTime(agents[0].last_run);
       }
 
-      document.getElementById("agents-grid").innerHTML = agents.map(a => {
-        const hasWarn = logs.some(l => l.agent === a.name && (l.level === "warn" || l.level === "error"));
+      // 1. OVERVIEW
+      document.getElementById("ov-capital").textContent = Number(f.current_capital ?? 20).toFixed(2) + " €";
+      document.getElementById("ov-initial").textContent = Number(f.initial_capital ?? 20).toFixed(2) + " €";
+      const net = Number(f.net_profit ?? 0);
+      document.getElementById("ov-net").textContent = (net >= 0 ? "+" : "") + net.toFixed(2) + " €";
+      const expLeft = Number(f.experiment_budget_left ?? 10);
+      document.getElementById("ov-exp").textContent = expLeft.toFixed(2) + " €";
+      document.getElementById("ov-exp-bar").style.width = Math.max(0, Math.min(100, (expLeft / 10) * 100)) + "%";
+
+      if (strategies.length) {
+        document.getElementById("ov-top-strat").textContent = strategies[0].name;
+        document.getElementById("ov-top-score").textContent = `Score ${Number(strategies[0].score).toFixed(2)} · ${strategies[0].status}`;
+      }
+
+      const wonCount = closedBets.filter(b => b.status === "won").length;
+      const pnlSum = closedBets.reduce((acc, b) => acc + Number(b.pnl || 0), 0);
+      document.getElementById("ov-bets-open").textContent = `${openBets.length} aperte`;
+      document.getElementById("ov-bets-perf").textContent = `Chiuse: ${closedBets.length} · PnL: ${pnlSum >= 0 ? "+" : ""}${pnlSum.toFixed(2)}`;
+
+      document.getElementById("overview-agents-grid").innerHTML = Object.entries(AGENT_CARDS_META).map(([key, meta]) => {
+        const ag = agents.find(a => a.name === key) || {};
+        const hasWarn = logs.some(l => l.agent === key && (l.level === "warn" || l.level === "error"));
         return `
-          <div class="agent-chip" onclick="selectModule('${a.name}')" style="cursor:pointer;">
-            <span><span class="${hasWarn ? 'dot-warn' : 'dot-ok'}"></span>${a.name}</span>
-            <span class="mono" style="font-size:0.72rem; color:var(--muted);">${fmtTime(a.last_run)}</span>
+          <div class="agent-card" onclick="switchTab('${key}')">
+            <div>
+              <div class="agent-card-top">
+                <div class="agent-card-name">${meta.icon} ${meta.title}</div>
+                <span class="tag ${hasWarn ? 'tag-amber' : 'tag-green'}">${hasWarn ? 'WARN' : 'OK'}</span>
+              </div>
+              <p class="agent-card-desc" style="margin-top:8px;">${meta.desc}</p>
+            </div>
+            <div class="agent-card-foot">
+              <span class="mono">Run: ${fmtTime(ag.last_run)}</span>
+              <span style="color:${meta.color}; font-weight:700;">Apri schermata →</span>
+            </div>
           </div>
         `;
       }).join("");
 
-      renderNodePills();
-      updateInspector();
-      renderLogs();
-    }
+      document.getElementById("overview-logs").innerHTML = logs.slice(0, 6).map(renderLogRow).join("");
 
-    function renderNodePills() {
-      const names = Object.keys(MODULE_META);
-      document.getElementById("node-pills").innerHTML = names.map(n => `
-        <button class="node-pill ${selectedModule === n ? 'selected' : ''}" onclick="selectModule('${n}')">${n}</button>
+      // 2. BASKETBALL
+      const noKeyWarn = logs.some(l => l.agent === "basketball" && String(l.msg).includes("ODDS_API_KEY"));
+      const bkStatus = document.getElementById("basket-api-status");
+      bkStatus.textContent = noKeyWarn ? "ODDS_API_KEY mancante" : "Feed Quote Attivo";
+      bkStatus.className = noKeyWarn ? "pill-badge warn" : "pill-badge live";
+
+      document.getElementById("bk-pre-open").textContent = prematchOpen.length;
+      document.getElementById("bk-live-open").textContent = liveOpen.length;
+      const hitRate = closedBets.length ? ((wonCount / closedBets.length) * 100).toFixed(1) + "%" : "—";
+      const totalStaked = closedBets.reduce((acc, b) => acc + Number(b.stake || 0), 0);
+      const yieldPct = totalStaked > 0 ? ((pnlSum / totalStaked) * 100).toFixed(1) + "%" : "—";
+      const initBank = Number(f.initial_capital || 20) || 20;
+      const roiPct = closedBets.length ? ((pnlSum / initBank) * 100).toFixed(1) + "%" : "—";
+
+      document.getElementById("bk-hitrate").textContent = hitRate;
+      document.getElementById("bk-yield").textContent = `Yield: ${yieldPct} · ROI: ${roiPct}`;
+      document.getElementById("bk-pnl").textContent = (pnlSum >= 0 ? "+" : "") + pnlSum.toFixed(2);
+      document.getElementById("bk-dd").textContent = `Stake fisso · Chiuse: ${closedBets.length}`;
+
+      document.getElementById("bk-prematch-list").innerHTML = prematchOpen.length
+        ? prematchOpen.map(b => `
+            <div class="item-box highlight-green">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${b.match || "Partita"}</div>
+                  <div class="item-meta mono">${b.league || ""} · ${b.bookmaker || ""}</div>
+                </div>
+                <span class="tag tag-green mono">@ ${Number(b.odds || 0).toFixed(2)}</span>
+              </div>
+              <div style="font-size:0.86rem; font-weight:600; margin-bottom:4px;">${b.selection || ""}</div>
+              <div class="item-meta">${b.reason || ""}</div>
+            </div>
+          `).join("")
+        : `<div class="item-meta">Nessun pronostico pre-match aperto al momento.</div>`;
+
+      document.getElementById("bk-live-list").innerHTML = liveOpen.length
+        ? liveOpen.map(b => `
+            <div class="item-box highlight-purple">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${b.match || "Partita Live"}</div>
+                  <div class="item-meta mono">${b.market || ""} · ${b.bookmaker || ""}</div>
+                </div>
+                <span class="tag tag-purple mono">@ ${Number(b.odds || 0).toFixed(2)}</span>
+              </div>
+              <div style="font-size:0.86rem; font-weight:600; margin-bottom:4px;">${b.selection || ""}</div>
+              <div class="item-meta">${b.reason || ""}</div>
+            </div>
+          `).join("")
+        : `<div class="item-meta">Nessuna giocata live sui quarti attiva al momento.</div>`;
+
+      document.getElementById("bk-closed-list").innerHTML = closedBets.length
+        ? closedBets.slice(-10).reverse().map(b => `
+            <div class="item-box">
+              <div class="item-top">
+                <div class="item-title">${b.match || ""} — <span class="mono">${b.selection || ""}</span></div>
+                <span class="tag ${b.status === 'won' ? 'tag-green' : 'tag-red'} mono">${b.status.toUpperCase()} (${Number(b.pnl || 0) >= 0 ? '+' : ''}${Number(b.pnl || 0).toFixed(2)})</span>
+              </div>
+              <div class="item-meta mono">Quota @ ${Number(b.odds || 0).toFixed(2)} · Stake ${Number(b.stake || 1).toFixed(2)}</div>
+            </div>
+          `).join("")
+        : `<div class="item-meta">Nessuna giocata simulata ancora chiusa.</div>`;
+
+      // 3. MARKET
+      document.getElementById("mkt-total-badge").textContent = `${opps.length} segnali rilevati`;
+      document.getElementById("mkt-opp-list").innerHTML = opps.length
+        ? opps.map(o => `
+            <div class="item-box highlight-amber">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${o.title}</div>
+                  <div class="item-meta mono">${o.niche || o.keyword || "General"} · ${o.points || 0} punti HN</div>
+                </div>
+                <span class="tag tag-amber mono">Score ${o.monetization_score ?? o.points ?? 0}</span>
+              </div>
+              ${o.monetization_signal ? `<div class="item-meta" style="margin-bottom:6px;">Segnali: <strong>${o.monetization_signal}</strong></div>` : ""}
+              <a class="ext-link" href="${o.url}" target="_blank" rel="noopener">Apri fonte ↗</a>
+            </div>
+          `).join("")
+        : `<div class="item-meta">Nessun segnale di mercato salvato.</div>`;
+
+      // 4. STRATEGY
+      if (strategies.length) {
+        document.getElementById("str-top-badge").textContent = `Top: ${strategies[0].name} (${Number(strategies[0].score).toFixed(2)})`;
+      }
+      document.getElementById("str-list").innerHTML = strategies.map((s, idx) => `
+        <div class="item-box ${s.status === 'active' ? 'highlight-green' : ''}">
+          <div class="item-top">
+            <div>
+              <div class="item-title">#${idx + 1} · ${s.name} <span class="tag ${s.status === 'active' ? 'tag-green' : s.status === 'paper_only' ? 'tag-amber' : 'tag-blue'}">${s.status}</span></div>
+              <div class="item-meta" style="margin-top:4px;">${s.description || ""}</div>
+            </div>
+            <span class="tag tag-blue mono" style="font-size:0.82rem;">${Number(s.score || 0).toFixed(2)} / 10</span>
+          </div>
+          <div class="progress-track"><div class="progress-bar" style="width:${Math.min(100, Number(s.score || 0) * 10)}%; background: var(--blue);"></div></div>
+        </div>
       `).join("");
+
+      // 5. FINANCIAL
+      document.getElementById("fin-init").textContent = Number(f.initial_capital ?? 20).toFixed(2) + " €";
+      document.getElementById("fin-curr").textContent = Number(f.current_capital ?? 20).toFixed(2) + " €";
+      document.getElementById("fin-rev-cost").textContent = `${Number(f.revenue ?? 0).toFixed(2)} / ${Number(f.costs ?? 0).toFixed(2)} €`;
+      document.getElementById("fin-res").textContent = Number(f.reserve_locked ?? 10).toFixed(2) + " €";
+
+      const approvals = state.approvals || [];
+      document.getElementById("fin-approvals-list").innerHTML = approvals.length
+        ? approvals.map(a => `
+            <div class="item-box">
+              <div class="item-top">
+                <div class="item-title">${a.strategy} — ${Number(a.amount || 0).toFixed(2)} €</div>
+                <span class="tag ${a.status === 'approved' ? 'tag-green' : a.status === 'pending' ? 'tag-amber' : 'tag-red'}">${a.status}</span>
+              </div>
+              <div class="item-meta">${a.reason || ""}</div>
+            </div>
+          `).join("")
+        : `<div class="item-meta">Nessuna richiesta di spesa in attesa (0.00 EUR spesi).</div>`;
+
+      // 6. AUTOMATION REPORT PREVIEW
+      const mdLines = [
+        `# Report APS - ${new Date().toISOString().slice(0, 19)}Z`,
+        ``,
+        `## Finanza (valori reali)`,
+        `- Capitale iniziale: ${Number(f.initial_capital ?? 20).toFixed(2)} EUR`,
+        `- Capitale attuale: ${Number(f.current_capital ?? 20).toFixed(2)} EUR`,
+        `- Costi: ${Number(f.costs ?? 0).toFixed(2)} EUR | Ricavi: ${Number(f.revenue ?? 0).toFixed(2)} EUR`,
+        `- Profitto netto: ${net >= 0 ? "+" : ""}${net.toFixed(2)} EUR`,
+        ``,
+        `## Strategie`,
+        ...strategies.map(s => `- ${s.name}: ${Number(s.score).toFixed(2)} (${s.status})`),
+        ``,
+        `## Basket (SIMULAZIONE, non denaro reale)`,
+        `- Aperte: ${openBets.length} (Pronostici: ${prematchOpen.length} | Live quarti: ${liveOpen.length})`,
+        `- Chiuse: ${closedBets.length} | Hit rate: ${hitRate} | PnL: ${pnlSum >= 0 ? "+" : ""}${pnlSum.toFixed(2)}`,
+        ``,
+        `## Segnali di mercato`,
+        ...(opps.length ? opps.slice(0, 5).map(o => `- [Score ${o.monetization_score ?? o.points ?? 0}] ${o.title} (${o.url})`) : [`- Nessun segnale salvato.`])
+      ];
+      document.getElementById("auto-md-preview").textContent = mdLines.join("\n");
+
+      // 7. SECURITY & LOGS
+      renderSecLogs();
     }
 
-    function selectModule(name) {
-      if (!MODULE_META[name]) return;
-      selectedModule = name;
-      renderNodePills();
-      updateInspector();
-      highlightMesh(name);
-    }
-
-    function updateInspector() {
-      const agent = (currentState.agents || []).find(a => a.name === selectedModule) || {};
-      const logs = (currentState.logs || []).filter(l => l.agent === selectedModule);
-      const lastMsg = logs.length ? logs[0].msg : "Operativo";
-      const meta = MODULE_META[selectedModule] || MODULE_META.strategy;
-
-      document.getElementById("ins-name").textContent = selectedModule.toUpperCase();
-      document.getElementById("ins-desc").textContent = meta.desc;
-      document.getElementById("ins-run").textContent = fmtTime(agent.last_run);
-      document.getElementById("ins-err").textContent = agent.errors ?? 0;
-      document.getElementById("ins-focus").textContent = lastMsg.length > 28 ? lastMsg.slice(0, 28) + "…" : lastMsg;
-
-      const st = document.getElementById("ins-status");
-      const hasWarn = logs.some(l => l.level === "warn" || l.level === "error");
-      st.textContent = hasWarn ? "ATTENZIONE" : (agent.last_status || "OK").toUpperCase();
-      st.className = hasWarn ? "badge fallback" : "badge live";
-    }
-
-    function setLogFilter(filter, btn) {
-      currentLogFilter = filter;
-      document.querySelectorAll(".log-filters button").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderLogs();
-    }
-
-    function toggleQuickWarn() {
-      const next = currentLogFilter === "warn" ? "all" : "warn";
-      const btn = document.querySelector(`.log-filters button[data-filter="${next}"]`);
-      setLogFilter(next, btn);
-    }
-
-    function renderLogs() {
-      const logs = currentState.logs || [];
-      const filtered = logs.filter(l => {
-        if (currentLogFilter === "all") return true;
-        if (currentLogFilter === "warn") return l.level === "warn" || l.level === "error";
-        return l.agent === currentLogFilter;
-      });
-
-      document.getElementById("log-list").innerHTML = filtered.map(l => `
+    function renderLogRow(l) {
+      return `
         <div class="log-row">
           <span class="mono" style="color:var(--muted);">${fmtTime(l.ts)}</span>
           <span class="mono">${l.agent}</span>
-          <span class="mono lvl-${l.level}">${l.level.toUpperCase()}</span>
+          <span class="mono lvl-${l.level}">${String(l.level || "info").toUpperCase()}</span>
           <span>${l.msg}</span>
         </div>
-      `).join("") || `<div class="kpi-sub">Nessun log per questo filtro.</div>`;
+      `;
     }
 
-    // THREE.JS LIGHTWEIGHT INTERACTIVE SCENE
-    let scene, camera, renderer, coreMesh, ringMesh;
-    const nodeMeshes = {};
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-
-    function init3D() {
-      const wrap = document.getElementById("canvas-wrap");
-      const canvas = document.getElementById("three-canvas");
-      scene = new THREE.Scene();
-
-      camera = new THREE.PerspectiveCamera(45, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-      camera.position.set(0, 2.2, 6.4);
-      camera.lookAt(0, 0, 0);
-
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      const ambient = new THREE.AmbientLight(0xffffff, 0.75);
-      scene.add(ambient);
-
-      const dirLight = new THREE.DirectionalLight(0xff5e3a, 1.4);
-      dirLight.position.set(4, 6, 5);
-      scene.add(dirLight);
-
-      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
-      rimLight.position.set(-5, -2, -4);
-      scene.add(rimLight);
-
-      // Core
-      const coreGeo = new THREE.OctahedronGeometry(0.75, 1);
-      const coreMat = new THREE.MeshStandardMaterial({
-        color: 0x1e2433,
-        metalness: 0.7,
-        roughness: 0.25,
-        emissive: 0xff5e3a,
-        emissiveIntensity: 0.22
-      });
-      coreMesh = new THREE.Mesh(coreGeo, coreMat);
-      scene.add(coreMesh);
-
-      // Orbit ring
-      const ringGeo = new THREE.RingGeometry(2.15, 2.19, 64);
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 0.12, transparent: true, side: THREE.DoubleSide });
-      ringMesh = new THREE.Mesh(ringGeo, ringMat);
-      ringMesh.rotation.x = Math.PI / 2;
-      scene.add(ringMesh);
-
-      // Satellite nodes
-      const names = Object.keys(MODULE_META);
-      names.forEach((name, idx) => {
-        const geo = new THREE.SphereGeometry(0.28, 24, 24);
-        const mat = new THREE.MeshStandardMaterial({
-          color: MODULE_META[name].color,
-          metalness: 0.35,
-          roughness: 0.3
-        });
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.userData = { name, idx };
-        scene.add(mesh);
-        nodeMeshes[name] = mesh;
-      });
-
-      highlightMesh(selectedModule);
-
-      canvas.addEventListener("pointerdown", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(Object.values(nodeMeshes));
-        if (hits.length > 0) {
-          selectModule(hits[0].object.userData.name);
-        }
-      });
-
-      window.addEventListener("resize", () => {
-        camera.aspect = wrap.clientWidth / wrap.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-      });
-
-      animate3D();
+    function setSecFilter(filter, btn) {
+      secFilter = filter;
+      document.querySelectorAll("[data-sec-filter]").forEach(b => b.classList.remove("primary"));
+      if (btn) btn.classList.add("primary");
+      renderSecLogs();
     }
 
-    function setLayoutMode(mode) {
-      layoutMode = mode;
-      document.getElementById("mode-orbit").classList.toggle("active", mode === "orbit");
-      document.getElementById("mode-grid").classList.toggle("active", mode === "grid");
-      ringMesh.visible = mode === "orbit";
-    }
-
-    function highlightMesh(activeName) {
-      Object.entries(nodeMeshes).forEach(([name, mesh]) => {
-        const isSel = name === activeName;
-        mesh.scale.setScalar(isSel ? 1.38 : 0.95);
-        mesh.material.emissive = new THREE.Color(isSel ? MODULE_META[name].color : 0x000000);
-        mesh.material.emissiveIntensity = isSel ? 0.45 : 0;
+    function renderSecLogs() {
+      const logs = state.logs || [];
+      const filtered = logs.filter(l => {
+        if (secFilter === "all") return true;
+        if (secFilter === "warn") return l.level === "warn" || l.level === "error";
+        return l.agent === secFilter;
       });
+      document.getElementById("sec-log-count").textContent = `${filtered.length} righe`;
+      document.getElementById("sec-logs-list").innerHTML = filtered.length
+        ? filtered.map(renderLogRow).join("")
+        : `<div class="item-meta">Nessun log per questo filtro.</div>`;
     }
 
-    function animate3D() {
-      requestAnimationFrame(animate3D);
-      const t = performance.now() * 0.0007;
-      coreMesh.rotation.y += 0.008;
-      coreMesh.rotation.x = Math.sin(t) * 0.15;
-
-      const names = Object.keys(nodeMeshes);
-      names.forEach((name, idx) => {
-        const mesh = nodeMeshes[name];
-        if (layoutMode === "orbit") {
-          const angle = t + (idx / names.length) * Math.PI * 2;
-          mesh.position.x = Math.cos(angle) * 2.17;
-          mesh.position.z = Math.sin(angle) * 2.17;
-          mesh.position.y = Math.sin(t * 2 + idx) * 0.18;
-        } else {
-          const col = (idx % 3) - 1;
-          const row = idx < 3 ? 0.65 : -0.65;
-          mesh.position.x += (col * 1.65 - mesh.position.x) * 0.1;
-          mesh.position.y += (row - mesh.position.y) * 0.1;
-          mesh.position.z += (0.8 - mesh.position.z) * 0.1;
-        }
-      });
-
-      renderer.render(scene, camera);
+    async function copyReportMd() {
+      const txt = document.getElementById("auto-md-preview").textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const el = document.getElementById("auto-copy-status");
+        el.textContent = "Copiato negli appunti!";
+        setTimeout(() => { el.textContent = ""; }, 2500);
+      } catch {}
     }
 
-    init3D();
     loadState();
   </script>
 </body>
