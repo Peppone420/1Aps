@@ -109,7 +109,7 @@ class BasketballAgent(Agent):
     2) Live: giocate sui singoli quarti con quota migliore e quota target minima d'ingresso.
     """
     name = "basketball"
-    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "5"))
+    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "30"))
 
     def __init__(self, fetch=None, key=None, leagues=None):
         # Production uses public HTML pages; custom fetch is only a test seam.
