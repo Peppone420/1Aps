@@ -14,6 +14,7 @@ from urllib.parse import urlparse
 from ..core import http
 
 DEFAULT_PAGES = [
+    "https://scanodds.com/en-us/basketball/",
     "https://www.covers.com/sport/basketball/nba/odds",
     "https://betwatch.io/odds/nba",
 ]
@@ -205,7 +206,23 @@ def fetch_public_events(url=None):
         except Exception:
             # One unavailable source must not prevent other public sources.
             continue
+    # Merge the same matchup across independent public pages so bookmaker
+    # coverage is not accidentally discarded when event IDs differ by provider.
     deduped = {}
     for event in events:
-        deduped[event["id"]] = event
+        identity = (
+            " ".join(event["home_team"].lower().split()),
+            " ".join(event["away_team"].lower().split()),
+            event.get("commence_time") or "",
+        )
+        if identity not in deduped:
+            deduped[identity] = event
+            continue
+        current = deduped[identity]
+        seen_books = {book.get("title") for book in current["bookmakers"]}
+        current["bookmakers"].extend(
+            book for book in event["bookmakers"] if book.get("title") not in seen_books
+        )
+        current["source_url"] = current["source_url"] + " | " + event["source_url"]
+        current["source_observed_at"] = max(current["source_observed_at"], event["source_observed_at"])
     return list(deduped.values())
