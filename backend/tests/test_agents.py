@@ -53,6 +53,7 @@ class T(unittest.TestCase):
         events = parse_public_page(html, "https://scanodds.com/en-us/basketball/")
         self.assertEqual(len(events), 1)
         self.assertTrue(events[0]["aggregate_odds"])
+        self.assertEqual(events[0]["league"], "basketball_nba")
         self.assertEqual(events[0]["bookmakers"][0]["title"],
                          "ScanOdds average (multiple sportsbooks; not a single bookmaker)")
         self.assertAlmostEqual(events[0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"], 2.92, 2)
