@@ -101,6 +101,21 @@ class PaidWorkScout:
             return amount * currency / 173
         return None
 
+    @staticmethod
+    def _project_fee(salary, contract_type):
+        text = str(salary or "").lower().replace(",", "")
+        kind = str(contract_type or "").lower()
+        if not any(term in kind for term in ("project", "fixed", "freelance")):
+            return None
+        if not any(symbol in text for symbol in ("€", "eur", "$", "usd", "£", "gbp")):
+            return None
+        nums = [float(x) for x in re.findall(r"\\d+(?:\\.\\d+)?", text)]
+        if not nums:
+            return None
+        amount = sum(nums[:2]) / min(len(nums), 2)
+        currency = 1.0 if ("€" in text or "eur" in text) else 0.92 if ("$" in text or "usd" in text) else 1.17
+        return amount * currency
+
     @classmethod
     def _classify(cls, title, description, contract_type=""):
         text = (str(title) + " " + str(description) + " " + str(contract_type)).lower()
@@ -115,10 +130,16 @@ class PaidWorkScout:
         if not category or not contract:
             return None
         hourly = cls._hourly_eur(salary)
-        score = 35 + (20 if hourly is not None else 0)
+        project_fee = cls._project_fee(salary, contract_type)
+        verified_pay = hourly is not None or (project_fee is not None and project_fee >= 100)
+        score = 35 + (20 if verified_pay else 0)
         if hourly is not None:
             score += min(25, max(0, int((hourly - 15) * 1.25)))
             if hourly < 18:
+                score -= 25
+        elif project_fee is not None:
+            score += min(25, max(0, int(project_fee / 100 * 5)))
+            if project_fee < 100:
                 score -= 25
         else:
             score -= 8  # compensation must be checked before considering the lead
@@ -128,7 +149,7 @@ class PaidWorkScout:
         if any(x in (str(title) + " " + str(description)).lower()
                for x in ("unpaid", "commission only", "pay to apply", "training fee")):
             return None
-        return max(0, min(100, score)), category, hourly
+        return max(0, min(100, score)), category, hourly, verified_pay
 
     def _due(self, conn, source, now):
         row = conn.execute("SELECT fetched_at FROM paid_work_source_fetches WHERE source=?", (source,)).fetchone()
@@ -179,7 +200,7 @@ class PaidWorkScout:
                         url = str(job.get("url") or job.get("job_url") or "").strip()
                         if not scored or not url.startswith("https://"):
                             continue
-                        score, category, hourly = scored
+                        score, category, hourly, verified_pay = scored
                         if score < 40:
                             continue
                         external = f"{source}:{job.get('id') or url}"
@@ -194,7 +215,7 @@ class PaidWorkScout:
                             (external, source, title, str(job.get("company_name") or job.get("company") or ""),
                              url, category, contract, salary, hourly,
                              str(job.get("candidate_required_location") or job.get("location") or ""),
-                             score, 1 if hourly is not None else 0, now))
+                             score, 1 if verified_pay else 0, now))
                         counts[source] += 1
                     target.execute("INSERT INTO paid_work_source_fetches(source,fetched_at) VALUES(?,?) ON CONFLICT(source) DO UPDATE SET fetched_at=excluded.fetched_at", (source, now))
                     target.commit()
