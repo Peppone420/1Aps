@@ -12,7 +12,7 @@ from .agents.security import SecurityAgent
 
 def build_agents():
     return [
-        MarketResearchAgent(),
+        MarketResearchAgent(db_path=None),
         BasketballAgent(),
         StrategyAgent(),
         AutomationAgent(),
