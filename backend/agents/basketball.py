@@ -336,7 +336,7 @@ class BasketballAgent(Agent):
                         n += 1
                         continue
                     sc = {_norm(x.get("name")): float(x["score"]) for x in done[b["event_id"]]["scores"] if x.get("score") is not None}
-                    raw_sel = b["selection"].split("]")[-1].split("[target")[0].strip()
+                    raw_sel = b["selection"].split(" [target>=")[0].split("]")[-1].strip()
                     sel_key = _norm(raw_sel)
                     if not sc or sel_key not in sc:
                         db.log(conn, self.name, "warn", f"Referto incompleto per event_id={b['event_id']} ({b['selection']})")
