@@ -29,20 +29,6 @@ def _parse_iso(ts_str):
         return None
 
 
-def _detect_quarter(market_key, ev):
-    mk = (market_key or "").lower()
-    for q in ("q1", "q2", "q3", "q4", "1st", "2nd", "3rd", "4th"):
-        if q in mk:
-            return q.upper()
-    # Stima del quarto in corso da commence_time (approssimazione ~12 min/quarto + pause)
-    commence_dt = _parse_iso(ev.get("commence_time"))
-    if commence_dt:
-        elapsed_min = max(0.0, (datetime.now(timezone.utc) - commence_dt).total_seconds() / 60.0)
-        q_idx = min(4, int(elapsed_min // 15) + 1)
-        return f"Q{q_idx}"
-    return "Q1"
-
-
 def _outcome_label(outcome):
     name = str(outcome.get("name") or "").strip()
     point = outcome.get("point")
@@ -104,10 +90,7 @@ def _target_odds(prob, edge=MIN_EDGE):
 
 
 class BasketballAgent(Agent):
-    """Paper betting diviso in due sezioni:
-    1) Pronostici (pre-match): 1 sola scelta per evento con miglior rapporto rischio/quota su vari mercati.
-    2) Live: giocate sui singoli quarti con quota migliore e quota target minima d'ingresso.
-    """
+    """Paper analysis of pre-match and live full-game markets from public sources."""
     name = "basketball"
     interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "30"))
 
