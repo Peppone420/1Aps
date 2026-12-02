@@ -1,4 +1,5 @@
 import logging
+import os
 import re
 import sqlite3
 import time
@@ -12,6 +13,9 @@ logger = logging.getLogger(__name__)
 
 class MarketResearchAgent:
     """Ricerca nicchie e attività con segnali concreti di monetizzazione da Hacker News."""
+
+    name = "market"
+    interval_min = 1440
 
     ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
     INTERVAL_MINUTES = 1440  # 24 ore
@@ -86,7 +90,8 @@ class MarketResearchAgent:
 
     def __init__(
         self,
-        db_path: str = "app.db",
+        fetch=None,
+        db_path: str = os.environ.get("APS_DB", "data/aps.db"),
         min_points: int = 15,
         lookback_days: int = 45,
         results_per_query: int = 20,
@@ -94,6 +99,7 @@ class MarketResearchAgent:
         db_timeout: float = 30.0,
         request_delay_sec: float = 0.35,
     ) -> None:
+        self.fetch = fetch
         self.db_path = db_path
         self.min_points = min_points
         self.lookback_days = lookback_days
@@ -103,7 +109,6 @@ class MarketResearchAgent:
         self.request_delay_sec = max(0.0, request_delay_sec)
         self._session = requests.Session()
         self._session.headers.update({"User-Agent": "MarketResearchAgent/1.1"})
-        self._ensure_table()
 
     def _get_conn(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.db_path, timeout=self.db_timeout)
@@ -112,48 +117,47 @@ class MarketResearchAgent:
         conn.execute("PRAGMA journal_mode = WAL;")
         return conn
 
-    def _ensure_table(self) -> None:
-        """Crea la tabella se non esiste e aggiunge eventuali colonne utili in modo sicuro."""
-        with self._get_conn() as conn:
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS opportunities (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    external_id TEXT UNIQUE,
-                    title TEXT NOT NULL,
-                    url TEXT,
-                    source TEXT DEFAULT 'hacker_news',
-                    niche TEXT DEFAULT 'General',
-                    monetization_signal TEXT DEFAULT '',
-                    monetization_score INTEGER DEFAULT 0,
-                    points INTEGER DEFAULT 0,
-                    num_comments INTEGER DEFAULT 0,
-                    created_at INTEGER DEFAULT 0,
-                    discovered_at INTEGER DEFAULT 0
-                )
-                """
+    def _ensure_table(self, conn) -> None:
+        """Crea/migra opportunities nel database condiviso dell'orchestratore."""
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS opportunities (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                external_id TEXT UNIQUE,
+                title TEXT NOT NULL,
+                url TEXT,
+                source TEXT DEFAULT 'hacker_news',
+                niche TEXT DEFAULT 'General',
+                monetization_signal TEXT DEFAULT '',
+                monetization_score INTEGER DEFAULT 0,
+                points INTEGER DEFAULT 0,
+                num_comments INTEGER DEFAULT 0,
+                created_at INTEGER DEFAULT 0,
+                discovered_at INTEGER DEFAULT 0
             )
-            existing_cols = {
-                row["name"] for row in conn.execute("PRAGMA table_info(opportunities)").fetchall()
-            }
-            extra_columns = {
-                "external_id": "TEXT",
-                "source": "TEXT DEFAULT 'hacker_news'",
-                "niche": "TEXT DEFAULT 'General'",
-                "monetization_signal": "TEXT DEFAULT ''",
-                "monetization_score": "INTEGER DEFAULT 0",
-                "points": "INTEGER DEFAULT 0",
-                "num_comments": "INTEGER DEFAULT 0",
-                "created_at": "INTEGER DEFAULT 0",
-                "discovered_at": "INTEGER DEFAULT 0",
-            }
-            for col_name, col_def in extra_columns.items():
-                if col_name not in existing_cols:
-                    conn.execute(f"ALTER TABLE opportunities ADD COLUMN {col_name} {col_def}")
-            conn.execute(
-                "CREATE INDEX IF NOT EXISTS idx_opportunities_score ON opportunities(monetization_score DESC)"
-            )
-            conn.commit()
+            """
+        )
+        existing_cols = {
+            row["name"] for row in conn.execute("PRAGMA table_info(opportunities)").fetchall()
+        }
+        extra_columns = {
+            "external_id": "TEXT",
+            "source": "TEXT DEFAULT 'hacker_news'",
+            "niche": "TEXT DEFAULT 'General'",
+            "monetization_signal": "TEXT DEFAULT ''",
+            "monetization_score": "INTEGER DEFAULT 0",
+            "points": "INTEGER DEFAULT 0",
+            "num_comments": "INTEGER DEFAULT 0",
+            "created_at": "INTEGER DEFAULT 0",
+            "discovered_at": "INTEGER DEFAULT 0",
+        }
+        for col_name, col_def in extra_columns.items():
+            if col_name not in existing_cols:
+                conn.execute(f"ALTER TABLE opportunities ADD COLUMN {col_name} {col_def}")
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_opportunities_score ON opportunities(monetization_score DESC)"
+        )
+        conn.commit()
 
     def _fetch_hits(self, query: str, min_timestamp: int) -> List[Dict[str, Any]]:
         params = {
@@ -163,9 +167,12 @@ class MarketResearchAgent:
             "hitsPerPage": self.results_per_query,
         }
         try:
-            resp = self._session.get(self.ALGOLIA_SEARCH_URL, params=params, timeout=self.timeout)
-            resp.raise_for_status()
-            data = resp.json()
+            if self.fetch:
+                data = self.fetch(self.ALGOLIA_SEARCH_URL)
+            else:
+                resp = self._session.get(self.ALGOLIA_SEARCH_URL, params=params, timeout=self.timeout)
+                resp.raise_for_status()
+                data = resp.json()
             hits = data.get("hits")
             return hits if isinstance(hits, list) else []
         except Exception as exc:
@@ -229,7 +236,10 @@ class MarketResearchAgent:
             "monetization_score": score,
         }
 
-    def run(self) -> Dict[str, Any]:
+    def run(self, conn=None) -> Dict[str, Any]:
+        owned_conn = conn is None
+        target_conn = conn or self._get_conn()
+        self._ensure_table(target_conn)
         now_ts = int(time.time())
         min_ts = now_ts - (self.lookback_days * 86400)
 
@@ -279,9 +289,9 @@ class MarketResearchAgent:
         candidates.sort(key=lambda x: (-x["monetization_score"], -x["points"]))
 
         new_count = 0
-        with self._get_conn() as conn:
+        try:
             for item in candidates:
-                cursor = conn.execute(
+                cursor = target_conn.execute(
                     """
                     INSERT OR IGNORE INTO opportunities (
                         external_id, title, url, source, niche,
@@ -305,7 +315,10 @@ class MarketResearchAgent:
                 )
                 if cursor.rowcount and cursor.rowcount > 0:
                     new_count += 1
-            conn.commit()
+            target_conn.commit()
+        finally:
+            if owned_conn:
+                target_conn.close()
 
         logger.info(
             "MarketResearchAgent completato: %d nuove opportunità monetizzate salvate (su %d valide).",
