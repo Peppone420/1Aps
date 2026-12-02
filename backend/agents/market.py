@@ -1,29 +1,262 @@
-import urllib.parse, time
-from .base import Agent
-from ..core import db, http
+import logging
+import re
+import sqlite3
+import time
+from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
-KEYWORDS = ["notion template", "digital product revenue", "micro saas revenue", "side project income", "gumroad"]
+import requests
 
-class MarketResearchAgent(Agent):
-    """Raccoglie segnali da Hacker News (API pubblica, senza chiave). Sono idee grezze da valutare, non opportunita' validate."""
-    name = "market"
-    interval_min = 1440
+logger = logging.getLogger(__name__)
 
-    def __init__(self, fetch=None):
-        self.fetch = fetch or http.get_json
 
-    def run(self, conn):
-        since = int(time.time()) - 30 * 86400
-        new = 0
-        for kw in KEYWORDS:
-            q = urllib.parse.urlencode({"query": kw, "tags": "story", "hitsPerPage": 10,
-                                        "numericFilters": f"created_at_i>{since},points>20"})
-            data = self.fetch("https://hn.algolia.com/api/v1/search?" + q)
-            for h in data.get("hits", []):
-                url = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
-                cur = conn.execute("INSERT OR IGNORE INTO opportunities(ts,source,keyword,title,url,points) VALUES(?,?,?,?,?,?)",
-                                   (db.now(), "hackernews", kw, h.get("title"), url, h.get("points") or 0))
-                new += cur.rowcount
-        conn.commit()
-        db.log(conn, self.name, "info", f"{new} nuovi segnali raccolti da {len(KEYWORDS)} ricerche")
-        return {"new": new}
+class MarketResearchAgent:
+    """Ricerca nicchie e attività con segnali concreti di monetizzazione da Hacker News."""
+
+    ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
+    INTERVAL_MINUTES = 1440  # 24 ore
+
+    MONETIZATION_QUERIES = [
+        '"MRR"',
+        '"ARR"',
+        '"revenue"',
+        '"paying customers"',
+        '"first dollar"',
+        '"side project"',
+        '"micro saas"',
+        '"gumroad"',
+        '"lemon squeezy"',
+        '"digital product"',
+    ]
+
+    # Parole che indicano effettiva monetizzazione o prova economica
+    REVENUE_SIGNALS = [
+        r"\$\s?\d+(?:[.,]\d+)?\s?(?:k|m)?\s?(?:/mo|per month|mrr|arr|revenue|sales|profit)",
+        r"(?:€|eur)\s?\d+(?:[.,]\d+)?\s?(?:k|m)?",
+        r"\b(?:mrr|arr|revenue|profit|profitable|paying customers?|paid users?|subscribers?)\b",
+        r"\b(?:first \$|made \$|earned \$|sold \$|bootstrapped)\b",
+        r"\b(?:gumroad|lemon\s?squeezy|stripe|paddle|app\s?store|shopify)\b",
+    ]
+
+    # Parole che spesso indicano solo teoria, annunci senza trazione o lamentele generiche
+    NOISE_SIGNALS = [
+        r"\b(?:show hn:?\s*i built a|looking for feedback|idea validation|what should i build)\b",
+        r"\b(?:free and open source|open-source alternative|mit license)\b",
+        r"\b(?:layoffs?|shutdown|shutting down|postmortem)\b",
+    ]
+
+    # Mappatura euristica per individuare la nicchia
+    NICHE_RULES: Dict[str, List[str]] = {
+        "AI & Automations": ["ai ", "llm", "agent", "automation", "workflow", "rag", "prompt", "voice ai"],
+        "Developer Tools & APIs": ["api", "sdk", "cli", "database", "postgres", "git", "devops", "monitoring", "auth"],
+        "Creator & Digital Assets": ["notion", "template", "ebook", "course", "gumroad", "newsletter", "creator"],
+        "FinTech, Billing & SaaS Ops": ["invoice", "billing", "tax", "accounting", "crm", "analytics", "pricing", "saas"],
+        "E-Commerce & Retail": ["shopify", "ecommerce", "e-commerce", "store", "dropship", "inventory", "checkout"],
+        "Health, Fitness & Productivity": ["habit", "workout", "fitness", "health", "sleep", "calendar", "focus", "notes"],
+    }
+
+    def __init__(
+        self,
+        db_path: str = "app.db",
+        min_points: int = 15,
+        lookback_days: int = 45,
+        results_per_query: int = 15,
+        timeout: int = 15,
+    ) -> None:
+        self.db_path = db_path
+        self.min_points = min_points
+        self.lookback_days = lookback_days
+        self.results_per_query = results_per_query
+        self.timeout = timeout
+        self._ensure_table()
+
+    def _get_conn(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    def _ensure_table(self) -> None:
+        """Crea la tabella se non esiste e aggiunge eventuali colonne utili in modo sicuro."""
+        with self._get_conn() as conn:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS opportunities (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    external_id TEXT UNIQUE,
+                    title TEXT NOT NULL,
+                    url TEXT,
+                    source TEXT DEFAULT 'hacker_news',
+                    niche TEXT DEFAULT 'General',
+                    monetization_signal TEXT DEFAULT '',
+                    monetization_score INTEGER DEFAULT 0,
+                    points INTEGER DEFAULT 0,
+                    num_comments INTEGER DEFAULT 0,
+                    created_at INTEGER DEFAULT 0,
+                    discovered_at INTEGER DEFAULT 0
+                )
+                """
+            )
+            existing_cols = {
+                row["name"] for row in conn.execute("PRAGMA table_info(opportunities)").fetchall()
+            }
+            extra_columns = {
+                "external_id": "TEXT",
+                "source": "TEXT DEFAULT 'hacker_news'",
+                "niche": "TEXT DEFAULT 'General'",
+                "monetization_signal": "TEXT DEFAULT ''",
+                "monetization_score": "INTEGER DEFAULT 0",
+                "points": "INTEGER DEFAULT 0",
+                "num_comments": "INTEGER DEFAULT 0",
+                "created_at": "INTEGER DEFAULT 0",
+                "discovered_at": "INTEGER DEFAULT 0",
+            }
+            for col_name, col_def in extra_columns.items():
+                if col_name not in existing_cols:
+                    conn.execute(f"ALTER TABLE opportunities ADD COLUMN {col_name} {col_def}")
+            conn.commit()
+
+    def _fetch_hits(self, query: str, min_timestamp: int) -> List[Dict[str, Any]]:
+        params = {
+            "query": query,
+            "tags": "story",
+            "numericFilters": f"created_at_i>{min_timestamp},points>{self.min_points}",
+            "hitsPerPage": self.results_per_query,
+        }
+        try:
+            resp = requests.get(self.ALGOLIA_SEARCH_URL, params=params, timeout=self.timeout)
+            resp.raise_for_status()
+            data = resp.json()
+            return data.get("hits", [])
+        except Exception as exc:
+            logger.warning("Errore durante la query Algolia '%s': %s", query, exc)
+            return []
+
+    def _detect_niche(self, title: str, url: str) -> str:
+        text = f" {title.lower()} {url.lower()} "
+        best_niche = "General"
+        best_matches = 0
+
+        for niche, keywords in self.NICHE_RULES.items():
+            matches = sum(1 for kw in keywords if kw in text)
+            if matches > best_matches:
+                best_matches = matches
+                best_niche = niche
+
+        if best_niche == "General" and url:
+            domain = urlparse(url).netloc.lower()
+            if domain:
+                best_niche = f"Web ({domain.replace('www.', '')})"
+
+        return best_niche
+
+    def _evaluate_monetization(self, title: str, url: str, points: int, comments: int) -> Optional[Dict[str, Any]]:
+        text = f"{title} {url}".strip()
+        text_lower = text.lower()
+
+        if any(re.search(pattern, text_lower, re.IGNORECASE) for pattern in self.NOISE_SIGNALS):
+            return None
+
+        matched_signals: List[str] = []
+        for pattern in self.REVENUE_SIGNALS:
+            found = re.findall(pattern, text_lower, re.IGNORECASE)
+            for item in found:
+                cleaned = item.strip() if isinstance(item, str) else str(item).strip()
+                if cleaned and cleaned not in matched_signals:
+                    matched_signals.append(cleaned)
+
+        # Richiede almeno un segnale reale di monetizzazione
+        if not matched_signals:
+            return None
+
+        score = min(100, 35 + len(matched_signals) * 20 + min(points, 100) // 4 + min(comments, 100) // 5)
+        niche = self._detect_niche(title, url)
+
+        return {
+            "niche": niche,
+            "monetization_signal": ", ".join(matched_signals[:4]),
+            "monetization_score": score,
+        }
+
+    def run(self) -> Dict[str, Any]:
+        now_ts = int(time.time())
+        min_ts = now_ts - (self.lookback_days * 86400)
+
+        seen_ids = set()
+        candidates: List[Dict[str, Any]] = []
+
+        for query in self.MONETIZATION_QUERIES:
+            hits = self._fetch_hits(query, min_ts)
+            for hit in hits:
+                object_id = str(hit.get("objectID") or "").strip()
+                title = str(hit.get("title") or "").strip()
+                if not object_id or not title or object_id in seen_ids:
+                    continue
+                seen_ids.add(object_id)
+
+                url = str(hit.get("url") or f"https://news.ycombinator.com/item?id={object_id}").strip()
+                points = int(hit.get("points") or 0)
+                comments = int(hit.get("num_comments") or 0)
+                created_at = int(hit.get("created_at_i") or now_ts)
+
+                evaluation = self._evaluate_monetization(title, url, points, comments)
+                if not evaluation:
+                    continue
+
+                candidates.append(
+                    {
+                        "external_id": f"hn_{object_id}",
+                        "title": title,
+                        "url": url,
+                        "source": "hacker_news",
+                        "niche": evaluation["niche"],
+                        "monetization_signal": evaluation["monetization_signal"],
+                        "monetization_score": evaluation["monetization_score"],
+                        "points": points,
+                        "num_comments": comments,
+                        "created_at": created_at,
+                        "discovered_at": now_ts,
+                    }
+                )
+
+        # Ordina per punteggio di monetizzazione decrescente
+        candidates.sort(key=lambda x: (-x["monetization_score"], -x["points"]))
+
+        new_count = 0
+        with self._get_conn() as conn:
+            for item in candidates:
+                cursor = conn.execute(
+                    """
+                    INSERT OR IGNORE INTO opportunities (
+                        external_id, title, url, source, niche,
+                        monetization_signal, monetization_score,
+                        points, num_comments, created_at, discovered_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        item["external_id"],
+                        item["title"],
+                        item["url"],
+                        item["source"],
+                        item["niche"],
+                        item["monetization_signal"],
+                        item["monetization_score"],
+                        item["points"],
+                        item["num_comments"],
+                        item["created_at"],
+                        item["discovered_at"],
+                    ),
+                )
+                if cursor.rowcount and cursor.rowcount > 0:
+                    new_count += 1
+            conn.commit()
+
+        logger.info(
+            "MarketResearchAgent completato: %d nuove opportunità monetizzate salvate (su %d valide).",
+            new_count,
+            len(candidates),
+        )
+        return {
+            "new": new_count,
+            "matched": len(candidates),
+            "top_niches": [c["niche"] for c in candidates[:5]],
+        }
