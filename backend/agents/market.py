@@ -21,10 +21,14 @@ class MarketResearchAgent:
     MONETIZATION_QUERIES = [
         "MRR ARR revenue",
         "paying customers profitable",
+        "first paying customer",
         "first dollar side project",
         "micro saas bootstrapped",
+        "indie hacker revenue",
+        "subscription business sales",
+        "bootstrapped SaaS revenue",
+        "digital product sales",
         "gumroad lemon squeezy stripe",
-        "digital product template course",
     ]
 
     REVENUE_SIGNALS: List[Tuple[str, re.Pattern[str]]] = [
@@ -89,7 +93,7 @@ class MarketResearchAgent:
     def __init__(
         self,
         db_path: str = "app.db",
-        min_points: int = 15,
+        min_points: int = 5,
         lookback_days: int = 45,
         results_per_query: int = 20,
         timeout: int = 15,
