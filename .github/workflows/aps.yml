@@ -50,6 +50,10 @@ jobs:
         env:
           ODSS_API_KEY: ${{ secrets.ODSS_API_KEY }}
           ODSS_PRIVATE_MODE: ${{ secrets.ODSS_PRIVATE_MODE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.1-flash-lite
+          GEMINI_MAX_OUTPUT_TOKENS: 1600
+          APS_TARGET_HOURLY_EUR: 15
         run: |
           if [ -f run_aps.py ]; then
             python run_aps.py
