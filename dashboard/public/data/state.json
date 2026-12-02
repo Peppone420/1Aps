@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T21:47:43+00:00",
+  "generated_at": "2026-12-02T21:54:18+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -16,42 +16,42 @@
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-02T21:47:43+00:00"
+      "updated": "2026-12-02T21:54:18+00:00"
     },
     {
       "name": "services_it",
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.27,
       "status": "candidate",
-      "updated": "2026-12-02T21:47:43+00:00"
+      "updated": "2026-12-02T21:54:18+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-02T21:47:43+00:00"
+      "updated": "2026-12-02T21:54:18+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-02T21:47:43+00:00"
+      "updated": "2026-12-02T21:54:18+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-02T21:47:43+00:00"
+      "updated": "2026-12-02T21:54:18+00:00"
     }
   ],
   "agents": [
     {
       "name": "MarketResearchAgent",
       "enabled": 1,
-      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_run": "2026-12-02T21:54:18+00:00",
       "last_status": "ok",
       "errors": 1
     },
@@ -72,7 +72,7 @@
     {
       "name": "financial",
       "enabled": 1,
-      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_run": "2026-12-02T21:54:18+00:00",
       "last_status": "ok",
       "errors": 0
     },
@@ -86,14 +86,14 @@
     {
       "name": "security",
       "enabled": 1,
-      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_run": "2026-12-02T21:54:18+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "strategy",
       "enabled": 1,
-      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_run": "2026-12-02T21:54:18+00:00",
       "last_status": "ok",
       "errors": 2
     }
@@ -120,6 +120,34 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 70,
+      "ts": "2026-12-02T21:54:18+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 69,
+      "ts": "2026-12-02T21:54:18+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 68,
+      "ts": "2026-12-02T21:54:18+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 67,
+      "ts": "2026-12-02T21:54:18+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
     {
       "id": 66,
       "ts": "2026-12-02T21:47:43+00:00",
