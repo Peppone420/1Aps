@@ -14,6 +14,9 @@ logger = logging.getLogger(__name__)
 class MarketResearchAgent:
     """Ricerca nicchie e attività con segnali concreti di monetizzazione da Hacker News."""
 
+    name = "market"
+    interval_min = 1440
+
     ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
     INTERVAL_MINUTES = 1440  # 24 ore
 
