@@ -89,13 +89,13 @@ class StrategyAgent(Agent):
 
             conn.execute(
                 """
-                INSERT INTO strategies (name, description, criteria, score, status, updated_at)
+                INSERT INTO strategies (name, description, criteria, score, status, updated)
                 VALUES (?, ?, ?, ?, ?, ?)
                 ON CONFLICT(name) DO UPDATE SET
                     description = excluded.description,
                     criteria = excluded.criteria,
                     score = excluded.score,
-                    updated = excluded.updated_at
+                    updated = excluded.updated
                 """,
                 (key, desc, json.dumps(payload), final_score, default_status, now),
             )
