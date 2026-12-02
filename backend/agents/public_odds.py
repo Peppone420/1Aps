@@ -218,8 +218,10 @@ def _scanodds_text_events(html, source_url, observed_at):
         home_key, away_key = " ".join(home.lower().split()), " ".join(away.lower().split())
         if home_key not in prices or away_key not in prices:
             continue
-        live_context = " ".join(lines[max(0, index - 3):index]).lower()
-        is_live = "live" in live_context
+        status_context = " ".join(lines[max(0, index - 8):index]).lower()
+        if any(marker in status_context for marker in ("final", "finished", "ended", "cancelled", "canc.")):
+            continue
+        is_live = "live" in status_context
         event_id = "scanodds-" + re.sub(r"[^a-z0-9]+", "-", f"{home}-{away}".lower()).strip("-")
         events.append({
             "id": event_id,
