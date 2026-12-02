@@ -16,9 +16,9 @@ OFFICIAL_FEEDS = (
     ("ECB", "https://www.ecb.europa.eu/rss/press.html", "macro"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml", "macro"),
 )
-CRYPTO_TERMS = re.compile(r"\\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency|stablecoin|token|blockchain|digital asset|defi)\\b", re.I)
-EQUITY_TERMS = re.compile(r"\\b(stock|stocks|equity|equities|shareholders?|issuer|listed company|ipo|earnings|etf|fund|securities|market)\\b", re.I)
-RISK_TERMS = re.compile(r"\\b(enforcement|fraud|hack|breach|sanction|lawsuit|investigation|warning|risk|ban|approval|approved|rejected|rate decision|inflation|unemployment|recession|default|insolvency|liquidation|policy|interest rate)\\b", re.I)
+CRYPTO_TERMS = re.compile(r"\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency|stablecoin|token|blockchain|digital asset|defi)\b", re.I)
+EQUITY_TERMS = re.compile(r"\b(stock|stocks|equity|equities|shareholders?|issuer|listed company|ipo|earnings|etf|fund|securities|market)\b", re.I)
+RISK_TERMS = re.compile(r"\b(enforcement|fraud|hack|breach|sanction|lawsuit|investigation|warning|risk|ban|approval|approved|rejected|rate decision|inflation|unemployment|recession|default|insolvency|liquidation|policy|interest rate)\b", re.I)
 
 
 def parse_news_feed(xml_text, source, category):
@@ -36,7 +36,7 @@ def parse_news_feed(xml_text, source, category):
                 link = value or child.attrib.get("href", "")
             else:
                 fields[key] = value
-        title = re.sub(r"\\s+", " ", fields.get("title", "")).strip()
+        title = re.sub(r"\s+", " ", fields.get("title", "")).strip()
         if title and link.startswith(("https://", "http://")):
             items.append({"source": source, "category": category, "title": title[:500],
                           "url": link[:2000], "published": fields.get("pubdate") or fields.get("published") or fields.get("updated") or ""})
