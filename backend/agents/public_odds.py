@@ -340,8 +340,11 @@ def parse_public_page(html, source_url, observed_at=None):
             _walk(payload, source_url, observed_at, found)
     # ScanOdds publishes visible average prices from several books rather than
     # a bookmaker-by-bookmaker table; keep those explicitly labelled as averages.
-    if not found and "scanodds.com" in (urlparse(source_url).hostname or ""):
+    hostname = urlparse(source_url).hostname or ""
+    if not found and "scanodds.com" in hostname:
         found.extend(_scanodds_text_events(html, source_url, observed_at))
+    if not found and "betwatch.io" in hostname:
+        found.extend(_betwatch_text_events(html, source_url, observed_at))
     # De-duplicate the same event embedded in multiple script blocks.
     unique = {}
     for event in found:
