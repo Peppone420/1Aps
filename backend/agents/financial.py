@@ -9,7 +9,7 @@ SYMBOLS = ("SPY", "QQQ", "GLD", "BTC-USD", "EURUSD=X")
 class FinancialAgent(Agent):
     """Monitora il ledger e acquisisce snapshot pubblici; non esegue operazioni."""
     name = "financial"
-    interval_min = 60
+    interval_min = 0  # refresh on every scheduled APS cycle (30 min)
 
     def __init__(self, low_capital_ratio=0.20, symbols=None):
         self.low_capital_ratio = low_capital_ratio
