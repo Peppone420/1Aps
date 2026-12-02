@@ -178,7 +178,7 @@ class MarketResearchAgent:
             return []
 
     def _detect_niche(self, title: str, url: str) -> str:
-        text = f"{title} {url}".strip()
+        text = f"{title} {url} {body}".strip()
         best_niche = "General"
         best_matches = 0
 
@@ -195,7 +195,7 @@ class MarketResearchAgent:
 
         return best_niche
 
-    def _evaluate_monetization(self, title: str, url: str, points: int, comments: int) -> Optional[Dict[str, Any]]:
+    def _evaluate_monetization(self, title: str, url: str, points: int, comments: int, body: str = "") -> Optional[Dict[str, Any]]:
         text = f"{title} {url}".strip()
 
         if any(pat.search(text) for pat in self.NOISE_SIGNALS):
@@ -249,7 +249,7 @@ class MarketResearchAgent:
                 if not isinstance(hit, dict):
                     continue
                 object_id = str(hit.get("objectID") or "").strip()
-                title = re.sub(r"\\s+", " ", str(hit.get("title") or "").strip())
+                title = re.sub(r"\s+", " ", str(hit.get("title") or "").strip())
                 if not object_id or not title or object_id in seen_ids:
                     continue
                 seen_ids.add(object_id)
@@ -258,7 +258,8 @@ class MarketResearchAgent:
                 points = max(0, int(hit.get("points") or 0))
                 comments = max(0, int(hit.get("num_comments") or 0))
                 created_at = int(hit.get("created_at_i") or now_ts)
-                body = re.sub(r"\\s+", " ", str(hit.get("story_text") or hit.get("description") or "").strip())\n                evaluation = self._evaluate_monetization(title, url, points, comments, body)
+                body = re.sub(r"\s+", " ", str(hit.get("story_text") or hit.get("description") or "").strip())
+                evaluation = self._evaluate_monetization(title, url, points, comments, body)
                 if not evaluation:
                     continue
                 candidates.append({
