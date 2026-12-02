@@ -37,7 +37,9 @@ Ogni segnale include fonte e orario di rilevazione quando disponibili. Le quote 
 APS non estrae quote dal sito Bet365: i termini Bet365 vietano lo scraping automatizzato.
 Per leggere le quote Bet365 senza credenziali Bet365, è disponibile l'adapter ODSS API:
 - crea una chiave Free su https://odss-api.com/ (500 richieste ogni 30 giorni, senza carta);
-- aggiungila in GitHub come Actions secret chiamato `ODSS_API_KEY`;
+- il feed Free offre 500 richieste ogni 30 giorni, senza carta;
+- **non inserire la chiave finché il repository e il database APS restano pubblici**: la licenza Free consente l'uso interno, non la pubblicazione di quote o segnali;
+- dopo aver reso privato il repository e verificato che dashboard e dati non siano accessibili a terzi, aggiungi i secret GitHub Actions `ODSS_API_KEY` e `ODSS_PRIVATE_MODE=1`;
 - APS interroga il feed basket/NBA ogni 3 ore circa e conserva Bet365 come bookmaker nominato, senza confonderlo con una media;
-- il feed è per uso interno. Non pubblicare né ridistribuire quote o segnali a terzi.
-Senza chiave, APS continua a tentare le fonti pubbliche già configurate. Nessun accesso al conto Bet365 e nessuna giocata automatica.
+- senza entrambe le impostazioni, APS continua a usare le fonti pubbliche già configurate.
+Nessun accesso al conto Bet365 e nessuna giocata automatica.
