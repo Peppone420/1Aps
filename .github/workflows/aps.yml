@@ -49,6 +49,7 @@ jobs:
       - name: Run APS cycle and export state.json
         env:
           ODSS_API_KEY: ${{ secrets.ODSS_API_KEY }}
+          ODSS_PRIVATE_MODE: ${{ secrets.ODSS_PRIVATE_MODE }}
         run: |
           if [ -f run_aps.py ]; then
             python run_aps.py
