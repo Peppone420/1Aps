@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:08:54+00:00",
+  "generated_at": "2026-12-02T22:10:56+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -21,7 +21,7 @@
       "quote_time": "2026-12-02T22:07:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:10:56+00:00"
     },
     {
       "symbol": "ETH",
@@ -33,7 +33,7 @@
       "quote_time": "2026-12-02T22:07:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:10:56+00:00"
     },
     {
       "symbol": "SOL",
@@ -45,7 +45,7 @@
       "quote_time": "2026-12-02T22:05:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:10:56+00:00"
     }
   ],
   "basketball_quotes": [
@@ -1875,35 +1875,35 @@
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-02T22:08:54+00:00"
+      "updated": "2026-12-02T22:10:56+00:00"
     },
     {
       "name": "services_it",
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.27,
       "status": "candidate",
-      "updated": "2026-12-02T22:08:54+00:00"
+      "updated": "2026-12-02T22:10:56+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-02T22:08:54+00:00"
+      "updated": "2026-12-02T22:10:56+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-02T22:08:54+00:00"
+      "updated": "2026-12-02T22:10:56+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-02T22:08:54+00:00"
+      "updated": "2026-12-02T22:10:56+00:00"
     }
   ],
   "agents": [
@@ -1931,28 +1931,28 @@
     {
       "name": "financial",
       "enabled": 1,
-      "last_run": "2026-12-02T22:08:54+00:00",
+      "last_run": "2026-12-02T22:10:56+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "market",
       "enabled": 1,
-      "last_run": "2026-12-02T22:08:53+00:00",
+      "last_run": "2026-12-02T22:10:56+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "security",
       "enabled": 1,
-      "last_run": "2026-12-02T22:08:54+00:00",
+      "last_run": "2026-12-02T22:10:56+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "strategy",
       "enabled": 1,
-      "last_run": "2026-12-02T22:08:54+00:00",
+      "last_run": "2026-12-02T22:10:56+00:00",
       "last_status": "ok",
       "errors": 2
     }
@@ -1979,6 +1979,41 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 122,
+      "ts": "2026-12-02T22:10:56+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 121,
+      "ts": "2026-12-02T22:10:56+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 120,
+      "ts": "2026-12-02T22:10:56+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; quotazioni crypto aggiornate 3/3"
+    },
+    {
+      "id": 119,
+      "ts": "2026-12-02T22:10:56+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 118,
+      "ts": "2026-12-02T22:10:56+00:00",
+      "agent": "market",
+      "level": "info",
+      "msg": "Ricerca completata: 0 segnali monetizzazione validi, 0 nuovi"
+    },
     {
       "id": 117,
       "ts": "2026-12-02T22:08:54+00:00",
@@ -2030,21 +2065,7 @@
     },
     {
       "id": 110,
-      "ts": "2026-12-02T22:08:29+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Quote grezze salvate: 107 righe da 107 eventi pubblici"
-    },
-    {
-      "id": 109,
-      "ts": "2026-12-02T22:08:28+00:00",
-      "agent": "market",
-      "level": "info",
-      "msg": "Ricerca completata: 0 segnali monetizzazione validi, 0 nuovi"
-    },
-    {
-      "id": 108,
-      "ts": "2026-12-02T22:07:27+00:00",
+      "ts": "2026-12-02T22:07:57+00:00",
       "agent": "orchestrator",
       "level": "info",
       "msg": "Ciclo completato: 5 agenti eseguiti"
@@ -2099,32 +2120,46 @@
       "msg": "Ciclo completato: 5 agenti eseguiti"
     },
     {
-      "id": 100,
-      "ts": "2026-12-02T22:06:15+00:00",
+      "id": 102,
+      "ts": "2026-12-02T22:06:49+00:00",
       "agent": "security",
       "level": "info",
       "msg": "Audit OK"
     },
     {
-      "id": 99,
-      "ts": "2026-12-02T22:06:15+00:00",
+      "id": 101,
+      "ts": "2026-12-02T22:06:49+00:00",
       "agent": "financial",
       "level": "info",
       "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; quotazioni crypto aggiornate 3/3"
     },
     {
-      "id": 98,
-      "ts": "2026-12-02T22:06:14+00:00",
+      "id": 100,
+      "ts": "2026-12-02T22:06:49+00:00",
       "agent": "strategy",
       "level": "info",
       "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
     },
     {
-      "id": 97,
-      "ts": "2026-12-02T22:06:14+00:00",
+      "id": 99,
+      "ts": "2026-12-02T22:06:49+00:00",
       "agent": "basketball",
       "level": "info",
       "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
+    },
+    {
+      "id": 98,
+      "ts": "2026-12-02T22:06:49+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Quote grezze salvate: 107 righe da 107 eventi pubblici"
+    },
+    {
+      "id": 97,
+      "ts": "2026-12-02T22:06:47+00:00",
+      "agent": "market",
+      "level": "info",
+      "msg": "Ricerca completata: 0 segnali monetizzazione validi, 0 nuovi"
     },
     {
       "id": 96,
@@ -2783,20 +2818,6 @@
       "agent": "security",
       "level": "info",
       "msg": "Audit OK"
-    },
-    {
-      "id": 2,
-      "ts": "2026-12-01T22:14:56+00:00",
-      "agent": "financial",
-      "level": "info",
-      "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
-    },
-    {
-      "id": 1,
-      "ts": "2026-12-01T22:14:56+00:00",
-      "agent": "strategy",
-      "level": "info",
-      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
     }
   ]
 }
