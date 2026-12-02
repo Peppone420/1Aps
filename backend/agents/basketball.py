@@ -155,7 +155,7 @@ class BasketballAgent(Agent):
                          home_odds,away_odds,outcomes_json,source_url,observed_at,aggregate_odds,updated_at)
                         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                         ON CONFLICT(event_id,market,bookmaker) DO UPDATE SET
-                        home_team=excluded.home_team, away_team=excluded.away_team,
+                        league=excluded.league, home_team=excluded.home_team, away_team=excluded.away_team,
                         commence_time=excluded.commence_time, home_odds=excluded.home_odds,
                         away_odds=excluded.away_odds, outcomes_json=excluded.outcomes_json,
                         source_url=excluded.source_url, observed_at=excluded.observed_at,
