@@ -3,7 +3,7 @@ from backend.core import db
 from backend.agents.basketball import BasketballAgent, consensus
 from backend.agents.public_odds import parse_public_page, parse_odds_api_response
 from backend.agents.market import MarketResearchAgent
-from backend.agents.financial import FinancialAgent
+from backend.agents.financial import FinancialAgent, technical_snapshot, classify_news, parse_news_feed
 from backend.agents.automation import AutomationAgent
 from backend.orchestrator import run_cycle
 
@@ -111,7 +111,7 @@ class T(unittest.TestCase):
         self.assertEqual(market["outcomes"][1]["price"], 2.1)
 
     def test_financial_agent_persists_public_quotes(self):
-        agent = FinancialAgent(symbols=["SPY"])
+        agent = FinancialAgent(symbols=["SPY"], feeds=[])
         agent._fetch_quote = lambda symbol: {
             "symbol": symbol, "label": "S&P 500 ETF", "price": 600.0,
             "previous_close": 590.0, "change_pct": 1.6949, "currency": "USD",
@@ -122,6 +122,21 @@ class T(unittest.TestCase):
         self.assertEqual(result["quotes_updated"], 1)
         row = self.conn.execute("SELECT price FROM market_quotes WHERE symbol='SPY'").fetchone()
         self.assertEqual(row["price"], 600.0)
+
+    def test_finance_crypto_technical_snapshot(self):
+        prices = [100 + i * 0.8 for i in range(100)]
+        result = technical_snapshot([{"price": p, "timestamp": f"2026-{(i//28)+1:02d}-{(i%28)+1:02d}"} for i, p in enumerate(prices)])
+        self.assertEqual(result["status"], "ok")
+        self.assertIn(result["assessment"], {"SETUP_INTERESSANTE_DA_APPROFONDIRE", "OSSERVARE", "ATTENDERE / RISCHIO_ELEVATO"})
+        self.assertGreater(result["observations"], 60)
+
+    def test_official_news_parser_and_crypto_classification(self):
+        xml = '<rss><channel><item><title>SEC warns about crypto asset fraud</title><link>https://www.sec.gov/example</link><pubDate>2026-12-02</pubDate></item></channel></rss>'
+        items = parse_news_feed(xml, "SEC", "regulatory")
+        self.assertEqual(len(items), 1)
+        alert = classify_news(items[0])
+        self.assertEqual(alert["asset_class"], "crypto")
+        self.assertEqual(alert["severity"], "high")
 
     def test_paper_bet_open_and_settle(self):
         calls = []
