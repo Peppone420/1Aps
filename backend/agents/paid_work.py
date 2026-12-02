@@ -149,6 +149,16 @@ class PaidWorkScout:
     def run(self, conn=None):
         own = conn is None
         target = self._conn() if own else conn
+        target.execute("""CREATE TABLE IF NOT EXISTS paid_work_opportunities (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, external_id TEXT UNIQUE,
+            source TEXT NOT NULL, title TEXT NOT NULL, company TEXT DEFAULT '',
+            url TEXT NOT NULL, category TEXT DEFAULT '', contract_type TEXT DEFAULT '',
+            salary TEXT DEFAULT '', salary_eur_hour REAL, location TEXT DEFAULT '',
+            score INTEGER DEFAULT 0, compensation_verified INTEGER DEFAULT 0,
+            discovered_at INTEGER DEFAULT 0, status TEXT DEFAULT 'new'
+        )""")
+        target.execute("CREATE TABLE IF NOT EXISTS paid_work_source_fetches (source TEXT PRIMARY KEY, fetched_at INTEGER)")
+        target.commit()
         now = int(time.time())
         counts = {"remotive": 0, "arbeitnow": 0}
         errors = []
