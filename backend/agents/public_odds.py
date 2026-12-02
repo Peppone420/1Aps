@@ -233,7 +233,7 @@ def _scanodds_text_events(html, source_url, observed_at):
         home, away = match.group("home").strip(), match.group("away").strip()
         prices = {}
         for candidate in lines[index + 1:index + 12]:
-            price_match = re.match(r"^(.+?):\s*([+\-−]?\d+(?:[.,]\d+)?)$", candidate)
+            price_match = re.match(r"^(.+?)(?:\s*:\s*|\s+)([+\-−]?\d+(?:[.,]\d+)?)$", candidate)
             if not price_match:
                 continue
             team = " ".join(price_match.group(1).lower().split())
