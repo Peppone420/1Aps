@@ -10,7 +10,7 @@ L'agente basket **non usa The Odds API e non richiede ODDS_API_KEY**. Legge solt
 - [Covers — NBA odds](https://www.covers.com/sport/basketball/nba/odds)
 - [Betwatch — NBA odds](https://betwatch.io/odds/nba)
 
-Il parser legge esclusivamente dati strutturati effettivamente presenti nella pagina. Non usa endpoint privati, non aggira login, CAPTCHA o protezioni e non inventa quote. Se una pagina non espone una struttura riconoscibile, l'agente registra un avviso e non crea segnali da quella fonte.
+Il parser legge esclusivamente dati strutturati o quote visibili effettivamente presenti nella pagina. Controlla prima `robots.txt` e salta le fonti che vietano o non consentono chiaramente la scansione; non usa endpoint privati, non aggira login, CAPTCHA o protezioni e non inventa quote. Le condizioni d'uso del singolo sito restano vincolanti: se vietano l'accesso automatizzato, la relativa pagina va rimossa da `BASKET_ODDS_PAGES`. Se una pagina non espone una struttura riconoscibile, l'agente registra un avviso e non crea segnali da quella fonte.
 
 Per cambiare le pagine consultate, impostare `BASKET_ODDS_PAGES` come lista di URL separati da virgola. Sono ammessi soltanto domini esplicitamente autorizzati nel collector (`covers.com`, `betwatch.io`, `scanodds.com`). Il formato di pagina può cambiare: controllare i log dopo gli aggiornamenti dei siti.
 
