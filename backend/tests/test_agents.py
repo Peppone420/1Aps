@@ -1,6 +1,7 @@
 import unittest, tempfile, os
 from backend.core import db
 from backend.agents.basketball import BasketballAgent, consensus
+from backend.agents.public_odds import parse_public_page
 from backend.agents.market import MarketResearchAgent
 from backend.agents.automation import AutomationAgent
 from backend.orchestrator import run_cycle
@@ -23,7 +24,21 @@ class T(unittest.TestCase):
 
     def test_no_key_no_data(self):
         r = BasketballAgent(fetch=lambda u: 1 / 0, key="").run(self.conn)
-        self.assertEqual(r["skipped"], "no_api_key")
+        self.assertEqual(r["opened"], 0)
+
+    def test_public_page_parser_and_american_odds(self):
+        html = '<html><script type="application/json">' + \
+            '{"events":[{"id":"public-1","home_team":"A","away_team":"B",' + \
+            '"commence_time":"2099-12-02T00:00:00Z","bookmakers":[' + \
+            '{"title":"Book A","markets":[{"key":"h2h","outcomes":[' + \
+            '{"name":"A","price":150},{"name":"B","price":-120}]}]},' + \
+            '{"title":"Book B","markets":[{"key":"h2h","outcomes":[' + \
+            '{"name":"A","price":2.5},{"name":"B","price":1.8}]}]}]}]}' + \
+            '</script></html>'
+        events = parse_public_page(html, "https://public.example/odds")
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"], 2.5)
+        self.assertEqual(events[0]["source_url"], "https://public.example/odds")
 
     def test_paper_bet_open_and_settle(self):
         calls = []
