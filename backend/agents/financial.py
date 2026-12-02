@@ -18,7 +18,7 @@ OFFICIAL_FEEDS = (
 )
 CRYPTO_TERMS = re.compile(r"\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency|stablecoin|token|blockchain|digital asset|defi)\b", re.I)
 EQUITY_TERMS = re.compile(r"\b(stock|stocks|equity|equities|shareholders?|issuer|listed company|ipo|earnings|etf|fund|securities|market)\b", re.I)
-RISK_TERMS = re.compile(r"\b(enforcement|fraud|hack|breach|sanction|lawsuit|investigation|warning|risk|ban|approval|approved|rejected|rate decision|inflation|unemployment|recession|default|insolvency|liquidation|policy|interest rate)\b", re.I)
+RISK_TERMS = re.compile(r"\b(enforcement action|fraud|hack|breach|sanction|lawsuit|investigation|warning|risk|ban|rejected|rate decision|inflation|unemployment|recession|default|insolvency|liquidation|charged|charges)\b", re.I)
 
 
 def parse_news_feed(xml_text, source, category):
@@ -45,6 +45,8 @@ def parse_news_feed(xml_text, source, category):
 
 def classify_news(item):
     headline = item["title"]
+    if re.search(r"\b(termination of|terminated|terminates|approval of application|approved application|extends? comment period|speech|remarks)\b", headline, re.I):
+        return None
     if not RISK_TERMS.search(headline):
         return None
     if CRYPTO_TERMS.search(headline):
