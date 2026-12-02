@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 
 import requests
 
+from .product_factory import create_product_draft
+
 logger = logging.getLogger(__name__)
 
 
@@ -99,6 +101,7 @@ class MarketResearchAgent:
         timeout: int = 15,
         db_timeout: float = 30.0,
         request_delay_sec: float = 0.35,
+        product_output_dir: str = "products/drafts",
     ) -> None:
         self.db_path = db_path
         self.min_points = min_points
@@ -107,6 +110,7 @@ class MarketResearchAgent:
         self.timeout = timeout
         self.db_timeout = db_timeout
         self.request_delay_sec = max(0.0, request_delay_sec)
+        self.product_output_dir = product_output_dir
         self._session = requests.Session()
         self._session.headers.update({"User-Agent": "MarketResearchAgent/1.1"})
         if self.db_path:
@@ -310,6 +314,12 @@ class MarketResearchAgent:
             if own_conn:
                 target.close()
 
+        product_draft = None
+        if candidates:
+            try:
+                product_draft = create_product_draft(candidates[0], self.product_output_dir)
+            except Exception as exc:
+                logger.warning("Creazione bozza prodotto non riuscita: %s", exc)
         logger.info("MarketResearchAgent: %d nuove opportunità su %d segnali validi", new_count, len(candidates))
         if conn is not None:
             try:
@@ -322,4 +332,5 @@ class MarketResearchAgent:
             "new": new_count,
             "matched": len(candidates),
             "top_niches": [c["niche"] for c in candidates[:5]],
+            "product_draft": product_draft,
         }
