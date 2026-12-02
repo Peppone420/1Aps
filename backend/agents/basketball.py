@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import datetime, timezone
 from .base import Agent
@@ -132,6 +133,43 @@ class BasketballAgent(Agent):
             ),
         )
 
+    def _store_public_quotes(self, conn, league, events):
+        """Persist raw, source-labelled prices even when they are not strong enough for a paper signal."""
+        conn.execute("""CREATE TABLE IF NOT EXISTS basketball_quotes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, league TEXT, event_id TEXT, home_team TEXT,
+            away_team TEXT, commence_time TEXT, market TEXT, bookmaker TEXT,
+            home_odds REAL, away_odds REAL, outcomes_json TEXT, source_url TEXT,
+            observed_at TEXT, aggregate_odds INTEGER DEFAULT 0, updated_at TEXT,
+            UNIQUE(event_id, market, bookmaker)
+        )""")
+        saved = 0
+        for event in events:
+            for book in event.get("bookmakers", []):
+                for market in book.get("markets", []):
+                    outcomes = market.get("outcomes") or []
+                    by_name = {_norm(o.get("name")): o.get("price") for o in outcomes if isinstance(o, dict)}
+                    home_odds = by_name.get(_norm(event.get("home_team")))
+                    away_odds = by_name.get(_norm(event.get("away_team")))
+                    conn.execute("""INSERT INTO basketball_quotes
+                        (league,event_id,home_team,away_team,commence_time,market,bookmaker,
+                         home_odds,away_odds,outcomes_json,source_url,observed_at,aggregate_odds,updated_at)
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                        ON CONFLICT(event_id,market,bookmaker) DO UPDATE SET
+                        home_team=excluded.home_team, away_team=excluded.away_team,
+                        commence_time=excluded.commence_time, home_odds=excluded.home_odds,
+                        away_odds=excluded.away_odds, outcomes_json=excluded.outcomes_json,
+                        source_url=excluded.source_url, observed_at=excluded.observed_at,
+                        aggregate_odds=excluded.aggregate_odds, updated_at=excluded.updated_at""",
+                        (league, str(event.get("id") or ""), event.get("home_team"), event.get("away_team"),
+                         event.get("commence_time"), str(market.get("key") or "h2h"),
+                         str(book.get("title") or "Fonte pubblica"), home_odds, away_odds,
+                         json.dumps(outcomes, ensure_ascii=False), event.get("source_url"),
+                         event.get("source_observed_at") or db.now(), int(bool(event.get("aggregate_odds"))), db.now()))
+                    saved += 1
+        conn.execute("DELETE FROM basketball_quotes WHERE updated_at < datetime('now','-2 days')")
+        conn.commit()
+        return saved
+
     def run(self, conn):
         settled = self.settle(conn)
         prematch_opened = 0
@@ -160,6 +198,8 @@ class BasketballAgent(Agent):
                 db.log(conn, self.name, "warn",
                        f"Nessuna quota strutturata leggibile per {lg}; consultare le fonti pubbliche manualmente")
                 continue
+            stored = self._store_public_quotes(conn, lg, events)
+            db.log(conn, self.name, "info", f"Quote grezze salvate: {stored} righe da {len(events)} eventi pubblici")
             for ev in events:
                 commence_dt = _parse_iso(ev.get("commence_time"))
                 if commence_dt and commence_dt <= datetime.now(timezone.utc):
