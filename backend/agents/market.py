@@ -282,6 +282,16 @@ class MarketResearchAgent:
         own_conn = conn is None
         target = self._get_conn() if own_conn else conn
         try:
+            # Re-score previously stored HN items so obsolete false positives disappear.
+            existing = target.execute(
+                "SELECT id, title, url, points, num_comments FROM opportunities WHERE source='hacker_news'"
+            ).fetchall()
+            for row in existing:
+                if not self._evaluate_monetization(
+                    row["title"] or "", row["url"] or "", int(row["points"] or 0),
+                    int(row["num_comments"] or 0)
+                ):
+                    target.execute("DELETE FROM opportunities WHERE id=?", (row["id"],))
             new_count = 0
             for item in candidates:
                 cursor = target.execute(
