@@ -32,7 +32,7 @@ class FinancialAgent(Agent):
 
     def _fetch_quote(self, symbol):
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}?range=5d&interval=1d"
-        payload = http.get_json(url, timeout=18)
+        payload = http.get_json(url, timeout=18, user_agent="Mozilla/5.0 (compatible; APS-FinancialMonitor/1.0; +https://github.com/Peppone420/1Aps)")
         result = (((payload or {}).get("chart") or {}).get("result") or [None])[0]
         if not result:
             error = (payload or {}).get("chart", {}).get("error")
@@ -60,7 +60,7 @@ class FinancialAgent(Agent):
             "price": float(price), "previous_close": float(previous) if isinstance(previous, (int, float)) else None,
             "change_pct": float(change) if change is not None else None,
             "currency": meta.get("currency") or "", "quote_time": when,
-            "source": "Yahoo Finance chart (public endpoint)", "status": "ok",
+            "source": "Yahoo Finance chart (unofficial public endpoint)", "status": "ok",
             "updated_at": db.now(),
         }
 
