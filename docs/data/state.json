@@ -1,0 +1,586 @@
+{
+  "generated_at": "2026-12-02T21:47:43+00:00",
+  "finance": {
+    "initial_capital": 20,
+    "costs": 0,
+    "revenue": 0,
+    "net_profit": 0,
+    "current_capital": 20,
+    "roi_pct": null,
+    "reserve_locked": 10,
+    "experiment_budget_left": 10
+  },
+  "strategies": [
+    {
+      "name": "digital_products",
+      "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
+      "score": 7.36,
+      "status": "active",
+      "updated": "2026-12-02T21:47:43+00:00"
+    },
+    {
+      "name": "services_it",
+      "description": "Servizi di automazione/report per piccole attivita' italiane",
+      "score": 7.27,
+      "status": "candidate",
+      "updated": "2026-12-02T21:47:43+00:00"
+    },
+    {
+      "name": "affiliate_site",
+      "description": "Sito di nicchia con affiliazione",
+      "score": 6,
+      "status": "candidate",
+      "updated": "2026-12-02T21:47:43+00:00"
+    },
+    {
+      "name": "micro_saas",
+      "description": "Micro-SaaS",
+      "score": 5.68,
+      "status": "candidate",
+      "updated": "2026-12-02T21:47:43+00:00"
+    },
+    {
+      "name": "basketball_paper",
+      "description": "Analisi basket (solo paper betting, ricerca)",
+      "score": 5.18,
+      "status": "paper_only",
+      "updated": "2026-12-02T21:47:43+00:00"
+    }
+  ],
+  "agents": [
+    {
+      "name": "MarketResearchAgent",
+      "enabled": 1,
+      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_status": "ok",
+      "errors": 1
+    },
+    {
+      "name": "automation",
+      "enabled": 1,
+      "last_run": "2026-12-02T21:32:43+00:00",
+      "last_status": "ok",
+      "errors": 0
+    },
+    {
+      "name": "basketball",
+      "enabled": 1,
+      "last_run": "2026-12-02T21:44:21+00:00",
+      "last_status": "ok",
+      "errors": 0
+    },
+    {
+      "name": "financial",
+      "enabled": 1,
+      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_status": "ok",
+      "errors": 0
+    },
+    {
+      "name": "market",
+      "enabled": 1,
+      "last_run": "2026-12-02T14:42:48+00:00",
+      "last_status": "ok",
+      "errors": 0
+    },
+    {
+      "name": "security",
+      "enabled": 1,
+      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_status": "ok",
+      "errors": 0
+    },
+    {
+      "name": "strategy",
+      "enabled": 1,
+      "last_run": "2026-12-02T21:47:43+00:00",
+      "last_status": "ok",
+      "errors": 2
+    }
+  ],
+  "opportunities": [
+    {
+      "id": 1,
+      "ts": "2026-12-02T14:42:48+00:00",
+      "source": "hackernews",
+      "keyword": "gumroad",
+      "title": "Why platform teams fail (and AI makes it worse)",
+      "url": "https://willdady.com/why-platform-teams-fail",
+      "points": 24,
+      "status": "new",
+      "external_id": null,
+      "niche": "General",
+      "monetization_signal": "",
+      "monetization_score": 0,
+      "num_comments": 0,
+      "created_at": 0,
+      "discovered_at": 0
+    }
+  ],
+  "paper_bets": [],
+  "approvals": [],
+  "logs": [
+    {
+      "id": 66,
+      "ts": "2026-12-02T21:47:43+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 65,
+      "ts": "2026-12-02T21:47:43+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 64,
+      "ts": "2026-12-02T21:47:43+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 63,
+      "ts": "2026-12-02T21:47:43+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 62,
+      "ts": "2026-12-02T21:45:31+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 61,
+      "ts": "2026-12-02T21:45:31+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 60,
+      "ts": "2026-12-02T21:45:31+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 59,
+      "ts": "2026-12-02T21:45:31+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 58,
+      "ts": "2026-12-02T21:44:21+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 5 agenti eseguiti"
+    },
+    {
+      "id": 57,
+      "ts": "2026-12-02T21:44:21+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 56,
+      "ts": "2026-12-02T21:44:21+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 55,
+      "ts": "2026-12-02T21:44:21+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 54,
+      "ts": "2026-12-02T21:44:21+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
+    },
+    {
+      "id": 53,
+      "ts": "2026-12-02T21:44:21+00:00",
+      "agent": "basketball",
+      "level": "warn",
+      "msg": "Nessuna quota strutturata leggibile per basketball_nba; consultare le fonti pubbliche manualmente"
+    },
+    {
+      "id": 52,
+      "ts": "2026-12-02T21:32:43+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 5 agenti eseguiti"
+    },
+    {
+      "id": 51,
+      "ts": "2026-12-02T21:32:43+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 50,
+      "ts": "2026-12-02T21:32:43+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 49,
+      "ts": "2026-12-02T21:32:43+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 48,
+      "ts": "2026-12-02T20:52:57+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 47,
+      "ts": "2026-12-02T20:52:56+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 46,
+      "ts": "2026-12-02T20:52:56+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 45,
+      "ts": "2026-12-02T20:52:56+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 44,
+      "ts": "2026-12-02T20:32:43+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 43,
+      "ts": "2026-12-02T20:32:43+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 42,
+      "ts": "2026-12-02T20:32:43+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 41,
+      "ts": "2026-12-02T20:32:43+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 40,
+      "ts": "2026-12-02T20:15:17+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 39,
+      "ts": "2026-12-02T20:15:17+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 38,
+      "ts": "2026-12-02T20:15:17+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 37,
+      "ts": "2026-12-02T20:15:17+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 36,
+      "ts": "2026-12-02T20:08:49+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 35,
+      "ts": "2026-12-02T20:08:49+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 34,
+      "ts": "2026-12-02T20:08:49+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 33,
+      "ts": "2026-12-02T20:08:49+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 32,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 3 agenti eseguiti"
+    },
+    {
+      "id": 31,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 30,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 29,
+      "ts": "2026-12-02T20:05:44+00:00",
+      "agent": "strategy",
+      "level": "error",
+      "msg": "me/runner/work/1Aps/1Aps/backend/orchestrator.py\", line 40, in _call_agent_run\n    return run_fn(conn)\n           ^^^^^^^^^^^^\n  File \"/home/runner/work/1Aps/1Aps/backend/agents/strategy.py\", line 90, in run\n    conn.execute(\nsqlite3.OperationalError: table strategies has no column named updated_at\n"
+    },
+    {
+      "id": 28,
+      "ts": "2026-12-02T19:59:18+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 27,
+      "ts": "2026-12-02T19:59:18+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 26,
+      "ts": "2026-12-02T19:59:18+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00"
+    },
+    {
+      "id": 25,
+      "ts": "2026-12-02T19:59:18+00:00",
+      "agent": "strategy",
+      "level": "error",
+      "msg": "work/1Aps/1Aps/backend/orchestrator.py\", line 60, in run_cycle\n    results[name] = a.run(conn)\n                    ^^^^^^^^^^^\n  File \"/home/runner/work/1Aps/1Aps/backend/agents/strategy.py\", line 90, in run\n    conn.execute(\nsqlite3.OperationalError: table strategies has no column named updated_at\n"
+    },
+    {
+      "id": 24,
+      "ts": "2026-12-02T19:59:18+00:00",
+      "agent": "basketball",
+      "level": "warn",
+      "msg": "ODDS_API_KEY mancante: nessun dato recuperato"
+    },
+    {
+      "id": 23,
+      "ts": "2026-12-02T19:59:18+00:00",
+      "agent": "MarketResearchAgent",
+      "level": "error",
+      "msg": "Traceback (most recent call last):\n  File \"/home/runner/work/1Aps/1Aps/backend/orchestrator.py\", line 60, in run_cycle\n    results[name] = a.run(conn)\n                    ^^^^^^^^^^^\nTypeError: MarketResearchAgent.run() takes 1 positional argument but 2 were given\n"
+    },
+    {
+      "id": 22,
+      "ts": "2026-12-02T15:42:50+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 4 agenti eseguiti"
+    },
+    {
+      "id": 21,
+      "ts": "2026-12-02T15:42:50+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 20,
+      "ts": "2026-12-02T15:42:50+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
+    },
+    {
+      "id": 19,
+      "ts": "2026-12-02T15:42:50+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 18,
+      "ts": "2026-12-02T14:54:29+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 3 agenti eseguiti"
+    },
+    {
+      "id": 17,
+      "ts": "2026-12-02T14:54:29+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 16,
+      "ts": "2026-12-02T14:54:29+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
+    },
+    {
+      "id": 15,
+      "ts": "2026-12-02T14:54:29+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 14,
+      "ts": "2026-12-02T14:44:17+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 3 agenti eseguiti"
+    },
+    {
+      "id": 13,
+      "ts": "2026-12-02T14:44:17+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 12,
+      "ts": "2026-12-02T14:44:17+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
+    },
+    {
+      "id": 11,
+      "ts": "2026-12-02T14:44:17+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 10,
+      "ts": "2026-12-02T14:42:48+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 6 agenti eseguiti"
+    },
+    {
+      "id": 9,
+      "ts": "2026-12-02T14:42:48+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 8,
+      "ts": "2026-12-02T14:42:48+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
+    },
+    {
+      "id": 7,
+      "ts": "2026-12-02T14:42:48+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 6,
+      "ts": "2026-12-02T14:42:48+00:00",
+      "agent": "basketball",
+      "level": "warn",
+      "msg": "ODDS_API_KEY mancante: nessun dato recuperato"
+    },
+    {
+      "id": 5,
+      "ts": "2026-12-02T14:42:48+00:00",
+      "agent": "market",
+      "level": "info",
+      "msg": "1 nuovi segnali raccolti da 5 ricerche"
+    },
+    {
+      "id": 4,
+      "ts": "2026-12-01T22:14:56+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 3 agenti"
+    },
+    {
+      "id": 3,
+      "ts": "2026-12-01T22:14:56+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 2,
+      "ts": "2026-12-01T22:14:56+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
+    },
+    {
+      "id": 1,
+      "ts": "2026-12-01T22:14:56+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    }
+  ]
+}
