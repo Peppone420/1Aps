@@ -130,6 +130,22 @@ def serve_dashboard(port: int):
             print("\nServer arrestato.")
 
 
+def init_database(conn):
+    for init_name in ("init_db", "init", "initialize", "setup_db", "create_tables", "migrate"):
+        init_fn = getattr(db, init_name, None)
+        if callable(init_fn):
+            sig = inspect.signature(init_fn)
+            params = [
+                p for p in sig.parameters.values()
+                if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
+            ]
+            if len(params) == 0:
+                init_fn()
+            else:
+                init_fn(conn)
+            return
+
+
 def main():
     parser = argparse.ArgumentParser(description="Avvia ciclo APS, esporta state.json e serve la dashboard.")
     parser.add_argument("--loop", type=int, default=0, help="Secondi tra un ciclo e l'altro (0 = esegui una volta)")
@@ -148,7 +164,7 @@ def main():
     def cycle():
         conn = db.connect()
         try:
-            db.init_db(conn)
+            init_database(conn)
             run_once(conn)
             export_state(conn, out_path)
             print(f"[{db.now()}] Ciclo completato e {out_path} aggiornato.")
