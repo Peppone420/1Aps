@@ -160,7 +160,7 @@ class BasketballAgent(Agent):
                         away_odds=excluded.away_odds, outcomes_json=excluded.outcomes_json,
                         source_url=excluded.source_url, observed_at=excluded.observed_at,
                         aggregate_odds=excluded.aggregate_odds, updated_at=excluded.updated_at""",
-                        (league, str(event.get("id") or ""), event.get("home_team"), event.get("away_team"),
+                        (str(event.get("league") or league), str(event.get("id") or ""), event.get("home_team"), event.get("away_team"),
                          event.get("commence_time"), str(market.get("key") or "h2h"),
                          str(book.get("title") or "Fonte pubblica"), home_odds, away_odds,
                          json.dumps(outcomes, ensure_ascii=False), event.get("source_url"),
@@ -200,6 +200,9 @@ class BasketballAgent(Agent):
             stored = self._store_public_quotes(conn, lg, events)
             db.log(conn, self.name, "info", f"Quote grezze salvate: {stored} righe da {len(events)} eventi pubblici")
             for ev in events:
+                event_league = str(ev.get("league") or lg)
+                if event_league != lg:
+                    continue  # Save every league's prices, but only run NBA paper analysis on NBA games.
                 commence_dt = _parse_iso(ev.get("commence_time"))
                 if commence_dt and commence_dt <= datetime.now(timezone.utc):
                     live_opened += self.evaluate_live(conn, lg, ev)
