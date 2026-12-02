@@ -7,242 +7,369 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg: #070911;
-      --panel: #0e1322;
-      --panel-2: #141b30;
-      --line: rgba(148, 163, 184, 0.16);
+      --bg: #05070e;
+      --surface: rgba(13, 18, 32, 0.88);
+      --surface-2: rgba(22, 30, 52, 0.92);
+      --border: rgba(186, 200, 224, 0.16);
+      --silver: #cbd5e1;
+      --silver-bright: #f8fafc;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #7c3aed;
-      --accent-2: #22d3ee;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --err: #ef4444;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% -10%, #191538 0%, var(--bg) 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 15% 25%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        var(--bg);
       min-height: 100vh;
     }
-    .wrap {
-      max-width: 980px;
+
+    .container {
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 16px;
       display: grid;
       gap: 14px;
     }
-    .card {
-      background: linear-gradient(180deg, rgba(20,27,48,0.92), rgba(14,19,34,0.96));
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
+
+    .panel {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-    .topbar {
+
+    .header-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-    .title h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
-    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .badge {
-      font-size: 12px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--text);
-    }
-    .badge.ok { border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
-    .badge.warn { border-color: rgba(245,158,11,0.45); color: #fcd34d; }
-    .badge.err { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
-    button {
-      cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    button.primary {
-      background: linear-gradient(135deg, var(--accent), #5b21b6);
-      border-color: rgba(167,139,250,0.45);
-    }
-    button.active {
-      background: rgba(124,58,237,0.25);
-      border-color: #a78bfa;
-      color: #ede9fe;
-    }
-    .group-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-    .nav-grid {
-      display: grid;
       gap: 12px;
     }
-    @media (min-width: 720px) {
-      .nav-grid { grid-template-columns: 1.3fr 1fr; }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff, var(--silver));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill-count {
+
+    .brand .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--silver);
+    }
+
+    .pill.ok { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+    .pill.err { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    button:hover {
+      border-color: rgba(226, 232, 240, 0.45);
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+      color: #090d16;
+      border-color: #f8fafc;
+    }
+
+    button.active {
+      background: linear-gradient(135deg, rgba(203, 213, 225, 0.24), rgba(56, 189, 248, 0.16));
+      border-color: var(--silver-bright);
+      color: #ffffff;
+    }
+
+    .nav-split {
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .nav-split { grid-template-columns: 1.35fr 1fr; }
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--silver);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .count-badge {
       margin-left: 6px;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.08);
       font-size: 11px;
+      background: rgba(255, 255, 255, 0.12);
     }
-    .stage-box {
+
+    .orbit-stage {
       position: relative;
-      height: 240px;
-      border-radius: 12px;
+      height: 270px;
+      border-radius: 14px;
       overflow: hidden;
-      background: #060811;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(203, 213, 225, 0.22);
+      background: radial-gradient(circle at 50% 45%, #182238 0%, #070a14 75%);
     }
-    .stage-hud {
+
+    .orbit-overlay {
       position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
+      inset: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      font-size: 12px;
+    }
+
+    .orbit-top {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
-      color: #cbd5e1;
-      pointer-events: none;
+      align-items: center;
+      gap: 8px;
     }
-    .kpi-grid {
+
+    .orbit-chip {
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--silver-bright);
+      font-weight: 600;
+    }
+
+    .orbit-bottom {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
-    @media (min-width: 640px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+
+    @media (min-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
     }
-    .kpi {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
+
+    .stat-card {
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
     }
-    .kpi .k { font-size: 11px; color: var(--muted); }
-    .kpi .v { font-size: 17px; font-weight: 700; margin-top: 4px; }
-    .list { display: grid; gap: 8px; margin-top: 10px; }
-    .item {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
+
+    .stat-card .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    .item-top {
+
+    .stat-card .value {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 5px;
+      color: var(--silver-bright);
+    }
+
+    .stat-card .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .cards-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .row-card {
+      background: rgba(9, 13, 24, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .row-head {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      font-weight: 600;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
     }
-    .empty {
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px dashed var(--line);
+
+    .row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .empty-box {
+      margin-top: 12px;
+      padding: 18px;
+      border-radius: 13px;
+      border: 1px dashed rgba(203, 213, 225, 0.25);
+      text-align: center;
       color: var(--muted);
       font-size: 13px;
-      text-align: center;
-      margin-top: 10px;
     }
+
     pre {
       margin: 8px 0 0;
+      padding: 10px;
+      border-radius: 9px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      font-size: 11px;
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 11px;
-      color: #cbd5e1;
-      background: rgba(0,0,0,0.25);
-      padding: 8px;
-      border-radius: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card topbar">
-      <div class="title">
-        <h1>APS · Command Center</h1>
-        <div class="sub" id="syncMeta">In attesa di state.json...</div>
+  <div class="container">
+    <header class="panel header-row">
+      <div class="brand">
+        <h1>APS · AUTONOMOUS COMMAND CENTER</h1>
+        <div class="meta" id="syncInfo">Sincronizzazione in corso...</div>
       </div>
-      <div class="controls">
-        <span class="badge" id="statusBadge">Caricamento</span>
-        <span class="badge" id="alertBadge">Alert: 0</span>
-        <button class="primary" id="refreshBtn" onclick="loadState(true)">Aggiorna</button>
+      <div class="actions">
+        <span class="pill" id="livePill">STATO: ATTESA</span>
+        <span class="pill" id="alertPill">ALERT: 0</span>
+        <button class="primary" id="btnRefresh" onclick="refreshDashboard(true)">Aggiorna</button>
       </div>
-    </div>
+    </header>
 
-    <div class="card nav-grid">
-      <div>
-        <div class="group-label">Attività operative</div>
-        <div class="pills" id="activityNav"></div>
+    <section class="nav-split">
+      <div class="panel">
+        <div class="section-tag">Attività Operative</div>
+        <div class="btn-group" id="activitiesBar"></div>
       </div>
-      <div>
-        <div class="group-label">Impostazioni & Controllo</div>
-        <div class="pills" id="settingsNav"></div>
+      <div class="panel">
+        <div class="section-tag">Impostazioni & Controlli</div>
+        <div class="btn-group" id="settingsBar"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <div class="topbar" style="margin-bottom: 10px;">
+    <section class="panel">
+      <div class="header-row" style="margin-bottom: 10px;">
         <div>
-          <div class="group-label" style="margin:0;">Nucleo 3D</div>
-          <div class="sub" id="activeSectionDesc">Panoramica generale</div>
+          <div class="section-tag" style="margin: 0;">Nucleo Orbitale Argentato</div>
+          <div class="meta" id="sectionSummary">Panoramica generale del sistema</div>
         </div>
-        <div class="controls">
-          <button id="modeOrbit" class="active" onclick="setSceneMode('orbit')">Orbita</button>
-          <button id="modeWave" onclick="setSceneMode('wave')">Onda</button>
-        </div>
-      </div>
-      <div class="stage-box" id="threeContainer">
-        <div class="stage-hud">
-          <span id="hudActive">NUCLEO · ATTIVO</span>
-          <span>Trascina per ruotare · Tocca un nodo</span>
+        <div class="actions">
+          <button id="modeOrbitBtn" class="active" onclick="switchMode('orbit')">Orbita</button>
+          <button id="modePulseBtn" onclick="switchMode('pulse')">Risonanza</button>
         </div>
       </div>
-      <div class="pills" style="margin-top: 10px;" id="nodeChips"></div>
-    </div>
 
-    <div class="card" id="mainPane"></div>
+      <div class="orbit-stage" id="stageBox">
+        <div class="orbit-overlay">
+          <div class="orbit-top">
+            <span class="orbit-chip" id="hudTitle">NUCLEO · ATTIVO</span>
+            <span class="orbit-chip" id="hudCapital">CAPITALE: 20.00 €</span>
+          </div>
+          <div class="orbit-bottom">
+            <span id="hudSub">Trascina per ruotare · Tocca un modulo</span>
+            <span id="hudRun">Ultimo run: -</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 10px;" id="quickNodes"></div>
+    </section>
+
+    <main class="panel" id="detailView"></main>
   </div>
 
   <script>
     const ACTIVITIES = [
-      { id: "nucleo", label: "Nucleo", kind: "attività", desc: "Stato globale di flussi, segnali e capitale." },
-      { id: "basket", label: "Basket", kind: "attività", desc: "Analisi e quote/segnali basket (senza dipendenza obbligatoria da Odds API)." },
-      { id: "market", label: "Mercato", kind: "attività", desc: "Ricerca opportunità e segnali con punteggio di monetizzazione." },
-      { id: "strategy", label: "Strategie", kind: "attività", desc: "Classifica e stato delle strategie operative." },
-      { id: "financial", label: "Finanza", kind: "attività", desc: "Capitale, costi, ricavi e approvazioni pendenti." }
+      { id: "nucleo", label: "Nucleo", type: "ATTIVITÀ", desc: "Visione d'insieme su agenti, capitale, segnali di mercato e voci basket." },
+      { id: "basket", label: "Basket", type: "ATTIVITÀ", desc: "Eventi, quote, mercati/quarti e stato delle giocate basket." },
+      { id: "mercato", label: "Mercato", type: "ATTIVITÀ", desc: "Segnali raccolti, opportunità e punteggio di monetizzazione." },
+      { id: "strategie", label: "Strategie", type: "ATTIVITÀ", desc: "Strategie attive, punteggi e priorità operative." },
+      { id: "finanza", label: "Finanza", type: "ATTIVITÀ", desc: "Capitale disponibile, costi, ricavi, bilancio netto e approvazioni." }
     ];
 
     const SETTINGS = [
-      { id: "automation", label: "Automazione", kind: "impostazione", desc: "Frequenza cicli, report e regole di esecuzione automatica." },
-      { id: "security", label: "Sicurezza", kind: "impostazione", desc: "Audit, limiti di rischio, soglie budget ed errori agenti." },
-      { id: "logs", label: "Log & Diagnostica", kind: "impostazione", desc: "Registro eventi per verificare cosa gira o si ferma." }
+      { id: "automazione", label: "Automazione", type: "IMPOSTAZIONE", desc: "Controllo cicli automatici su GitHub Actions, intervalli e report." },
+      { id: "sicurezza", label: "Sicurezza", type: "IMPOSTAZIONE", desc: "Controllo errori agenti, soglie di rischio e anomalie di stato." },
+      { id: "log", label: "Log & Eventi", type: "IMPOSTAZIONE", desc: "Registro cronologico di esecuzioni, avvisi ed errori." }
     ];
 
-    const ALL_TABS = [...ACTIVITIES, ...SETTINGS];
+    const ALL_VIEWS = [...ACTIVITIES, ...SETTINGS];
 
-    let currentTab = "nucleo";
-    let sceneMode = "orbit";
-    let logFilter = "all";
-    let stateData = {
+    let activeView = "nucleo";
+    let animMode = "orbit";
+    let logLevelFilter = "all";
+
+    let state = {
       generated_at: null,
       finance: { capital: 20, costs: 0, revenue: 0, net: 0, pending_approvals: 0 },
       strategies: [],
@@ -253,318 +380,403 @@
       logs: []
     };
 
-    function fmtNum(v, dec = 2) {
+    function num(v, d = 2) {
       const n = Number(v);
-      return Number.isFinite(n) ? n.toFixed(dec) : "0.00";
+      return Number.isFinite(n) ? n.toFixed(d) : "0.00";
     }
 
-    function getAgent(name) {
-      return (stateData.agents || []).find(a => (a.name || "").toLowerCase().includes(name.toLowerCase())) || null;
+    function findAgent(keyword) {
+      return (state.agents || []).find(a => String(a.name || "").toLowerCase().includes(keyword.toLowerCase())) || null;
     }
 
-    function computeAlerts() {
-      const agentsErr = (stateData.agents || []).filter(a => Number(a.errors || 0) > 0 || String(a.last_status || "").toLowerCase().startsWith("error")).length;
-      const logErrWarn = (stateData.logs || []).filter(l => ["error", "warn"].includes(String(l.level || "").toLowerCase())).length;
-      return Math.max(agentsErr, logErrWarn);
+    function countAlerts() {
+      const badAgents = (state.agents || []).filter(a => Number(a.errors || 0) > 0 || String(a.last_status || "").toLowerCase().startsWith("error")).length;
+      const badLogs = (state.logs || []).filter(l => ["error", "warn", "warning"].includes(String(l.level || "").toLowerCase())).length;
+      return Math.max(badAgents, badLogs);
     }
 
-    function renderNav() {
-      const oppCount = (stateData.opportunities || []).length;
-      const betCount = (stateData.paper_bets || []).length;
-      const stratCount = (stateData.strategies || []).length;
-      const alerts = computeAlerts();
-
+    function renderNavigation() {
       const counts = {
-        basket: betCount,
-        market: oppCount,
-        strategy: stratCount,
-        security: alerts,
-        logs: (stateData.logs || []).length
+        basket: (state.paper_bets || []).length,
+        mercato: (state.opportunities || []).length,
+        strategie: (state.strategies || []).length,
+        sicurezza: countAlerts(),
+        log: (state.logs || []).length
       };
 
-      const renderGroup = (elId, items) => {
-        const el = document.getElementById(elId);
-        el.innerHTML = items.map(t => {
-          const c = counts[t.id];
-          const badge = c !== undefined ? `<span class="pill-count">${c}</span>` : "";
-          return `<button class="${currentTab === t.id ? "active" : ""}" onclick="selectTab('${t.id}')">${t.label}${badge}</button>`;
+      const fillBar = (targetId, items) => {
+        const el = document.getElementById(targetId);
+        el.innerHTML = items.map(item => {
+          const hasBadge = counts[item.id] !== undefined;
+          const badge = hasBadge ? `<span class="count-badge">${counts[item.id]}</span>` : "";
+          return `<button class="${activeView === item.id ? "active" : ""}" onclick="selectView('${item.id}')">${item.label}${badge}</button>`;
         }).join("");
       };
 
-      renderGroup("activityNav", ACTIVITIES);
-      renderGroup("settingsNav", SETTINGS);
+      fillBar("activitiesBar", ACTIVITIES);
+      fillBar("settingsBar", SETTINGS);
 
-      const chipEl = document.getElementById("nodeChips");
-      chipEl.innerHTML = ALL_TABS.filter(t => t.id !== "nucleo").map(t =>
-        `<button class="${currentTab === t.id ? "active" : ""}" onclick="selectTab('${t.id}')">${t.label}</button>`
+      document.getElementById("quickNodes").innerHTML = ALL_VIEWS.map(v =>
+        `<button class="${activeView === v.id ? "active" : ""}" onclick="selectView('${v.id}')">${v.label}</button>`
       ).join("");
     }
 
-    function renderHeader() {
-      const syncEl = document.getElementById("syncMeta");
-      const stBadge = document.getElementById("statusBadge");
-      const alBadge = document.getElementById("alertBadge");
+    function renderTopBar() {
+      const fin = state.finance || {};
+      const alerts = countAlerts();
+      const hasSync = Boolean(state.generated_at);
 
-      const gen = stateData.generated_at || "mai";
-      const hasData = Boolean(stateData.generated_at);
-      syncEl.textContent = `Ultimo export state.json: ${gen} · Sezione: ${currentTab.toUpperCase()}`;
+      document.getElementById("syncInfo").textContent =
+        `Ultimo export: ${state.generated_at || "non ancora sincronizzato"} · Vista: ${activeView.toUpperCase()}`;
 
-      stBadge.textContent = hasData ? "LIVE · state.json" : "NESSUN DATO";
-      stBadge.className = "badge " + (hasData ? "ok" : "warn");
+      const livePill = document.getElementById("livePill");
+      livePill.textContent = hasSync ? "STATO: SINCRONIZZATO" : "STATO: IN ATTESA";
+      livePill.className = "pill " + (hasSync ? "ok" : "warn");
 
-      const alerts = computeAlerts();
-      alBadge.textContent = `Alert: ${alerts}`;
-      alBadge.className = "badge " + (alerts > 0 ? "warn" : "ok");
+      const alertPill = document.getElementById("alertPill");
+      alertPill.textContent = `ALERT: ${alerts}`;
+      alertPill.className = "pill " + (alerts > 0 ? "warn" : "ok");
+
+      document.getElementById("hudCapital").textContent = `CAPITALE: ${num(fin.capital)} €`;
     }
 
-    function renderAgentCard(title, agentName, extraNote) {
-      const ag = getAgent(agentName);
-      const lastRun = ag?.last_run || stateData.generated_at || "non eseguito";
+    function agentSummaryCards(keyword, noteText) {
+      const ag = findAgent(keyword);
+      const runTs = ag?.last_run || state.generated_at || "mai";
       const status = ag?.last_status || "in attesa";
-      const errors = Number(ag?.errors || 0);
-      const enabled = ag ? (Number(ag.enabled ?? 1) === 1 ? "Attivo" : "Disattivato") : "Non registrato";
+      const errCount = Number(ag?.errors || 0);
+      const enabled = ag ? (Number(ag.enabled ?? 1) === 1 ? "Attivo" : "Pausa") : "Non presente";
+
       return `
-        <div class="kpi-grid">
-          <div class="kpi"><div class="k">Stato modulo</div><div class="v">${enabled}</div></div>
-          <div class="kpi"><div class="k">Ultimo Run</div><div class="v" style="font-size:13px;">${lastRun}</div></div>
-          <div class="kpi"><div class="k">Esito</div><div class="v" style="font-size:13px;">${status}</div></div>
-          <div class="kpi"><div class="k">Errori</div><div class="v">${errors}</div></div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">Stato Agente</div>
+            <div class="value" style="font-size:15px;">${enabled}</div>
+            <div class="sub">${keyword}</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Ultimo Run</div>
+            <div class="value" style="font-size:13px;">${runTs}</div>
+            <div class="sub">Timestamp agente/export</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Esito Ultimo Ciclo</div>
+            <div class="value" style="font-size:14px;">${status}</div>
+            <div class="sub">Stato operativo</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Errori</div>
+            <div class="value">${errCount}</div>
+            <div class="sub">Contatore errori</div>
+          </div>
         </div>
-        ${extraNote ? `<div class="item" style="margin-top:10px;">${extraNote}</div>` : ""}
+        ${noteText ? `<div class="row-card" style="margin-top:10px;"><div class="row-sub" style="margin:0;">${noteText}</div></div>` : ""}
       `;
     }
 
-    function renderPane() {
-      const tab = ALL_TABS.find(t => t.id === currentTab) || ALL_TABS[0];
-      document.getElementById("activeSectionDesc").textContent = `${tab.kind.toUpperCase()} · ${tab.desc}`;
-      document.getElementById("hudActive").textContent = `${tab.label.toUpperCase()} · ${tab.kind.toUpperCase()}`;
+    function renderDetail() {
+      const viewObj = ALL_VIEWS.find(v => v.id === activeView) || ALL_VIEWS[0];
+      const fin = state.finance || {};
+      const agForView = findAgent(activeView === "mercato" ? "market" : activeView === "strategie" ? "strategy" : activeView === "finanza" ? "financial" : activeView === "basket" ? "basketball" : activeView);
 
-      const pane = document.getElementById("mainPane");
-      const fin = stateData.finance || {};
+      document.getElementById("sectionSummary").textContent = `${viewObj.type} · ${viewObj.desc}`;
+      document.getElementById("hudTitle").textContent = `${viewObj.label.toUpperCase()} · ${viewObj.type}`;
+      document.getElementById("hudRun").textContent = `Ultimo run: ${agForView?.last_run || state.generated_at || "-"}`;
 
-      if (currentTab === "nucleo") {
-        pane.innerHTML = `
-          <div class="group-label">Nucleo · Riepilogo Attività e Stato</div>
-          <div class="kpi-grid">
-            <div class="kpi"><div class="k">Capitale</div><div class="v">${fmtNum(fin.capital)} €</div></div>
-            <div class="kpi"><div class="k">Netto</div><div class="v">${Number(fin.net || 0) >= 0 ? "+" : ""}${fmtNum(fin.net)} €</div></div>
-            <div class="kpi"><div class="k">Segnali Mercato</div><div class="v">${(stateData.opportunities || []).length}</div></div>
-            <div class="kpi"><div class="k">Voci Basket</div><div class="v">${(stateData.paper_bets || []).length}</div></div>
+      const box = document.getElementById("detailView");
+
+      if (activeView === "nucleo") {
+        box.innerHTML = `
+          <div class="section-tag">Nucleo · Panoramica Completa</div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="label">Capitale Disponibile</div>
+              <div class="value">${num(fin.capital)} €</div>
+              <div class="sub">Netto: ${Number(fin.net || 0) >= 0 ? "+" : ""}${num(fin.net)} €</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Opportunità Mercato</div>
+              <div class="value">${(state.opportunities || []).length}</div>
+              <div class="sub">Segnali registrati</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Voci Basket</div>
+              <div class="value">${(state.paper_bets || []).length}</div>
+              <div class="sub">Pronostici / linee</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Strategie Attive</div>
+              <div class="value">${(state.strategies || []).length}</div>
+              <div class="sub">In classifica</div>
+            </div>
           </div>
-          <div class="list">
-            ${(stateData.agents || []).map(a => `
-              <div class="item">
-                <div class="item-top"><span>${a.name}</span><span>${a.last_status || "ok"}</span></div>
-                <div class="sub">Ultimo run: ${a.last_run || "-"} · Errori: ${a.errors || 0} · Abilitato: ${a.enabled ?? 1}</div>
+
+          <div class="section-tag" style="margin-top:16px;">Stato Moduli & Agenti</div>
+          <div class="cards-list">
+            ${(state.agents || []).map(a => `
+              <div class="row-card">
+                <div class="row-head">
+                  <span>${a.name}</span>
+                  <span>${a.last_status || "ok"}</span>
+                </div>
+                <div class="row-sub">
+                  Ultimo run: ${a.last_run || "-"} · Errori: ${a.errors || 0} · Abilitato: ${Number(a.enabled ?? 1) === 1 ? "Sì" : "No"}
+                </div>
               </div>
-            `).join("") || `<div class="empty">Nessun agente trovato in state.json.</div>`}
+            `).join("") || `<div class="empty-box">Nessun agente presente in state.json.</div>`}
           </div>
         `;
         return;
       }
 
-      if (currentTab === "basket") {
-        const bets = stateData.paper_bets || [];
-        pane.innerHTML = `
-          <div class="group-label">Attività · Basket</div>
-          ${renderAgentCard("Basket", "basketball", "Modalità senza Odds API: se non sono presenti eventi o quote in state.json, la sezione resta vuota senza bloccare gli altri moduli.")}
-          <div class="list">
+      if (activeView === "basket") {
+        const bets = state.paper_bets || [];
+        box.innerHTML = `
+          <div class="section-tag">Attività · Basket</div>
+          ${agentSummaryCards("basketball", "Funziona anche senza ODDS_API_KEY: mostra tutte le voci basket presenti in state.json e resta pulito quando non ci sono eventi salvati.")}
+          <div class="cards-list">
             ${bets.map(b => `
-              <div class="item">
-                <div class="item-top"><span>${b.match || b.event || b.selection || "Voce Basket"}</span><span>${b.odds ?? "-"}</span></div>
-                <div class="sub">${b.market || b.quarter || ""} · Stato: ${b.status || b.result || "aperto"}</div>
+              <div class="row-card">
+                <div class="row-head">
+                  <span>${b.match || b.event || b.selection || "Evento Basket"}</span>
+                  <span>Quota: ${b.odds ?? "-"}</span>
+                </div>
+                <div class="row-sub">
+                  Mercato/Quarto: ${b.market || b.quarter || "generale"} · Stato: ${b.status || b.result || "aperto"} · Stake: ${b.stake ?? "-"}
+                </div>
               </div>
-            `).join("") || `<div class="empty">Nessun pronostico o voce basket presente in questo ciclo.</div>`}
+            `).join("") || `<div class="empty-box">Nessuna voce basket salvata in state.json in questo momento.</div>`}
           </div>
         `;
         return;
       }
 
-      if (currentTab === "market") {
-        const opps = stateData.opportunities || [];
-        pane.innerHTML = `
-          <div class="group-label">Attività · Mercato</div>
-          ${renderAgentCard("Mercato", "market", opps.length ? `Trovate ${opps.length} opportunità registrate nello stato.` : "Nessuna opportunità salvata in state.json nell'ultimo ciclo.")}
-          <div class="list">
+      if (activeView === "mercato") {
+        const opps = state.opportunities || [];
+        box.innerHTML = `
+          <div class="section-tag">Attività · Mercato</div>
+          ${agentSummaryCards("market", `Segnali e opportunità attualmente presenti in state.json: ${opps.length}.`)}
+          <div class="cards-list">
             ${opps.map(o => `
-              <div class="item">
-                <div class="item-top"><span>${o.title || o.name || o.query || "Opportunità"}</span><span>Score: ${o.monetization_score ?? o.score ?? "-"}</span></div>
-                <div class="sub">Nicchia: ${o.niche || "generale"} ${o.url ? "· " + o.url : ""}</div>
+              <div class="row-card">
+                <div class="row-head">
+                  <span>${o.title || o.name || o.query || "Opportunità"}</span>
+                  <span>Score: ${o.monetization_score ?? o.score ?? "-"}</span>
+                </div>
+                <div class="row-sub">
+                  Nicchia: ${o.niche || "generale"} · Fonte/Stato: ${o.source || o.status || "rilevata"}
+                  ${o.url ? `<br/>Link: ${o.url}` : ""}
+                </div>
               </div>
-            `).join("")}
+            `).join("") || `<div class="empty-box">Nessuna opportunità presente in state.json nell'ultimo export.</div>`}
           </div>
         `;
         return;
       }
 
-      if (currentTab === "strategy") {
-        const strats = stateData.strategies || [];
-        pane.innerHTML = `
-          <div class="group-label">Attività · Strategie</div>
-          ${renderAgentCard("Strategie", "strategy")}
-          <div class="list">
+      if (activeView === "strategie") {
+        const strats = state.strategies || [];
+        box.innerHTML = `
+          <div class="section-tag">Attività · Strategie</div>
+          ${agentSummaryCards("strategy", "Classifica e parametri delle strategie configurate nel database.")}
+          <div class="cards-list">
             ${strats.map(s => `
-              <div class="item">
-                <div class="item-top"><span>${s.name}</span><span>Score: ${fmtNum(s.score)}</span></div>
-                <div class="sub">Stato: ${s.status || "-"} · Aggiornata: ${s.updated || "-"}</div>
-                ${s.description ? `<div class="sub" style="margin-top:4px;">${s.description}</div>` : ""}
+              <div class="row-card">
+                <div class="row-head">
+                  <span>${s.name}</span>
+                  <span>Score: ${num(s.score)}</span>
+                </div>
+                <div class="row-sub">
+                  Stato: ${s.status || "-"} · Aggiornamento: ${s.updated || "-"}
+                  ${s.description ? `<br/>${s.description}` : ""}
+                </div>
               </div>
-            `).join("") || `<div class="empty">Nessuna strategia trovata.</div>`}
+            `).join("") || `<div class="empty-box">Nessuna strategia trovata in state.json.</div>`}
           </div>
         `;
         return;
       }
 
-      if (currentTab === "financial") {
-        const apps = stateData.approvals || [];
-        pane.innerHTML = `
-          <div class="group-label">Attività · Finanza</div>
-          ${renderAgentCard("Finanza", "financial")}
-          <div class="kpi-grid">
-            <div class="kpi"><div class="k">Capitale</div><div class="v">${fmtNum(fin.capital)} €</div></div>
-            <div class="kpi"><div class="k">Costi</div><div class="v">${fmtNum(fin.costs)} €</div></div>
-            <div class="kpi"><div class="k">Ricavi</div><div class="v">${fmtNum(fin.revenue)} €</div></div>
-            <div class="kpi"><div class="k">Netto</div><div class="v">${fmtNum(fin.net)} €</div></div>
+      if (activeView === "finanza") {
+        const approvals = state.approvals || [];
+        box.innerHTML = `
+          <div class="section-tag">Attività · Finanza</div>
+          ${agentSummaryCards("financial", "Riepilogo contabile e richieste di approvazione.")}
+          <div class="stats-grid">
+            <div class="stat-card"><div class="label">Capitale</div><div class="value">${num(fin.capital)} €</div><div class="sub">Disponibile</div></div>
+            <div class="stat-card"><div class="label">Costi</div><div class="value">${num(fin.costs)} €</div><div class="sub">Spese registrate</div></div>
+            <div class="stat-card"><div class="label">Ricavi</div><div class="value">${num(fin.revenue)} €</div><div class="sub">Entrate registrate</div></div>
+            <div class="stat-card"><div class="label">Netto</div><div class="value">${num(fin.net)} €</div><div class="sub">Ricavi - Costi</div></div>
           </div>
-          <div class="group-label" style="margin-top:14px;">Approvazioni (${apps.length})</div>
-          <div class="list">
-            ${apps.map(a => `
-              <div class="item">
-                <div class="item-top"><span>${a.title || a.action || "Richiesta"}</span><span>${a.status || "pending"}</span></div>
-                <div class="sub">Importo: ${fmtNum(a.amount)} €</div>
+          <div class="section-tag" style="margin-top:16px;">Approvazioni (${approvals.length})</div>
+          <div class="cards-list">
+            ${approvals.map(a => `
+              <div class="row-card">
+                <div class="row-head">
+                  <span>${a.title || a.action || "Operazione"}</span>
+                  <span>${a.status || "pending"}</span>
+                </div>
+                <div class="row-sub">Importo: ${num(a.amount)} €</div>
               </div>
-            `).join("") || `<div class="empty">Nessuna approvazione presente.</div>`}
+            `).join("") || `<div class="empty-box">Nessuna approvazione in sospeso.</div>`}
           </div>
         `;
         return;
       }
 
-      if (currentTab === "automation") {
-        pane.innerHTML = `
-          <div class="group-label">Impostazioni · Automazione</div>
-          ${renderAgentCard("Automazione", "automation", "L'esecuzione automatica è governata dal workflow GitHub Actions (.github/workflows/aps.yml) e da run_aps.py. Il tasto 'Aggiorna' nella dashboard rilegge state.json senza cache.")}
+      if (activeView === "automazione") {
+        box.innerHTML = `
+          <div class="section-tag">Impostazioni · Automazione</div>
+          ${agentSummaryCards("automation", "L'automazione gira tramite GitHub Actions (.github/workflows/aps.yml) ed esporta dashboard/public/data/state.json. Il pulsante 'Aggiorna' scarica sempre l'ultima versione senza cache del browser.")}
         `;
         return;
       }
 
-      if (currentTab === "security") {
-        const errs = (stateData.agents || []).filter(a => Number(a.errors || 0) > 0 || String(a.last_status || "").toLowerCase().startsWith("error"));
-        pane.innerHTML = `
-          <div class="group-label">Impostazioni · Sicurezza & Controlli</div>
-          ${renderAgentCard("Sicurezza", "security", `Agenti con errori rilevati: ${errs.length}`)}
-          <div class="list">
-            ${errs.map(e => `
-              <div class="item">
-                <div class="item-top"><span>${e.name}</span><span>Errori: ${e.errors}</span></div>
-                <pre>${e.last_status || ""}</pre>
+      if (activeView === "sicurezza") {
+        const problemAgents = (state.agents || []).filter(a => Number(a.errors || 0) > 0 || String(a.last_status || "").toLowerCase().startsWith("error"));
+        box.innerHTML = `
+          <div class="section-tag">Impostazioni · Sicurezza & Controlli</div>
+          ${agentSummaryCards("security", `Controllo integrità agenti: ${problemAgents.length} moduli con errori attivi.`)}
+          <div class="cards-list">
+            ${problemAgents.map(p => `
+              <div class="row-card">
+                <div class="row-head">
+                  <span>${p.name}</span>
+                  <span>Errori: ${p.errors}</span>
+                </div>
+                <pre>${p.last_status || ""}</pre>
               </div>
-            `).join("") || `<div class="empty">Nessun errore attivo sugli agenti.</div>`}
+            `).join("") || `<div class="empty-box">Tutti i moduli risultano privi di errori attivi.</div>`}
           </div>
         `;
         return;
       }
 
-      const logs = (stateData.logs || []).filter(l => {
-        const lvl = String(l.level || "").toLowerCase();
-        if (logFilter === "warn_err") return ["warn", "warning", "error"].includes(lvl);
-        return true;
+      const logs = (state.logs || []).filter(l => {
+        if (logLevelFilter === "all") return true;
+        return ["warn", "warning", "error"].includes(String(l.level || "").toLowerCase());
       });
 
-      pane.innerHTML = `
-        <div class="topbar">
-          <div class="group-label" style="margin:0;">Impostazioni · Log & Diagnostica (${logs.length})</div>
-          <div class="controls">
-            <button class="${logFilter === "all" ? "active" : ""}" onclick="setLogFilter('all')">Tutti</button>
-            <button class="${logFilter === "warn_err" ? "active" : ""}" onclick="setLogFilter('warn_err')">Warn / Error</button>
+      box.innerHTML = `
+        <div class="header-row">
+          <div class="section-tag" style="margin:0;">Impostazioni · Log & Eventi (${logs.length})</div>
+          <div class="actions">
+            <button class="${logLevelFilter === "all" ? "active" : ""}" onclick="setLogFilter('all')">Tutti</button>
+            <button class="${logLevelFilter === "alerts" ? "active" : ""}" onclick="setLogFilter('alerts')">Solo Warn / Error</button>
           </div>
         </div>
-        <div class="list">
+        <div class="cards-list">
           ${logs.map(l => `
-            <div class="item">
-              <div class="item-top"><span>${l.ts || ""} · ${l.agent || "system"}</span><span>${String(l.level || "info").toUpperCase()}</span></div>
+            <div class="row-card">
+              <div class="row-head">
+                <span>${l.ts || ""} · ${l.agent || "system"}</span>
+                <span>${String(l.level || "info").toUpperCase()}</span>
+              </div>
               <pre>${l.msg || ""}</pre>
             </div>
-          `).join("") || `<div class="empty">Nessun log disponibile per questo filtro.</div>`}
+          `).join("") || `<div class="empty-box">Nessun evento presente con questo filtro.</div>`}
         </div>
       `;
     }
 
-    function selectTab(id) {
-      currentTab = id;
-      renderNav();
-      renderHeader();
-      renderPane();
+    function selectView(id) {
+      activeView = id;
+      renderNavigation();
+      renderTopBar();
+      renderDetail();
     }
 
     function setLogFilter(f) {
-      logFilter = f;
-      renderPane();
+      logLevelFilter = f;
+      renderDetail();
     }
 
-    function setSceneMode(mode) {
-      sceneMode = mode;
-      document.getElementById("modeOrbit").classList.toggle("active", mode === "orbit");
-      document.getElementById("modeWave").classList.toggle("active", mode === "wave");
+    function switchMode(m) {
+      animMode = m;
+      document.getElementById("modeOrbitBtn").classList.toggle("active", m === "orbit");
+      document.getElementById("modePulseBtn").classList.toggle("active", m === "pulse");
     }
 
-    async function loadState(force = false) {
-      const btn = document.getElementById("refreshBtn");
+    async function refreshDashboard(manual = false) {
+      const btn = document.getElementById("btnRefresh");
       btn.textContent = "Aggiorno...";
       try {
-        const url = `dashboard/public/data/state.json?t=${Date.now()}`;
-        const res = await fetch(url, { cache: "no-store" });
+        const endpoint = `dashboard/public/data/state.json?nocache=${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const res = await fetch(endpoint, {
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache" }
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        stateData = Object.assign(stateData, json || {});
-      } catch (err) {
-        console.warn("state.json non caricato:", err);
+        const payload = await res.json();
+        state = Object.assign(state, payload || {});
+      } catch (e) {
+        console.warn("Errore caricamento state.json:", e);
       } finally {
         btn.textContent = "Aggiorna";
-        renderNav();
-        renderHeader();
-        renderPane();
+        renderNavigation();
+        renderTopBar();
+        renderDetail();
       }
     }
 
-    // Three.js nucleo interattivo leggero
-    (function initThree() {
-      const box = document.getElementById("threeContainer");
-      if (!window.THREE || !box) return;
+    (function buildSilverOrbit() {
+      const stage = document.getElementById("stageBox");
+      if (!window.THREE || !stage) return;
+
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
-      camera.position.set(0, 1.4, 5.5);
+      const camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.5, 5.8);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(box.clientWidth, box.clientHeight);
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      box.insertBefore(renderer.domElement, box.firstChild);
+      stage.insertBefore(renderer.domElement, stage.firstChild);
 
-      const core = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.05, 1),
-        new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true })
+      const coreSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.95, 28, 28),
+        new THREE.MeshBasicMaterial({ color: 0xcbd5e1, wireframe: true })
       );
-      scene.add(core);
+      scene.add(coreSphere);
 
-      const satColors = [0xf97316, 0x22d3ee, 0xa855f7, 0x10b981, 0xf43f5e, 0xeab308];
-      const sats = satColors.map((hex, i) => {
-        const m = new THREE.Mesh(
-          new THREE.SphereGeometry(0.18, 16, 16),
-          new THREE.MeshBasicMaterial({ color: hex })
+      const silverRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.15, 0.022, 12, 96),
+        new THREE.MeshBasicMaterial({ color: 0xe2e8f0 })
+      );
+      silverRing.rotation.x = Math.PI / 2.35;
+      scene.add(silverRing);
+
+      const nodePalette = [0xf8fafc, 0x38bdf8, 0xc084fc, 0x34d399, 0xfbbf24, 0xf472b6, 0x94a3b8];
+      const nodes = ALL_VIEWS.slice(1).map((viewItem, idx) => {
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.17, 18, 18),
+          new THREE.MeshBasicMaterial({ color: nodePalette[idx % nodePalette.length] })
         );
-        m.userData = { angle: (i / satColors.length) * Math.PI * 2, radius: 2.1, tab: ALL_TABS[i + 1]?.id || "nucleo" };
-        scene.add(m);
-        return m;
+        mesh.userData = {
+          viewId: viewItem.id,
+          angle: (idx / Math.max(1, ALL_VIEWS.length - 1)) * Math.PI * 2,
+          radius: 2.15
+        };
+        scene.add(mesh);
+        return mesh;
       });
 
-      let dragging = false, prevX = 0, prevY = 0;
-      renderer.domElement.addEventListener("pointerdown", e => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
-      window.addEventListener("pointerup", () => { dragging = false; });
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      renderer.domElement.addEventListener("pointerdown", e => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      window.addEventListener("pointerup", () => { isDragging = false; });
       renderer.domElement.addEventListener("pointermove", e => {
-        if (!dragging) return;
-        core.rotation.y += (e.clientX - prevX) * 0.01;
-        core.rotation.x += (e.clientY - prevY) * 0.01;
-        prevX = e.clientX;
-        prevY = e.clientY;
+        if (!isDragging) return;
+        coreSphere.rotation.y += (e.clientX - lastX) * 0.01;
+        coreSphere.rotation.x += (e.clientY - lastY) * 0.01;
+        silverRing.rotation.z += (e.clientX - lastX) * 0.008;
+        lastX = e.clientX;
+        lastY = e.clientY;
       });
 
       const raycaster = new THREE.Raycaster();
@@ -575,36 +787,42 @@
           -((e.clientY - rect.top) / rect.height) * 2 + 1
         );
         raycaster.setFromCamera(pointer, camera);
-        const hit = raycaster.intersectObjects(sats)[0];
-        if (hit && hit.object.userData.tab) selectTab(hit.object.userData.tab);
+        const hit = raycaster.intersectObjects(nodes)[0];
+        if (hit && hit.object.userData.viewId) {
+          selectView(hit.object.userData.viewId);
+        }
       });
 
       window.addEventListener("resize", () => {
-        if (!box.clientWidth || !box.clientHeight) return;
-        camera.aspect = box.clientWidth / box.clientHeight;
+        if (!stage.clientWidth || !stage.clientHeight) return;
+        camera.aspect = stage.clientWidth / stage.clientHeight;
         camera.updateProjectionMatrix();
-        renderer.setSize(box.clientWidth, box.clientHeight);
+        renderer.setSize(stage.clientWidth, stage.clientHeight);
       });
 
       const clock = new THREE.Clock();
-      function animate() {
-        requestAnimationFrame(animate);
+      function loop() {
+        requestAnimationFrame(loop);
         const t = clock.getElapsedTime();
-        if (!dragging) core.rotation.y += 0.006;
-        sats.forEach((s, idx) => {
-          const a = s.userData.angle + t * 0.65;
-          if (sceneMode === "orbit") {
-            s.position.set(Math.cos(a) * s.userData.radius, Math.sin(t * 1.4 + idx) * 0.25, Math.sin(a) * s.userData.radius);
-          } else {
-            s.position.set((idx - 2.5) * 0.85, Math.sin(t * 2 + idx * 0.8) * 0.7, Math.cos(t + idx) * 0.5);
-          }
+        if (!isDragging) {
+          coreSphere.rotation.y += 0.006;
+          silverRing.rotation.z += 0.002;
+        }
+        nodes.forEach((n, i) => {
+          const ang = n.userData.angle + t * 0.6;
+          const r = animMode === "pulse" ? n.userData.radius + Math.sin(t * 2.4 + i) * 0.25 : n.userData.radius;
+          n.position.set(
+            Math.cos(ang) * r,
+            Math.sin(t * 1.5 + i) * (animMode === "pulse" ? 0.55 : 0.22),
+            Math.sin(ang) * r
+          );
         });
         renderer.render(scene, camera);
       }
-      animate();
+      loop();
     })();
 
-    loadState(false);
+    refreshDashboard(false);
   </script>
 </body>
 </html>
