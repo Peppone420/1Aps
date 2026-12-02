@@ -1,7 +1,7 @@
 import unittest, tempfile, os
 from backend.core import db
 from backend.agents.basketball import BasketballAgent, consensus
-from backend.agents.public_odds import parse_public_page
+from backend.agents.public_odds import parse_public_page, parse_odds_api_response
 from backend.agents.market import MarketResearchAgent
 from backend.agents.financial import FinancialAgent
 from backend.agents.automation import AutomationAgent
@@ -70,6 +70,27 @@ class T(unittest.TestCase):
         self.assertEqual(len(events), 1)
         self.assertTrue(events[0]["aggregate_odds"])
         self.assertIn("Betwatch", events[0]["bookmakers"][0]["title"])
+
+
+    def test_odss_bet365_adapter_preserves_bookmaker_and_live_state(self):
+        payload = {"odds": [{
+            "event_id": "nba-1", "event": "Boston - Miami", "sport": "basket",
+            "league": "NBA", "home_team": "Boston Celtics", "away_team": "Miami Heat",
+            "commence_time": "2026-12-03T00:00:00Z", "market": "moneyline",
+            "state": "prematch", "bookmakers": [{
+                "key": "bet365", "country": "IT", "playable_it": True,
+                "outcomes": {"HOME": 1.8, "AWAY": 2.1},
+                "last_update": "2026-12-02T22:00:00Z"
+            }]
+        }]}
+        events = parse_odds_api_response(payload)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["bookmakers"][0]["title"], "Bet365")
+        self.assertFalse(events[0].get("aggregate_odds", False))
+        market = events[0]["bookmakers"][0]["markets"][0]
+        self.assertEqual(market["key"], "h2h")
+        self.assertEqual(market["outcomes"][0]["name"], "Boston Celtics")
+        self.assertEqual(market["outcomes"][1]["price"], 2.1)
 
     def test_financial_agent_persists_public_quotes(self):
         agent = FinancialAgent(symbols=["SPY"])
