@@ -136,6 +136,13 @@ class T(unittest.TestCase):
         self.assertIsNotNone(good)
         self.assertEqual(good[1], "copywriting")
         self.assertGreaterEqual(good[0], 60)
+        fixed = PaidWorkScout._score(
+            "Freelance copywriter", "Write a landing page for a client",
+            "€250 fixed project", "freelance project"
+        )
+        self.assertIsNotNone(fixed)
+        self.assertTrue(fixed[3])
+        self.assertGreaterEqual(fixed[0], 60)
         low = PaidWorkScout._score(
             "Freelance copywriter", "Write product descriptions",
             "€10/hour", "freelance"
