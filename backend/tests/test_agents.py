@@ -43,9 +43,18 @@ class T(unittest.TestCase):
         self.assertEqual((b["status"], round(b["pnl"], 2)), ("won", 0.75))
 
     def test_market_and_automation_and_throttle(self):
-        fake = lambda u: {"hits": [{"title": "SaaS MRR paying customers", "url": "http://x", "points": 50, "objectID": "1"}]}
-        out = os.path.join(tempfile.mkdtemp(), "r.md")
-        agents = [MarketResearchAgent(fake), AutomationAgent(out)]
+        tmp = tempfile.mkdtemp()
+        market = MarketResearchAgent(db_path=os.path.join(tmp, "market.db"))
+        market._fetch_hits = lambda query, min_ts: [
+            {"title": "SaaS MRR paying customers", "url": "http://x", "points": 50, "objectID": "1"}
+        ]
+        class MarketTestAdapter:
+            name = "market"
+            interval_min = 1440
+            def run(self):
+                return market.run()
+        out = os.path.join(tmp, "r.md")
+        agents = [MarketTestAdapter(), AutomationAgent(out)]
         self.assertEqual(run_cycle(self.conn, agents)["market"]["new"], 1)
         self.assertIn("Report APS", open(out).read())
         self.assertNotIn("market", run_cycle(self.conn, agents))  # throttle 24h
