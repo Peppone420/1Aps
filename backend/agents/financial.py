@@ -173,6 +173,18 @@ class FinancialAgent(Agent):
                         new_alerts += max(0, ins.rowcount)
             except Exception as exc:
                 failures.append(f"{source}: {str(exc)[:120]}")
+        # Reconcile stored headlines after rule changes, removing stale/false-positive alerts.
+        for row in conn.execute("SELECT url,source,category,title,published FROM financial_news").fetchall():
+            item = dict(row)
+            alert = classify_news(item)
+            if not alert:
+                conn.execute("DELETE FROM financial_alerts WHERE dedupe_key=?", (item["url"],))
+                continue
+            conn.execute("""INSERT OR IGNORE INTO financial_alerts
+                (dedupe_key,asset_class,severity,horizon,title,source,url,signal,created_at)
+                VALUES(?,?,?,?,?,?,?,?,?)""",
+                (item["url"], alert["asset_class"], alert["severity"], alert["horizon"],
+                 item["title"], item["source"], item["url"], alert["signal"], db.now()))
         conn.commit()
         return {"news_items_seen": fetched, "news_alerts_new": new_alerts, "news_errors": failures}
 
