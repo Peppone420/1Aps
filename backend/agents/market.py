@@ -2,7 +2,7 @@ import logging
 import re
 import sqlite3
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 import requests
@@ -17,39 +17,71 @@ class MarketResearchAgent:
     INTERVAL_MINUTES = 1440  # 24 ore
 
     MONETIZATION_QUERIES = [
-        '"MRR"',
-        '"ARR"',
-        '"revenue"',
-        '"paying customers"',
-        '"first dollar"',
-        '"side project"',
-        '"micro saas"',
-        '"gumroad"',
-        '"lemon squeezy"',
-        '"digital product"',
+        "MRR ARR revenue",
+        "paying customers profitable",
+        "first dollar side project",
+        "micro saas bootstrapped",
+        "gumroad lemon squeezy stripe",
+        "digital product template course",
     ]
 
-    REVENUE_SIGNALS = [
-        r"\$\s?\d+(?:[.,]\d+)?\s?(?:k|m)?\s?(?:/mo|per month|mrr|arr|revenue|sales|profit)",
-        r"(?:€|eur)\s?\d+(?:[.,]\d+)?\s?(?:k|m)?",
-        r"\b(?:mrr|arr|revenue|profit|profitable|paying customers?|paid users?|subscribers?)\b",
-        r"\b(?:first \$|made \$|earned \$|sold \$|bootstrapped)\b",
-        r"\b(?:gumroad|lemon\s?squeezy|stripe|paddle|app\s?store|shopify)\b",
+    REVENUE_SIGNALS: List[Tuple[str, re.Pattern[str]]] = [
+        (
+            "revenue_amount",
+            re.compile(
+                r"(?:\$\s?\d+(?:[.,]\d+)?\s?(?:k|m)?|€\s?\d+(?:[.,]\d+)?\s?(?:k|m)?)\s?"
+                r"(?:/mo|/month|per month|mrr|arr|revenue|sales|profit)?",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            "business_metrics",
+            re.compile(
+                r"\b(?:mrr|arr|revenue|profit|profitable|paying customers?|paid users?|subscribers?|bootstrapped)\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            "earning_action",
+            re.compile(
+                r"\b(?:first \$|made \$|earned \$|sold \$|crossed \$|reached \$)\b",
+                re.IGNORECASE,
+            ),
+        ),
+        (
+            "payment_platform",
+            re.compile(
+                r"\b(?:gumroad|lemon\s?squeezy|stripe|paddle|app\s?store|shopify)\b",
+                re.IGNORECASE,
+            ),
+        ),
     ]
 
-    NOISE_SIGNALS = [
-        r"\b(?:show hn:?\s*i built a|looking for feedback|idea validation|what should i build)\b",
-        r"\b(?:free and open source|open-source alternative|mit license)\b",
-        r"\b(?:layoffs?|shutdown|shutting down|postmortem)\b",
+    NOISE_SIGNALS: List[re.Pattern[str]] = [
+        re.compile(r"\b(?:show hn:?\s*i built a|looking for feedback|idea validation|what should i build)\b", re.IGNORECASE),
+        re.compile(r"\b(?:free and open source|open-source alternative|mit license|agpl)\b", re.IGNORECASE),
+        re.compile(r"\b(?:layoffs?|shutdown|shutting down|postmortem)\b", re.IGNORECASE),
     ]
 
-    NICHE_RULES: Dict[str, List[str]] = {
-        "AI & Automations": ["ai ", "llm", "agent", "automation", "workflow", "rag", "prompt", "voice ai"],
-        "Developer Tools & APIs": ["api", "sdk", "cli", "database", "postgres", "git", "devops", "monitoring", "auth"],
-        "Creator & Digital Assets": ["notion", "template", "ebook", "course", "gumroad", "newsletter", "creator"],
-        "FinTech, Billing & SaaS Ops": ["invoice", "billing", "tax", "accounting", "crm", "analytics", "pricing", "saas"],
-        "E-Commerce & Retail": ["shopify", "ecommerce", "e-commerce", "store", "dropship", "inventory", "checkout"],
-        "Health, Fitness & Productivity": ["habit", "workout", "fitness", "health", "sleep", "calendar", "focus", "notes"],
+    NICHE_RULES: Dict[str, List[re.Pattern[str]]] = {
+        "AI & Automations": [
+            re.compile(r"\b(?:ai|llm|agent|agents|automation|workflow|rag|prompt|voice ai)\b", re.IGNORECASE)
+        ],
+        "Developer Tools & APIs": [
+            re.compile(r"\b(?:api|sdk|cli|database|postgres|sqlite|git|devops|monitoring|auth)\b", re.IGNORECASE)
+        ],
+        "Creator & Digital Assets": [
+            re.compile(r"\b(?:notion|template|ebook|course|gumroad|newsletter|creator)\b", re.IGNORECASE)
+        ],
+        "FinTech, Billing & SaaS Ops": [
+            re.compile(r"\b(?:invoice|billing|tax|accounting|crm|analytics|pricing|saas)\b", re.IGNORECASE)
+        ],
+        "E-Commerce & Retail": [
+            re.compile(r"\b(?:shopify|ecommerce|e-commerce|store|dropship|inventory|checkout)\b", re.IGNORECASE)
+        ],
+        "Health, Fitness & Productivity": [
+            re.compile(r"\b(?:habit|workout|fitness|health|sleep|calendar|focus|notes)\b", re.IGNORECASE)
+        ],
     }
 
     def __init__(
@@ -57,9 +89,10 @@ class MarketResearchAgent:
         db_path: str = "app.db",
         min_points: int = 15,
         lookback_days: int = 45,
-        results_per_query: int = 15,
+        results_per_query: int = 20,
         timeout: int = 15,
         db_timeout: float = 30.0,
+        request_delay_sec: float = 0.35,
     ) -> None:
         self.db_path = db_path
         self.min_points = min_points
@@ -67,6 +100,9 @@ class MarketResearchAgent:
         self.results_per_query = results_per_query
         self.timeout = timeout
         self.db_timeout = db_timeout
+        self.request_delay_sec = max(0.0, request_delay_sec)
+        self._session = requests.Session()
+        self._session.headers.update({"User-Agent": "MarketResearchAgent/1.1"})
         self._ensure_table()
 
     def _get_conn(self) -> sqlite3.Connection:
@@ -127,7 +163,7 @@ class MarketResearchAgent:
             "hitsPerPage": self.results_per_query,
         }
         try:
-            resp = requests.get(self.ALGOLIA_SEARCH_URL, params=params, timeout=self.timeout)
+            resp = self._session.get(self.ALGOLIA_SEARCH_URL, params=params, timeout=self.timeout)
             resp.raise_for_status()
             data = resp.json()
             hits = data.get("hits")
@@ -137,12 +173,12 @@ class MarketResearchAgent:
             return []
 
     def _detect_niche(self, title: str, url: str) -> str:
-        text = f" {title.lower()} {url.lower()} "
+        text = f"{title} {url}".strip()
         best_niche = "General"
         best_matches = 0
 
-        for niche, keywords in self.NICHE_RULES.items():
-            matches = sum(1 for kw in keywords if kw in text)
+        for niche, patterns in self.NICHE_RULES.items():
+            matches = sum(len(pat.findall(text)) for pat in patterns)
             if matches > best_matches:
                 best_matches = matches
                 best_niche = niche
@@ -150,29 +186,41 @@ class MarketResearchAgent:
         if best_niche == "General" and url:
             domain = urlparse(url).netloc.lower()
             if domain:
-                best_niche = f"Web ({domain.replace('www.', '')})"
+                best_niche = f"Web ({domain.removeprefix('www.')})"
 
         return best_niche
 
     def _evaluate_monetization(self, title: str, url: str, points: int, comments: int) -> Optional[Dict[str, Any]]:
         text = f"{title} {url}".strip()
-        text_lower = text.lower()
 
-        if any(re.search(pattern, text_lower, re.IGNORECASE) for pattern in self.NOISE_SIGNALS):
+        if any(pat.search(text) for pat in self.NOISE_SIGNALS):
             return None
 
         matched_signals: List[str] = []
-        for pattern in self.REVENUE_SIGNALS:
-            found = re.findall(pattern, text_lower, re.IGNORECASE)
+        distinct_categories = 0
+
+        for _, pattern in self.REVENUE_SIGNALS:
+            found = pattern.findall(text)
+            category_hits = 0
             for item in found:
-                cleaned = item.strip() if isinstance(item, str) else str(item).strip()
-                if cleaned and cleaned not in matched_signals:
+                cleaned = re.sub(r"\s+", " ", str(item).strip())
+                if cleaned and cleaned.lower() not in {s.lower() for s in matched_signals}:
                     matched_signals.append(cleaned)
+                    category_hits += 1
+            if category_hits > 0:
+                distinct_categories += 1
 
         if not matched_signals:
             return None
 
-        score = min(100, 35 + len(matched_signals) * 20 + min(points, 100) // 4 + min(comments, 100) // 5)
+        score = min(
+            100,
+            30
+            + distinct_categories * 18
+            + min(len(matched_signals) - 1, 3) * 6
+            + min(points, 120) // 5
+            + min(comments, 120) // 6,
+        )
         niche = self._detect_niche(title, url)
 
         return {
@@ -188,8 +236,11 @@ class MarketResearchAgent:
         seen_ids = set()
         candidates: List[Dict[str, Any]] = []
 
-        for query in self.MONETIZATION_QUERIES:
+        for idx, query in enumerate(self.MONETIZATION_QUERIES):
             hits = self._fetch_hits(query, min_ts)
+            if idx < len(self.MONETIZATION_QUERIES) - 1 and self.request_delay_sec > 0:
+                time.sleep(self.request_delay_sec)
+
             for hit in hits:
                 if not isinstance(hit, dict):
                     continue
