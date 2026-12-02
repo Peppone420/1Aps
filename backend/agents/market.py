@@ -284,7 +284,7 @@ class MarketResearchAgent:
         try:
             # Re-score previously stored HN items so obsolete false positives disappear.
             existing = target.execute(
-                "SELECT id, title, url, points, num_comments FROM opportunities WHERE source='hacker_news'"
+                "SELECT id, title, url, points, num_comments FROM opportunities WHERE source IN ('hacker_news','hackernews')"
             ).fetchall()
             for row in existing:
                 if not self._evaluate_monetization(
