@@ -1,5 +1,6 @@
 import json, os
 from .core import budget, metrics
+from .agents.paid_work import MARKETPLACE_SEARCHES
 
 def rows(conn, q):
     return [dict(r) for r in conn.execute(q)]
@@ -13,6 +14,8 @@ def export_state(conn, out="dashboard/public/data/state.json"):
         "approvals": rows(conn, "SELECT * FROM approvals ORDER BY id DESC LIMIT 20"),
         "paper_bets": bets[-50:],
         "opportunities": rows(conn, "SELECT * FROM opportunities ORDER BY points DESC LIMIT 30"),
+        "paid_work_opportunities": rows(conn, "SELECT * FROM paid_work_opportunities WHERE status='new' ORDER BY score DESC, discovered_at DESC LIMIT 30") if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='paid_work_opportunities'").fetchone() else [],
+        "marketplace_searches": MARKETPLACE_SEARCHES,
         "basketball_performance": metrics.performance(bets),
         "logs": rows(conn, "SELECT * FROM logs ORDER BY id DESC LIMIT 100"),
         "note": "Valori reali dal DB. Zero = nessun dato ancora; le simulazioni sono solo in paper_bets.",
