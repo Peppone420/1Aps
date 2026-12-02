@@ -15,6 +15,7 @@ OFFICIAL_FEEDS = (
     ("SEC Investor Alerts", "https://www.sec.gov/rss/investor/alertsandbulletins.xml", "investor_protection"),
     ("ECB", "https://www.ecb.europa.eu/rss/press.html", "macro"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml", "macro"),
+    ("Eurostat", "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss", "macro"),
 )
 CRYPTO_TERMS = re.compile(r"\b(bitcoin|btc|ethereum|eth|crypto|cryptocurrency|stablecoin|token|blockchain|digital asset|defi)\b", re.I)
 EQUITY_TERMS = re.compile(r"\b(stock|stocks|equity|equities|shareholders?|issuer|listed company|ipo|earnings|etf|fund|securities|market)\b", re.I)
