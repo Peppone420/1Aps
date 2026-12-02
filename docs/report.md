@@ -1,4 +1,4 @@
-# Report APS - 2026-12-02T21:32:43+00:00
+# Report APS - 2026-12-02T23:20:56+00:00
 
 ## Finanza (valori reali)
 - **Capitale iniziale:** 20.00 EUR
@@ -19,4 +19,4 @@
 - **Aperte totali:** 0 (Pronostici: 0 | Live quarti: 0)
 
 ## Segnali di mercato (da valutare)
-- **Score 0** (General): Why platform teams fail (and AI makes it worse) (24 pt) — https://willdady.com/why-platform-teams-fail
+- Nessun segnale di mercato salvato.
