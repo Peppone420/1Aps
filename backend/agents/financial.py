@@ -104,7 +104,7 @@ def technical_snapshot(history):
 class FinancialAgent(Agent):
     """Crypto-first alerts; stocks and ETFs mainly receive official-news alerts."""
     name = "financial"
-    interval_min = 60
+    interval_min = 0
 
     def __init__(self, low_capital_ratio=0.20, symbols=None, feeds=None):
         self.low_capital_ratio = low_capital_ratio
