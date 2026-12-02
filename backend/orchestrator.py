@@ -1,4 +1,5 @@
 import inspect
+import os
 import traceback
 from datetime import datetime, timezone
 from .core import db
@@ -68,7 +69,8 @@ def run_cycle(conn, agents=None):
         interval_min = getattr(a, "interval_min", 0)
         conn.execute("INSERT OR IGNORE INTO agents(name) VALUES(?)", (name,))
         row = conn.execute("SELECT * FROM agents WHERE name=?", (name,)).fetchone()
-        if row and (not row["enabled"] or not due(row, interval_min)):
+        force_market = name == "market" and os.getenv("APS_FORCE_MARKET", "").lower() == "true"
+        if row and (not row["enabled"] or (not force_market and not due(row, interval_min))):
             continue
         try:
             results[name] = _call_agent_run(a, conn)
