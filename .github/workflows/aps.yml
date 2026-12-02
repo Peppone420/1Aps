@@ -1,6 +1,8 @@
 name: APS
 
 on:
+  push:
+    branches: [main, "aps/**"]
   workflow_dispatch:
     inputs:
       action:
