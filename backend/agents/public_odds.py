@@ -197,7 +197,7 @@ def _scanodds_text_events(html, source_url, observed_at):
         match = re.search(
             r"^(?:(?:\d{1,2}:\d{2}\s*(?:AM|PM))\s+)?"
             r"(?P<home>[A-Za-zÀ-ÿ0-9.'’()&\- ]+?)\s+vs\.?\s+"
-            r"(?P<away>[A-Za-zÀ-ÿ0-9.'’()&\\- ]+?)$",
+            r"(?P<away>[A-Za-zÀ-ÿ0-9.'’()&\- ]+?)$",
             line,
             re.I,
         )
