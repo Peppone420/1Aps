@@ -30,3 +30,14 @@ Ogni segnale include fonte e orario di rilevazione quando disponibili. Le quote 
 - `BASKET_INTERVAL_MIN`: intervallo minimo tra le esecuzioni dell'agente (default 30 minuti; il workflow gratuito pianificato gira ogni 30 minuti).
 - `BASKET_LEAGUES`: etichette lega da usare per l'analisi (default NBA).
 - `BASKET_ODDS_PAGES`: URL pubblici consentiti, separati da virgola.
+
+
+### Quote basket Bet365 (opzionale, solo feed autorizzato)
+
+APS non estrae quote dal sito Bet365: i termini Bet365 vietano lo scraping automatizzato.
+Per leggere le quote Bet365 senza credenziali Bet365, è disponibile l'adapter ODSS API:
+- crea una chiave Free su https://odss-api.com/ (500 richieste ogni 30 giorni, senza carta);
+- aggiungila in GitHub come Actions secret chiamato `ODSS_API_KEY`;
+- APS interroga il feed basket/NBA ogni 3 ore circa e conserva Bet365 come bookmaker nominato, senza confonderlo con una media;
+- il feed è per uso interno. Non pubblicare né ridistribuire quote o segnali a terzi.
+Senza chiave, APS continua a tentare le fonti pubbliche già configurate. Nessun accesso al conto Bet365 e nessuna giocata automatica.
