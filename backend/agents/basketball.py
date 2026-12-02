@@ -158,7 +158,7 @@ class BasketballAgent(Agent):
             event_batches = {}
             for lg in self.leagues:
                 try:
-                    event_batches[lg] = self.fetch("public-test-feed://" + lg)
+                    event_batches[lg] = self.fetch("https://unit.test/odds/" + lg)
                 except Exception as exc:
                     db.log(conn, self.name, "warn", f"Errore fetch quote {lg}: {exc}")
                     event_batches[lg] = []
@@ -336,7 +336,7 @@ class BasketballAgent(Agent):
         n = 0
         for lg in {b["league"] for b in open_bets}:
             try:
-                scores = self.fetch(f"{BASE}/{lg}/scores?daysFrom=3&apiKey={self.key}")
+                scores = self.fetch("https://unit.test/scores/" + lg)
             except Exception as exc:
                 db.log(conn, self.name, "warn", f"Errore fetch scores {lg}: {exc}")
                 continue
