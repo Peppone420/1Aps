@@ -137,6 +137,10 @@ class T(unittest.TestCase):
         alert = classify_news(items[0])
         self.assertEqual(alert["asset_class"], "crypto")
         self.assertEqual(alert["severity"], "high")
+        positive = {"title": "Federal Reserve Board announces termination of enforcement actions with a bank"}
+        self.assertIsNone(classify_news(positive))
+        generic = {"title": "ECB official discusses effective policy in an uncertain world"}
+        self.assertIsNone(classify_news(generic))
 
     def test_paper_bet_open_and_settle(self):
         calls = []
