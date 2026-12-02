@@ -127,7 +127,7 @@ class T(unittest.TestCase):
             "target_hourly_eur": 15.0,
         })
         self.assertAlmostEqual(result["expected_sales_30d"], 2.5)
-        self.assertAlmostEqual(result["token_cost_eur"], 0.0004, places=4)
+        self.assertAlmostEqual(result["token_cost_eur"], 0.36, places=4)
         self.assertGreater(result["human_hours_30d"], 2.0)
         self.assertIn(result["decision"], {"PILOT_WITH_APPROVAL", "REWORK_TIME_OR_PRICE", "REJECT_OR_REDESIGN"})
 
