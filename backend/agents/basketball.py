@@ -2,6 +2,7 @@ import os
 from datetime import datetime, timezone
 from .base import Agent
 from ..core import db, http, metrics
+from .public_odds import fetch_public_events
 
 MIN_ODDS = 1.55
 MAX_ODDS = 6.50
@@ -9,7 +10,6 @@ MIN_EDGE = 0.03       # +3% valore atteso
 MIN_BOOKS = 2
 STAKE = 1.0           # stake fisso, mai martingala
 STALE_DAYS = 7
-BASE = "https://api.the-odds-api.com/v4/sports"
 
 PREMATCH_MARKETS = ["h2h", "spreads", "totals"]
 # The Odds API standard markets are the portable baseline. Quarter-specific
@@ -110,13 +110,15 @@ class BasketballAgent(Agent):
     2) Live: giocate sui singoli quarti con quota migliore e quota target minima d'ingresso.
     """
     name = "basketball"
-    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "180"))
+    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "5"))
 
     def __init__(self, fetch=None, key=None, leagues=None):
-        self.fetch = fetch or http.get_json
-        self.key = key if key is not None else os.environ.get("ODDS_API_KEY", "")
+        # Production uses public HTML pages; custom fetch is only a test seam.
+        self.fetch_injected = fetch is not None
+        self.fetch = fetch or fetch_public_events
+        self.key = ""
         raw_leagues = leagues if leagues is not None else os.environ.get(
-            "BASKET_LEAGUES", "basketball_nba,basketball_euroleague"
+            "BASKET_LEAGUES", "basketball_nba"
         ).split(",")
         self.leagues = [lg.strip() for lg in raw_leagues if lg.strip()]
 
@@ -149,31 +151,33 @@ class BasketballAgent(Agent):
         )
 
     def run(self, conn):
-        if not self.key:
-            db.log(conn, self.name, "warn", "ODDS_API_KEY mancante: nessun dato recuperato")
-            return {"skipped": "no_api_key"}
-
         settled = self.settle(conn)
         prematch_opened = 0
         live_opened = 0
-        markets = ",".join(PREMATCH_MARKETS)
-
-        for lg in self.leagues:
-            # Un solo snapshot per lega: il feed restituisce eventi pre-match e,
-            # quando il piano/bookmaker li espone, eventi in-play. Non simuliamo
-            # quote live se il provider non le restituisce.
+        if self.fetch_injected:
+            event_batches = {}
+            for lg in self.leagues:
+                try:
+                    event_batches[lg] = self.fetch("public-test-feed://" + lg)
+                except Exception as exc:
+                    db.log(conn, self.name, "warn", f"Errore fetch quote {lg}: {exc}")
+                    event_batches[lg] = []
+        else:
             try:
-                events = self.fetch(
-                    f"{BASE}/{lg}/odds?regions=eu&markets={markets}&oddsFormat=decimal&apiKey={self.key}"
-                )
+                public_events = self.fetch()
             except Exception as exc:
-                db.log(conn, self.name, "warn", f"Errore fetch quote {lg}: {exc}")
-                continue
+                db.log(conn, self.name, "warn", f"Errore lettura fonti pubbliche: {exc}")
+                public_events = []
+            event_batches = {lg: public_events for lg in self.leagues}
 
+        for lg, events in event_batches.items():
             if not isinstance(events, list):
-                db.log(conn, self.name, "warn", f"Risposta quote non valida per {lg}")
+                db.log(conn, self.name, "warn", f"Nessuna struttura quote riconosciuta per {lg}")
                 continue
-
+            if not events:
+                db.log(conn, self.name, "warn",
+                       f"Nessuna quota strutturata leggibile per {lg}; consultare le fonti pubbliche manualmente")
+                continue
             for ev in events:
                 commence_dt = _parse_iso(ev.get("commence_time"))
                 if commence_dt and commence_dt <= datetime.now(timezone.utc):
@@ -286,7 +290,8 @@ class BasketballAgent(Agent):
                 entry_status = "ENTRATA OK" if edge >= MIN_EDGE else f"ATTENDI QUOTA >= {t_odds:.2f}"
                 reason = (
                     f"[LIVE {quarter} | {mkey}] {entry_status}: p={prob:.1%}, "
-                    f"quota migliore {odds:.2f} ({bk}), target >= {t_odds:.2f}, edge {edge*100:+.1f}%"
+                    f"quota migliore {odds:.2f} ({bk}), target >= {t_odds:.2f}, edge {edge*100:+.1f}%; "
+                    f"fonte {ev.get('source_url', 'feed test')}"
                 )
                 self._insert_bet(
                     conn,
@@ -311,6 +316,19 @@ class BasketballAgent(Agent):
 
     def settle(self, conn):
         open_bets = conn.execute("SELECT * FROM paper_bets WHERE status='open'").fetchall()
+        if not self.fetch_injected:
+            # Public odds pages are not authoritative result feeds.
+            # Expired unresolved paper bets are voided, never guessed as wins/losses.
+            now_utc = datetime.now(timezone.utc)
+            n = 0
+            for bet in open_bets:
+                commence_dt = _parse_iso(bet["commence"])
+                if commence_dt and (now_utc - commence_dt).days >= STALE_DAYS:
+                    conn.execute("UPDATE paper_bets SET status='void', pnl=0.0 WHERE id=?", (bet["id"],))
+                    n += 1
+            if n:
+                conn.commit()
+            return n
         if not open_bets:
             return 0
 
