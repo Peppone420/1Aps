@@ -29,7 +29,6 @@ class MarketResearchAgent:
         '"digital product"',
     ]
 
-    # Parole che indicano effettiva monetizzazione o prova economica
     REVENUE_SIGNALS = [
         r"\$\s?\d+(?:[.,]\d+)?\s?(?:k|m)?\s?(?:/mo|per month|mrr|arr|revenue|sales|profit)",
         r"(?:€|eur)\s?\d+(?:[.,]\d+)?\s?(?:k|m)?",
@@ -38,14 +37,12 @@ class MarketResearchAgent:
         r"\b(?:gumroad|lemon\s?squeezy|stripe|paddle|app\s?store|shopify)\b",
     ]
 
-    # Parole che spesso indicano solo teoria, annunci senza trazione o lamentele generiche
     NOISE_SIGNALS = [
         r"\b(?:show hn:?\s*i built a|looking for feedback|idea validation|what should i build)\b",
         r"\b(?:free and open source|open-source alternative|mit license)\b",
         r"\b(?:layoffs?|shutdown|shutting down|postmortem)\b",
     ]
 
-    # Mappatura euristica per individuare la nicchia
     NICHE_RULES: Dict[str, List[str]] = {
         "AI & Automations": ["ai ", "llm", "agent", "automation", "workflow", "rag", "prompt", "voice ai"],
         "Developer Tools & APIs": ["api", "sdk", "cli", "database", "postgres", "git", "devops", "monitoring", "auth"],
@@ -62,17 +59,21 @@ class MarketResearchAgent:
         lookback_days: int = 45,
         results_per_query: int = 15,
         timeout: int = 15,
+        db_timeout: float = 30.0,
     ) -> None:
         self.db_path = db_path
         self.min_points = min_points
         self.lookback_days = lookback_days
         self.results_per_query = results_per_query
         self.timeout = timeout
+        self.db_timeout = db_timeout
         self._ensure_table()
 
     def _get_conn(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=self.db_timeout)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout = 30000;")
+        conn.execute("PRAGMA journal_mode = WAL;")
         return conn
 
     def _ensure_table(self) -> None:
@@ -113,6 +114,9 @@ class MarketResearchAgent:
             for col_name, col_def in extra_columns.items():
                 if col_name not in existing_cols:
                     conn.execute(f"ALTER TABLE opportunities ADD COLUMN {col_name} {col_def}")
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_opportunities_score ON opportunities(monetization_score DESC)"
+            )
             conn.commit()
 
     def _fetch_hits(self, query: str, min_timestamp: int) -> List[Dict[str, Any]]:
@@ -126,7 +130,8 @@ class MarketResearchAgent:
             resp = requests.get(self.ALGOLIA_SEARCH_URL, params=params, timeout=self.timeout)
             resp.raise_for_status()
             data = resp.json()
-            return data.get("hits", [])
+            hits = data.get("hits")
+            return hits if isinstance(hits, list) else []
         except Exception as exc:
             logger.warning("Errore durante la query Algolia '%s': %s", query, exc)
             return []
@@ -164,7 +169,6 @@ class MarketResearchAgent:
                 if cleaned and cleaned not in matched_signals:
                     matched_signals.append(cleaned)
 
-        # Richiede almeno un segnale reale di monetizzazione
         if not matched_signals:
             return None
 
@@ -187,15 +191,18 @@ class MarketResearchAgent:
         for query in self.MONETIZATION_QUERIES:
             hits = self._fetch_hits(query, min_ts)
             for hit in hits:
+                if not isinstance(hit, dict):
+                    continue
                 object_id = str(hit.get("objectID") or "").strip()
-                title = str(hit.get("title") or "").strip()
+                title = re.sub(r"\s+", " ", str(hit.get("title") or "").strip())
                 if not object_id or not title or object_id in seen_ids:
                     continue
                 seen_ids.add(object_id)
 
-                url = str(hit.get("url") or f"https://news.ycombinator.com/item?id={object_id}").strip()
-                points = int(hit.get("points") or 0)
-                comments = int(hit.get("num_comments") or 0)
+                raw_url = str(hit.get("url") or "").strip()
+                url = raw_url if raw_url.startswith(("http://", "https://")) else f"https://news.ycombinator.com/item?id={object_id}"
+                points = max(0, int(hit.get("points") or 0))
+                comments = max(0, int(hit.get("num_comments") or 0))
                 created_at = int(hit.get("created_at_i") or now_ts)
 
                 evaluation = self._evaluate_monetization(title, url, points, comments)
@@ -218,7 +225,6 @@ class MarketResearchAgent:
                     }
                 )
 
-        # Ordina per punteggio di monetizzazione decrescente
         candidates.sort(key=lambda x: (-x["monetization_score"], -x["points"]))
 
         new_count = 0
