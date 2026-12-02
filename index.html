@@ -1,1896 +1,1027 @@
 <!DOCTYPE html>
-<html lang="it" class="dark">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>1Aps Studio — Command Center & Agent Orchestrator</title>
-
-  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Three.js & Chart.js CDN -->
+  <title>APS — Autonomous Profit System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
-  <!-- Phosphor Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Space Grotesk', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            carbon: '#0c0d10',
-            graphite: '#13151a',
-            anodized: '#191c23',
-            ivory: '#f4f2ed',
-            terracotta: '#ff5e3a',
-            signal: '#22c55e',
-            ochre: '#eab308',
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
     :root {
-      --bg-base: #0c0d10;
-      --surface-1: rgba(20, 22, 28, 0.78);
-      --surface-2: rgba(28, 31, 39, 0.85);
-      --border-hairline: rgba(244, 242, 237, 0.08);
-      --border-active: rgba(255, 94, 58, 0.45);
-      --accent-primary: #ff5e3a;
-      --accent-secondary: #22c55e;
-      --mouse-x: 50vw;
-      --mouse-y: 35vh;
-      --view-glow-1: rgba(255, 94, 58, 0.08);
-      --view-glow-2: rgba(234, 179, 8, 0.05);
+      --bg: #0b0d11;
+      --surface: #12151c;
+      --surface-2: #181c26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f8;
+      --muted: #8b95a5;
+      --accent: #ff5e3a;
+      --accent-soft: rgba(255, 94, 58, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      background-color: var(--bg-base);
-      color: #f4f2ed;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 94, 58, 0.07), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.06), transparent 40%);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 40px;
     }
 
-    /* Grana tattile stile alluminio spazzolato / studio hardware */
-    .grain-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      pointer-events: none;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Sfondo organico vivo + luce che segue il cursore */
-    .living-atmosphere {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(650px circle at var(--mouse-x) var(--mouse-y), rgba(255, 94, 58, 0.09), transparent 60%),
-        radial-gradient(circle at 12% 18%, var(--view-glow-1), transparent 42%),
-        radial-gradient(circle at 86% 78%, var(--view-glow-2), transparent 45%),
-        #0c0d10;
-      transition: background 0.6s ease;
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
     }
 
-    /* Pannelli Hardware / Studio */
-    .studio-panel {
-      background: var(--surface-1);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-hairline);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-        0 18px 40px -18px rgba(0, 0, 0, 0.75);
-      transition: border-color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    /* TOP BAR */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
     }
 
-    .studio-panel:hover {
-      border-color: rgba(244, 242, 237, 0.16);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .studio-subpanel {
-      background: rgba(13, 15, 19, 0.65);
-      border: 1px solid rgba(244, 242, 237, 0.06);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
 
-    /* Pulsante tattile stile switch hardware */
-    .tactile-btn {
-      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .tactile-btn:active {
-      transform: scale(0.97);
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
-    /* Canvas 3D */
-    #scene-3d-wrapper {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 360px;
-      cursor: grab;
-      touch-action: none;
-    }
-    #scene-3d-wrapper:active {
-      cursor: grabbing;
-    }
-
-    /* Tooltip fluttuante sui nodi 3D */
-    #node-tooltip {
-      position: absolute;
-      pointer-events: none;
-      transform: translate(-50%, -125%);
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      z-index: 25;
-    }
-
-    /* Transizioni tra viste */
-    .workspace-view {
-      display: none;
-      animation: viewEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .workspace-view.active {
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--muted);
       display: block;
     }
 
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Scrollbar minimal */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(244, 242, 237, 0.14); border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 94, 58, 0.6); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
 
-    /* LED indicator */
-    .led-dot {
-      box-shadow: 0 0 10px currentColor;
+    .badge.live {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .badge.fallback {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* FINANCE KPI BAR */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* MAIN LAYOUT: 3D + INSPECTOR */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #171c28 0%, #0a0c10 100%);
+      border: 1px solid var(--border);
+    }
+
+    #three-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .node-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .node-pill {
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .node-pill.selected {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* INSPECTOR */
+    .inspector-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inspector-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .inspector-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .inspector-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .inspector-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .metric-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .metric-mini span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .metric-mini strong {
+      font-size: 0.9rem;
+    }
+
+    .guard-banner {
+      font-size: 0.78rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255, 94, 58, 0.09);
+      border: 1px solid rgba(255, 94, 58, 0.25);
+      color: #ff9d87;
+    }
+
+    /* OPERATIONAL GRID */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .ops-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .strategy-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .strategy-item.is-active {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.07), var(--surface-2));
+    }
+
+    .strategy-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .strategy-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .score-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .status-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-left: 6px;
+    }
+
+    .status-active { background: var(--green-soft); color: var(--green); }
+    .status-candidate { background: var(--blue-soft); color: var(--blue); }
+    .status-paper_only { background: var(--amber-soft); color: var(--amber); }
+
+    .strategy-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* OPPORTUNITIES & AGENTS */
+    .opp-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+
+    .opp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .opp-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .opp-title:hover {
+      color: var(--accent);
+    }
+
+    .agents-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .agent-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .dot-ok {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .dot-warn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* LOGS */
+    .log-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .log-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 74px 96px 56px 1fr;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .log-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+    }
+
+    .lvl-warn {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .lvl-info {
+      color: var(--blue);
+    }
+
+    .lvl-error {
+      color: var(--accent);
+      font-weight: 700;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row selection:bg-[#ff5e3a]/30 selection:text-[#f4f2ed]">
-
-  <!-- Grana tattile & Atmosfera dinamica -->
-  <div class="grain-overlay"></div>
-  <div class="living-atmosphere" id="atmosphere"></div>
-
-  <!-- Mobile Sidebar Backdrop -->
-  <div id="mobile-backdrop" onclick="toggleMobileNav()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden lg:hidden"></div>
-
-  <!-- ========================================================= -->
-  <!-- LEFT NAVIGATION RAIL                                      -->
-  <!-- ========================================================= -->
-  <aside id="left-rail" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 studio-panel border-r border-white/[0.08] flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
-    <div>
-      <!-- Studio Brand Mark -->
-      <div class="flex items-center justify-between mb-7">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-[#191c23] border border-white/15 flex items-center justify-center relative shadow-inner">
-            <span class="w-3 h-3 rounded-full bg-[#ff5e3a] led-dot"></span>
-            <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 id="studio-name-display" class="font-display font-bold text-lg tracking-tight text-[#f4f2ed]">1Aps Studio</h1>
-              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/[0.06] text-stone-400 border border-white/10">OS 2.4</span>
-            </div>
-            <p class="text-[11px] font-mono text-stone-400">Peppone420 / 1Aps</p>
-          </div>
-        </div>
-        <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg text-stone-400 hover:text-white hover:bg-white/5">
-          <i class="ph ph-x text-lg"></i>
-        </button>
-      </div>
-
-      <!-- Quick Command Palette Trigger -->
-      <button onclick="openCommandPalette()" class="tactile-btn w-full mb-6 px-3.5 py-2.5 rounded-xl studio-subpanel flex items-center justify-between text-xs text-stone-400 hover:text-[#f4f2ed] hover:border-white/20">
-        <span class="flex items-center gap-2">
-          <i class="ph ph-magnifying-glass text-[#ff5e3a]"></i>
-          <span>Comando rapido...</span>
-        </span>
-        <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-stone-400 border border-white/10">⌘K</kbd>
-      </button>
-
-      <!-- Navigation Links -->
-      <div class="space-y-1">
-        <p class="px-3 text-[10px] font-mono uppercase tracking-widest text-stone-500 mb-2">Workspace</p>
-
-        <button onclick="switchWorkspace('overview')" data-nav="overview" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium bg-[#ff5e3a]/15 text-[#f4f2ed] border border-[#ff5e3a]/40">
-          <span class="flex items-center gap-3">
-            <i class="ph-duotone ph-planet text-lg text-[#ff5e3a]"></i>
-            <span>Overview & 3D Core</span>
-          </span>
-          <span class="w-1.5 h-1.5 rounded-full bg-[#ff5e3a]"></span>
-        </button>
-
-        <button onclick="switchWorkspace('tasks')" data-nav="tasks" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-400 hover:text-[#f4f2ed] hover:bg-white/[0.04] border border-transparent">
-          <span class="flex items-center gap-3">
-            <i class="ph-duotone ph-kanban text-lg"></i>
-            <span>Activities & Tasks</span>
-          </span>
-          <span id="nav-task-count" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/[0.06] text-stone-300">0</span>
-        </button>
-
-        <button onclick="switchWorkspace('agents')" data-nav="agents" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-400 hover:text-[#f4f2ed] hover:bg-white/[0.04] border border-transparent">
-          <span class="flex items-center gap-3">
-            <i class="ph-duotone ph-cpu text-lg"></i>
-            <span>Agent Orchestrator</span>
-          </span>
-          <span id="nav-agent-active" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#22c55e]/15 text-[#22c55e] border border-[#22c55e]/30">ON</span>
-        </button>
-
-        <button onclick="switchWorkspace('telemetry')" data-nav="telemetry" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-400 hover:text-[#f4f2ed] hover:bg-white/[0.04] border border-transparent">
-          <span class="flex items-center gap-3">
-            <i class="ph-duotone ph-chart-line-up text-lg"></i>
-            <span>Live Telemetry</span>
-          </span>
-        </button>
-
-        <button onclick="switchWorkspace('github')" data-nav="github" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-400 hover:text-[#f4f2ed] hover:bg-white/[0.04] border border-transparent">
-          <span class="flex items-center gap-3">
-            <i class="ph-duotone ph-git-branch text-lg"></i>
-            <span>GitHub & Bridge</span>
-          </span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Bottom Runtime Status Box -->
-    <div class="space-y-3 pt-4 border-t border-white/[0.08]">
-      <div class="p-3.5 rounded-xl studio-subpanel space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-mono text-stone-400">ENGINE RUNTIME</span>
-          <span id="runtime-mode-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#22c55e]/15 text-[#22c55e] border border-[#22c55e]/30">BROWSER LOCAL</span>
-        </div>
-        <p class="text-[11px] text-stone-400 leading-relaxed">
-          Persistenza attiva su <span class="text-[#f4f2ed] font-mono">localStorage</span>. Pronto per webhook, API o Python bridge.
-        </p>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ========================================================= -->
-  <!-- MAIN WORKSPACE AREA                                       -->
-  <!-- ========================================================= -->
-  <div class="flex-1 flex flex-col min-w-0">
-
-    <!-- TOP COMMAND BAR -->
-    <header class="sticky top-0 z-20 studio-panel border-b border-white/[0.08] px-4 sm:px-7 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-xl studio-subpanel text-stone-300 hover:text-white">
-          <i class="ph-bold ph-list text-lg"></i>
-        </button>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="logo-dot"></div>
         <div>
-          <div class="flex items-center gap-2.5">
-            <h2 id="header-view-title" class="font-display font-bold text-base sm:text-lg text-[#f4f2ed] tracking-tight">Overview & 3D Core</h2>
-            <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] text-stone-400 border border-white/[0.08]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse"></span>
-              SYNC READY
-            </span>
-          </div>
-          <p id="live-clock" class="text-[11px] font-mono text-stone-400 mt-0.5">--:--:--</p>
+          <h1>APS · Autonomous Profit System</h1>
+          <span id="last-sync" class="mono">Sincronizzazione in corso...</span>
         </div>
       </div>
-
-      <div class="flex items-center gap-2.5">
-        <button onclick="trigger3DPulseWave()" class="tactile-btn hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl studio-subpanel text-xs font-medium text-stone-200 hover:border-[#ff5e3a]/50">
-          <i class="ph-bold ph-broadcast text-[#ff5e3a]"></i>
-          <span>Pulse Sync</span>
-        </button>
-
-        <button onclick="openTaskModal()" class="tactile-btn flex items-center gap-2 px-4 py-2 rounded-xl bg-[#ff5e3a] hover:bg-[#ff7050] text-[#0c0d10] font-semibold text-xs shadow-lg shadow-[#ff5e3a]/20">
-          <i class="ph-bold ph-plus text-sm"></i>
-          <span>Nuova Attività</span>
-        </button>
+      <div class="top-controls">
+        <span id="source-badge" class="badge fallback">Caricamento...</span>
+        <button id="btn-warn-quick" onclick="toggleQuickWarn()">Solo Warn (<span id="warn-count">0</span>)</button>
+        <button onclick="loadState(true)">Aggiorna dati</button>
       </div>
     </header>
 
-    <!-- CONTENT VIEWS -->
-    <main class="flex-1 p-4 sm:p-7 max-w-[1440px] w-full mx-auto space-y-6">
-
-      <!-- ======================================================= -->
-      <!-- VIEW 1: OVERVIEW & INTERACTIVE 3D CORE                  -->
-      <!-- ======================================================= -->
-      <section id="view-overview" class="workspace-view active space-y-6">
-
-        <!-- KPI Hardware Strip -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="studio-panel rounded-2xl p-4 sm:p-5">
-            <div class="flex items-center justify-between text-xs text-stone-400 mb-2">
-              <span class="font-mono uppercase tracking-wider">Attività Totali</span>
-              <i class="ph ph-stack text-[#ff5e3a] text-base"></i>
-            </div>
-            <div class="flex items-baseline justify-between">
-              <span id="kpi-total" class="font-display text-3xl font-bold text-[#f4f2ed]">0</span>
-              <span class="text-[11px] font-mono text-stone-400">tracciate</span>
-            </div>
-          </div>
-
-          <div class="studio-panel rounded-2xl p-4 sm:p-5">
-            <div class="flex items-center justify-between text-xs text-stone-400 mb-2">
-              <span class="font-mono uppercase tracking-wider">In Esecuzione</span>
-              <i class="ph ph-lightning text-[#eab308] text-base"></i>
-            </div>
-            <div class="flex items-baseline justify-between">
-              <span id="kpi-active" class="font-display text-3xl font-bold text-[#f4f2ed]">0</span>
-              <span class="text-[11px] font-mono text-[#eab308]">live</span>
-            </div>
-          </div>
-
-          <div class="studio-panel rounded-2xl p-4 sm:p-5">
-            <div class="flex items-center justify-between text-xs text-stone-400 mb-2">
-              <span class="font-mono uppercase tracking-wider">Completate</span>
-              <i class="ph ph-check-circle text-[#22c55e] text-base"></i>
-            </div>
-            <div class="flex items-baseline justify-between">
-              <span id="kpi-done" class="font-display text-3xl font-bold text-[#f4f2ed]">0</span>
-              <span id="kpi-completion-pct" class="text-[11px] font-mono text-[#22c55e]">0%</span>
-            </div>
-          </div>
-
-          <div class="studio-panel rounded-2xl p-4 sm:p-5">
-            <div class="flex items-center justify-between text-xs text-stone-400 mb-2">
-              <span class="font-mono uppercase tracking-wider">Agenti Attivi</span>
-              <i class="ph ph-cpu text-[#f4f2ed] text-base"></i>
-            </div>
-            <div class="flex items-baseline justify-between">
-              <span id="kpi-agents" class="font-display text-3xl font-bold text-[#f4f2ed]">4</span>
-              <span class="text-[11px] font-mono text-stone-400">pronti</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3D Neural Core Stage + Interactive Node Inspector -->
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-
-          <!-- Left 8 Cols: Tactile 3D Viewport -->
-          <div class="xl:col-span-8 studio-panel rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
-            <!-- Top HUD Controls -->
-            <div class="flex flex-wrap items-center justify-between gap-3 z-10">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#ff5e3a] led-dot"></span>
-                  <h3 class="font-display font-bold text-base text-[#f4f2ed]">Costellazione Operativa 3D</h3>
-                </div>
-                <p class="text-xs text-stone-400 mt-0.5">Trascina per orbitare, scrolla per zoomare, <span class="text-[#f4f2ed] font-medium">clicca su un nodo</span> per ispezionarlo</p>
-              </div>
-
-              <!-- Topology Mode Switcher -->
-              <div class="flex items-center gap-1 p-1 rounded-xl studio-subpanel">
-                <button onclick="setTopologyMode('constellation')" data-topo="constellation" class="topo-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-[#ff5e3a] text-[#0c0d10] font-semibold">
-                  Orbit
-                </button>
-                <button onclick="setTopologyMode('matrix')" data-topo="matrix" class="topo-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-stone-400 hover:text-white">
-                  Matrix
-                </button>
-                <button onclick="setTopologyMode('core')" data-topo="core" class="topo-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-stone-400 hover:text-white">
-                  Helix
-                </button>
-              </div>
-            </div>
-
-            <!-- 3D Canvas Container -->
-            <div id="scene-3d-wrapper" class="my-2 rounded-xl overflow-hidden">
-              <!-- Floating Tooltip on Node Hover -->
-              <div id="node-tooltip" class="opacity-0 px-3 py-2 rounded-xl bg-[#13151a]/95 border border-white/15 shadow-2xl backdrop-blur-md">
-                <p id="tooltip-title" class="text-xs font-semibold text-[#f4f2ed] whitespace-nowrap">Nodo</p>
-                <p id="tooltip-sub" class="text-[10px] font-mono text-[#ff5e3a]">Clicca per aprire</p>
-              </div>
-            </div>
-
-            <!-- Bottom Canvas Telemetry Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/[0.08] text-[11px] font-mono text-stone-400 z-10">
-              <div class="flex items-center gap-4">
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#ff5e3a]"></span> In Corso</span>
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#22c55e]"></span> Completata</span>
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-stone-400"></span> In Coda</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <span>Velocità</span>
-                  <input id="sim-speed" type="range" min="0" max="2.5" step="0.1" value="0.8" class="w-20 accent-[#ff5e3a]" />
-                </label>
-                <button onclick="reset3DCamera()" class="px-2 py-1 rounded bg-white/[0.05] hover:bg-white/10 text-stone-300">Reset Camera</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right 4 Cols: Selected Node / Activity Inspector -->
-          <div class="xl:col-span-4 studio-panel rounded-2xl p-5 flex flex-col justify-between">
-            <div id="inspector-content" class="space-y-4">
-              <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-                <span class="text-[11px] font-mono uppercase tracking-wider text-stone-400">Node Inspector</span>
-                <span id="inspector-id" class="text-[11px] font-mono text-[#ff5e3a]">#CORE-01</span>
-              </div>
-
-              <div>
-                <span id="inspector-category" class="inline-block text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.05] text-stone-300 border border-white/10 mb-2">
-                  Sviluppo & Codice
-                </span>
-                <h3 id="inspector-title" class="font-display font-bold text-lg text-[#f4f2ed] leading-snug">
-                  Seleziona un nodo 3D o un'attività
-                </h3>
-                <p id="inspector-notes" class="text-xs text-stone-400 mt-2 leading-relaxed">
-                  Ogni sfera nella scena 3D rappresenta una tua attività reale o un agente. Clicca su una sfera per visualizzarne i dettagli, avanzare lo stato o avviare l'agente associato.
-                </p>
-              </div>
-
-              <!-- Progress Slider Interattivo -->
-              <div class="p-3.5 rounded-xl studio-subpanel space-y-2">
-                <div class="flex justify-between text-xs font-mono">
-                  <span class="text-stone-400">Avanzamento</span>
-                  <span id="inspector-progress-val" class="text-[#f4f2ed] font-semibold">0%</span>
-                </div>
-                <input id="inspector-progress-slider" type="range" min="0" max="100" value="0" oninput="updateSelectedNodeProgress(this.value)" class="w-full accent-[#ff5e3a] cursor-pointer" />
-              </div>
-
-              <!-- Quick Status Switcher -->
-              <div class="grid grid-cols-3 gap-2">
-                <button onclick="setSelectedNodeStatus('queued')" class="tactile-btn py-2 px-2 rounded-xl studio-subpanel text-[11px] font-mono text-stone-300 hover:border-white/25">
-                  In Coda
-                </button>
-                <button onclick="setSelectedNodeStatus('in_progress')" class="tactile-btn py-2 px-2 rounded-xl studio-subpanel text-[11px] font-mono text-[#ff5e3a] hover:border-[#ff5e3a]/50">
-                  In Corso
-                </button>
-                <button onclick="setSelectedNodeStatus('done')" class="tactile-btn py-2 px-2 rounded-xl studio-subpanel text-[11px] font-mono text-[#22c55e] hover:border-[#22c55e]/50">
-                  Completata
-                </button>
-              </div>
-            </div>
-
-            <!-- Live Console Log Mini -->
-            <div class="mt-5 pt-4 border-t border-white/[0.08]">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-mono uppercase tracking-wider text-stone-500">Activity Feed</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
-              </div>
-              <div id="mini-console-log" class="h-28 overflow-y-auto studio-subpanel rounded-xl p-3 font-mono text-[11px] text-stone-400 space-y-1.5">
-                <div><span class="text-[#22c55e]">[SYS]</span> 1Aps 3D Core inizializzato.</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- VIEW 2: ACTIVITIES & TASKS MANAGER                      -->
-      <!-- ======================================================= -->
-      <section id="view-tasks" class="workspace-view space-y-6">
-
-        <!-- Filter & Search Bar -->
-        <div class="studio-panel rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="filterTasksByStatus('all')" data-fstatus="all" class="fstatus-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#ff5e3a] text-[#0c0d10]">
-              Tutte
-            </button>
-            <button onclick="filterTasksByStatus('queued')" data-fstatus="queued" class="fstatus-btn px-3.5 py-2 rounded-xl text-xs font-medium studio-subpanel text-stone-300 hover:text-white">
-              In Coda
-            </button>
-            <button onclick="filterTasksByStatus('in_progress')" data-fstatus="in_progress" class="fstatus-btn px-3.5 py-2 rounded-xl text-xs font-medium studio-subpanel text-stone-300 hover:text-white">
-              In Corso
-            </button>
-            <button onclick="filterTasksByStatus('done')" data-fstatus="done" class="fstatus-btn px-3.5 py-2 rounded-xl text-xs font-medium studio-subpanel text-stone-300 hover:text-white">
-              Completate
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <input id="task-search-input" type="text" placeholder="Filtra per titolo o nota..." oninput="renderTasksGrid()" class="bg-[#0c0d10] border border-white/10 rounded-xl px-3.5 py-2 text-xs text-[#f4f2ed] placeholder-stone-500 focus:outline-none focus:border-[#ff5e3a]" />
-
-            <select id="task-cat-select" onchange="renderTasksGrid()" class="bg-[#0c0d10] border border-white/10 rounded-xl px-3 py-2 text-xs text-stone-200 focus:outline-none focus:border-[#ff5e3a]">
-              <option value="all">Tutte le Aree</option>
-              <option value="Sviluppo & Codice">Sviluppo & Codice</option>
-              <option value="Automazione & Bot">Automazione & Bot</option>
-              <option value="Analisi Dati">Analisi Dati</option>
-              <option value="Contenuti & Media">Contenuti & Media</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Tasks Grid -->
-        <div id="tasks-grid-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          <!-- Populated dynamically -->
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- VIEW 3: AGENT ORCHESTRATOR (HOW AGENTS ARE MANAGED)     -->
-      <!-- ======================================================= -->
-      <section id="view-agents" class="workspace-view space-y-6">
-
-        <!-- Architecture Explanation & Execution Mode Selector -->
-        <div class="studio-panel rounded-2xl p-6">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/[0.08]">
-            <div class="max-w-2xl">
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#ff5e3a]/15 border border-[#ff5e3a]/30 text-[#ff5e3a] font-mono text-[11px] mb-2">
-                <i class="ph-bold ph-circuitry"></i> ARCHITETTURA AGENTI 1APS
-              </div>
-              <h3 class="font-display text-xl font-bold text-[#f4f2ed]">Da dove vengono gestiti gli Agenti?</h3>
-              <p class="text-xs sm:text-sm text-stone-400 mt-1.5 leading-relaxed">
-                Poiché questa dashboard è ospitata su <span class="text-[#f4f2ed] font-medium">GitHub Pages</span> (hosting statico puro), non c'è un server nascosto di terze parti: <span class="text-[#f4f2ed] font-medium">sei tu a decidere il motore di esecuzione</span>. Puoi gestirli direttamente dal browser, collegare un Webhook (Make/n8n/GitHub Actions) oppure agganciare il tuo backend Python locale.
-              </p>
-            </div>
-
-            <!-- Execution Backend Switcher -->
-            <div class="flex flex-col gap-2 min-w-[260px]">
-              <span class="text-[11px] font-mono uppercase text-stone-400">Modalità Motore Attiva</span>
-              <div class="grid grid-cols-1 gap-2">
-                <button onclick="setExecutionBackend('browser')" data-backend="browser" class="backend-btn tactile-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#ff5e3a]/15 border border-[#ff5e3a]/50 text-xs font-medium text-[#f4f2ed]">
-                  <span>1. Browser Client-Side (Locale / API)</span>
-                  <span class="w-2 h-2 rounded-full bg-[#22c55e]"></span>
-                </button>
-                <button onclick="setExecutionBackend('webhook')" data-backend="webhook" class="backend-btn tactile-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl studio-subpanel text-xs font-medium text-stone-400 hover:text-white">
-                  <span>2. Webhook / n8n / GitHub Actions</span>
-                  <i class="ph ph-webhooks-logo"></i>
-                </button>
-                <button onclick="setExecutionBackend('python')" data-backend="python" class="backend-btn tactile-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl studio-subpanel text-xs font-medium text-stone-400 hover:text-white">
-                  <span>3. Bridge Server Locale (FastAPI/Python)</span>
-                  <i class="ph ph-terminal-window"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dynamic Connection Config Box -->
-          <div id="backend-config-panel" class="pt-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-            <div class="md:col-span-2">
-              <label id="backend-endpoint-label" class="block text-xs font-mono text-stone-400 mb-1.5">
-                Chiave API (Opzionale — salvata solo nel tuo browser) o Modalità Simulazione Locale
-              </label>
-              <input id="backend-endpoint-input" type="password" placeholder="sk-... oppure lascia vuoto per esecuzione locale immediata" class="w-full bg-[#0c0d10] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#f4f2ed] focus:outline-none focus:border-[#ff5e3a]" />
-            </div>
-            <div class="flex gap-2">
-              <button onclick="saveBackendConfig()" class="tactile-btn flex-1 py-2.5 px-4 rounded-xl bg-[#f4f2ed] text-[#0c0d10] font-semibold text-xs hover:bg-white">
-                Salva Configurazione
-              </button>
-              <button onclick="testBackendPing()" class="tactile-btn py-2.5 px-4 rounded-xl studio-subpanel text-xs font-mono text-[#22c55e] hover:border-[#22c55e]/50">
-                Ping Test
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Agent Cards Grid -->
-        <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Agent Execution Terminal Output -->
-        <div class="studio-panel rounded-2xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
-              <i class="ph-bold ph-terminal text-[#ff5e3a]"></i>
-              <h4 class="font-display font-bold text-sm text-[#f4f2ed]">Console Esecuzione Agenti</h4>
-            </div>
-            <button onclick="clearAgentTerminal()" class="text-[11px] font-mono text-stone-400 hover:text-white">Pulisci log</button>
-          </div>
-          <div id="agent-terminal" class="h-48 overflow-y-auto studio-subpanel rounded-xl p-4 font-mono text-xs text-stone-300 space-y-2 leading-relaxed">
-            <div class="text-stone-500">// Pronto. Premi "Esegui Agente" su una delle unità sopra per testare il flusso e vedere la risposta nel Core 3D.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- VIEW 4: LIVE TELEMETRY                                  -->
-      <!-- ======================================================= -->
-      <section id="view-telemetry" class="workspace-view space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="studio-panel rounded-2xl p-6">
-            <h3 class="font-display font-bold text-base text-[#f4f2ed]">Carico per Area Operativa</h3>
-            <p class="text-xs text-stone-400 mb-4">Distribuzione delle attività attive e completate</p>
-            <div class="h-72">
-              <canvas id="telemetryBarChart"></canvas>
-            </div>
-          </div>
-
-          <div class="studio-panel rounded-2xl p-6">
-            <h3 class="font-display font-bold text-base text-[#f4f2ed]">Avanzamento Medio per Settore</h3>
-            <p class="text-xs text-stone-400 mb-4">Percentuale di completamento reale calcolata dai task</p>
-            <div class="h-72">
-              <canvas id="telemetryDoughnutChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================================================= -->
-      <!-- VIEW 5: GITHUB & REPO SYNC                              -->
-      <!-- ======================================================= -->
-      <section id="view-github" class="workspace-view space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="studio-panel rounded-2xl p-6 space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl studio-subpanel flex items-center justify-center">
-                <i class="ph-bold ph-github-logo text-xl text-[#f4f2ed]"></i>
-              </div>
-              <div>
-                <h3 class="font-display font-bold text-base text-[#f4f2ed]">Sincronizzazione GitHub Pages</h3>
-                <p class="text-xs text-stone-400">Repository: Peppone420/1Aps</p>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-xl studio-subpanel space-y-2.5 text-xs text-stone-300 leading-relaxed">
-              <p>1. Carica questo file nella root della repository <span class="font-mono text-[#ff5e3a]">1Aps</span> come <span class="font-mono text-[#f4f2ed]">index.html</span>.</p>
-              <p>2. Attiva <span class="font-semibold text-[#f4f2ed]">Settings &rarr; Pages &rarr; Deploy from branch (main / root)</span>.</p>
-              <p>3. Esporta e importa i tuoi dati JSON qui sotto se cambi dispositivo o browser.</p>
-            </div>
-
-            <div class="flex flex-wrap gap-3 pt-2">
-              <button onclick="exportWorkspaceJSON()" class="tactile-btn px-4 py-2.5 rounded-xl bg-[#f4f2ed] text-[#0c0d10] font-semibold text-xs flex items-center gap-2">
-                <i class="ph-bold ph-download-simple"></i> Esporta JSON
-              </button>
-              <label class="tactile-btn px-4 py-2.5 rounded-xl studio-subpanel text-xs font-semibold text-[#f4f2ed] flex items-center gap-2 cursor-pointer hover:border-white/25">
-                <i class="ph-bold ph-upload-simple text-[#ff5e3a]"></i> Importa JSON
-                <input type="file" accept=".json" onchange="importWorkspaceJSON(event)" class="hidden" />
-              </label>
-              <button onclick="resetToFactory()" class="tactile-btn px-4 py-2.5 rounded-xl studio-subpanel text-xs font-mono text-stone-400 hover:text-rose-400">
-                Reset Demo
-              </button>
-            </div>
-          </div>
-
-          <div class="studio-panel rounded-2xl p-6 space-y-4">
-            <h3 class="font-display font-bold text-base text-[#f4f2ed]">Identità Studio</h3>
-            <div>
-              <label class="block text-xs font-mono text-stone-400 mb-1.5">Nome della Dashboard</label>
-              <div class="flex gap-2">
-                <input id="studio-name-input" type="text" value="1Aps Studio" class="flex-1 bg-[#0c0d10] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-[#f4f2ed] focus:outline-none focus:border-[#ff5e3a]" />
-                <button onclick="updateStudioName()" class="tactile-btn px-4 py-2.5 rounded-xl bg-[#ff5e3a] text-[#0c0d10] font-semibold text-xs">
-                  Applica
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL: CREATE / EDIT TASK                                 -->
-  <!-- ========================================================= -->
-  <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="studio-panel w-full max-w-md rounded-2xl p-6 border border-white/15 shadow-2xl">
-      <div class="flex items-center justify-between mb-5">
-        <h3 id="task-modal-heading" class="font-display font-bold text-lg text-[#f4f2ed]">Nuova Attività</h3>
-        <button onclick="closeTaskModal()" class="p-1.5 rounded-lg text-stone-400 hover:text-white">
-          <i class="ph-bold ph-x text-lg"></i>
-        </button>
+    <!-- FINANCE & BUDGET GUARD -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Capitale Totale</span><span class="mono">EUR</span></div>
+        <div class="kpi-value mono" id="kpi-capital">20.00 €</div>
+        <div class="kpi-sub">Iniziale: <span id="kpi-initial">20.00 €</span> · Net Profit: <span id="kpi-profit">0.00 €</span></div>
       </div>
 
-      <form onsubmit="submitTaskForm(event)" class="space-y-4">
-        <input type="hidden" id="task-edit-id" />
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Riserva Bloccata</span><span>🔒 GUARD</span></div>
+        <div class="kpi-value mono" id="kpi-reserve">10.00 €</div>
+        <div class="kpi-sub">Protetta da Security & Budget Guard</div>
+      </div>
 
-        <div>
-          <label class="block text-xs font-mono text-stone-400 mb-1">Titolo *</label>
-          <input id="field-title" type="text" required placeholder="Es. Collegamento script automazione 1Aps" class="w-full bg-[#0c0d10] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-[#f4f2ed] focus:outline-none focus:border-[#ff5e3a]" />
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Budget Esperimenti</span><span>⚡ TEST</span></div>
+        <div class="kpi-value mono" id="kpi-exp" style="color: var(--green);">10.00 €</div>
+        <div class="progress-bar"><div class="progress-fill" id="exp-bar" style="width: 100%;"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Strategia Principale</span><span>🏆 TOP</span></div>
+        <div class="kpi-value" id="kpi-top-strategy" style="font-size: 1.15rem; padding-top: 4px;">digital_products</div>
+        <div class="kpi-sub" id="kpi-top-score">Score 7.36 · Stato: active</div>
+      </div>
+    </section>
+
+    <!-- 3D SYSTEM MAP + INSPECTOR -->
+    <section class="hero-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Topologia 3D Sistema APS</div>
+          <div style="display:flex; gap:6px;">
+            <button id="mode-orbit" class="active" onclick="setLayoutMode('orbit')">Orbit</button>
+            <button id="mode-grid" onclick="setLayoutMode('grid')">Grid</button>
+          </div>
         </div>
+        <div id="canvas-wrap">
+          <canvas id="three-canvas"></canvas>
+        </div>
+        <div class="node-pills" id="node-pills"></div>
+      </div>
 
-        <div class="grid grid-cols-2 gap-3">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Module Inspector</div>
+          <span class="mono" style="font-size:0.74rem; color:var(--muted);">Tocca un nodo o pill</span>
+        </div>
+        <div class="inspector-box">
           <div>
-            <label class="block text-xs font-mono text-stone-400 mb-1">Area</label>
-            <select id="field-category" class="w-full bg-[#0c0d10] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-[#f4f2ed] focus:outline-none focus:border-[#ff5e3a]">
-              <option value="Sviluppo & Codice">Sviluppo & Codice</option>
-              <option value="Automazione & Bot">Automazione & Bot</option>
-              <option value="Analisi Dati">Analisi Dati</option>
-              <option value="Contenuti & Media">Contenuti & Media</option>
-            </select>
+            <div class="inspector-top">
+              <div>
+                <div class="inspector-name" id="ins-name">STRATEGY</div>
+                <div class="inspector-desc" id="ins-desc">Valutazione e ranking continuo delle nicchie a basso costo.</div>
+              </div>
+              <span class="badge live" id="ins-status">OK</span>
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-mono text-stone-400 mb-1">Stato</label>
-            <select id="field-status" class="w-full bg-[#0c0d10] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-[#f4f2ed] focus:outline-none focus:border-[#ff5e3a]">
-              <option value="queued">In Coda</option>
-              <option value="in_progress">In Corso</option>
-              <option value="done">Completata</option>
-            </select>
+
+          <div class="inspector-metrics" id="ins-metrics">
+            <div class="metric-mini"><span>Ultimo Run</span><strong class="mono" id="ins-run">—</strong></div>
+            <div class="metric-mini"><span>Errori Rilevati</span><strong class="mono" id="ins-err">0</strong></div>
+            <div class="metric-mini"><span>Focus Attuale</span><strong id="ins-focus">digital_products</strong></div>
+            <div class="metric-mini"><span>Rischio Spesa</span><strong style="color:var(--green);">0.00 €</strong></div>
+          </div>
+
+          <div class="guard-banner">
+            <strong>Regola attiva:</strong> Nessuna spesa senza tua approvazione esplicita. Budget massimo esperimenti: <span class="mono" id="ins-budget">10.00 EUR</span>.
           </div>
         </div>
+      </div>
+    </section>
 
-        <div>
-          <label class="block text-xs font-mono text-stone-400 mb-1">Avanzamento (%)</label>
-          <input id="field-progress" type="number" min="0" max="100" value="0" class="w-full bg-[#0c0d10] border border-white/10 rounded-xl px-3.5 py-2 text-sm font-mono text-[#f4f2ed] focus:outline-none focus:border-[#ff5e3a]" />
+    <!-- STRATEGIES + OPPORTUNITIES & AGENTS -->
+    <section class="ops-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Ranking Strategie & Nicchie</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Ordinate per Score</span>
         </div>
+        <div class="strategy-list" id="strategy-list"></div>
+      </div>
 
-        <div>
-          <label class="block text-xs font-mono text-stone-400 mb-1">Note operative</label>
-          <textarea id="field-notes" rows="3" placeholder="Dettagli, comandi o obiettivi..." class="w-full bg-[#0c0d10] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-[#f4f2ed] focus:outline-none focus:border-[#ff5e3a]"></textarea>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Segnali & Opportunità</div>
+          <span class="mono" style="font-size:0.75rem; color:var(--muted);" id="opp-count">1 segnale</span>
         </div>
+        <div id="opp-list"></div>
 
-        <div class="flex justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeTaskModal()" class="px-4 py-2.5 rounded-xl studio-subpanel text-xs font-medium text-stone-300">Annulla</button>
-          <button type="submit" class="tactile-btn px-5 py-2.5 rounded-xl bg-[#ff5e3a] text-[#0c0d10] font-semibold text-xs">Salva</button>
+        <div class="panel-header" style="margin-top: 12px; margin-bottom: 6px;">
+          <div class="panel-title">Stato Agenti</div>
         </div>
-      </form>
-    </div>
+        <div class="agents-mini-grid" id="agents-grid"></div>
+      </div>
+    </section>
+
+    <!-- LOGS -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Log Operativi & Audit</div>
+        <div class="log-filters">
+          <button class="active" data-filter="all" onclick="setLogFilter('all', this)">Tutti</button>
+          <button data-filter="warn" onclick="setLogFilter('warn', this)">Warn & Error</button>
+          <button data-filter="strategy" onclick="setLogFilter('strategy', this)">Strategy</button>
+          <button data-filter="market" onclick="setLogFilter('market', this)">Market</button>
+          <button data-filter="security" onclick="setLogFilter('security', this)">Security</button>
+        </div>
+      </div>
+      <div class="log-list" id="log-list"></div>
+    </section>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- COMMAND PALETTE (CMD/CTRL + K)                            -->
-  <!-- ========================================================= -->
-  <div id="cmd-palette" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4 bg-black/75 backdrop-blur-sm" onclick="if(event.target===this) closeCommandPalette()">
-    <div class="studio-panel w-full max-w-lg rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-      <div class="flex items-center px-4 py-3 border-b border-white/10">
-        <i class="ph ph-magnifying-glass text-[#ff5e3a] mr-3 text-lg"></i>
-        <input id="cmd-input" type="text" placeholder="Cerca vista, attività o esegui un agente..." oninput="renderCommandResults(this.value)" class="w-full bg-transparent text-sm text-[#f4f2ed] placeholder-stone-500 focus:outline-none" />
-        <kbd class="text-[10px] font-mono text-stone-500">ESC</kbd>
-      </div>
-      <div id="cmd-results" class="max-h-72 overflow-y-auto p-2 space-y-1">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT ENGINE: 3D SCENE, STATE, AGENTS & TELEMETRY    -->
-  <!-- ========================================================= -->
   <script>
-    const TASKS_STORAGE_KEY = '1aps_studio_tasks_v2';
-    const AGENTS_STORAGE_KEY = '1aps_studio_agents_v2';
-    const CONFIG_STORAGE_KEY = '1aps_studio_config_v2';
-
-    const INITIAL_TASKS = [
-      {
-        id: 'TSK-01',
-        title: 'Architettura Core Repository 1Aps',
-        category: 'Sviluppo & Codice',
-        status: 'in_progress',
-        progress: 72,
-        notes: 'Strutturazione moduli principali, gestione stato e deploy su GitHub Pages.'
+    const FALLBACK_STATE = {
+      finance: {
+        initial_capital: 20.0,
+        costs: 0,
+        revenue: 0,
+        net_profit: 0,
+        current_capital: 20.0,
+        roi_pct: null,
+        reserve_locked: 10.0,
+        experiment_budget_left: 10.0
       },
-      {
-        id: 'TSK-02',
-        title: 'Pipeline Automazione & Webhook Trigger',
-        category: 'Automazione & Bot',
-        status: 'in_progress',
-        progress: 45,
-        notes: 'Configurazione endpoint per esecuzione task asincroni e notifiche.'
-      },
-      {
-        id: 'TSK-03',
-        title: 'Analisi Flussi Dati & Telemetria Real-Time',
-        category: 'Analisi Dati',
-        status: 'queued',
-        progress: 15,
-        notes: 'Raccolta metriche operative e bilanciamento carichi di lavoro.'
-      },
-      {
-        id: 'TSK-04',
-        title: 'Interfaccia Tactile 3D Command Center',
-        category: 'Contenuti & Media',
-        status: 'done',
-        progress: 100,
-        notes: 'Design studio ad alto contrasto con nodi 3D interattivi e inspector.'
-      },
-      {
-        id: 'TSK-05',
-        title: 'Connettore Bridge Python / FastAPI',
-        category: 'Sviluppo & Codice',
-        status: 'queued',
-        progress: 20,
-        notes: 'Predisposizione chiamata HTTP locale per script Python su PC.'
-      }
-    ];
-
-    const INITIAL_AGENTS = [
-      {
-        id: 'AGT-01',
-        name: 'Orchestrator Core',
-        role: 'Coordina priorità, smista i task e aggiorna lo stato del sistema.',
-        model: 'Local Heuristic / Gemini Flash',
-        active: true,
-        runs: 14,
-        linkedTaskId: 'TSK-01'
-      },
-      {
-        id: 'AGT-02',
-        name: 'Code & Repo Builder',
-        role: 'Genera moduli HTML/JS/Python e verifica la struttura della repo 1Aps.',
-        model: 'GPT-4o / Claude Sonnet',
-        active: true,
-        runs: 9,
-        linkedTaskId: 'TSK-05'
-      },
-      {
-        id: 'AGT-03',
-        name: 'Automation Runner',
-        role: 'Invia payload JSON verso Webhook esterni (Make, n8n, GitHub Actions).',
-        model: 'Webhook Dispatcher v2',
-        active: true,
-        runs: 22,
-        linkedTaskId: 'TSK-02'
-      },
-      {
-        id: 'AGT-04',
-        name: 'Telemetry Analyst',
-        role: 'Analizza percentuali di completamento e rileva colli di bottiglia.',
-        model: 'Local Data Engine',
-        active: true,
-        runs: 7,
-        linkedTaskId: 'TSK-03'
-      }
-    ];
-
-    let tasks = [];
-    let agents = [];
-    let studioConfig = {
-      studioName: '1Aps Studio',
-      backendMode: 'browser',
-      endpointOrKey: ''
+      strategies: [
+        { name: "digital_products", description: "Prodotti digitali (template, fogli) su marketplace con free tier", score: 7.36, status: "active" },
+        { name: "services_it", description: "Servizi di automazione/report per piccole attivita' italiane", score: 7.27, status: "candidate" },
+        { name: "affiliate_site", description: "Sito di nicchia con affiliazione", score: 6.0, status: "candidate" },
+        { name: "micro_saas", description: "Micro-SaaS", score: 5.68, status: "candidate" },
+        { name: "basketball_paper", description: "Analisi basket (solo paper betting, ricerca)", score: 5.18, status: "paper_only" }
+      ],
+      agents: [
+        { name: "strategy", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
+        { name: "financial", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
+        { name: "security", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
+        { name: "market", enabled: 1, last_run: "2026-12-02T14:42:48+00:00", last_status: "ok", errors: 0 },
+        { name: "basketball", enabled: 1, last_run: "2026-12-02T14:42:48+00:00", last_status: "ok", errors: 0 },
+        { name: "automation", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 }
+      ],
+      opportunities: [
+        { id: 1, ts: "2026-12-02T14:42:48+00:00", source: "hackernews", keyword: "gumroad", title: "Why platform teams fail (and AI makes it worse)", url: "https://willdady.com/why-platform-teams-fail", points: 24, status: "new" }
+      ],
+      logs: [
+        { id: 22, ts: "2026-12-02T15:42:50+00:00", agent: "orchestrator", level: "info", msg: "Ciclo completato: 4 agenti eseguiti" },
+        { id: 21, ts: "2026-12-02T15:42:50+00:00", agent: "security", level: "info", msg: "Audit OK" },
+        { id: 20, ts: "2026-12-02T15:42:50+00:00", agent: "financial", level: "info", msg: "Capitale 20.00 EUR, costi 0.00, ricavi 0.00" },
+        { id: 19, ts: "2026-12-02T15:42:50+00:00", agent: "strategy", level: "info", msg: "Ranking aggiornato, migliore: digital_products (7.36)" },
+        { id: 6, ts: "2026-12-02T14:42:48+00:00", agent: "basketball", level: "warn", msg: "ODDS_API_KEY mancante: nessun dato recuperato" }
+      ]
     };
 
-    let currentStatusFilter = 'all';
-    let selectedTaskId = null;
-    let topologyMode = 'constellation';
+    const MODULE_META = {
+      strategy: { color: 0xff5e3a, desc: "Analizza nicchie e assegna punteggi alle strategie in base a margine e costo zero." },
+      financial: { color: 0x22c55e, desc: "Monitora capitale iniziale, costi, ricavi e soglia esperimenti." },
+      security: { color: 0x38bdf8, desc: "Applica il blocco spese senza approvazione e controlla l'integrità dei cicli." },
+      market: { color: 0xf59e0b, desc: "Scansiona fonti esterne per intercettare opportunità e bisogni di mercato." },
+      basketball: { color: 0xa855f7, desc: "Modulo paper-only per analisi quote e simulazioni senza esposizione reale." },
+      automation: { color: 0x14b8a6, desc: "Coordina esecuzione dei workflow e salvataggio dello stato JSON." }
+    };
 
-    // Chart.js instances
-    let barChartInstance = null;
-    let doughnutChartInstance = null;
+    let currentState = FALLBACK_STATE;
+    let selectedModule = "strategy";
+    let currentLogFilter = "all";
+    let layoutMode = "orbit";
 
-    // Three.js Globals
-    let scene, camera, renderer, raycaster, mouse;
-    let coreGroup, innerCore, outerGlassShell, orbitalRing1, orbitalRing2, nodeMeshes = [], connectionLines = [];
-    let hoveredNode = null;
-    let isDraggingScene = false;
-    let prevPointer = { x: 0, y: 0 };
-    let rotVelocity = { x: 0, y: 0 };
-    let pulseWave = 0;
-
-    // ==========================================
-    // BOOTSTRAP
-    // ==========================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadWorkspaceData();
-      startLiveClock();
-      initLivingAtmosphere();
-      initKeyboardShortcuts();
-      initThreeScene();
-      refreshAllUI();
-      selectTaskForInspector(tasks[0]?.id);
-    });
-
-    function loadWorkspaceData() {
+    function fmtTime(iso) {
+      if (!iso) return "—";
       try {
-        const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY);
-        tasks = savedTasks ? JSON.parse(savedTasks) : [...INITIAL_TASKS];
+        const d = new Date(iso);
+        return d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      } catch {
+        return iso;
+      }
+    }
 
-        const savedAgents = localStorage.getItem(AGENTS_STORAGE_KEY);
-        agents = savedAgents ? JSON.parse(savedAgents) : [...INITIAL_AGENTS];
-
-        const savedCfg = localStorage.getItem(CONFIG_STORAGE_KEY);
-        if (savedCfg) studioConfig = { ...studioConfig, ...JSON.parse(savedCfg) };
+    async function loadState(manual = false) {
+      const badge = document.getElementById("source-badge");
+      try {
+        const res = await fetch("./dashboard/public/data/state.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        currentState = data;
+        badge.textContent = "LIVE · state.json";
+        badge.className = "badge live";
       } catch (e) {
-        tasks = [...INITIAL_TASKS];
-        agents = [...INITIAL_AGENTS];
+        currentState = FALLBACK_STATE;
+        badge.textContent = "FALLBACK · locale";
+        badge.className = "badge fallback";
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      const f = currentState.finance || FALLBACK_STATE.finance;
+      document.getElementById("kpi-capital").textContent = Number(f.current_capital ?? 20).toFixed(2) + " €";
+      document.getElementById("kpi-initial").textContent = Number(f.initial_capital ?? 20).toFixed(2) + " €";
+      document.getElementById("kpi-profit").textContent = Number(f.net_profit ?? 0).toFixed(2) + " €";
+      document.getElementById("kpi-reserve").textContent = Number(f.reserve_locked ?? 10).toFixed(2) + " €";
+      document.getElementById("kpi-exp").textContent = Number(f.experiment_budget_left ?? 10).toFixed(2) + " €";
+      document.getElementById("ins-budget").textContent = Number(f.experiment_budget_left ?? 10).toFixed(2) + " EUR";
+
+      const expPct = Math.max(0, Math.min(100, ((f.experiment_budget_left ?? 10) / 10) * 100));
+      document.getElementById("exp-bar").style.width = expPct + "%";
+
+      // Strategies
+      const strategies = [...(currentState.strategies || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+      if (strategies.length > 0) {
+        document.getElementById("kpi-top-strategy").textContent = strategies[0].name;
+        document.getElementById("kpi-top-score").textContent = `Score ${strategies[0].score} · Stato: ${strategies[0].status}`;
       }
 
-      document.getElementById('studio-name-display').textContent = studioConfig.studioName;
-      document.getElementById('studio-name-input').value = studioConfig.studioName;
-      setExecutionBackend(studioConfig.backendMode, false);
-      document.getElementById('backend-endpoint-input').value = studioConfig.endpointOrKey || '';
-    }
-
-    function persistWorkspaceData() {
-      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
-      localStorage.setItem(AGENTS_STORAGE_KEY, JSON.stringify(agents));
-      localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(studioConfig));
-    }
-
-    // ==========================================
-    // LIVING ATMOSPHERE & CLOCK
-    // ==========================================
-    function initLivingAtmosphere() {
-      window.addEventListener('pointermove', (e) => {
-        document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-        document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-      }, { passive: true });
-    }
-
-    function startLiveClock() {
-      const el = document.getElementById('live-clock');
-      const tick = () => {
-        const now = new Date();
-        el.textContent = now.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short' }).toUpperCase() +
-          ' · ' + now.toLocaleTimeString('it-IT');
-      };
-      tick();
-      setInterval(tick, 1000);
-    }
-
-    function initKeyboardShortcuts() {
-      window.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          openCommandPalette();
-        } else if (e.key === 'Escape') {
-          closeCommandPalette();
-          closeTaskModal();
-        }
-      });
-    }
-
-    // ==========================================
-    // WORKSPACE NAVIGATION
-    // ==========================================
-    function switchWorkspace(viewId) {
-      document.querySelectorAll('.workspace-view').forEach(v => v.classList.remove('active'));
-      document.getElementById(`view-${viewId}`).classList.add('active');
-
-      const titles = {
-        overview: 'Overview & 3D Core',
-        tasks: 'Activities & Tasks',
-        agents: 'Agent Orchestrator',
-        telemetry: 'Live Telemetry',
-        github: 'GitHub & Bridge'
-      };
-      document.getElementById('header-view-title').textContent = titles[viewId] || 'Studio';
-
-      // Update ambient temperature subtly per view
-      const glows = {
-        overview: ['rgba(255, 94, 58, 0.09)', 'rgba(234, 179, 8, 0.05)'],
-        tasks: ['rgba(34, 197, 94, 0.08)', 'rgba(255, 94, 58, 0.05)'],
-        agents: ['rgba(255, 94, 58, 0.11)', 'rgba(34, 197, 94, 0.07)'],
-        telemetry: ['rgba(234, 179, 8, 0.09)', 'rgba(34, 197, 94, 0.06)'],
-        github: ['rgba(244, 242, 237, 0.06)', 'rgba(255, 94, 58, 0.06)']
-      };
-      const pair = glows[viewId] || glows.overview;
-      document.documentElement.style.setProperty('--view-glow-1', pair[0]);
-      document.documentElement.style.setProperty('--view-glow-2', pair[1]);
-
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        if (btn.dataset.nav === viewId) {
-          btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium bg-[#ff5e3a]/15 text-[#f4f2ed] border border-[#ff5e3a]/40';
-        } else {
-          btn.className = 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-400 hover:text-[#f4f2ed] hover:bg-white/[0.04] border border-transparent';
-        }
-      });
-
-      if (window.innerWidth < 1024) {
-        const rail = document.getElementById('left-rail');
-        if (!rail.classList.contains('-translate-x-full')) toggleMobileNav();
-      }
-
-      if (viewId === 'overview') handle3DResize();
-      if (viewId === 'telemetry') renderTelemetryCharts();
-    }
-
-    function toggleMobileNav() {
-      document.getElementById('left-rail').classList.toggle('-translate-x-full');
-      document.getElementById('mobile-backdrop').classList.toggle('hidden');
-    }
-
-    function logToMiniConsole(msg, tag = 'SYS', colorClass = 'text-[#22c55e]') {
-      const box = document.getElementById('mini-console-log');
-      if (!box) return;
-      const line = document.createElement('div');
-      line.innerHTML = `<span class="${colorClass}">[${tag}]</span> ${escapeHtml(msg)}`;
-      box.prepend(line);
-    }
-
-    // ==========================================
-    // REFRESH UI & KPIs
-    // ==========================================
-    function refreshAllUI() {
-      const total = tasks.length;
-      const active = tasks.filter(t => t.status === 'in_progress').length;
-      const done = tasks.filter(t => t.status === 'done').length;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById('kpi-total').textContent = total;
-      document.getElementById('kpi-active').textContent = active;
-      document.getElementById('kpi-done').textContent = done;
-      document.getElementById('kpi-completion-pct').textContent = `${pct}%`;
-      document.getElementById('nav-task-count').textContent = total;
-
-      const activeAgents = agents.filter(a => a.active).length;
-      document.getElementById('kpi-agents').textContent = activeAgents;
-
-      renderTasksGrid();
-      renderAgentsGrid();
-      rebuild3DConstellation();
-      if (selectedTaskId) selectTaskForInspector(selectedTaskId, false);
-    }
-
-    // ==========================================
-    // INSPECTOR & TASKS CRUD
-    // ==========================================
-    function selectTaskForInspector(taskId, triggerPulse = true) {
-      const t = tasks.find(x => x.id === taskId) || tasks[0];
-      if (!t) return;
-      selectedTaskId = t.id;
-
-      document.getElementById('inspector-id').textContent = `#${t.id}`;
-      document.getElementById('inspector-category').textContent = t.category;
-      document.getElementById('inspector-title').textContent = t.title;
-      document.getElementById('inspector-notes').textContent = t.notes || 'Nessuna nota operativa inserita.';
-      document.getElementById('inspector-progress-val').textContent = `${t.progress}%`;
-      document.getElementById('inspector-progress-slider').value = t.progress;
-
-      if (triggerPulse) {
-        trigger3DPulseWave();
-        logToMiniConsole(`Nodo selezionato: ${t.title}`, 'NODE', 'text-[#ff5e3a]');
-      }
-    }
-
-    function updateSelectedNodeProgress(val) {
-      const t = tasks.find(x => x.id === selectedTaskId);
-      if (!t) return;
-      t.progress = parseInt(val, 10);
-      if (t.progress === 100) t.status = 'done';
-      else if (t.progress > 0 && t.status === 'queued') t.status = 'in_progress';
-
-      document.getElementById('inspector-progress-val').textContent = `${t.progress}%`;
-      persistWorkspaceData();
-      refreshAllUI();
-    }
-
-    function setSelectedNodeStatus(newStatus) {
-      const t = tasks.find(x => x.id === selectedTaskId);
-      if (!t) return;
-      t.status = newStatus;
-      if (newStatus === 'done') t.progress = 100;
-      if (newStatus === 'queued') t.progress = 0;
-      if (newStatus === 'in_progress' && t.progress === 0) t.progress = 35;
-
-      persistWorkspaceData();
-      refreshAllUI();
-      trigger3DPulseWave();
-      logToMiniConsole(`${t.id} -> ${newStatus.toUpperCase()}`, 'STAT', 'text-[#eab308]');
-    }
-
-    function filterTasksByStatus(status) {
-      currentStatusFilter = status;
-      document.querySelectorAll('.fstatus-btn').forEach(btn => {
-        if (btn.dataset.fstatus === status) {
-          btn.className = 'fstatus-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#ff5e3a] text-[#0c0d10]';
-        } else {
-          btn.className = 'fstatus-btn px-3.5 py-2 rounded-xl text-xs font-medium studio-subpanel text-stone-300 hover:text-white';
-        }
-      });
-      renderTasksGrid();
-    }
-
-    function renderTasksGrid() {
-      const container = document.getElementById('tasks-grid-container');
-      const query = (document.getElementById('task-search-input')?.value || '').toLowerCase();
-      const cat = document.getElementById('task-cat-select')?.value || 'all';
-
-      const list = tasks.filter(t => {
-        const okStatus = currentStatusFilter === 'all' || t.status === currentStatusFilter;
-        const okCat = cat === 'all' || t.category === cat;
-        const okQuery = !query || t.title.toLowerCase().includes(query) || (t.notes && t.notes.toLowerCase().includes(query));
-        return okStatus && okCat && okQuery;
-      });
-
-      if (list.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full studio-panel rounded-2xl p-10 text-center">
-            <p class="font-display font-bold text-base text-[#f4f2ed]">Nessuna attività corrispondente</p>
-            <p class="text-xs text-stone-400 mt-1">Modifica i filtri o aggiungi una nuova attività.</p>
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(t => {
-        const statusMeta = {
-          queued: { label: 'In Coda', cls: 'text-stone-300 bg-white/[0.06] border-white/10' },
-          in_progress: { label: 'In Corso', cls: 'text-[#ff5e3a] bg-[#ff5e3a]/15 border-[#ff5e3a]/35' },
-          done: { label: 'Completata', cls: 'text-[#22c55e] bg-[#22c55e]/15 border-[#22c55e]/35' }
-        }[t.status] || { label: t.status, cls: '' };
-
-        return `
-          <div class="studio-panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+      const stratWrap = document.getElementById("strategy-list");
+      stratWrap.innerHTML = strategies.map(s => `
+        <div class="strategy-item ${s.status === 'active' ? 'is-active' : ''}">
+          <div class="strategy-head">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-mono text-stone-400">${escapeHtml(t.category)}</span>
-                <button onclick="cycleTaskStatus('${t.id}')" class="tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-mono border ${statusMeta.cls}">
-                  ${statusMeta.label}
-                </button>
-              </div>
-              <h4 class="font-display font-bold text-base text-[#f4f2ed]">${escapeHtml(t.title)}</h4>
-              <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">${escapeHtml(t.notes || '')}</p>
+              <span class="strategy-title">${s.name}</span>
+              <span class="status-tag status-${s.status}">${s.status}</span>
             </div>
+            <span class="score-pill mono">${Number(s.score).toFixed(2)}</span>
+          </div>
+          <div class="strategy-desc">${s.description}</div>
+        </div>
+      `).join("");
 
-            <div class="space-y-3 pt-3 border-t border-white/[0.08]">
-              <div>
-                <div class="flex justify-between text-[11px] font-mono mb-1">
-                  <span class="text-stone-400">Avanzamento</span>
-                  <span class="text-[#f4f2ed]">${t.progress}%</span>
-                </div>
-                <div class="w-full h-1.5 rounded-full bg-[#0c0d10] overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-300 ${t.status === 'done' ? 'bg-[#22c55e]' : 'bg-[#ff5e3a]'}" style="width:${t.progress}%"></div>
-                </div>
-              </div>
+      // Opportunities
+      const opps = currentState.opportunities || [];
+      document.getElementById("opp-count").textContent = `${opps.length} segnal${opps.length === 1 ? 'e' : 'i'}`;
+      document.getElementById("opp-list").innerHTML = opps.length ? opps.map(o => `
+        <div class="opp-item">
+          <div class="opp-meta">
+            <span class="mono">${o.source} · #${o.keyword}</span>
+            <span class="mono">${o.points || 0} pts · ${o.status}</span>
+          </div>
+          <a class="opp-title" href="${o.url}" target="_blank" rel="noopener">${o.title} ↗</a>
+        </div>
+      `).join("") : `<div class="kpi-sub">Nessuna nuova opportunità salvata.</div>`;
 
-              <div class="flex items-center justify-between">
-                <button onclick="inspectIn3D('${t.id}')" class="text-[11px] font-mono text-stone-400 hover:text-[#ff5e3a] flex items-center gap-1">
-                  <i class="ph ph-cube"></i> Vedi in 3D
-                </button>
-                <div class="flex items-center gap-1">
-                  <button onclick="openTaskModal('${t.id}')" class="p-2 rounded-lg text-stone-400 hover:text-[#f4f2ed] hover:bg-white/[0.06]">
-                    <i class="ph-bold ph-pencil-simple"></i>
-                  </button>
-                  <button onclick="removeTask('${t.id}')" class="p-2 rounded-lg text-stone-400 hover:text-rose-400 hover:bg-rose-500/10">
-                    <i class="ph-bold ph-trash"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
-    }
+      // Agents
+      const agents = currentState.agents || [];
+      const logs = currentState.logs || [];
+      const warnCount = logs.filter(l => l.level === "warn" || l.level === "error").length;
+      document.getElementById("warn-count").textContent = warnCount;
 
-    function inspectIn3D(taskId) {
-      switchWorkspace('overview');
-      selectTaskForInspector(taskId, true);
-    }
-
-    function cycleTaskStatus(id) {
-      const t = tasks.find(x => x.id === id);
-      if (!t) return;
-      const seq = ['queued', 'in_progress', 'done'];
-      t.status = seq[(seq.indexOf(t.status) + 1) % seq.length];
-      if (t.status === 'done') t.progress = 100;
-      else if (t.status === 'in_progress' && t.progress === 0) t.progress = 40;
-      else if (t.status === 'queued') t.progress = 0;
-
-      persistWorkspaceData();
-      refreshAllUI();
-      trigger3DPulseWave();
-    }
-
-    function removeTask(id) {
-      tasks = tasks.filter(x => x.id !== id);
-      persistWorkspaceData();
-      refreshAllUI();
-    }
-
-    function openTaskModal(editId = null) {
-      const modal = document.getElementById('task-modal');
-      document.getElementById('task-edit-id').value = editId || '';
-      if (editId) {
-        const t = tasks.find(x => x.id === editId);
-        if (t) {
-          document.getElementById('task-modal-heading').textContent = 'Modifica Attività';
-          document.getElementById('field-title').value = t.title;
-          document.getElementById('field-category').value = t.category;
-          document.getElementById('field-status').value = t.status;
-          document.getElementById('field-progress').value = t.progress;
-          document.getElementById('field-notes').value = t.notes || '';
-        }
-      } else {
-        document.getElementById('task-modal-heading').textContent = 'Nuova Attività';
-        document.getElementById('field-title').value = '';
-        document.getElementById('field-progress').value = 0;
-        document.getElementById('field-notes').value = '';
-      }
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeTaskModal() {
-      const modal = document.getElementById('task-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function submitTaskForm(e) {
-      e.preventDefault();
-      const editId = document.getElementById('task-edit-id').value;
-      const title = document.getElementById('field-title').value.trim();
-      const category = document.getElementById('field-category').value;
-      let status = document.getElementById('field-status').value;
-      let progress = parseInt(document.getElementById('field-progress').value, 10) || 0;
-      const notes = document.getElementById('field-notes').value.trim();
-
-      if (status === 'done') progress = 100;
-      if (progress === 100) status = 'done';
-
-      if (editId) {
-        const idx = tasks.findIndex(x => x.id === editId);
-        if (idx !== -1) tasks[idx] = { ...tasks[idx], title, category, status, progress, notes };
-      } else {
-        const newTask = {
-          id: 'TSK-' + String(tasks.length + 1).padStart(2, '0'),
-          title,
-          category,
-          status,
-          progress,
-          notes
-        };
-        tasks.unshift(newTask);
-        selectedTaskId = newTask.id;
+      if (agents.length > 0) {
+        document.getElementById("last-sync").textContent = "Ultimo ciclo: " + fmtTime(agents[0].last_run);
       }
 
-      persistWorkspaceData();
-      closeTaskModal();
-      refreshAllUI();
-      trigger3DPulseWave();
-      logToMiniConsole(`Salvata attività: ${title}`, 'TASK', 'text-[#22c55e]');
+      document.getElementById("agents-grid").innerHTML = agents.map(a => {
+        const hasWarn = logs.some(l => l.agent === a.name && (l.level === "warn" || l.level === "error"));
+        return `
+          <div class="agent-chip" onclick="selectModule('${a.name}')" style="cursor:pointer;">
+            <span><span class="${hasWarn ? 'dot-warn' : 'dot-ok'}"></span>${a.name}</span>
+            <span class="mono" style="font-size:0.72rem; color:var(--muted);">${fmtTime(a.last_run)}</span>
+          </div>
+        `;
+      }).join("");
+
+      renderNodePills();
+      updateInspector();
+      renderLogs();
     }
 
-    // ==========================================
-    // AGENT ORCHESTRATOR ENGINE
-    // ==========================================
-    function setExecutionBackend(mode, persist = true) {
-      studioConfig.backendMode = mode;
-      document.querySelectorAll('.backend-btn').forEach(btn => {
-        if (btn.dataset.backend === mode) {
-          btn.className = 'backend-btn tactile-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#ff5e3a]/15 border border-[#ff5e3a]/50 text-xs font-medium text-[#f4f2ed]';
-        } else {
-          btn.className = 'backend-btn tactile-btn flex items-center justify-between px-3.5 py-2.5 rounded-xl studio-subpanel text-xs font-medium text-stone-400 hover:text-white';
-        }
+    function renderNodePills() {
+      const names = Object.keys(MODULE_META);
+      document.getElementById("node-pills").innerHTML = names.map(n => `
+        <button class="node-pill ${selectedModule === n ? 'selected' : ''}" onclick="selectModule('${n}')">${n}</button>
+      `).join("");
+    }
+
+    function selectModule(name) {
+      if (!MODULE_META[name]) return;
+      selectedModule = name;
+      renderNodePills();
+      updateInspector();
+      highlightMesh(name);
+    }
+
+    function updateInspector() {
+      const agent = (currentState.agents || []).find(a => a.name === selectedModule) || {};
+      const logs = (currentState.logs || []).filter(l => l.agent === selectedModule);
+      const lastMsg = logs.length ? logs[0].msg : "Operativo";
+      const meta = MODULE_META[selectedModule] || MODULE_META.strategy;
+
+      document.getElementById("ins-name").textContent = selectedModule.toUpperCase();
+      document.getElementById("ins-desc").textContent = meta.desc;
+      document.getElementById("ins-run").textContent = fmtTime(agent.last_run);
+      document.getElementById("ins-err").textContent = agent.errors ?? 0;
+      document.getElementById("ins-focus").textContent = lastMsg.length > 28 ? lastMsg.slice(0, 28) + "…" : lastMsg;
+
+      const st = document.getElementById("ins-status");
+      const hasWarn = logs.some(l => l.level === "warn" || l.level === "error");
+      st.textContent = hasWarn ? "ATTENZIONE" : (agent.last_status || "OK").toUpperCase();
+      st.className = hasWarn ? "badge fallback" : "badge live";
+    }
+
+    function setLogFilter(filter, btn) {
+      currentLogFilter = filter;
+      document.querySelectorAll(".log-filters button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderLogs();
+    }
+
+    function toggleQuickWarn() {
+      const next = currentLogFilter === "warn" ? "all" : "warn";
+      const btn = document.querySelector(`.log-filters button[data-filter="${next}"]`);
+      setLogFilter(next, btn);
+    }
+
+    function renderLogs() {
+      const logs = currentState.logs || [];
+      const filtered = logs.filter(l => {
+        if (currentLogFilter === "all") return true;
+        if (currentLogFilter === "warn") return l.level === "warn" || l.level === "error";
+        return l.agent === currentLogFilter;
       });
 
-      const label = document.getElementById('backend-endpoint-label');
-      const input = document.getElementById('backend-endpoint-input');
-      const badge = document.getElementById('runtime-mode-badge');
-
-      if (mode === 'browser') {
-        label.textContent = 'Chiave API (Opzionale — salvata solo nel tuo browser) o Esecuzione Locale';
-        input.type = 'password';
-        input.placeholder = 'sk-... oppure lascia vuoto per motore locale immediato';
-        badge.textContent = 'BROWSER LOCAL';
-      } else if (mode === 'webhook') {
-        label.textContent = 'URL Webhook (Make / n8n / Zapier / GitHub Dispatch)';
-        input.type = 'url';
-        input.placeholder = 'https://hook.eu1.make.com/...';
-        badge.textContent = 'WEBHOOK BRIDGE';
-      } else {
-        label.textContent = 'Endpoint Server Python Locale (es. FastAPI / Flask)';
-        input.type = 'url';
-        input.placeholder = 'http://localhost:8000/api/agent/run';
-        badge.textContent = 'PYTHON LOCAL';
-      }
-
-      if (persist) persistWorkspaceData();
-    }
-
-    function saveBackendConfig() {
-      studioConfig.endpointOrKey = document.getElementById('backend-endpoint-input').value.trim();
-      persistWorkspaceData();
-      appendAgentTerminal(`[CONFIG] Modalità "${studioConfig.backendMode.toUpperCase()}" salvata nel profilo locale.`);
-    }
-
-    async function testBackendPing() {
-      const url = document.getElementById('backend-endpoint-input').value.trim();
-      if (studioConfig.backendMode === 'browser') {
-        appendAgentTerminal(`[PING OK] Motore Browser Client-Side operativo (latenza < 1ms).`);
-        return;
-      }
-      if (!url) {
-        appendAgentTerminal(`[WARN] Inserisci prima un URL Webhook o Endpoint locale per eseguire il Ping.`);
-        return;
-      }
-      appendAgentTerminal(`[PING] Invio richiesta di verifica a ${url}...`);
-      try {
-        await fetch(url, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ ping: true, source: '1Aps-Studio' }) });
-        appendAgentTerminal(`[PING SENT] Pacchetto inviato a ${url}. Verifica la ricezione sul tuo endpoint.`);
-      } catch (err) {
-        appendAgentTerminal(`[ERR] Impossibile raggiungere ${url}: ${err.message}`);
-      }
-    }
-
-    function renderAgentsGrid() {
-      const grid = document.getElementById('agents-grid');
-      if (!grid) return;
-
-      grid.innerHTML = agents.map(ag => `
-        <div class="studio-panel rounded-2xl p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full ${ag.active ? 'bg-[#22c55e] led-dot' : 'bg-stone-600'}"></span>
-                <h4 class="font-display font-bold text-base text-[#f4f2ed]">${escapeHtml(ag.name)}</h4>
-              </div>
-              <button onclick="toggleAgentPower('${ag.id}')" class="tactile-btn px-2.5 py-1 rounded-lg text-[11px] font-mono border ${ag.active ? 'border-[#22c55e]/40 bg-[#22c55e]/15 text-[#22c55e]' : 'border-white/10 studio-subpanel text-stone-400'}">
-                ${ag.active ? 'ONLINE' : 'STANDBY'}
-              </button>
-            </div>
-            <p class="text-xs text-stone-400 leading-relaxed">${escapeHtml(ag.role)}</p>
-          </div>
-
-          <div class="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-            <div class="text-[11px] font-mono text-stone-400">
-              <span>${escapeHtml(ag.model)}</span> · <span class="text-[#f4f2ed]">${ag.runs} run</span>
-            </div>
-
-            <button onclick="executeAgent('${ag.id}')" class="tactile-btn px-3.5 py-2 rounded-xl bg-[#ff5e3a] hover:bg-[#ff7050] text-[#0c0d10] font-semibold text-xs flex items-center gap-1.5">
-              <i class="ph-bold ph-play"></i> Esegui Agente
-            </button>
-          </div>
+      document.getElementById("log-list").innerHTML = filtered.map(l => `
+        <div class="log-row">
+          <span class="mono" style="color:var(--muted);">${fmtTime(l.ts)}</span>
+          <span class="mono">${l.agent}</span>
+          <span class="mono lvl-${l.level}">${l.level.toUpperCase()}</span>
+          <span>${l.msg}</span>
         </div>
-      `).join('');
+      `).join("") || `<div class="kpi-sub">Nessun log per questo filtro.</div>`;
     }
 
-    function toggleAgentPower(agentId) {
-      const ag = agents.find(a => a.id === agentId);
-      if (!ag) return;
-      ag.active = !ag.active;
-      persistWorkspaceData();
-      refreshAllUI();
-    }
+    // THREE.JS LIGHTWEIGHT INTERACTIVE SCENE
+    let scene, camera, renderer, coreMesh, ringMesh;
+    const nodeMeshes = {};
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
 
-    async function executeAgent(agentId) {
-      const ag = agents.find(a => a.id === agentId);
-      if (!ag) return;
-      if (!ag.active) {
-        appendAgentTerminal(`[BLOCKED] ${ag.name} è in STANDBY. Attivalo prima di eseguirlo.`);
-        return;
-      }
-
-      ag.runs += 1;
-      trigger3DPulseWave();
-      appendAgentTerminal(`[RUN] Avvio ${ag.name} su modalità [${studioConfig.backendMode.toUpperCase()}]...`);
-
-      // Avanza leggermente l'attività collegata per dare feedback reale
-      const linked = tasks.find(t => t.id === ag.linkedTaskId);
-      if (linked && linked.progress < 100) {
-        linked.progress = Math.min(100, linked.progress + 10);
-        if (linked.progress === 100) linked.status = 'done';
-        else linked.status = 'in_progress';
-      }
-
-      if ((studioConfig.backendMode === 'webhook' || studioConfig.backendMode === 'python') && studioConfig.endpointOrKey) {
-        try {
-          await fetch(studioConfig.endpointOrKey, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              agentId: ag.id,
-              agentName: ag.name,
-              timestamp: new Date().toISOString(),
-              linkedTask: linked || null
-            })
-          });
-          appendAgentTerminal(`[DISPATCHED] Payload inviato a ${studioConfig.endpointOrKey}.`);
-        } catch (err) {
-          appendAgentTerminal(`[ERR] Errore chiamata remota: ${err.message}`);
-        }
-      } else {
-        setTimeout(() => {
-          appendAgentTerminal(`[DONE] ${ag.name} completato. Stato sincronizzato${linked ? ` (${linked.id} -> ${linked.progress}%)` : ''}.`);
-        }, 420);
-      }
-
-      persistWorkspaceData();
-      refreshAllUI();
-      logToMiniConsole(`Agente ${ag.name} eseguito`, 'AGENT', 'text-[#ff5e3a]');
-    }
-
-    function appendAgentTerminal(text) {
-      const term = document.getElementById('agent-terminal');
-      if (!term) return;
-      const time = new Date().toLocaleTimeString('it-IT');
-      const row = document.createElement('div');
-      row.innerHTML = `<span class="text-stone-500">[${time}]</span> ${escapeHtml(text)}`;
-      term.prepend(row);
-    }
-
-    function clearAgentTerminal() {
-      document.getElementById('agent-terminal').innerHTML = '';
-    }
-
-    // ==========================================
-    // THREE.JS — TACTILE 3D NEURAL / WORKFLOW CORE
-    // ==========================================
-    function initThreeScene() {
-      const wrapper = document.getElementById('scene-3d-wrapper');
-      if (!wrapper || typeof THREE === 'undefined') return;
-
-      const width = wrapper.clientWidth || 640;
-      const height = wrapper.clientHeight || 380;
-
+    function init3D() {
+      const wrap = document.getElementById("canvas-wrap");
+      const canvas = document.getElementById("three-canvas");
       scene = new THREE.Scene();
 
-      camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-      camera.position.set(0, 0.6, 6.8);
+      camera = new THREE.PerspectiveCamera(45, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      camera.position.set(0, 2.2, 6.4);
+      camera.lookAt(0, 0, 0);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(width, height);
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.25;
 
-      // Preserve tooltip element while inserting canvas
-      const tooltip = document.getElementById('node-tooltip');
-      wrapper.innerHTML = '';
-      wrapper.appendChild(renderer.domElement);
-      if (tooltip) wrapper.appendChild(tooltip);
-
-      raycaster = new THREE.Raycaster();
-      mouse = new THREE.Vector2(-99, -99);
-
-      // Studio Three-Point Lighting
-      const ambient = new THREE.AmbientLight(0xf4f2ed, 0.45);
+      const ambient = new THREE.AmbientLight(0xffffff, 0.75);
       scene.add(ambient);
 
-      const keyLight = new THREE.DirectionalLight(0xff7b54, 2.2);
-      keyLight.position.set(5, 6, 5);
-      scene.add(keyLight);
+      const dirLight = new THREE.DirectionalLight(0xff5e3a, 1.4);
+      dirLight.position.set(4, 6, 5);
+      scene.add(dirLight);
 
-      const rimLight = new THREE.PointLight(0x22c55e, 1.8, 18);
-      rimLight.position.set(-5, -3, 3);
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+      rimLight.position.set(-5, -2, -4);
       scene.add(rimLight);
 
-      const topCoolLight = new THREE.PointLight(0xe2e8f0, 1.2, 20);
-      topCoolLight.position.set(0, 6, -4);
-      scene.add(topCoolLight);
-
-      // Core Group
-      coreGroup = new THREE.Group();
-      scene.add(coreGroup);
-
-      // 1. Inner Emissive Kernel (Smooth Sphere)
-      const innerGeo = new THREE.SphereGeometry(0.72, 48, 48);
-      const innerMat = new THREE.MeshPhysicalMaterial({
-        color: 0xff5e3a,
-        emissive: 0xd9381e,
-        emissiveIntensity: 0.75,
-        roughness: 0.2,
-        metalness: 0.3,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.1
-      });
-      innerCore = new THREE.Mesh(innerGeo, innerMat);
-      coreGroup.add(innerCore);
-
-      // 2. Outer Anodized / Glass Gimbal Shell
-      const shellGeo = new THREE.TorusKnotGeometry(1.12, 0.055, 160, 24, 2, 3);
-      const shellMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd6d3cd,
-        metalness: 0.85,
-        roughness: 0.22,
-        clearcoat: 0.8
-      });
-      outerGlassShell = new THREE.Mesh(shellGeo, shellMat);
-      coreGroup.add(outerGlassShell);
-
-      // 3. Precision Orbital Gimbal Rings
-      const r1Geo = new THREE.TorusGeometry(2.15, 0.016, 20, 120);
-      const r1Mat = new THREE.MeshStandardMaterial({
-        color: 0xf4f2ed,
-        metalness: 0.9,
-        roughness: 0.25,
-        transparent: true,
-        opacity: 0.35
-      });
-      orbitalRing1 = new THREE.Mesh(r1Geo, r1Mat);
-      orbitalRing1.rotation.x = Math.PI / 2.3;
-      coreGroup.add(orbitalRing1);
-
-      const r2Geo = new THREE.TorusGeometry(2.55, 0.012, 16, 120);
-      const r2Mat = new THREE.MeshStandardMaterial({
-        color: 0xff5e3a,
+      // Core
+      const coreGeo = new THREE.OctahedronGeometry(0.75, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x1e2433,
         metalness: 0.7,
-        roughness: 0.3,
-        transparent: true,
-        opacity: 0.28
+        roughness: 0.25,
+        emissive: 0xff5e3a,
+        emissiveIntensity: 0.22
       });
-      orbitalRing2 = new THREE.Mesh(r2Geo, r2Mat);
-      orbitalRing2.rotation.x = -Math.PI / 3.2;
-      orbitalRing2.rotation.y = 0.4;
-      coreGroup.add(orbitalRing2);
+      coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      scene.add(coreMesh);
 
-      rebuild3DConstellation();
-      bind3DInteractions(wrapper);
-      window.addEventListener('resize', handle3DResize);
+      // Orbit ring
+      const ringGeo = new THREE.RingGeometry(2.15, 2.19, 64);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 0.12, transparent: true, side: THREE.DoubleSide });
+      ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI / 2;
+      scene.add(ringMesh);
 
-      animate3DLoop();
-    }
-
-    function rebuild3DConstellation() {
-      if (!coreGroup) return;
-
-      nodeMeshes.forEach(m => coreGroup.remove(m));
-      connectionLines.forEach(l => coreGroup.remove(l));
-      nodeMeshes = [];
-      connectionLines = [];
-
-      const count = tasks.length;
-      if (count === 0) return;
-
-      tasks.forEach((task, idx) => {
-        let colorHex = 0xa8a29e; // queued (warm stone)
-        if (task.status === 'in_progress') colorHex = 0xff5e3a; // terracotta
-        if (task.status === 'done') colorHex = 0x22c55e; // signal emerald
-
-        const geo = new THREE.SphereGeometry(0.17, 32, 32);
-        const mat = new THREE.MeshPhysicalMaterial({
-          color: colorHex,
-          emissive: colorHex,
-          emissiveIntensity: task.id === selectedTaskId ? 0.85 : 0.35,
-          metalness: 0.4,
-          roughness: 0.2,
-          clearcoat: 1.0
+      // Satellite nodes
+      const names = Object.keys(MODULE_META);
+      names.forEach((name, idx) => {
+        const geo = new THREE.SphereGeometry(0.28, 24, 24);
+        const mat = new THREE.MeshStandardMaterial({
+          color: MODULE_META[name].color,
+          metalness: 0.35,
+          roughness: 0.3
         });
-
         const mesh = new THREE.Mesh(geo, mat);
-        const pos = computeNodePosition(idx, count, topologyMode);
-        mesh.position.copy(pos);
-        mesh.userData = { task };
+        mesh.userData = { name, idx };
+        scene.add(mesh);
+        nodeMeshes[name] = mesh;
+      });
 
-        coreGroup.add(mesh);
-        nodeMeshes.push(mesh);
+      highlightMesh(selectedModule);
 
-        // Subtle tether line from inner core to node
-        const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), pos]);
-        const lineMat = new THREE.LineBasicMaterial({
-          color: colorHex,
-          transparent: true,
-          opacity: 0.22
-        });
-        const line = new THREE.Line(lineGeo, lineMat);
-        coreGroup.add(line);
-        connectionLines.push(line);
+      canvas.addEventListener("pointerdown", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(Object.values(nodeMeshes));
+        if (hits.length > 0) {
+          selectModule(hits[0].object.userData.name);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      });
+
+      animate3D();
+    }
+
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      document.getElementById("mode-orbit").classList.toggle("active", mode === "orbit");
+      document.getElementById("mode-grid").classList.toggle("active", mode === "grid");
+      ringMesh.visible = mode === "orbit";
+    }
+
+    function highlightMesh(activeName) {
+      Object.entries(nodeMeshes).forEach(([name, mesh]) => {
+        const isSel = name === activeName;
+        mesh.scale.setScalar(isSel ? 1.38 : 0.95);
+        mesh.material.emissive = new THREE.Color(isSel ? MODULE_META[name].color : 0x000000);
+        mesh.material.emissiveIntensity = isSel ? 0.45 : 0;
       });
     }
 
-    function computeNodePosition(idx, total, mode) {
-      const t = (idx / total) * Math.PI * 2;
-      if (mode === 'matrix') {
-        const cols = Math.ceil(Math.sqrt(total));
-        const row = Math.floor(idx / cols);
-        const col = idx % cols;
-        return new THREE.Vector3(
-          (col - (cols - 1) / 2) * 1.45,
-          ((total / cols) / 2 - row) * 1.25,
-          Math.sin(idx * 1.3) * 0.8
-        );
-      }
-      if (mode === 'core') {
-        const y = ((idx / Math.max(total - 1, 1)) - 0.5) * 2.8;
-        const r = 1.95;
-        return new THREE.Vector3(Math.cos(t * 1.5) * r, y, Math.sin(t * 1.5) * r);
-      }
-      // Default 'constellation' orbit
-      const radius = 2.25 + (idx % 2) * 0.35;
-      return new THREE.Vector3(
-        Math.cos(t) * radius,
-        Math.sin(t * 2) * 0.65,
-        Math.sin(t) * radius
-      );
-    }
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      const t = performance.now() * 0.0007;
+      coreMesh.rotation.y += 0.008;
+      coreMesh.rotation.x = Math.sin(t) * 0.15;
 
-    function setTopologyMode(mode) {
-      topologyMode = mode;
-      document.querySelectorAll('.topo-btn').forEach(btn => {
-        if (btn.dataset.topo === mode) {
-          btn.className = 'topo-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono bg-[#ff5e3a] text-[#0c0d10] font-semibold';
+      const names = Object.keys(nodeMeshes);
+      names.forEach((name, idx) => {
+        const mesh = nodeMeshes[name];
+        if (layoutMode === "orbit") {
+          const angle = t + (idx / names.length) * Math.PI * 2;
+          mesh.position.x = Math.cos(angle) * 2.17;
+          mesh.position.z = Math.sin(angle) * 2.17;
+          mesh.position.y = Math.sin(t * 2 + idx) * 0.18;
         } else {
-          btn.className = 'topo-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-stone-400 hover:text-white';
+          const col = (idx % 3) - 1;
+          const row = idx < 3 ? 0.65 : -0.65;
+          mesh.position.x += (col * 1.65 - mesh.position.x) * 0.1;
+          mesh.position.y += (row - mesh.position.y) * 0.1;
+          mesh.position.z += (0.8 - mesh.position.z) * 0.1;
         }
-      });
-      rebuild3DConstellation();
-      trigger3DPulseWave();
-    }
-
-    function trigger3DPulseWave() {
-      pulseWave = 1.0;
-    }
-
-    function reset3DCamera() {
-      if (!camera || !coreGroup) return;
-      camera.position.set(0, 0.6, 6.8);
-      coreGroup.rotation.set(0, 0, 0);
-      rotVelocity = { x: 0, y: 0 };
-    }
-
-    function bind3DInteractions(wrapper) {
-      let downPos = { x: 0, y: 0 };
-
-      wrapper.addEventListener('pointerdown', (e) => {
-        isDraggingScene = true;
-        downPos = { x: e.clientX, y: e.clientY };
-        prevPointer = { x: e.clientX, y: e.clientY };
-      });
-
-      window.addEventListener('pointerup', (e) => {
-        if (!isDraggingScene) return;
-        isDraggingScene = false;
-        const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
-        if (dist < 6 && hoveredNode && hoveredNode.userData?.task) {
-          selectTaskForInspector(hoveredNode.userData.task.id, true);
-          rebuild3DConstellation();
-        }
-      });
-
-      wrapper.addEventListener('pointermove', (e) => {
-        const rect = wrapper.getBoundingClientRect();
-        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-        if (isDraggingScene) {
-          const dx = e.clientX - prevPointer.x;
-          const dy = e.clientY - prevPointer.y;
-          rotVelocity.y = dx * 0.007;
-          rotVelocity.x = dy * 0.007;
-          coreGroup.rotation.y += rotVelocity.y;
-          coreGroup.rotation.x += rotVelocity.x;
-          prevPointer = { x: e.clientX, y: e.clientY };
-        }
-
-        updateHoverTooltip(e.clientX - rect.left, e.clientY - rect.top);
-      });
-
-      wrapper.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        camera.position.z = Math.min(10.5, Math.max(3.8, camera.position.z + e.deltaY * 0.004));
-      }, { passive: false });
-    }
-
-    function updateHoverTooltip(px, py) {
-      if (!raycaster || !camera) return;
-      raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(nodeMeshes);
-      const tooltip = document.getElementById('node-tooltip');
-      const wrapper = document.getElementById('scene-3d-wrapper');
-
-      if (hits.length > 0) {
-        hoveredNode = hits[0].object;
-        const t = hoveredNode.userData.task;
-        wrapper.style.cursor = 'pointer';
-        document.getElementById('tooltip-title').textContent = t.title;
-        document.getElementById('tooltip-sub').textContent = `${t.category} · ${t.progress}%`;
-        tooltip.style.left = `${px}px`;
-        tooltip.style.top = `${py}px`;
-        tooltip.classList.remove('opacity-0');
-      } else {
-        hoveredNode = null;
-        wrapper.style.cursor = isDraggingScene ? 'grabbing' : 'grab';
-        tooltip.classList.add('opacity-0');
-      }
-    }
-
-    function handle3DResize() {
-      const wrapper = document.getElementById('scene-3d-wrapper');
-      if (!wrapper || !renderer || !camera) return;
-      const w = wrapper.clientWidth;
-      const h = wrapper.clientHeight || 380;
-      if (w === 0) return;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    }
-
-    function animate3DLoop() {
-      requestAnimationFrame(animate3DLoop);
-      if (!renderer || !scene || !camera) return;
-
-      const speed = parseFloat(document.getElementById('sim-speed')?.value || '0.8');
-
-      if (!isDraggingScene) {
-        coreGroup.rotation.y += 0.0035 * speed + rotVelocity.y;
-        coreGroup.rotation.x += rotVelocity.x;
-        rotVelocity.x *= 0.92;
-        rotVelocity.y *= 0.92;
-      }
-
-      outerGlassShell.rotation.x += 0.005 * speed;
-      outerGlassShell.rotation.y -= 0.004 * speed;
-      orbitalRing1.rotation.z += 0.003 * speed;
-      orbitalRing2.rotation.z -= 0.0025 * speed;
-
-      // Pulse wave animation
-      if (pulseWave > 0.01) {
-        const s = 1 + Math.sin(pulseWave * Math.PI) * 0.22;
-        innerCore.scale.set(s, s, s);
-        pulseWave *= 0.93;
-      } else {
-        innerCore.scale.set(1, 1, 1);
-      }
-
-      // Highlight hovered or selected nodes
-      nodeMeshes.forEach(mesh => {
-        const isSelected = mesh.userData.task.id === selectedTaskId;
-        const isHovered = mesh === hoveredNode;
-        const targetScale = isHovered ? 1.45 : (isSelected ? 1.28 : 1.0);
-        mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.18);
       });
 
       renderer.render(scene, camera);
     }
 
-    // ==========================================
-    // TELEMETRY CHARTS (CHART.JS)
-    // ==========================================
-    function renderTelemetryCharts() {
-      const areas = ['Sviluppo & Codice', 'Automazione & Bot', 'Analisi Dati', 'Contenuti & Media'];
-      const activeCounts = areas.map(a => tasks.filter(t => t.category === a && t.status !== 'done').length);
-      const doneCounts = areas.map(a => tasks.filter(t => t.category === a && t.status === 'done').length);
-
-      const barCtx = document.getElementById('telemetryBarChart');
-      if (barCtx) {
-        if (barChartInstance) barChartInstance.destroy();
-        barChartInstance = new Chart(barCtx, {
-          type: 'bar',
-          data: {
-            labels: areas,
-            datasets: [
-              { label: 'Completate', data: doneCounts, backgroundColor: '#22c55e', borderRadius: 6 },
-              { label: 'Attive / Coda', data: activeCounts, backgroundColor: '#ff5e3a', borderRadius: 6 }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              x: { ticks: { color: '#a8a29e', font: { family: 'JetBrains Mono', size: 10 } }, grid: { display: false } },
-              y: { beginAtZero: true, ticks: { color: '#a8a29e', stepSize: 1 }, grid: { color: 'rgba(244,242,237,0.06)' } }
-            },
-            plugins: { legend: { labels: { color: '#f4f2ed', font: { family: 'Plus Jakarta Sans', size: 12 } } } }
-          }
-        });
-      }
-
-      const dCtx = document.getElementById('telemetryDoughnutChart');
-      if (dCtx) {
-        if (doughnutChartInstance) doughnutChartInstance.destroy();
-        const avgPerArea = areas.map(a => {
-          const items = tasks.filter(t => t.category === a);
-          return items.length ? Math.round(items.reduce((s, x) => s + x.progress, 0) / items.length) : 0;
-        });
-
-        doughnutChartInstance = new Chart(dCtx, {
-          type: 'doughnut',
-          data: {
-            labels: areas,
-            datasets: [{
-              data: avgPerArea,
-              backgroundColor: ['#ff5e3a', '#eab308', '#22c55e', '#d6d3cd'],
-              borderColor: '#13151a',
-              borderWidth: 3
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '68%',
-            plugins: {
-              legend: { position: 'bottom', labels: { color: '#f4f2ed', font: { family: 'Plus Jakarta Sans', size: 11 }, padding: 14 } }
-            }
-          }
-        });
-      }
-    }
-
-    // ==========================================
-    // COMMAND PALETTE (CMD+K)
-    // ==========================================
-    function openCommandPalette() {
-      const el = document.getElementById('cmd-palette');
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-      const input = document.getElementById('cmd-input');
-      input.value = '';
-      input.focus();
-      renderCommandResults('');
-    }
-
-    function closeCommandPalette() {
-      const el = document.getElementById('cmd-palette');
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function renderCommandResults(q) {
-      const query = q.toLowerCase();
-      const box = document.getElementById('cmd-results');
-
-      const actions = [
-        { label: 'Nuova Attività / Task', tag: 'ACTION', run: () => { closeCommandPalette(); openTaskModal(); } },
-        { label: 'Vai a Overview & 3D Core', tag: 'VIEW', run: () => { closeCommandPalette(); switchWorkspace('overview'); } },
-        { label: 'Vai a Agent Orchestrator', tag: 'VIEW', run: () => { closeCommandPalette(); switchWorkspace('agents'); } },
-        { label: 'Attiva Pulse Sync 3D', tag: '3D', run: () => { closeCommandPalette(); trigger3DPulseWave(); } },
-        ...agents.map(a => ({
-          label: `Esegui Agente: ${a.name}`,
-          tag: 'AGENT',
-          run: () => { closeCommandPalette(); switchWorkspace('agents'); executeAgent(a.id); }
-        })),
-        ...tasks.map(t => ({
-          label: `Ispeziona Nodo: ${t.title}`,
-          tag: t.id,
-          run: () => { closeCommandPalette(); inspectIn3D(t.id); }
-        }))
-      ];
-
-      const filtered = actions.filter(a => a.label.toLowerCase().includes(query) || a.tag.toLowerCase().includes(query));
-
-      box.innerHTML = filtered.map((item, i) => `
-        <button onclick="window.__cmdActions[${i}]()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/[0.06] text-left text-xs text-[#f4f2ed]">
-          <span>${escapeHtml(item.label)}</span>
-          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.06] text-stone-400">${escapeHtml(item.tag)}</span>
-        </button>
-      `).join('');
-
-      window.__cmdActions = filtered.map(f => f.run);
-    }
-
-    // ==========================================
-    // GITHUB EXPORT / IMPORT & SETTINGS
-    // ==========================================
-    function updateStudioName() {
-      const val = document.getElementById('studio-name-input').value.trim();
-      if (!val) return;
-      studioConfig.studioName = val;
-      document.getElementById('studio-name-display').textContent = val;
-      persistWorkspaceData();
-    }
-
-    function exportWorkspaceJSON() {
-      const payload = { studioConfig, tasks, agents };
-      const href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
-      const a = document.createElement('a');
-      a.href = href;
-      a.download = `1aps-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    function importWorkspaceJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed.tasks) tasks = parsed.tasks;
-          if (parsed.agents) agents = parsed.agents;
-          if (parsed.studioConfig) studioConfig = { ...studioConfig, ...parsed.studioConfig };
-          persistWorkspaceData();
-          refreshAllUI();
-        } catch (err) {
-          logToMiniConsole('Errore importazione JSON', 'ERR', 'text-rose-400');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetToFactory() {
-      tasks = [...INITIAL_TASKS];
-      agents = [...INITIAL_AGENTS];
-      persistWorkspaceData();
-      refreshAllUI();
-      trigger3DPulseWave();
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
+    init3D();
+    loadState();
   </script>
 </body>
 </html>
