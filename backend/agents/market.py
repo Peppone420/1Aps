@@ -117,39 +117,39 @@ class MarketResearchAgent:
     def _ensure_table(self, conn) -> None:
         """Crea/migra opportunities nel database condiviso dell'orchestratore."""
         conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS opportunities (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    external_id TEXT UNIQUE,
-                    title TEXT NOT NULL,
-                    url TEXT,
-                    source TEXT DEFAULT 'hacker_news',
-                    niche TEXT DEFAULT 'General',
-                    monetization_signal TEXT DEFAULT '',
-                    monetization_score INTEGER DEFAULT 0,
-                    points INTEGER DEFAULT 0,
-                    num_comments INTEGER DEFAULT 0,
-                    created_at INTEGER DEFAULT 0,
-                    discovered_at INTEGER DEFAULT 0
-                )
-                """
+            """
+            CREATE TABLE IF NOT EXISTS opportunities (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                external_id TEXT UNIQUE,
+                title TEXT NOT NULL,
+                url TEXT,
+                source TEXT DEFAULT 'hacker_news',
+                niche TEXT DEFAULT 'General',
+                monetization_signal TEXT DEFAULT '',
+                monetization_score INTEGER DEFAULT 0,
+                points INTEGER DEFAULT 0,
+                num_comments INTEGER DEFAULT 0,
+                created_at INTEGER DEFAULT 0,
+                discovered_at INTEGER DEFAULT 0
+            )
+            """
         )
         existing_cols = {
             row["name"] for row in conn.execute("PRAGMA table_info(opportunities)").fetchall()
         }
         extra_columns = {
-                "external_id": "TEXT",
-                "source": "TEXT DEFAULT 'hacker_news'",
-                "niche": "TEXT DEFAULT 'General'",
-                "monetization_signal": "TEXT DEFAULT ''",
-                "monetization_score": "INTEGER DEFAULT 0",
-                "points": "INTEGER DEFAULT 0",
-                "num_comments": "INTEGER DEFAULT 0",
-                "created_at": "INTEGER DEFAULT 0",
-                "discovered_at": "INTEGER DEFAULT 0",
-            }
+            "external_id": "TEXT",
+            "source": "TEXT DEFAULT 'hacker_news'",
+            "niche": "TEXT DEFAULT 'General'",
+            "monetization_signal": "TEXT DEFAULT ''",
+            "monetization_score": "INTEGER DEFAULT 0",
+            "points": "INTEGER DEFAULT 0",
+            "num_comments": "INTEGER DEFAULT 0",
+            "created_at": "INTEGER DEFAULT 0",
+            "discovered_at": "INTEGER DEFAULT 0",
+        }
         for col_name, col_def in extra_columns.items():
-                if col_name not in existing_cols:
+            if col_name not in existing_cols:
                 conn.execute(f"ALTER TABLE opportunities ADD COLUMN {col_name} {col_def}")
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_opportunities_score ON opportunities(monetization_score DESC)"
