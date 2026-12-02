@@ -51,6 +51,8 @@ class FinancialAgent(Agent):
 
     def run(self, conn):
         self._ensure_quotes_table(conn)
+        # Remove snapshots from the retired, unofficial Yahoo scraper.
+        conn.execute("DELETE FROM market_quotes WHERE source LIKE 'Yahoo Finance%'")
         s = budget.summary(conn)
         init_cap = float(s.get("initial_capital", 0.0) or 0.0)
         curr_cap = float(s.get("current_capital", init_cap) or 0.0)
