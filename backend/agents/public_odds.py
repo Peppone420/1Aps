@@ -16,9 +16,9 @@ from urllib.robotparser import RobotFileParser
 from ..core import http
 
 DEFAULT_PAGES = [
-    "https://scanodds.com/en/basketball/",
+    "https://scanodds.com/en-us/basketball/",\n    "https://scanodds.com/en/basketball/",
     "https://www.covers.com/sport/basketball/nba/odds",
-    "https://betwatch.io/odds/nba",
+    "https://betwatch.io/odds/nba",\n    "https://betwatch.io/live-board",
 ]
 USER_AGENT = "APS-public-odds-monitor/1.0 (+https://github.com/Peppone420/1Aps)"
 _ROBOTS_CACHE = {}
@@ -267,6 +267,52 @@ def _scanodds_text_events(html, source_url, observed_at):
             "aggregate_odds": True,
             "source_url": source_url,
             "source_observed_at": observed_at,
+        })
+    return events
+
+
+def _betwatch_text_events(html, source_url, observed_at):
+    """Parse only explicit two-way prices in Betwatch's public, AI-readable HTML."""
+    parser = _VisibleText()
+    parser.feed(html or "")
+    lines = parser.lines()
+    events = []
+    for index, line in enumerate(lines):
+        match = re.search(
+            r"^(?P<home>[A-Za-zÀ-ÿ0-9.'’()&/\\- ]+?)\\s+vs\\.?\\s+(?P<away>[A-Za-zÀ-ÿ0-9.'’()&/\\- ]+?)$",
+            line, re.I,
+        )
+        if not match:
+            continue
+        home, away = match.group("home").strip(), match.group("away").strip()
+        prices = {}
+        for candidate in lines[index + 1:index + 35]:
+            # Accept a team label followed by an explicit American or decimal price.
+            price_match = re.match(r"^(.+?)\\s+(\\+\\d{2,}|-\\d{2,}|\\d+\\.\\d{2})$", candidate)
+            if not price_match:
+                continue
+            label = " ".join(price_match.group(1).lower().split())
+            price = _number(price_match.group(2))
+            if price:
+                prices[label] = price
+            if len(prices) >= 2:
+                break
+        hk, ak = " ".join(home.lower().split()), " ".join(away.lower().split())
+        if hk not in prices or ak not in prices:
+            continue
+        context = " ".join(lines[max(0, index - 8):index]).lower()
+        if any(x in context for x in ("final", "finished", "cancelled", "postponed")):
+            continue
+        events.append({
+            "id": "betwatch-" + re.sub(r"[^a-z0-9]+", "-", f"{home}-{away}".lower()).strip("-"),
+            "home_team": home, "away_team": away, "commence_time": None,
+            "bookmakers": [{
+                "title": "Betwatch public consensus (multi-bookmaker; not a single bookmaker)",
+                "markets": [{"key": "h2h", "outcomes": [
+                    {"name": home, "price": prices[hk]}, {"name": away, "price": prices[ak]}
+                ], "last_update": observed_at}],
+            }],
+            "aggregate_odds": True, "source_url": source_url, "source_observed_at": observed_at,
         })
     return events
 
