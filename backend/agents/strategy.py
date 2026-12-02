@@ -95,7 +95,7 @@ class StrategyAgent(Agent):
                     description = excluded.description,
                     criteria = excluded.criteria,
                     score = excluded.score,
-                    updated_at = excluded.updated_at
+                    updated = excluded.updated_at
                 """,
                 (key, desc, json.dumps(payload), final_score, default_status, now),
             )
