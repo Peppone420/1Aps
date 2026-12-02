@@ -43,3 +43,20 @@ Per leggere le quote Bet365 senza credenziali Bet365, è disponibile l'adapter O
 - APS interroga il feed basket/NBA ogni 3 ore circa e conserva Bet365 come bookmaker nominato, senza confonderlo con una media;
 - senza entrambe le impostazioni, APS continua a usare le fonti pubbliche già configurate.
 Nessun accesso al conto Bet365 e nessuna giocata automatica.
+
+
+## Market Agent: opportunità di lavoro pagate
+
+Il Market Agent ora affianca alla ricerca di nicchie/prodotti una ricerca di incarichi remoti a contratto o part-time in:
+- copywriting, SEO e contenuti;
+- traduzione, localizzazione e proofreading;
+- assistenza virtuale, data entry e operations;
+- ricerca di mercato, web research e lead generation;
+- customer support e gestione community;
+- newsletter, social media ed email marketing.
+
+Fonti automatiche: API pubbliche di Remotive e Arbeitnow. Remotive viene interrogata al massimo ogni 6 ore (4 volte al giorno), con attribuzione e collegamento alla scheda originale; le condizioni della fonte restano vincolanti. Le offerte sono filtrate per competenza, natura freelance/contract/part-time e compenso: quando la tariffa oraria è dichiarata viene normalizzata indicativamente in EUR; le offerte sotto €18/ora vengono scartate. Le offerte senza compenso verificabile non entrano nella shortlist prioritaria. Il punteggio è euristico, non una garanzia di pagamento o di idoneità.
+
+Fiverr, Upwork, Freelancer e PeoplePerHour sono disponibili come link di ricerca manuale: APS non effettua scraping, non usa credenziali, non invia candidature o messaggi e non automatizza click o accettazioni. Fiverr vieta bot e scraping non autorizzati; Upwork richiede autorizzazione/API per l'automazione e vieta scraping e invii automatizzati non approvati. Nessun account viene aperto o modificato da APS.
+
+**Autonomia e limiti:** APS può scoprire, classificare, confrontare compensi, preparare bozze di proposta e di consegna in una fase successiva. Non può garantire incarichi o incassi e non accetta contratti, svolge lavoro per conto di clienti, consegna contenuti, fattura o comunica con clienti senza una tua approvazione esplicita. Non sono previste spese, abbonamenti o acquisti automatici.
