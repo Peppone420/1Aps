@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import requests
 
 from .product_factory import create_product_draft
+from .paid_work import PaidWorkScout
 
 logger = logging.getLogger(__name__)
 
@@ -314,7 +315,7 @@ class MarketResearchAgent:
             if own_conn:
                 target.close()
 
-        # Build at most one distinct product draft for each of the top three niches.
+        # Find paid contract opportunities alongside product-market signals.\n        paid_work = PaidWorkScout().run(conn if conn is not None else target)\n\n        # Build at most one distinct product draft for each of the top three niches.
         product_drafts = []
         seen_niches = set()
         for candidate in candidates:
