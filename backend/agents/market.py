@@ -63,7 +63,7 @@ class MarketResearchAgent:
                 r"\b(?:gumroad|lemon\s?squeezy|stripe|paddle|app\s?store|shopify)\b",
                 re.IGNORECASE,
             ),
-        ),,
+        ),
         (
             "problem_demand",
             re.compile(
@@ -316,6 +316,7 @@ class MarketResearchAgent:
                     "source": "hacker_news", "niche": evaluation["niche"],
                     "monetization_signal": evaluation["monetization_signal"],
                     "monetization_score": evaluation["monetization_score"],
+                    "evidence_level": evaluation["evidence_level"],
                     "points": points, "num_comments": comments,
                     "created_at": created_at, "discovered_at": now_ts,
                 })
@@ -364,12 +365,19 @@ class MarketResearchAgent:
             except Exception as exc:
                 logger.warning("AI Builder non disponibile; nessuna bozza AI creata: %s", exc)
         product_draft = product_drafts[0] if product_drafts else None
-        logger.info("MarketResearchAgent: %d nuove opportunità su %d segnali validi; %d bozze prodotto", new_count, len(candidates), len(product_drafts))
+        revenue_count = sum(1 for item in candidates if item.get("evidence_level") == "revenue_signal")
+        demand_count = sum(1 for item in candidates if item.get("evidence_level") == "demand_signal")
+        logger.info(
+            "MarketResearchAgent: %d nuove opportunità su %d segnali validi "
+            "(%d ricavi, %d domanda); %d bozze prodotto",
+            new_count, len(candidates), revenue_count, demand_count, len(product_drafts)
+        )
         if conn is not None:
             try:
                 from ..core import db
                 db.log(conn, self.name, "info",
-                       f"Ricerca completata: {len(candidates)} segnali monetizzazione validi, {new_count} nuovi")
+                       f"Ricerca completata: {len(candidates)} segnali validi "
+                       f"({revenue_count} ricavi, {demand_count} domanda), {new_count} nuovi")
             except Exception:
                 pass
         return {
