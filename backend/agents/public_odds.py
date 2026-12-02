@@ -222,7 +222,19 @@ def _scanodds_text_events(html, source_url, observed_at):
     parser.feed(html or "")
     lines = parser.lines()
     events = []
+    current_league = "basketball_unknown"
     for index, line in enumerate(lines):
+        league_heading = re.match(r"^(?:North America|USA|Europe|Czechia|Slovakia|Poland|World):\s*(.+)$", line, re.I)
+        if league_heading:
+            label = league_heading.group(1).lower()
+            if "nba" in label:
+                current_league = "basketball_nba"
+            elif "ncaa" in label:
+                current_league = "basketball_ncaab"
+            elif "euroleague" in label:
+                current_league = "basketball_euroleague"
+            else:
+                current_league = "basketball_" + re.sub(r"[^a-z0-9]+", "_", label).strip("_")
         match = re.search(
             r"^(?:(?:\d{1,2}:\d{2}\s*(?:AM|PM))\s+)?"
             r"(?P<home>[A-Za-zÀ-ÿ0-9.'’()&\- ]+?)\s+vs\.?\s+"
@@ -254,6 +266,7 @@ def _scanodds_text_events(html, source_url, observed_at):
         event_id = "scanodds-" + re.sub(r"[^a-z0-9]+", "-", f"{home}-{away}".lower()).strip("-")
         events.append({
             "id": event_id,
+            "league": current_league,
             "home_team": home,
             "away_team": away,
             "commence_time": observed_at if is_live else None,
