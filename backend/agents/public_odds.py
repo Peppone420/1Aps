@@ -84,7 +84,7 @@ def _number(value):
             n = float(raw)
         except ValueError:
             return None
-    if n <= 0:
+    if n == 0:
         return None
     # Convert American odds only when the value is unambiguously outside
     # the decimal-odds range. Negative values are always American odds.
