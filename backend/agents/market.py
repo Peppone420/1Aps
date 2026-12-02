@@ -196,7 +196,7 @@ class MarketResearchAgent:
         return best_niche
 
     def _evaluate_monetization(self, title: str, url: str, points: int, comments: int, body: str = "") -> Optional[Dict[str, Any]]:
-        text = f"{title} {url}".strip()
+        text = f"{title} {url} {body}".strip()
 
         if any(pat.search(text) for pat in self.NOISE_SIGNALS):
             return None
