@@ -178,7 +178,7 @@ class MarketResearchAgent:
             return []
 
     def _detect_niche(self, title: str, url: str) -> str:
-        text = f"{title} {url} {body}".strip()
+        text = f"{title} {url}".strip()
         best_niche = "General"
         best_matches = 0
 
