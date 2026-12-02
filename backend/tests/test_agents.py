@@ -161,7 +161,7 @@ class T(unittest.TestCase):
 
     def test_market_and_automation_and_throttle(self):
         tmp = tempfile.mkdtemp()
-        market = MarketResearchAgent(db_path=os.path.join(tmp, "market.db"))
+        market = MarketResearchAgent(db_path=os.path.join(tmp, "market.db"), product_output_dir=os.path.join(tmp, "products"))
         market._fetch_hits = lambda query, min_ts: [
             {"title": "SaaS MRR paying customers", "url": "http://x", "points": 50, "objectID": "1"}
         ]
@@ -177,6 +177,9 @@ class T(unittest.TestCase):
             last = self.conn.execute("SELECT msg FROM logs WHERE agent='market' ORDER BY id DESC LIMIT 1").fetchone()
             self.fail("Market agent did not run: " + (last["msg"] if last else "no diagnostic log"))
         self.assertEqual(cycle["market"]["new"], 1)
+        draft = cycle["market"]["product_draft"]
+        self.assertEqual(draft["status"], "draft_unpublished")
+        self.assertTrue(os.path.exists(os.path.join(draft["path"], "payhip_listing.md")))
         self.assertIn("Report APS", open(out).read())
         self.assertNotIn("market", run_cycle(self.conn, agents))  # throttle 24h
 
