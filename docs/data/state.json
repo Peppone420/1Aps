@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:11:21+00:00",
+  "generated_at": "2026-12-02T22:12:36+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -14,26 +14,26 @@
     {
       "symbol": "BTC",
       "label": "Bitcoin",
-      "price": 59237.07340463005,
+      "price": 59242.834754563715,
       "previous_close": null,
-      "change_pct": -0.8899999856948853,
+      "change_pct": -0.800000011920929,
       "currency": "USD",
-      "quote_time": "2026-12-02T22:07:06Z",
+      "quote_time": "2026-12-02T22:12:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:11:20+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
-      "price": 1660.4449896600638,
+      "price": 1660.2952276424057,
       "previous_close": null,
-      "change_pct": -0.23000000417232513,
+      "change_pct": -0.15000000596046448,
       "currency": "USD",
-      "quote_time": "2026-12-02T22:07:06Z",
+      "quote_time": "2026-12-02T22:12:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:11:20+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "symbol": "SOL",
@@ -45,13 +45,13 @@
       "quote_time": "2026-12-02T22:10:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:11:21+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     }
   ],
   "basketball_quotes": [
     {
       "id": 42,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-akron-zips-ball-state-cardinals",
       "home_team": "Akron Zips",
       "away_team": "Ball State Cardinals",
@@ -62,13 +62,13 @@
       "away_odds": 6.5,
       "outcomes_json": "[{\"name\": \"Akron Zips\", \"price\": 1.1}, {\"name\": \"Ball State Cardinals\", \"price\": 6.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 73,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-american-international-yellow-jackets-adelphi-panthers",
       "home_team": "American International Yellow Jackets",
       "away_team": "Adelphi Panthers",
@@ -79,13 +79,13 @@
       "away_odds": 1.4695,
       "outcomes_json": "[{\"name\": \"American International Yellow Jackets\", \"price\": 2.51}, {\"name\": \"Adelphi Panthers\", \"price\": 1.4695}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 57,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-anderson-sc-trojans-emory-henry-wasps",
       "home_team": "Anderson (SC) Trojans",
       "away_team": "Emory & Henry Wasps",
@@ -96,13 +96,13 @@
       "away_odds": 4.4,
       "outcomes_json": "[{\"name\": \"Anderson (SC) Trojans\", \"price\": 1.1799}, {\"name\": \"Emory & Henry Wasps\", \"price\": 4.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 63,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-assumption-greyhound-pace-setters",
       "home_team": "Assumption Greyhound",
       "away_team": "Pace Setters",
@@ -113,9 +113,9 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"Assumption Greyhound\", \"price\": 1.3704}, {\"name\": \"Pace Setters\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 5,
@@ -130,13 +130,13 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"Atlanta Hawks\", \"price\": 1.4292}, {\"name\": \"Indiana Pacers\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 58,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-barry-buccaneers-lynn-fighting-knights",
       "home_team": "Barry Buccaneers",
       "away_team": "Lynn Fighting Knights",
@@ -147,13 +147,13 @@
       "away_odds": 1.8197,
       "outcomes_json": "[{\"name\": \"Barry Buccaneers\", \"price\": 1.8772}, {\"name\": \"Lynn Fighting Knights\", \"price\": 1.8197}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 75,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-bentley-falcons-southern-new-hampshire-penmen",
       "home_team": "Bentley Falcons",
       "away_team": "Southern New Hampshire Penmen",
@@ -164,13 +164,13 @@
       "away_odds": 2.7,
       "outcomes_json": "[{\"name\": \"Bentley Falcons\", \"price\": 1.4049}, {\"name\": \"Southern New Hampshire Penmen\", \"price\": 2.7}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 69,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-bluefield-state-big-blues-johnson-c-smith-golden-bulls",
       "home_team": "Bluefield State Big Blues",
       "away_team": "Johnson C. Smith Golden Bulls",
@@ -181,9 +181,9 @@
       "away_odds": 2.7,
       "outcomes_json": "[{\"name\": \"Bluefield State Big Blues\", \"price\": 1.4049}, {\"name\": \"Johnson C. Smith Golden Bulls\", \"price\": 2.7}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 1,
@@ -198,13 +198,13 @@
       "away_odds": 5.25,
       "outcomes_json": "[{\"name\": \"Boston Celtics\", \"price\": 1.16}, {\"name\": \"Charlotte Hornets\", \"price\": 5.25}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 46,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-bridgeport-purple-knights-dominican-ny-chargers",
       "home_team": "Bridgeport Purple Knights",
       "away_team": "Dominican (NY) Chargers",
@@ -215,13 +215,13 @@
       "away_odds": 1.9009,
       "outcomes_json": "[{\"name\": \"Bridgeport Purple Knights\", \"price\": 1.8}, {\"name\": \"Dominican (NY) Chargers\", \"price\": 1.9009}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 43,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-butler-bulldogs-presbyterian-blue-hose",
       "home_team": "Butler Bulldogs",
       "away_team": "Presbyterian Blue Hose",
@@ -232,13 +232,13 @@
       "away_odds": 11.0,
       "outcomes_json": "[{\"name\": \"Butler Bulldogs\", \"price\": 1.03}, {\"name\": \"Presbyterian Blue Hose\", \"price\": 11.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 59,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-charleston-wv-golden-eagles-fairmont-state-fighting-falcons",
       "home_team": "Charleston (WV) Golden Eagles",
       "away_team": "Fairmont State Fighting Falcons",
@@ -249,13 +249,13 @@
       "away_odds": 1.8621,
       "outcomes_json": "[{\"name\": \"Charleston (WV) Golden Eagles\", \"price\": 1.813}, {\"name\": \"Fairmont State Fighting Falcons\", \"price\": 1.8621}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 90,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-charlotte-49ers-college-of-charleston-cougars",
       "home_team": "Charlotte 49ers",
       "away_team": "College of Charleston Cougars",
@@ -266,13 +266,13 @@
       "away_odds": 2.68,
       "outcomes_json": "[{\"name\": \"Charlotte 49ers\", \"price\": 1.4505}, {\"name\": \"College of Charleston Cougars\", \"price\": 2.68}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 85,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-chestnut-hill-griffins-holy-family-tigers",
       "home_team": "Chestnut Hill Griffins",
       "away_team": "Holy Family Tigers",
@@ -283,13 +283,13 @@
       "away_odds": 2.15,
       "outcomes_json": "[{\"name\": \"Chestnut Hill Griffins\", \"price\": 1.6211}, {\"name\": \"Holy Family Tigers\", \"price\": 2.15}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 26,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-cincinnati-bearcats-monmouth-hawks",
       "home_team": "Cincinnati Bearcats",
       "away_team": "Monmouth Hawks",
@@ -300,13 +300,13 @@
       "away_odds": 21.0,
       "outcomes_json": "[{\"name\": \"Cincinnati Bearcats\", \"price\": 1.01}, {\"name\": \"Monmouth Hawks\", \"price\": 21.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 47,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-cleveland-state-vikings-youngstown-state-penguins",
       "home_team": "Cleveland State Vikings",
       "away_team": "Youngstown State Penguins",
@@ -317,9 +317,9 @@
       "away_odds": 1.9804,
       "outcomes_json": "[{\"name\": \"Cleveland State Vikings\", \"price\": 1.7692}, {\"name\": \"Youngstown State Penguins\", \"price\": 1.9804}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 3,
@@ -334,13 +334,13 @@
       "away_odds": 1.9259,
       "outcomes_json": "[{\"name\": \"Dallas Mavericks\", \"price\": 1.8696}, {\"name\": \"Orlando Magic\", \"price\": 1.9259}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 28,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-davidson-wildcats-dartmouth-big-green",
       "home_team": "Davidson Wildcats",
       "away_team": "Dartmouth Big Green",
@@ -351,13 +351,13 @@
       "away_odds": 8.78,
       "outcomes_json": "[{\"name\": \"Davidson Wildcats\", \"price\": 1.06}, {\"name\": \"Dartmouth Big Green\", \"price\": 8.78}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 68,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-davis-elkins-senators-west-virginia-wesleyan-bobcats",
       "home_team": "Davis & Elkins Senators",
       "away_team": "West Virginia Wesleyan Bobcats",
@@ -368,13 +368,13 @@
       "away_odds": 6.6,
       "outcomes_json": "[{\"name\": \"Davis & Elkins Senators\", \"price\": 1.08}, {\"name\": \"West Virginia Wesleyan Bobcats\", \"price\": 6.6}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 38,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-delaware-blue-hens-bucknell-bison",
       "home_team": "Delaware Blue Hens",
       "away_team": "Bucknell Bison",
@@ -385,13 +385,13 @@
       "away_odds": 2.97,
       "outcomes_json": "[{\"name\": \"Delaware Blue Hens\", \"price\": 1.365}, {\"name\": \"Bucknell Bison\", \"price\": 2.97}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 98,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-drury-panthers-rockhurst-hawks",
       "home_team": "Drury Panthers",
       "away_team": "Rockhurst Hawks",
@@ -402,13 +402,13 @@
       "away_odds": 1.7519,
       "outcomes_json": "[{\"name\": \"Drury Panthers\", \"price\": 1.9615}, {\"name\": \"Rockhurst Hawks\", \"price\": 1.7519}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 80,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-eastern-illinois-panthers-illinois-state-redbirds",
       "home_team": "Eastern Illinois Panthers",
       "away_team": "Illinois State Redbirds",
@@ -419,13 +419,13 @@
       "away_odds": 1.03,
       "outcomes_json": "[{\"name\": \"Eastern Illinois Panthers\", \"price\": 12.0}, {\"name\": \"Illinois State Redbirds\", \"price\": 1.03}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 40,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-eastern-kentucky-colonels-ut-martin-skyhawks",
       "home_team": "Eastern Kentucky Colonels",
       "away_team": "UT Martin Skyhawks",
@@ -436,13 +436,13 @@
       "away_odds": 1.5464,
       "outcomes_json": "[{\"name\": \"Eastern Kentucky Colonels\", \"price\": 2.4}, {\"name\": \"UT Martin Skyhawks\", \"price\": 1.5464}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 11,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-eastern-michigan-eagles-umass-minutemen",
       "home_team": "Eastern Michigan Eagles",
       "away_team": "UMass Minutemen",
@@ -453,13 +453,13 @@
       "away_odds": 2.09,
       "outcomes_json": "[{\"name\": \"Eastern Michigan Eagles\", \"price\": 1.7042}, {\"name\": \"UMass Minutemen\", \"price\": 2.09}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 44,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-erskine-flying-fleet-shorter-hawks",
       "home_team": "Erskine Flying Fleet",
       "away_team": "Shorter Hawks",
@@ -470,13 +470,13 @@
       "away_odds": 1.4,
       "outcomes_json": "[{\"name\": \"Erskine Flying Fleet\", \"price\": 2.7}, {\"name\": \"Shorter Hawks\", \"price\": 1.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 16,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-fiu-panthers-florida-atlantic-owls",
       "home_team": "FIU Panthers",
       "away_team": "Florida Atlantic Owls",
@@ -487,13 +487,13 @@
       "away_odds": 2.0,
       "outcomes_json": "[{\"name\": \"FIU Panthers\", \"price\": 1.7752}, {\"name\": \"Florida Atlantic Owls\", \"price\": 2.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 27,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-ferrum-panthers-belmont-abbey-crusaders",
       "home_team": "Ferrum Panthers",
       "away_team": "Belmont Abbey Crusaders",
@@ -504,13 +504,13 @@
       "away_odds": 2.56,
       "outcomes_json": "[{\"name\": \"Ferrum Panthers\", \"price\": 1.4505}, {\"name\": \"Belmont Abbey Crusaders\", \"price\": 2.56}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 71,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-flagler-saints-augusta-jaguars",
       "home_team": "Flagler Saints",
       "away_team": "Augusta Jaguars",
@@ -521,13 +521,13 @@
       "away_odds": 1.9259,
       "outcomes_json": "[{\"name\": \"Flagler Saints\", \"price\": 1.7812}, {\"name\": \"Augusta Jaguars\", \"price\": 1.9259}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 67,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-florida-tech-panthers-eckerd-tritons",
       "home_team": "Florida Tech Panthers",
       "away_team": "Eckerd Tritons",
@@ -538,13 +538,13 @@
       "away_odds": 1.8475,
       "outcomes_json": "[{\"name\": \"Florida Tech Panthers\", \"price\": 1.8475}, {\"name\": \"Eckerd Tritons\", \"price\": 1.8475}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 61,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-francis-marion-patriots-emmanuel-ga-lions",
       "home_team": "Francis Marion Patriots",
       "away_team": "Emmanuel (GA) Lions",
@@ -555,13 +555,13 @@
       "away_odds": 1.5587,
       "outcomes_json": "[{\"name\": \"Francis Marion Patriots\", \"price\": 2.27}, {\"name\": \"Emmanuel (GA) Lions\", \"price\": 1.5587}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 72,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-franklin-pierce-ravens-southern-connecticut-state-owls",
       "home_team": "Franklin Pierce Ravens",
       "away_team": "Southern Connecticut State Owls",
@@ -572,13 +572,13 @@
       "away_odds": 1.5814,
       "outcomes_json": "[{\"name\": \"Franklin Pierce Ravens\", \"price\": 2.22}, {\"name\": \"Southern Connecticut State Owls\", \"price\": 1.5814}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 10,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-georgetown-hoyas-umass-lowell-river-hawks",
       "home_team": "Georgetown Hoyas",
       "away_team": "UMass Lowell River Hawks",
@@ -589,13 +589,13 @@
       "away_odds": 12.5,
       "outcomes_json": "[{\"name\": \"Georgetown Hoyas\", \"price\": 1.02}, {\"name\": \"UMass Lowell River Hawks\", \"price\": 12.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 66,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-georgia-college-bobcats-clayton-state-lakers",
       "home_team": "Georgia College Bobcats",
       "away_team": "Clayton State Lakers",
@@ -606,13 +606,13 @@
       "away_odds": 4.4,
       "outcomes_json": "[{\"name\": \"Georgia College Bobcats\", \"price\": 1.1701}, {\"name\": \"Clayton State Lakers\", \"price\": 4.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 60,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-glenville-state-pioneers-point-park-pioneers",
       "home_team": "Glenville State Pioneers",
       "away_team": "Point Park Pioneers",
@@ -623,13 +623,13 @@
       "away_odds": 7.55,
       "outcomes_json": "[{\"name\": \"Glenville State Pioneers\", \"price\": 1.055}, {\"name\": \"Point Park Pioneers\", \"price\": 7.55}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 77,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-goldey-beacom-lightning-wilmington-wildcats",
       "home_team": "Goldey-Beacom Lightning",
       "away_team": "Wilmington Wildcats",
@@ -640,13 +640,13 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Goldey-Beacom Lightning\", \"price\": 1.4695}, {\"name\": \"Wilmington Wildcats\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 15,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-high-point-panthers-george-mason-patriots",
       "home_team": "High Point Panthers",
       "away_team": "George Mason Patriots",
@@ -657,13 +657,13 @@
       "away_odds": 2.54,
       "outcomes_json": "[{\"name\": \"High Point Panthers\", \"price\": 1.4808}, {\"name\": \"George Mason Patriots\", \"price\": 2.54}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 88,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-houston-cougars-central-arkansas-bears",
       "home_team": "Houston Cougars",
       "away_team": "Central Arkansas Bears",
@@ -674,13 +674,13 @@
       "away_odds": 25.0,
       "outcomes_json": "[{\"name\": \"Houston Cougars\", \"price\": 1.01}, {\"name\": \"Central Arkansas Bears\", \"price\": 25.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 62,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-illinois-springfield-prairie-stars-indianapolis-greyhounds",
       "home_team": "Illinois Springfield Prairie Stars",
       "away_team": "Indianapolis Greyhounds",
@@ -691,13 +691,13 @@
       "away_odds": 2.1,
       "outcomes_json": "[{\"name\": \"Illinois Springfield Prairie Stars\", \"price\": 1.6494}, {\"name\": \"Indianapolis Greyhounds\", \"price\": 2.1}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 33,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-indiana-state-sycamores-siu-edwardsville-cougars",
       "home_team": "Indiana State Sycamores",
       "away_team": "SIU Edwardsville Cougars",
@@ -708,9 +708,9 @@
       "away_odds": 2.69,
       "outcomes_json": "[{\"name\": \"Indiana State Sycamores\", \"price\": 1.4292}, {\"name\": \"SIU Edwardsville Cougars\", \"price\": 2.69}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 9,
@@ -725,13 +725,13 @@
       "away_odds": 1.5291,
       "outcomes_json": "[{\"name\": \"LA Clippers\", \"price\": 2.51}, {\"name\": \"Minnesota Timberwolves\", \"price\": 1.5291}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 50,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-liu-sharks-cornell-big-red",
       "home_team": "LIU Sharks",
       "away_team": "Cornell Big Red",
@@ -742,13 +742,13 @@
       "away_odds": 1.9434,
       "outcomes_json": "[{\"name\": \"LIU Sharks\", \"price\": 1.813}, {\"name\": \"Cornell Big Red\", \"price\": 1.9434}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 64,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-lander-bearcats-columbus-state-cougars",
       "home_team": "Lander Bearcats",
       "away_team": "Columbus State Cougars",
@@ -759,13 +759,13 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"Lander Bearcats\", \"price\": 1.3704}, {\"name\": \"Columbus State Cougars\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 94,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-lincoln-missouri-blue-tigers-missouri-st-louis-tritons",
       "home_team": "Lincoln Missouri Blue Tigers",
       "away_team": "Missouri St Louis Tritons",
@@ -776,13 +776,13 @@
       "away_odds": 1.6494,
       "outcomes_json": "[{\"name\": \"Lincoln Missouri Blue Tigers\", \"price\": 2.1}, {\"name\": \"Missouri St Louis Tritons\", \"price\": 1.6494}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 83,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-lipscomb-bisons-unc-asheville-bulldogs",
       "home_team": "Lipscomb Bisons",
       "away_team": "UNC Asheville Bulldogs",
@@ -793,13 +793,13 @@
       "away_odds": 3.55,
       "outcomes_json": "[{\"name\": \"Lipscomb Bisons\", \"price\": 1.2801}, {\"name\": \"UNC Asheville Bulldogs\", \"price\": 3.55}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 20,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-longwood-lancers-campbell-fighting-camels",
       "home_team": "Longwood Lancers",
       "away_team": "Campbell Fighting Camels",
@@ -810,13 +810,13 @@
       "away_odds": 1.9709,
       "outcomes_json": "[{\"name\": \"Longwood Lancers\", \"price\": 1.7874}, {\"name\": \"Campbell Fighting Camels\", \"price\": 1.9709}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 89,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-louisiana-ragin-cajuns-houston-christian-huskies",
       "home_team": "Louisiana Ragin' Cajuns",
       "away_team": "Houston Christian Huskies",
@@ -827,13 +827,13 @@
       "away_odds": 2.07,
       "outcomes_json": "[{\"name\": \"Louisiana Ragin' Cajuns\", \"price\": 1.7092}, {\"name\": \"Houston Christian Huskies\", \"price\": 2.07}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 14,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-manhattan-jaspers-saint-peter-s-peacocks",
       "home_team": "Manhattan Jaspers",
       "away_team": "Saint Peter's Peacocks",
@@ -844,13 +844,13 @@
       "away_odds": 2.35,
       "outcomes_json": "[{\"name\": \"Manhattan Jaspers\", \"price\": 1.5464}, {\"name\": \"Saint Peter's Peacocks\", \"price\": 2.35}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 70,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-mars-hill-lions-lenoir-rhyne-bears",
       "home_team": "Mars Hill Lions",
       "away_team": "Lenoir-Rhyne Bears",
@@ -861,13 +861,13 @@
       "away_odds": 1.1799,
       "outcomes_json": "[{\"name\": \"Mars Hill Lions\", \"price\": 4.4}, {\"name\": \"Lenoir-Rhyne Bears\", \"price\": 1.1799}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 45,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-marshall-herd-unc-wilmington-seahawks",
       "home_team": "Marshall Herd",
       "away_team": "UNC Wilmington Seahawks",
@@ -878,13 +878,13 @@
       "away_odds": 1.5988,
       "outcomes_json": "[{\"name\": \"Marshall Herd\", \"price\": 2.24}, {\"name\": \"UNC Wilmington Seahawks\", \"price\": 1.5988}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 48,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-maryland-terrapins-american-eagles",
       "home_team": "Maryland Terrapins",
       "away_team": "American Eagles",
@@ -895,13 +895,13 @@
       "away_odds": 12.0,
       "outcomes_json": "[{\"name\": \"Maryland Terrapins\", \"price\": 1.03}, {\"name\": \"American Eagles\", \"price\": 12.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 17,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-miami-oh-redhawks-central-michigan-chippewas",
       "home_team": "Miami (OH) Redhawks",
       "away_team": "Central Michigan Chippewas",
@@ -912,13 +912,13 @@
       "away_odds": 6.85,
       "outcomes_json": "[{\"name\": \"Miami (OH) Redhawks\", \"price\": 1.086}, {\"name\": \"Central Michigan Chippewas\", \"price\": 6.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 101,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-miami-hurricanes-alabama-crimson-tide",
       "home_team": "Miami Hurricanes",
       "away_team": "Alabama Crimson Tide",
@@ -929,13 +929,13 @@
       "away_odds": 2.87,
       "outcomes_json": "[{\"name\": \"Miami Hurricanes\", \"price\": 1.3906}, {\"name\": \"Alabama Crimson Tide\", \"price\": 2.87}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 12,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-michigan-state-spartans-minnesota-golden-gophers",
       "home_team": "Michigan State Spartans",
       "away_team": "Minnesota Golden Gophers",
@@ -946,13 +946,13 @@
       "away_odds": 3.8,
       "outcomes_json": "[{\"name\": \"Michigan State Spartans\", \"price\": 1.2398}, {\"name\": \"Minnesota Golden Gophers\", \"price\": 3.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 56,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-middle-georgia-state-knights-georgia-southwestern-hurricanes",
       "home_team": "Middle Georgia State Knights",
       "away_team": "Georgia Southwestern Hurricanes",
@@ -963,9 +963,9 @@
       "away_odds": 1.6494,
       "outcomes_json": "[{\"name\": \"Middle Georgia State Knights\", \"price\": 2.1}, {\"name\": \"Georgia Southwestern Hurricanes\", \"price\": 1.6494}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 2,
@@ -980,13 +980,13 @@
       "away_odds": 1.33,
       "outcomes_json": "[{\"name\": \"Milwaukee Bucks\", \"price\": 3.3}, {\"name\": \"New York Knicks\", \"price\": 1.33}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 103,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-mississippi-state-bulldogs-georgia-tech-yellow-jackets",
       "home_team": "Mississippi State Bulldogs",
       "away_team": "Georgia Tech Yellow Jackets",
@@ -997,13 +997,13 @@
       "away_odds": 7.0,
       "outcomes_json": "[{\"name\": \"Mississippi State Bulldogs\", \"price\": 1.083}, {\"name\": \"Georgia Tech Yellow Jackets\", \"price\": 7.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 95,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-missouri-s-t-miners-mckendree-bearcats",
       "home_team": "Missouri S&T Miners",
       "away_team": "McKendree Bearcats",
@@ -1014,13 +1014,13 @@
       "away_odds": 2.17,
       "outcomes_json": "[{\"name\": \"Missouri S&T Miners\", \"price\": 1.6098}, {\"name\": \"McKendree Bearcats\", \"price\": 2.17}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 78,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-morehead-state-eagles-bellarmine-knights",
       "home_team": "Morehead State Eagles",
       "away_team": "Bellarmine Knights",
@@ -1031,13 +1031,13 @@
       "away_odds": 1.8333,
       "outcomes_json": "[{\"name\": \"Morehead State Eagles\", \"price\": 1.9091}, {\"name\": \"Bellarmine Knights\", \"price\": 1.8333}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 34,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-mount-olive-trojans-barton-bulldogs",
       "home_team": "Mount Olive Trojans",
       "away_team": "Barton Bulldogs",
@@ -1048,13 +1048,13 @@
       "away_odds": 1.8475,
       "outcomes_json": "[{\"name\": \"Mount Olive Trojans\", \"price\": 1.8475}, {\"name\": \"Barton Bulldogs\", \"price\": 1.8475}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 86,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-murray-state-racers-chicago-state-cougars",
       "home_team": "Murray State Racers",
       "away_team": "Chicago State Cougars",
@@ -1065,13 +1065,13 @@
       "away_odds": 21.5,
       "outcomes_json": "[{\"name\": \"Murray State Racers\", \"price\": 1.01}, {\"name\": \"Chicago State Cougars\", \"price\": 21.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 30,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-njit-highlanders-navy-midshipmen",
       "home_team": "NJIT Highlanders",
       "away_team": "Navy Midshipmen",
@@ -1082,13 +1082,13 @@
       "away_odds": 2.13,
       "outcomes_json": "[{\"name\": \"NJIT Highlanders\", \"price\": 1.6536}, {\"name\": \"Navy Midshipmen\", \"price\": 2.13}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 96,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-nebraska-cornhuskers-ohio-state-buckeyes",
       "home_team": "Nebraska Cornhuskers",
       "away_team": "Ohio State Buckeyes",
@@ -1099,13 +1099,13 @@
       "away_odds": 3.55,
       "outcomes_json": "[{\"name\": \"Nebraska Cornhuskers\", \"price\": 1.2703}, {\"name\": \"Ohio State Buckeyes\", \"price\": 3.55}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 105,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-nevada-wolf-pack-pacific-tigers",
       "home_team": "Nevada Wolf Pack",
       "away_team": "Pacific Tigers",
@@ -1116,9 +1116,9 @@
       "away_odds": 5.8,
       "outcomes_json": "[{\"name\": \"Nevada Wolf Pack\", \"price\": 1.13}, {\"name\": \"Pacific Tigers\", \"price\": 5.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 6,
@@ -1133,13 +1133,13 @@
       "away_odds": 1.3077,
       "outcomes_json": "[{\"name\": \"New Orleans Pelicans\", \"price\": 3.45}, {\"name\": \"Los Angeles Lakers\", \"price\": 1.3077}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 23,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-north-greenville-crusaders-converse-valkyries",
       "home_team": "North Greenville Crusaders",
       "away_team": "Converse Valkyries",
@@ -1150,13 +1150,13 @@
       "away_odds": 1.8475,
       "outcomes_json": "[{\"name\": \"North Greenville Crusaders\", \"price\": 1.8475}, {\"name\": \"Converse Valkyries\", \"price\": 1.8475}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 25,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-northeastern-huskies-holy-cross-crusaders",
       "home_team": "Northeastern Huskies",
       "away_team": "Holy Cross Crusaders",
@@ -1167,13 +1167,13 @@
       "away_odds": 7.95,
       "outcomes_json": "[{\"name\": \"Northeastern Huskies\", \"price\": 1.065}, {\"name\": \"Holy Cross Crusaders\", \"price\": 7.95}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 91,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-northwest-missouri-state-bearcats-washburn-ichabods",
       "home_team": "Northwest Missouri State Bearcats",
       "away_team": "Washburn Ichabods",
@@ -1184,13 +1184,13 @@
       "away_odds": 1.2,
       "outcomes_json": "[{\"name\": \"Northwest Missouri State Bearcats\", \"price\": 4.1}, {\"name\": \"Washburn Ichabods\", \"price\": 1.2}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 51,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-notre-dame-fighting-irish-vanderbilt-commodores",
       "home_team": "Notre Dame Fighting Irish",
       "away_team": "Vanderbilt Commodores",
@@ -1201,13 +1201,13 @@
       "away_odds": 1.4098,
       "outcomes_json": "[{\"name\": \"Notre Dame Fighting Irish\", \"price\": 2.8}, {\"name\": \"Vanderbilt Commodores\", \"price\": 1.4098}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 49,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-oakland-golden-grizzlies-northern-kentucky-norse",
       "home_team": "Oakland Golden Grizzlies",
       "away_team": "Northern Kentucky Norse",
@@ -1218,13 +1218,13 @@
       "away_odds": 3.03,
       "outcomes_json": "[{\"name\": \"Oakland Golden Grizzlies\", \"price\": 1.3497}, {\"name\": \"Northern Kentucky Norse\", \"price\": 3.03}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 39,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-ohio-bobcats-toledo-rockets",
       "home_team": "Ohio Bobcats",
       "away_team": "Toledo Rockets",
@@ -1235,9 +1235,9 @@
       "away_odds": 2.17,
       "outcomes_json": "[{\"name\": \"Ohio Bobcats\", \"price\": 1.6494}, {\"name\": \"Toledo Rockets\", \"price\": 2.17}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 7,
@@ -1252,13 +1252,13 @@
       "away_odds": 5.0,
       "outcomes_json": "[{\"name\": \"Oklahoma City Thunder\", \"price\": 1.1689}, {\"name\": \"Brooklyn Nets\", \"price\": 5.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 84,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-oklahoma-state-cowboys-grand-canyon-lopes",
       "home_team": "Oklahoma State Cowboys",
       "away_team": "Grand Canyon Lopes",
@@ -1269,13 +1269,13 @@
       "away_odds": 2.8,
       "outcomes_json": "[{\"name\": \"Oklahoma State Cowboys\", \"price\": 1.4202}, {\"name\": \"Grand Canyon Lopes\", \"price\": 2.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 74,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-palm-beach-atlantic-sailfish-embry-riddle-fl-eagles",
       "home_team": "Palm Beach Atlantic Sailfish",
       "away_team": "Embry-Riddle (FL) Eagles",
@@ -1286,9 +1286,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Palm Beach Atlantic Sailfish\", \"price\": 1.4695}, {\"name\": \"Embry-Riddle (FL) Eagles\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 8,
@@ -1303,13 +1303,13 @@
       "away_odds": 3.8,
       "outcomes_json": "[{\"name\": \"Phoenix Suns\", \"price\": 1.2703}, {\"name\": \"Sacramento Kings\", \"price\": 3.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 53,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-post-eagles-felician-golden-falcons",
       "home_team": "Post Eagles",
       "away_team": "Felician Golden Falcons",
@@ -1320,13 +1320,13 @@
       "away_odds": 1.8772,
       "outcomes_json": "[{\"name\": \"Post Eagles\", \"price\": 1.8197}, {\"name\": \"Felician Golden Falcons\", \"price\": 1.8772}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 21,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-queens-nc-royals-coastal-carolina-chanticleers",
       "home_team": "Queens (NC) Royals",
       "away_team": "Coastal Carolina Chanticleers",
@@ -1337,13 +1337,13 @@
       "away_odds": 2.6,
       "outcomes_json": "[{\"name\": \"Queens (NC) Royals\", \"price\": 1.4505}, {\"name\": \"Coastal Carolina Chanticleers\", \"price\": 2.6}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 54,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-saint-leo-lions-florida-southern-moccasins",
       "home_team": "Saint Leo Lions",
       "away_team": "Florida Southern Moccasins",
@@ -1354,13 +1354,13 @@
       "away_odds": 1.2703,
       "outcomes_json": "[{\"name\": \"Saint Leo Lions\", \"price\": 3.4}, {\"name\": \"Florida Southern Moccasins\", \"price\": 1.2703}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 82,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-saint-louis-billikens-arkansas-pine-bluff-golden-lions",
       "home_team": "Saint Louis Billikens",
       "away_team": "Arkansas Pine Bluff Golden Lions",
@@ -1371,9 +1371,9 @@
       "away_odds": 14.0,
       "outcomes_json": "[{\"name\": \"Saint Louis Billikens\", \"price\": 1.01}, {\"name\": \"Arkansas Pine Bluff Golden Lions\", \"price\": 14.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 4,
@@ -1388,13 +1388,13 @@
       "away_odds": 6.6,
       "outcomes_json": "[{\"name\": \"San Antonio Spurs\", \"price\": 1.11}, {\"name\": \"Toronto Raptors\", \"price\": 6.6}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 104,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-san-francisco-dons-unlv-rebels",
       "home_team": "San Francisco Dons",
       "away_team": "UNLV Rebels",
@@ -1405,13 +1405,13 @@
       "away_odds": 1.9009,
       "outcomes_json": "[{\"name\": \"San Francisco Dons\", \"price\": 1.8475}, {\"name\": \"UNLV Rebels\", \"price\": 1.9009}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 106,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-santa-clara-broncos-fresno-state-bulldogs",
       "home_team": "Santa Clara Broncos",
       "away_team": "Fresno State Bulldogs",
@@ -1422,13 +1422,13 @@
       "away_odds": 6.1,
       "outcomes_json": "[{\"name\": \"Santa Clara Broncos\", \"price\": 1.11}, {\"name\": \"Fresno State Bulldogs\", \"price\": 6.1}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 41,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-south-carolina-state-bulldogs-winthrop-eagles",
       "home_team": "South Carolina State Bulldogs",
       "away_team": "Winthrop Eagles",
@@ -1439,13 +1439,13 @@
       "away_odds": 1.7576,
       "outcomes_json": "[{\"name\": \"South Carolina State Bulldogs\", \"price\": 2.0}, {\"name\": \"Winthrop Eagles\", \"price\": 1.7576}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 22,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-south-florida-bulls-west-florida-argonauts",
       "home_team": "South Florida Bulls",
       "away_team": "West Florida Argonauts",
@@ -1456,13 +1456,13 @@
       "away_odds": 11.5,
       "outcomes_json": "[{\"name\": \"South Florida Bulls\", \"price\": 1.03}, {\"name\": \"West Florida Argonauts\", \"price\": 11.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 93,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-southern-miss-golden-eagles-tulane-green-waves",
       "home_team": "Southern Miss Golden Eagles",
       "away_team": "Tulane Green Waves",
@@ -1473,13 +1473,13 @@
       "away_odds": 2.08,
       "outcomes_json": "[{\"name\": \"Southern Miss Golden Eagles\", \"price\": 1.6993}, {\"name\": \"Tulane Green Waves\", \"price\": 2.08}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 24,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-southern-wesleyan-warriors-young-harris-mountain-lions",
       "home_team": "Southern Wesleyan Warriors",
       "away_team": "Young Harris Mountain Lions",
@@ -1490,13 +1490,13 @@
       "away_odds": 1.4695,
       "outcomes_json": "[{\"name\": \"Southern Wesleyan Warriors\", \"price\": 2.51}, {\"name\": \"Young Harris Mountain Lions\", \"price\": 1.4695}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 97,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-southwest-baptist-bearcats-william-jewell-cardinals",
       "home_team": "Southwest Baptist Bearcats",
       "away_team": "William Jewell Cardinals",
@@ -1507,13 +1507,13 @@
       "away_odds": 1.6803,
       "outcomes_json": "[{\"name\": \"Southwest Baptist Bearcats\", \"price\": 2.05}, {\"name\": \"William Jewell Cardinals\", \"price\": 1.6803}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 13,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-stony-brook-seawolves-maryland-eastern-shore-hawks",
       "home_team": "Stony Brook Seawolves",
       "away_team": "Maryland Eastern Shore Hawks",
@@ -1524,13 +1524,13 @@
       "away_odds": 11.0,
       "outcomes_json": "[{\"name\": \"Stony Brook Seawolves\", \"price\": 1.03}, {\"name\": \"Maryland Eastern Shore Hawks\", \"price\": 11.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 65,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-tampa-spartans-rollins-tars",
       "home_team": "Tampa Spartans",
       "away_team": "Rollins Tars",
@@ -1541,13 +1541,13 @@
       "away_odds": 2.38,
       "outcomes_json": "[{\"name\": \"Tampa Spartans\", \"price\": 1.5102}, {\"name\": \"Rollins Tars\", \"price\": 2.38}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 102,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-texas-a-m-aggies-stanford-cardinal",
       "home_team": "Texas A&M Aggies",
       "away_team": "Stanford Cardinal",
@@ -1558,13 +1558,13 @@
       "away_odds": 5.4,
       "outcomes_json": "[{\"name\": \"Texas A&M Aggies\", \"price\": 1.1401}, {\"name\": \"Stanford Cardinal\", \"price\": 5.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 87,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-texas-state-bobcats-louisiana-tech-bulldogs",
       "home_team": "Texas State Bobcats",
       "away_team": "Louisiana Tech Bulldogs",
@@ -1575,13 +1575,13 @@
       "away_odds": 5.18,
       "outcomes_json": "[{\"name\": \"Texas State Bobcats\", \"price\": 1.1499}, {\"name\": \"Louisiana Tech Bulldogs\", \"price\": 5.18}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 79,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-thomas-jefferson-rams-georgian-court-lions",
       "home_team": "Thomas Jefferson Rams",
       "away_team": "Georgian Court Lions",
@@ -1592,13 +1592,13 @@
       "away_odds": 3.8,
       "outcomes_json": "[{\"name\": \"Thomas Jefferson Rams\", \"price\": 1.2299}, {\"name\": \"Georgian Court Lions\", \"price\": 3.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 76,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-uab-blazers-samford-bulldogs",
       "home_team": "UAB Blazers",
       "away_team": "Samford Bulldogs",
@@ -1609,13 +1609,13 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"UAB Blazers\", \"price\": 1.4082}, {\"name\": \"Samford Bulldogs\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 32,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-uic-flames-valparaiso-beacons",
       "home_team": "UIC Flames",
       "away_team": "Valparaiso Beacons",
@@ -1626,13 +1626,13 @@
       "away_odds": 2.48,
       "outcomes_json": "[{\"name\": \"UIC Flames\", \"price\": 1.5}, {\"name\": \"Valparaiso Beacons\", \"price\": 2.48}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 107,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-usc-trojans-washington-huskies",
       "home_team": "USC Trojans",
       "away_team": "Washington Huskies",
@@ -1643,13 +1643,13 @@
       "away_odds": 7.6,
       "outcomes_json": "[{\"name\": \"USC Trojans\", \"price\": 1.08}, {\"name\": \"Washington Huskies\", \"price\": 7.6}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 29,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-usc-upstate-spartans-georgia-southern-eagles",
       "home_team": "USC Upstate Spartans",
       "away_team": "Georgia Southern Eagles",
@@ -1660,13 +1660,13 @@
       "away_odds": 1.5181,
       "outcomes_json": "[{\"name\": \"USC Upstate Spartans\", \"price\": 2.45}, {\"name\": \"Georgia Southern Eagles\", \"price\": 1.5181}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 92,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-upper-iowa-peacocks-truman-state-bulldogs",
       "home_team": "Upper Iowa Peacocks",
       "away_team": "Truman State Bulldogs",
@@ -1677,13 +1677,13 @@
       "away_odds": 3.4,
       "outcomes_json": "[{\"name\": \"Upper Iowa Peacocks\", \"price\": 1.2703}, {\"name\": \"Truman State Bulldogs\", \"price\": 3.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 100,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-utah-utes-california-golden-bears",
       "home_team": "Utah Utes",
       "away_team": "California Golden Bears",
@@ -1694,13 +1694,13 @@
       "away_odds": 1.9009,
       "outcomes_json": "[{\"name\": \"Utah Utes\", \"price\": 1.8475}, {\"name\": \"California Golden Bears\", \"price\": 1.9009}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 81,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-valdosta-state-blazers-alabama-huntsville-chargers",
       "home_team": "Valdosta State Blazers",
       "away_team": "Alabama Huntsville Chargers",
@@ -1711,13 +1711,13 @@
       "away_odds": 1.7519,
       "outcomes_json": "[{\"name\": \"Valdosta State Blazers\", \"price\": 1.9615}, {\"name\": \"Alabama Huntsville Chargers\", \"price\": 1.7519}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 52,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-virginia-cavaliers-kentucky-wildcats",
       "home_team": "Virginia Cavaliers",
       "away_team": "Kentucky Wildcats",
@@ -1728,13 +1728,13 @@
       "away_odds": 6.7,
       "outcomes_json": "[{\"name\": \"Virginia Cavaliers\", \"price\": 1.1}, {\"name\": \"Kentucky Wildcats\", \"price\": 6.7}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 18,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-western-michigan-broncos-buffalo-bulls",
       "home_team": "Western Michigan Broncos",
       "away_team": "Buffalo Bulls",
@@ -1745,13 +1745,13 @@
       "away_odds": 3.28,
       "outcomes_json": "[{\"name\": \"Western Michigan Broncos\", \"price\": 1.3096}, {\"name\": \"Buffalo Bulls\", \"price\": 3.28}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 55,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-wheeling-cardinals-concord-mountain-lions",
       "home_team": "Wheeling Cardinals",
       "away_team": "Concord Mountain Lions",
@@ -1762,13 +1762,13 @@
       "away_odds": 2.56,
       "outcomes_json": "[{\"name\": \"Wheeling Cardinals\", \"price\": 1.4505}, {\"name\": \"Concord Mountain Lions\", \"price\": 2.56}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 31,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-wingate-bulldogs-chowan-hawks",
       "home_team": "Wingate Bulldogs",
       "away_team": "Chowan Hawks",
@@ -1779,13 +1779,13 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Wingate Bulldogs\", \"price\": 1.4695}, {\"name\": \"Chowan Hawks\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 99,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-wyoming-cowboys-austin-peay-governors",
       "home_team": "Wyoming Cowboys",
       "away_team": "Austin Peay Governors",
@@ -1796,13 +1796,13 @@
       "away_odds": 7.2,
       "outcomes_json": "[{\"name\": \"Wyoming Cowboys\", \"price\": 1.08}, {\"name\": \"Austin Peay Governors\", \"price\": 7.2}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 19,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-xavier-musketeers-texas-southern-tigers",
       "home_team": "Xavier Musketeers",
       "away_team": "Texas Southern Tigers",
@@ -1813,60 +1813,60 @@
       "away_odds": 19.5,
       "outcomes_json": "[{\"name\": \"Xavier Musketeers\", \"price\": 1.01}, {\"name\": \"Texas Southern Tigers\", \"price\": 19.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 35,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-dayton-flyers-loyola-maryland-greyhounds",
       "home_team": "Dayton Flyers",
       "away_team": "Loyola Maryland Greyhounds",
-      "commence_time": "2026-12-02T22:08:53.879769+00:00",
+      "commence_time": "2026-12-02T22:12:32.865723+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.01,
       "away_odds": 21.0,
       "outcomes_json": "[{\"name\": \"Dayton Flyers\", \"price\": 1.01}, {\"name\": \"Loyola Maryland Greyhounds\", \"price\": 21.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 37,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-kent-state-golden-flashes-bowling-green-falcons",
       "home_team": "Kent State Golden Flashes",
       "away_team": "Bowling Green Falcons",
-      "commence_time": "2026-12-02T22:08:53.879769+00:00",
+      "commence_time": "2026-12-02T22:12:32.865723+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.5348,
       "away_odds": 2.42,
       "outcomes_json": "[{\"name\": \"Kent State Golden Flashes\", \"price\": 1.5348}, {\"name\": \"Bowling Green Falcons\", \"price\": 2.42}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     },
     {
       "id": 36,
-      "league": "basketball_nba",
+      "league": "basketball_ncaab",
       "event_id": "scanodds-purdue-fort-wayne-mastodons-detroit-mercy-titans",
       "home_team": "Purdue Fort Wayne Mastodons",
       "away_team": "Detroit Mercy Titans",
-      "commence_time": "2026-12-02T22:08:53.879769+00:00",
+      "commence_time": "2026-12-02T22:12:32.865723+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.12,
       "away_odds": 5.73,
       "outcomes_json": "[{\"name\": \"Purdue Fort Wayne Mastodons\", \"price\": 1.12}, {\"name\": \"Detroit Mercy Titans\", \"price\": 5.73}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-02T22:08:53.879769+00:00",
+      "observed_at": "2026-12-02T22:12:32.865723+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-02T22:08:54+00:00"
+      "updated_at": "2026-12-02T22:12:36+00:00"
     }
   ],
   "strategies": [
@@ -1875,35 +1875,35 @@
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-02T22:11:20+00:00"
+      "updated": "2026-12-02T22:12:36+00:00"
     },
     {
       "name": "services_it",
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.27,
       "status": "candidate",
-      "updated": "2026-12-02T22:11:20+00:00"
+      "updated": "2026-12-02T22:12:36+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-02T22:11:20+00:00"
+      "updated": "2026-12-02T22:12:36+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-02T22:11:20+00:00"
+      "updated": "2026-12-02T22:12:36+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-02T22:11:20+00:00"
+      "updated": "2026-12-02T22:12:36+00:00"
     }
   ],
   "agents": [
@@ -1924,35 +1924,35 @@
     {
       "name": "basketball",
       "enabled": 1,
-      "last_run": "2026-12-02T22:08:54+00:00",
+      "last_run": "2026-12-02T22:12:36+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "financial",
       "enabled": 1,
-      "last_run": "2026-12-02T22:11:21+00:00",
+      "last_run": "2026-12-02T22:12:36+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "market",
       "enabled": 1,
-      "last_run": "2026-12-02T22:11:20+00:00",
+      "last_run": "2026-12-02T22:12:31+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "security",
       "enabled": 1,
-      "last_run": "2026-12-02T22:11:21+00:00",
+      "last_run": "2026-12-02T22:12:36+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "strategy",
       "enabled": 1,
-      "last_run": "2026-12-02T22:11:20+00:00",
+      "last_run": "2026-12-02T22:12:36+00:00",
       "last_status": "ok",
       "errors": 2
     }
@@ -1979,6 +1979,55 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 129,
+      "ts": "2026-12-02T22:12:36+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 5 agenti eseguiti"
+    },
+    {
+      "id": 128,
+      "ts": "2026-12-02T22:12:36+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 127,
+      "ts": "2026-12-02T22:12:36+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; quotazioni crypto aggiornate 3/3"
+    },
+    {
+      "id": 126,
+      "ts": "2026-12-02T22:12:36+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 125,
+      "ts": "2026-12-02T22:12:36+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
+    },
+    {
+      "id": 124,
+      "ts": "2026-12-02T22:12:36+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Quote grezze salvate: 107 righe da 107 eventi pubblici"
+    },
+    {
+      "id": 123,
+      "ts": "2026-12-02T22:12:31+00:00",
+      "agent": "market",
+      "level": "info",
+      "msg": "Ricerca completata: 0 segnali monetizzazione validi, 0 nuovi"
+    },
     {
       "id": 122,
       "ts": "2026-12-02T22:11:21+00:00",
@@ -2769,55 +2818,6 @@
       "agent": "orchestrator",
       "level": "info",
       "msg": "Ciclo completato: 6 agenti eseguiti"
-    },
-    {
-      "id": 9,
-      "ts": "2026-12-02T14:42:48+00:00",
-      "agent": "security",
-      "level": "info",
-      "msg": "Audit OK"
-    },
-    {
-      "id": 8,
-      "ts": "2026-12-02T14:42:48+00:00",
-      "agent": "financial",
-      "level": "info",
-      "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
-    },
-    {
-      "id": 7,
-      "ts": "2026-12-02T14:42:48+00:00",
-      "agent": "strategy",
-      "level": "info",
-      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
-    },
-    {
-      "id": 6,
-      "ts": "2026-12-02T14:42:48+00:00",
-      "agent": "basketball",
-      "level": "warn",
-      "msg": "ODDS_API_KEY mancante: nessun dato recuperato"
-    },
-    {
-      "id": 5,
-      "ts": "2026-12-02T14:42:48+00:00",
-      "agent": "market",
-      "level": "info",
-      "msg": "1 nuovi segnali raccolti da 5 ricerche"
-    },
-    {
-      "id": 4,
-      "ts": "2026-12-01T22:14:56+00:00",
-      "agent": "orchestrator",
-      "level": "info",
-      "msg": "Ciclo completato: 3 agenti"
-    },
-    {
-      "id": 3,
-      "ts": "2026-12-01T22:14:56+00:00",
-      "agent": "security",
-      "level": "info",
-      "msg": "Audit OK"
     }
   ]
 }
