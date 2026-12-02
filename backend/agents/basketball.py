@@ -166,7 +166,6 @@ class BasketballAgent(Agent):
                          json.dumps(outcomes, ensure_ascii=False), event.get("source_url"),
                          event.get("source_observed_at") or db.now(), int(bool(event.get("aggregate_odds"))), db.now()))
                     saved += 1
-        conn.execute("DELETE FROM basketball_quotes WHERE updated_at < datetime('now','-2 days')")
         conn.commit()
         return saved
 
