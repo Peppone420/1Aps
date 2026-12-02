@@ -12,13 +12,9 @@ STALE_DAYS = 7
 BASE = "https://api.the-odds-api.com/v4/sports"
 
 PREMATCH_MARKETS = ["h2h", "spreads", "totals"]
-LIVE_QUARTER_MARKETS = [
-    "h2h_q1", "spreads_q1", "totals_q1",
-    "h2h_q2", "spreads_q2", "totals_q2",
-    "h2h_q3", "spreads_q3", "totals_q3",
-    "h2h_q4", "spreads_q4", "totals_q4",
-    "totals", "spreads", "h2h",
-]
+# The Odds API standard markets are the portable baseline. Quarter-specific
+# keys are not consistently available across leagues/books and are not assumed.
+LIVE_MARKETS = ["h2h", "spreads", "totals"]
 
 
 def _norm(name):
@@ -82,6 +78,11 @@ def _market_consensus(event, market_key):
     return {k: sum(v) / len(v) for k, v in probs.items()}, best, books
 
 
+def consensus(event):
+    """Compatibilità pubblica: consenso H2H, quote migliori e numero bookmaker."""
+    return _market_consensus(event, "h2h")
+
+
 def _risk_reward_score(prob, odds, edge):
     """Bilancia valore atteso, probabilita' e contenimento del rischio (evita quote troppo lunghe)."""
     risk_factor = max(0.25, 1.0 - max(0.0, odds - 2.0) * 0.14)
@@ -107,7 +108,9 @@ class BasketballAgent(Agent):
     def __init__(self, fetch=None, key=None, leagues=None):
         self.fetch = fetch or http.get_json
         self.key = key if key is not None else os.environ.get("ODDS_API_KEY", "")
-        raw_leagues = leagues if leagues is not None else os.environ.get("BASKET_LEAGUES", "basketball_nba").split(",")
+        raw_leagues = leagues if leagues is not None else os.environ.get(
+            "BASKET_LEAGUES", "basketball_nba,basketball_euroleague"
+        ).split(",")
         self.leagues = [lg.strip() for lg in raw_leagues if lg.strip()]
 
     def _already_open_or_done(self, conn, event_id, section, selection):
@@ -146,36 +149,30 @@ class BasketballAgent(Agent):
         settled = self.settle(conn)
         prematch_opened = 0
         live_opened = 0
-
-        pre_mkts = ",".join(PREMATCH_MARKETS)
-        live_mkts = ",".join(LIVE_QUARTER_MARKETS)
+        markets = ",".join(PREMATCH_MARKETS)
 
         for lg in self.leagues:
-            # 1. Sezione PRONOSTICI (eventi non ancora iniziati, 1 quota per evento)
+            # Un solo snapshot per lega: il feed restituisce eventi pre-match e,
+            # quando il piano/bookmaker li espone, eventi in-play. Non simuliamo
+            # quote live se il provider non le restituisce.
             try:
-                pre_events = self.fetch(
-                    f"{BASE}/{lg}/odds?regions=eu&markets={pre_mkts}&oddsFormat=decimal&apiKey={self.key}"
+                events = self.fetch(
+                    f"{BASE}/{lg}/odds?regions=eu&markets={markets}&oddsFormat=decimal&apiKey={self.key}"
                 )
             except Exception as exc:
-                db.log(conn, self.name, "warn", f"Errore fetch pre-match {lg}: {exc}")
-                pre_events = []
+                db.log(conn, self.name, "warn", f"Errore fetch quote {lg}: {exc}")
+                continue
 
-            if isinstance(pre_events, list):
-                for ev in pre_events:
-                    prematch_opened += self.evaluate_prematch(conn, lg, ev)
+            if not isinstance(events, list):
+                db.log(conn, self.name, "warn", f"Risposta quote non valida per {lg}")
+                continue
 
-            # 2. Sezione LIVE (eventi gia' avviati, focus singoli quarti + quota target)
-            try:
-                live_events = self.fetch(
-                    f"{BASE}/{lg}/odds?regions=eu&markets={live_mkts}&oddsFormat=decimal&apiKey={self.key}"
-                )
-            except Exception as exc:
-                db.log(conn, self.name, "warn", f"Errore fetch live {lg}: {exc}")
-                live_events = []
-
-            if isinstance(live_events, list):
-                for ev in live_events:
+            for ev in events:
+                commence_dt = _parse_iso(ev.get("commence_time"))
+                if commence_dt and commence_dt <= datetime.now(timezone.utc):
                     live_opened += self.evaluate_live(conn, lg, ev)
+                else:
+                    prematch_opened += self.evaluate_prematch(conn, lg, ev)
 
         total_opened = prematch_opened + live_opened
         db.log(
@@ -261,11 +258,11 @@ class BasketballAgent(Agent):
             return 0
 
         opened = 0
-        for mkey in LIVE_QUARTER_MARKETS:
+        for mkey in LIVE_MARKETS:
             probs, best, books = _market_consensus(ev, mkey)
             if books < MIN_BOOKS:
                 continue
-            quarter = _detect_quarter(mkey, ev)
+            quarter = "LIVE"
             for sel, prob in probs.items():
                 odds, bk = best[sel]
                 if not (MIN_ODDS <= odds <= MAX_ODDS):
