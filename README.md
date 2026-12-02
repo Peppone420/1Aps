@@ -83,5 +83,6 @@ Per attivare l'AI Builder senza inserire credenziali nel codice:
 2. Crea il repository secret **`GEMINI_API_KEY`** con la chiave di Google AI Studio.
 3. Il workflow usa `gemini-3.1-flash-lite`, una sola richiesta per il ciclo giornaliero del Market Agent e un massimo di 1.600 token generati.
 4. Non configurare un metodo di fatturazione per questa prima fase. Se la quota gratuita non è disponibile o viene esaurita, la generazione fallisce senza passare a un modello a pagamento.
+5. Per provarlo subito dopo aver salvato il secret: **Actions → APS → Run workflow**, lascia `action=run` e imposta `force_market=true`. Questa opzione forza una sola ricerca Market; senza selezionarla resta attiva la cadenza quotidiana.
 
 Il builder AI analizza solo il miglior segnale quotidiano e produce una specifica MVP non pubblicata. Registra i token e il tempo umano stimato. Finché non esistono prove di acquisto, il motore economico imposta le vendite verificate a zero e restituisce `NEEDS_DEMAND_EVIDENCE`: è intenzionalmente prudente. Il costo monetario dei token resta a zero per il piano gratuito; i prezzi per milione di token possono essere configurati solo se in futuro si autorizza un piano a pagamento. Nessuna pubblicazione, acquisto, advertising o transazione automatica.
