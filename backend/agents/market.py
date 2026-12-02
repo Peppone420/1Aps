@@ -16,7 +16,7 @@ class MarketResearchAgent:
     ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
     INTERVAL_MINUTES = 360  # 6 ore
     name = "market"
-    interval_min = 360
+    interval_min = 0  # refresh on every scheduled APS cycle (30 min)
 
     MONETIZATION_QUERIES = [
         "MRR ARR revenue",
