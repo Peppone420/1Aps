@@ -8,18 +8,17 @@ from urllib.parse import urlparse
 import requests
 
 from .product_factory import create_product_draft
-from .paid_work import PaidWorkScout
 
 logger = logging.getLogger(__name__)
 
 
 class MarketResearchAgent:
-    """Ricerca nicchie e attività con segnali concreti di monetizzazione da Hacker News."""
+    """Ricerca quotidiana di modelli alternativi per generare entrate online."""
 
     ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
     INTERVAL_MINUTES = 360  # 6 ore
     name = "market"
-    interval_min = 0  # refresh on every scheduled APS cycle (30 min)
+    interval_min = 1440  # ricerca strategica una volta al giorno
 
     MONETIZATION_QUERIES = [
         "MRR ARR revenue",
@@ -344,4 +343,6 @@ class MarketResearchAgent:
             "top_niches": [c["niche"] for c in candidates[:5]],
             "product_draft": product_draft,
             "product_drafts": product_drafts,
+            "research_focus": ["prodotti digitali", "affiliazioni", "newsletter e membership", "micro-SaaS e strumenti online", "contenuti monetizzabili", "licenze e asset digitali", "lead generation", "servizi automatizzabili", "nicchie emergenti"],
+            "cadence": "daily",
         }
