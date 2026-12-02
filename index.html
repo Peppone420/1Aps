@@ -58,7 +58,9 @@ let activeView="nucleo",animMode="orbit",logLevelFilter="all",state={generated_a
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function num(v,d=2){const n=Number(v);return Number.isFinite(n)?n.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d}):"0,00"}
-function money(v){return num(v)+" €"}\nfunction capitalNow(f=state.finance||{}){return Number(f.current_capital??f.capital??f.initial_capital??0)}\nfunction netNow(f=state.finance||{}){return Number(f.net_profit??f.net??(Number(f.revenue||0)-Number(f.costs||0)))}
+function money(v){return num(v)+" €"}
+function capitalNow(f=state.finance||{}){return Number(f.current_capital??f.capital??f.initial_capital??0)}
+function netNow(f=state.finance||{}){return Number(f.net_profit??f.net??(Number(f.revenue||0)-Number(f.costs||0)))}
 function findAgent(k){return(state.agents||[]).find(a=>String(a.name||"").toLowerCase().includes(k.toLowerCase()))||null}
 function countAlerts(){const a=(state.agents||[]).filter(x=>Number(x.errors||0)>0||String(x.last_status||"").toLowerCase().startsWith("error")).length;const l=(state.logs||[]).filter(x=>["error","warn","warning"].includes(String(x.level||"").toLowerCase())).length;return Math.max(a,l)}
 function renderNavigation(){
