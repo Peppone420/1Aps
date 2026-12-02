@@ -15,6 +15,18 @@ from urllib.robotparser import RobotFileParser
 
 from ..core import http
 
+NBA_TEAMS = {
+    "atlanta hawks", "boston celtics", "brooklyn nets", "charlotte hornets",
+    "chicago bulls", "cleveland cavaliers", "dallas mavericks", "denver nuggets",
+    "detroit pistons", "golden state warriors", "houston rockets", "indiana pacers",
+    "la clippers", "los angeles clippers", "los angeles lakers", "memphis grizzlies",
+    "miami heat", "milwaukee bucks", "minnesota timberwolves", "new orleans pelicans",
+    "new york knicks", "oklahoma city thunder", "orlando magic", "philadelphia 76ers",
+    "phoenix suns", "portland trail blazers", "sacramento kings", "san antonio spurs",
+    "toronto raptors", "utah jazz", "washington wizards",
+}
+
+
 DEFAULT_PAGES = [
     "https://scanodds.com/en-us/basketball/",
     "https://scanodds.com/en/basketball/",
@@ -264,9 +276,13 @@ def _scanodds_text_events(html, source_url, observed_at):
             continue
         is_live = "live" in status_context
         event_id = "scanodds-" + re.sub(r"[^a-z0-9]+", "-", f"{home}-{away}".lower()).strip("-")
+        event_league = (
+            "basketball_nba" if home_key in NBA_TEAMS and away_key in NBA_TEAMS
+            else ("basketball_other" if current_league == "basketball_nba" else current_league)
+        )
         events.append({
             "id": event_id,
-            "league": current_league,
+            "league": event_league,
             "home_team": home,
             "away_team": away,
             "commence_time": observed_at if is_live else None,
