@@ -62,3 +62,15 @@ Aree di ricerca:
 Il sistema cerca prove e casi reali (ricavi dichiarati, clienti paganti, prezzi, vendite e discussioni), ma distingue sempre le dichiarazioni degli autori dai risultati verificati. Ogni idea va valutata per capitale iniziale, costi ricorrenti, tempo di avvio, competenze, concorrenza, margine potenziale, rischi, dipendenza dalle piattaforme e possibilità di automazione. Il punteggio è euristico e non costituisce una previsione di guadagno.
 
 L'agente può preparare bozze di prodotti digitali e piani di validazione. Non apre account, non pubblica, non compra traffico, non paga servizi, non firma contratti e non effettua transazioni senza approvazione esplicita. Nessun reddito è garantito.
+
+## AI Builder e convenienza economica
+
+APS include un primo motore di unit economics in `backend/core/unit_economics.py`. Per ogni prodotto/servizio può stimare vendite attese corrette per probabilità, commissioni, costi fissi e variabili, token input/output, tempo umano di creazione, gestione e assistenza. Calcola margine atteso a 30 giorni, costo token, pareggio e rendimento netto per ora di lavoro.
+
+Le decisioni possibili sono:
+- `NEEDS_DEMAND_EVIDENCE`: prima servono prove di domanda;
+- `REJECT_OR_REDESIGN`: margine atteso negativo;
+- `REWORK_TIME_OR_PRICE`: rendimento orario sotto la soglia obiettivo;
+- `PILOT_WITH_APPROVAL`: numeri preliminari interessanti, ma il test richiede approvazione.
+
+Le stime non sono ricavi garantiti: probabilità e vendite vanno motivate con evidenze e scenari prudente/base/ottimistico. Il calcolo non chiama modelli AI, non consuma token e non autorizza spese. L'integrazione di un modello generativo sarà opzionale, con tetto di costo per esecuzione e senza pubblicazione o acquisti automatici.
