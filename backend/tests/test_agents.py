@@ -58,6 +58,24 @@ class T(unittest.TestCase):
                          "ScanOdds average (multiple sportsbooks; not a single bookmaker)")
         self.assertAlmostEqual(events[0]["bookmakers"][0]["markets"][0]["outcomes"][0]["price"], 2.92, 2)
 
+    def test_scanodds_does_not_label_college_teams_as_nba(self):
+        html = """
+        <html><body>
+          <div>North America: NBA</div>
+          <div>Boston Celtics vs Denver Nuggets</div>
+          <div>Boston Celtics: 1.80</div>
+          <div>Denver Nuggets: 2.10</div>
+          <div>USA: NCAA Basketball</div>
+          <div>Army Black Knights vs UMBC Retrievers</div>
+          <div>Army Black Knights: 1.90</div>
+          <div>UMBC Retrievers: 1.90</div>
+        </body></html>
+        """
+        events = parse_public_page(html, "https://scanodds.com/en-us/basketball/")
+        by_home = {event["home_team"]: event for event in events}
+        self.assertEqual(by_home["Boston Celtics"]["league"], "basketball_nba")
+        self.assertNotEqual(by_home["Army Black Knights"]["league"], "basketball_nba")
+
     def test_betwatch_visible_consensus_parser(self):
         html = """
         <html><body>
