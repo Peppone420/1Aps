@@ -4,6 +4,7 @@ from backend.agents.basketball import BasketballAgent, consensus
 from backend.agents.public_odds import parse_public_page, parse_odds_api_response
 from backend.agents.market import MarketResearchAgent
 from backend.agents.product_factory import create_product_draft
+from backend.agents.paid_work import PaidWorkScout
 from backend.agents.financial import FinancialAgent, technical_snapshot, classify_news, parse_news_feed
 from backend.agents.automation import AutomationAgent
 from backend.orchestrator import run_cycle
@@ -126,6 +127,48 @@ class T(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(result["path"], "validation_tracker.csv")))
             with open(os.path.join(result["path"], "payhip_listing.md"), encoding="utf-8") as f:
                 self.assertIn("€9.90", f.read())
+
+    def test_paid_work_scout_filters_for_skills_contract_and_adequate_pay(self):
+        good = PaidWorkScout._score(
+            "Freelance copywriter", "Create SEO content for a client",
+            "€30/hour", "contract"
+        )
+        self.assertIsNotNone(good)
+        self.assertEqual(good[1], "copywriting")
+        self.assertGreaterEqual(good[0], 60)
+        low = PaidWorkScout._score(
+            "Freelance copywriter", "Write product descriptions",
+            "€10/hour", "freelance"
+        )
+        self.assertLess(low[0], 40)
+        unpaid = PaidWorkScout._score(
+            "Freelance translator", "Unpaid trial project",
+            "€25/hour", "freelance"
+        )
+        self.assertIsNone(unpaid)
+        unrelated = PaidWorkScout._score(
+            "Full-time Python engineer", "Backend engineering role",
+            "€70/hour", "full-time"
+        )
+        self.assertIsNone(unrelated)
+
+    def test_paid_work_scout_persists_feed_results(self):
+        scout = PaidWorkScout()
+        scout._fetch_remotive = lambda: [{
+            "id": 77, "title": "Freelance SEO copywriter",
+            "description": "Write landing pages and blog content",
+            "salary": "€28/hour", "job_type": "contract",
+            "url": "https://remotive.com/remote-jobs/marketing/77",
+            "company_name": "Example Co", "candidate_required_location": "Europe"
+        }]
+        scout._fetch_arbeitnow = lambda: []
+        result = scout.run(self.conn)
+        self.assertEqual(result["matched"], 1)
+        row = self.conn.execute("SELECT * FROM paid_work_opportunities").fetchone()
+        self.assertEqual(row["source"], "remotive")
+        self.assertEqual(row["compensation_verified"], 1)
+        self.assertEqual(row["category"], "copywriting")
+        self.assertTrue(any(x["name"] == "Fiverr" for x in result["marketplace_searches"]))
 
     def test_financial_agent_persists_public_quotes(self):
         agent = FinancialAgent(symbols=["SPY"], feeds=[])
