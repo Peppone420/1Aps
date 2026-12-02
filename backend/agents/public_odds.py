@@ -279,7 +279,7 @@ def _betwatch_text_events(html, source_url, observed_at):
     events = []
     for index, line in enumerate(lines):
         match = re.search(
-            r"^(?P<home>[A-Za-zÀ-ÿ0-9.'’()&/\\- ]+?)\\s+vs\\.?\\s+(?P<away>[A-Za-zÀ-ÿ0-9.'’()&/\\- ]+?)$",
+            r"^(?P<home>[A-Za-zÀ-ÿ0-9.'’()&/\- ]+?)\s+vs\.?\s+(?P<away>[A-Za-zÀ-ÿ0-9.'’()&/\- ]+?)$",
             line, re.I,
         )
         if not match:
@@ -288,7 +288,7 @@ def _betwatch_text_events(html, source_url, observed_at):
         prices = {}
         for candidate in lines[index + 1:index + 35]:
             # Accept a team label followed by an explicit American or decimal price.
-            price_match = re.match(r"^(.+?)\\s+(\\+\\d{2,}|-\\d{2,}|\\d+\\.\\d{2})$", candidate)
+            price_match = re.match(r"^(.+?)\s+(\+\d{2,}|-\d{2,}|\d+\.\d{2})$", candidate)
             if not price_match:
                 continue
             label = " ".join(price_match.group(1).lower().split())
