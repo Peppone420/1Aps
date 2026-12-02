@@ -258,7 +258,7 @@ class MarketResearchAgent:
                 points = max(0, int(hit.get("points") or 0))
                 comments = max(0, int(hit.get("num_comments") or 0))
                 created_at = int(hit.get("created_at_i") or now_ts)
-                evaluation = self._evaluate_monetization(title, url, points, comments)
+                body = re.sub(r"\\s+", " ", str(hit.get("story_text") or hit.get("description") or "").strip())\n                evaluation = self._evaluate_monetization(title, url, points, comments, body)
                 if not evaluation:
                     continue
                 candidates.append({
