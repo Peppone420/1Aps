@@ -314,13 +314,22 @@ class MarketResearchAgent:
             if own_conn:
                 target.close()
 
-        product_draft = None
-        if candidates:
+        # Build at most one distinct product draft for each of the top three niches.
+        product_drafts = []
+        seen_niches = set()
+        for candidate in candidates:
+            niche = candidate["niche"]
+            if niche in seen_niches:
+                continue
+            seen_niches.add(niche)
             try:
-                product_draft = create_product_draft(candidates[0], self.product_output_dir)
+                product_drafts.append(create_product_draft(candidate, self.product_output_dir))
             except Exception as exc:
-                logger.warning("Creazione bozza prodotto non riuscita: %s", exc)
-        logger.info("MarketResearchAgent: %d nuove opportunità su %d segnali validi", new_count, len(candidates))
+                logger.warning("Creazione bozza prodotto per %s non riuscita: %s", niche, exc)
+            if len(product_drafts) >= 3:
+                break
+        product_draft = product_drafts[0] if product_drafts else None
+        logger.info("MarketResearchAgent: %d nuove opportunità su %d segnali validi; %d bozze prodotto", new_count, len(candidates), len(product_drafts))
         if conn is not None:
             try:
                 from ..core import db
@@ -332,5 +341,5 @@ class MarketResearchAgent:
             "new": new_count,
             "matched": len(candidates),
             "top_niches": [c["niche"] for c in candidates[:5]],
-            "product_draft": product_draft,
+            "product_draft": product_draft,\n            "product_drafts": product_drafts,
         }
