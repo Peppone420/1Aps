@@ -1,3 +1,4 @@
+import inspect
 import traceback
 from datetime import datetime, timezone
 from .core import db
@@ -25,6 +26,19 @@ def _agent_name(agent) -> str:
     if not getattr(agent, "name", None):
         setattr(agent, "name", name)
     return str(name)
+
+
+def _call_agent_run(agent, conn):
+    run_fn = agent.run
+    sig = inspect.signature(run_fn)
+    params = [
+        p for p in sig.parameters.values()
+        if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
+    ]
+    has_varargs = any(p.kind == p.VAR_POSITIONAL for p in sig.parameters.values())
+    if len(params) >= 1 or has_varargs:
+        return run_fn(conn)
+    return run_fn()
 
 
 def due(row, interval_min):
@@ -57,7 +71,7 @@ def run_cycle(conn, agents=None):
         if row and (not row["enabled"] or not due(row, interval_min)):
             continue
         try:
-            results[name] = a.run(conn)
+            results[name] = _call_agent_run(a, conn)
             conn.execute(
                 "UPDATE agents SET last_run=?, last_status='ok' WHERE name=?",
                 (db.now(), name),
