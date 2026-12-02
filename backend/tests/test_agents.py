@@ -1,0 +1,54 @@
+import unittest, tempfile, os
+from backend.core import db
+from backend.agents.basketball import BasketballAgent, consensus
+from backend.agents.market import MarketResearchAgent
+from backend.agents.automation import AutomationAgent
+from backend.orchestrator import run_cycle
+
+def ev(id_="e1", prices=None):
+    prices = prices or [(1.55, 2.60), (1.50, 2.50), (1.60, 2.40), (1.52, 2.55)]
+    return {"id": id_, "home_team": "A", "away_team": "B", "commence_time": "2026-12-02T00:00:00Z",
+            "bookmakers": [{"title": f"bk{i}", "markets": [{"key": "h2h", "outcomes": [
+                {"name": "A", "price": a}, {"name": "B", "price": b}]}]} for i, (a, b) in enumerate(prices)]}
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.conn = db.connect(os.path.join(tempfile.mkdtemp(), "t.db"))
+
+    def test_consensus_sums_to_one(self):
+        p, best, n = consensus(ev())
+        self.assertAlmostEqual(sum(p.values()), 1.0, 6)
+        self.assertEqual(best["A"][0], 1.60)
+        self.assertEqual(n, 4)
+
+    def test_no_key_no_data(self):
+        r = BasketballAgent(fetch=lambda u: 1 / 0, key="").run(self.conn)
+        self.assertEqual(r["skipped"], "no_api_key")
+
+    def test_paper_bet_open_and_settle(self):
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if "/odds" in url:
+                return [ev("e1", [(1.55, 2.6), (1.50, 2.5), (1.58, 2.4), (1.75, 2.5)])]
+            return [{"id": "e1", "completed": True, "scores": [{"name": "A", "score": "100"}, {"name": "B", "score": "90"}]}]
+        ag = BasketballAgent(fetch=fetch, key="k", leagues=["basketball_nba"])
+        r = ag.run(self.conn)
+        self.assertEqual(r["opened"], 1)
+        b = self.conn.execute("SELECT * FROM paper_bets").fetchone()
+        self.assertEqual((b["selection"], b["odds"], b["stake"]), ("A", 1.75, 1.0))
+        self.assertGreaterEqual(b["p_est"] * b["odds"] - 1, 0.03)
+        self.assertEqual(ag.run(self.conn)["opened"], 0)  # nessun duplicato
+        b = self.conn.execute("SELECT * FROM paper_bets").fetchone()
+        self.assertEqual((b["status"], round(b["pnl"], 2)), ("won", 0.75))
+
+    def test_market_and_automation_and_throttle(self):
+        fake = lambda u: {"hits": [{"title": "T", "url": "http://x", "points": 50, "objectID": "1"}]}
+        out = os.path.join(tempfile.mkdtemp(), "r.md")
+        agents = [MarketResearchAgent(fake), AutomationAgent(out)]
+        self.assertEqual(run_cycle(self.conn, agents)["market"]["new"], 1)
+        self.assertIn("Report APS", open(out).read())
+        self.assertNotIn("market", run_cycle(self.conn, agents))  # throttle 24h
+
+if __name__ == "__main__":
+    unittest.main()

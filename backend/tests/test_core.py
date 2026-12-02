@@ -30,7 +30,10 @@ class T(unittest.TestCase):
         self.assertEqual(p["hit_rate"], 33.33)
 
     def test_cycle_and_export(self):
-        r = run_cycle(self.conn)
+        from backend.agents.strategy import StrategyAgent
+        from backend.agents.financial import FinancialAgent
+        from backend.agents.security import SecurityAgent
+        r = run_cycle(self.conn, [StrategyAgent(), FinancialAgent(), SecurityAgent()])
         self.assertEqual(set(r), {"strategy", "financial", "security"})
         s = export_state(self.conn, os.path.join(tempfile.mkdtemp(), "s.json"))
         self.assertEqual(s["finance"]["revenue"], 0); self.assertEqual(s["finance"]["current_capital"], 20)

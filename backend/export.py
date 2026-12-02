@@ -12,6 +12,7 @@ def export_state(conn, out="dashboard/public/data/state.json"):
         "agents": rows(conn, "SELECT * FROM agents"),
         "approvals": rows(conn, "SELECT * FROM approvals ORDER BY id DESC LIMIT 20"),
         "paper_bets": bets[-50:],
+        "opportunities": rows(conn, "SELECT * FROM opportunities ORDER BY points DESC LIMIT 30"),
         "basketball_performance": metrics.performance(bets),
         "logs": rows(conn, "SELECT * FROM logs ORDER BY id DESC LIMIT 100"),
         "note": "Valori reali dal DB. Zero = nessun dato ancora; le simulazioni sono solo in paper_bets.",

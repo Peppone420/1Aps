@@ -23,7 +23,20 @@ def connect(path=None):
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    migrate(conn)
     return conn
+
+EXTRA = {"paper_bets": [("event_id","TEXT"),("selection","TEXT"),("commence","TEXT"),("bookmaker","TEXT"),
+                        ("reason","TEXT"),("reliability","TEXT")]}
+
+def migrate(conn):
+    conn.execute("CREATE TABLE IF NOT EXISTS opportunities(id INTEGER PRIMARY KEY, ts TEXT, source TEXT, keyword TEXT, title TEXT, url TEXT UNIQUE, points INTEGER, status TEXT DEFAULT 'new')")
+    for table, cols in EXTRA.items():
+        have = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+        for n, t in cols:
+            if n not in have:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {n} {t}")
+    conn.commit()
 
 def log(conn, agent, level, msg):
     conn.execute("INSERT INTO logs(ts,agent,level,msg) VALUES(?,?,?,?)", (now(), agent, level, msg))
