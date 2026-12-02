@@ -22,18 +22,18 @@ class MarketResearchAgent:
     interval_min = 1440  # ricerca strategica una volta al giorno
 
     MONETIZATION_QUERIES = [
-        "MRR ARR revenue",
-        "paying customers profitable",
-        "first paying customer",
-        "first dollar side project",
-        "micro saas bootstrapped",
-        "indie hacker revenue",
-        "subscription business sales",
-        "bootstrapped SaaS revenue",
-        "digital product sales",
-        "gumroad lemon squeezy stripe",
+        "MRR ARR revenue", "paying customers profitable", "first paying customer",
+        "first dollar side project", "micro saas bootstrapped", "indie hacker revenue",
+        "subscription business sales", "bootstrapped SaaS revenue", "digital product sales",
+        "gumroad lemon squeezy stripe", "customers asking for tool",
+        "manual process spreadsheet pain", "alternative to expensive software",
+        "small business workflow automation", "launched paid product",
+        "customers paying for service", "niche software underserved",
+        "repetitive task automation", "creator selling templates",
+        "business owners struggle with", "open source business model customers",
+        "validated demand digital product", "waitlist preorders product",
+        "browser extension users paying",
     ]
-
     REVENUE_SIGNALS: List[Tuple[str, re.Pattern[str]]] = [
         (
             "revenue_amount",
@@ -63,7 +63,26 @@ class MarketResearchAgent:
                 r"\b(?:gumroad|lemon\s?squeezy|stripe|paddle|app\s?store|shopify)\b",
                 re.IGNORECASE,
             ),
+        ),,
+        (
+            "problem_demand",
+            re.compile(
+                r"\b(?:pain point|manual process|spreadsheet|workaround|too expensive|"
+                r"frustrat(?:ed|ing)|struggle with|time-consuming|repetitive task|"
+                r"need a tool|looking for a tool|wish there was|missing feature|"
+                r"underserved|customer demand|waitlist|preorders?)\b",
+                re.IGNORECASE,
+            ),
         ),
+        (
+            "product_launch",
+            re.compile(
+                r"\b(?:launched|launching|built|building|side project|micro.?saas|"
+                r"browser extension|plugin|template|digital product|indie hacker|"
+                r"productized|self.?serve|subscription)\b",
+                re.IGNORECASE,
+            ),
+        )
     ]
 
     NOISE_SIGNALS: List[re.Pattern[str]] = [
@@ -96,7 +115,7 @@ class MarketResearchAgent:
     def __init__(
         self,
         db_path: str = "app.db",
-        min_points: int = 5,
+        min_points: int = 1,
         lookback_days: int = 45,
         results_per_query: int = 20,
         timeout: int = 15,
@@ -231,24 +250,36 @@ class MarketResearchAgent:
                 matched_categories.add(category)
                 distinct_categories += 1
 
-        # A dollar amount or a payment-platform name alone is not proof of revenue.
-        if not matched_signals or not ({"business_metrics", "earning_action"} & matched_categories):
+        # Un importo o un payment provider da soli non sono prova di ricavi.
+        # Accettiamo anche domanda/problemi concreti, distinguendoli dai ricavi.
+        revenue_evidence = bool({"business_metrics", "earning_action"} & matched_categories)
+        demand_evidence = (
+            "problem_demand" in matched_categories
+            and (
+                "product_launch" in matched_categories
+                or "payment_platform" in matched_categories
+                or "business_metrics" in matched_categories
+            )
+        )
+        if not matched_signals or not (revenue_evidence or demand_evidence):
             return None
 
+        evidence_level = "revenue_signal" if revenue_evidence else "demand_signal"
         score = min(
             100,
-            30
-            + distinct_categories * 18
-            + min(len(matched_signals) - 1, 3) * 6
-            + min(points, 120) // 5
-            + min(comments, 120) // 6,
+            (35 if revenue_evidence else 22)
+            + distinct_categories * 12
+            + min(len(matched_signals) - 1, 3) * 5
+            + min(points, 120) // 6
+            + min(comments, 120) // 8,
         )
         niche = self._detect_niche(title, url)
 
         return {
             "niche": niche,
-            "monetization_signal": ", ".join(matched_signals[:4]),
+            "monetization_signal": ", ".join(matched_signals[:6]),
             "monetization_score": score,
+            "evidence_level": evidence_level,
         }
 
     def run(self, conn: Optional[sqlite3.Connection] = None) -> Dict[str, Any]:
