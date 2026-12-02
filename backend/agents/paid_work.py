@@ -109,7 +109,7 @@ class PaidWorkScout:
             return None
         if not any(symbol in text for symbol in ("€", "eur", "$", "usd", "£", "gbp")):
             return None
-        nums = [float(x) for x in re.findall(r"\\d+(?:\\.\\d+)?", text)]
+        nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", text)]
         if not nums:
             return None
         amount = sum(nums[:2]) / min(len(nums), 2)
