@@ -315,7 +315,7 @@ class MarketResearchAgent:
             if own_conn:
                 target.close()
 
-        # Find paid contract opportunities alongside product-market signals.\n        paid_work = PaidWorkScout().run(conn if conn is not None else target)\n\n        # Build at most one distinct product draft for each of the top three niches.
+        # Find paid contract opportunities alongside product-market signals.\n        paid_work = PaidWorkScout(db_path=self.db_path).run(conn)\n\n        # Build at most one distinct product draft for each of the top three niches.
         product_drafts = []
         seen_niches = set()
         for candidate in candidates:
