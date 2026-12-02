@@ -6,6 +6,7 @@ APS coordina agenti di strategia, mercato, basket, finanza, automazione e sicure
 
 L'agente basket **non usa The Odds API e non richiede ODDS_API_KEY**. Legge soltanto pagine HTML pubbliche configurate in `backend/agents/public_odds.py`:
 
+- [ScanOdds — basket, risultati e quote medie](https://scanodds.com/en-us/basketball/)
 - [Covers — NBA odds](https://www.covers.com/sport/basketball/nba/odds)
 - [Betwatch — NBA odds](https://betwatch.io/odds/nba)
 
@@ -15,7 +16,7 @@ Per cambiare le pagine consultate, impostare `BASKET_ODDS_PAGES` come lista di U
 
 **Limiti importanti:** la presenza di quote su una pagina pubblica non garantisce che siano esposte in HTML strutturato o che siano live. La pagina Covers descrive aggiornamenti con ritardo di alcuni minuti; il Live Board Betwatch richiede un account gratuito. APS non tenta di aggirare queste condizioni. Se non riesce a leggere quote live verificabili, lo segnala e non le sostituisce con stime.
 
-Ogni segnale include fonte e orario di rilevazione quando disponibili. Il consenso richiede almeno due bookmaker riconosciuti. I risultati delle scommesse simulate non vengono indovinati: se non c'è una fonte risultati verificabile, le posizioni irrisolte vengono chiuse come `void` dopo la finestra di sicurezza.
+Ogni segnale include fonte e orario di rilevazione quando disponibili. Le quote bookmaker-per-bookmaker richiedono almeno due bookmaker. ScanOdds pubblica anche una media di mercato da più operatori: APS la etichetta esplicitamente come **media aggregata**, non come quota di un singolo bookmaker, e la tratta con affidabilità bassa. I risultati delle scommesse simulate non vengono indovinati: se non c'è una fonte risultati verificabile, le posizioni irrisolte vengono chiuse come `void` dopo la finestra di sicurezza.
 
 ## Costi e sicurezza
 
@@ -26,6 +27,6 @@ Ogni segnale include fonte e orario di rilevazione quando disponibili. Il consen
 
 ## Configurazione
 
-- `BASKET_INTERVAL_MIN`: intervallo minimo tra le esecuzioni dell'agente (default 5 minuti).
+- `BASKET_INTERVAL_MIN`: intervallo minimo tra le esecuzioni dell'agente (default 30 minuti; il workflow gratuito pianificato gira ogni 30 minuti).
 - `BASKET_LEAGUES`: etichette lega da usare per l'analisi (default NBA).
 - `BASKET_ODDS_PAGES`: URL pubblici consentiti, separati da virgola.
