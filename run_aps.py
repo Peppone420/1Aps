@@ -101,11 +101,13 @@ def export_state(conn, out_path: Path):
     )
 
     market_quotes = rows_to_dicts(conn, "SELECT * FROM market_quotes ORDER BY symbol")
+    basketball_quotes = rows_to_dicts(conn, "SELECT * FROM basketball_quotes ORDER BY commence_time, home_team LIMIT 300")
 
     payload = {
         "generated_at": db.now(),
         "finance": fin,
         "market_quotes": market_quotes,
+        "basketball_quotes": basketball_quotes,
         "strategies": strategies,
         "agents": agents,
         "opportunities": opportunities,
