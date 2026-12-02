@@ -91,6 +91,18 @@ def export_state(conn, out_path: Path):
         conn,
         "SELECT * FROM paper_bets ORDER BY id DESC LIMIT 100",
     )
+
+    product_drafts = []
+    drafts_dir = ROOT / "products" / "drafts"
+    if drafts_dir.exists():
+        for folder in sorted(drafts_dir.iterdir()):
+            readme = folder / "README.md"
+            listing = folder / "payhip_listing.md"
+            if folder.is_dir() and readme.exists():
+                heading = next((line[2:].strip() for line in readme.read_text(encoding="utf-8").splitlines() if line.startswith("# ")), folder.name)
+                product_drafts.append({"slug": folder.name, "title": heading,
+                    "status": "draft_unpublished", "path": str(folder),
+                    "listing_file": str(listing) if listing.exists() else None})
     approvals = rows_to_dicts(
         conn,
         "SELECT * FROM approvals ORDER BY id DESC LIMIT 50",
@@ -114,7 +126,7 @@ def export_state(conn, out_path: Path):
         "basketball_quotes": basketball_quotes,
         "strategies": strategies,
         "agents": agents,
-        "opportunities": opportunities,
+        "opportunities": opportunities,\n        "product_drafts": product_drafts,
         "paper_bets": paper_bets,
         "approvals": approvals,
         "logs": logs,
