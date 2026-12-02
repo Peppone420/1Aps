@@ -64,7 +64,7 @@ class MarketResearchAgent:
     ]
 
     NOISE_SIGNALS: List[re.Pattern[str]] = [
-        re.compile(r"\b(?:looking for feedback|idea validation|what should i build)\b", re.IGNORECASE),
+        re.compile(r"\b(?:ask hn:|looking for feedback|idea validation|what should i build|closed us|account closed|funds held)\b", re.IGNORECASE),
         re.compile(r"\b(?:free and open source|open-source alternative|mit license|agpl)\b", re.IGNORECASE),
         re.compile(r"\b(?:layoffs?|shutdown|shutting down|postmortem)\b", re.IGNORECASE),
     ]
@@ -206,9 +206,10 @@ class MarketResearchAgent:
             return None
 
         matched_signals: List[str] = []
+        matched_categories = set()
         distinct_categories = 0
 
-        for _, pattern in self.REVENUE_SIGNALS:
+        for category, pattern in self.REVENUE_SIGNALS:
             found = pattern.findall(text)
             category_hits = 0
             for item in found:
@@ -217,9 +218,11 @@ class MarketResearchAgent:
                     matched_signals.append(cleaned)
                     category_hits += 1
             if category_hits > 0:
+                matched_categories.add(category)
                 distinct_categories += 1
 
-        if not matched_signals:
+        # A dollar amount or a payment-platform name alone is not proof of revenue.
+        if not matched_signals or not ({"business_metrics", "earning_action"} & matched_categories):
             return None
 
         score = min(
