@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:03:37+00:00",
+  "generated_at": "2026-12-02T22:04:07+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -21,19 +21,7 @@
       "quote_time": "2026-12-02T22:02:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:03:37+00:00"
-    },
-    {
-      "symbol": "BTC-USD",
-      "label": "Bitcoin USD",
-      "price": 59200.01,
-      "previous_close": 59321.42,
-      "change_pct": -0.20466468941572336,
-      "currency": "USD",
-      "quote_time": "2026-12-02T22:02:01+00:00",
-      "source": "Yahoo Finance chart (unofficial public endpoint)",
-      "status": "ok",
-      "updated_at": "2026-12-02T22:02:03+00:00"
+      "updated_at": "2026-12-02T22:04:07+00:00"
     },
     {
       "symbol": "ETH",
@@ -45,43 +33,7 @@
       "quote_time": "2026-12-02T22:01:06Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:03:37+00:00"
-    },
-    {
-      "symbol": "EURUSD=X",
-      "label": "EUR/USD",
-      "price": 1.084,
-      "previous_close": 1.097,
-      "change_pct": -1.185050136736543,
-      "currency": "USD",
-      "quote_time": "2026-12-02T22:01:29+00:00",
-      "source": "Yahoo Finance chart (unofficial public endpoint)",
-      "status": "ok",
-      "updated_at": "2026-12-02T22:02:03+00:00"
-    },
-    {
-      "symbol": "GLD",
-      "label": "SPDR Gold Shares",
-      "price": 335.41,
-      "previous_close": 325.45,
-      "change_pct": 3.060377938239367,
-      "currency": "USD",
-      "quote_time": "2026-12-02T21:00:00+00:00",
-      "source": "Yahoo Finance chart (unofficial public endpoint)",
-      "status": "ok",
-      "updated_at": "2026-12-02T22:02:03+00:00"
-    },
-    {
-      "symbol": "QQQ",
-      "label": "Invesco QQQ Trust",
-      "price": 666.26,
-      "previous_close": 638.1,
-      "change_pct": 4.413101394765695,
-      "currency": "USD",
-      "quote_time": "2026-12-02T21:00:00+00:00",
-      "source": "Yahoo Finance chart (unofficial public endpoint)",
-      "status": "ok",
-      "updated_at": "2026-12-02T22:02:03+00:00"
+      "updated_at": "2026-12-02T22:04:07+00:00"
     },
     {
       "symbol": "SOL",
@@ -93,19 +45,7 @@
       "quote_time": "2026-12-02T22:00:08Z",
       "source": "CoinPaprika Free API (personal use)",
       "status": "ok",
-      "updated_at": "2026-12-02T22:03:37+00:00"
-    },
-    {
-      "symbol": "SPY",
-      "label": "State Street SPDR S&P 500 ETF Trust",
-      "price": 738.86,
-      "previous_close": 718.78,
-      "change_pct": 2.793622527059747,
-      "currency": "USD",
-      "quote_time": "2026-12-02T21:00:00+00:00",
-      "source": "Yahoo Finance chart (unofficial public endpoint)",
-      "status": "ok",
-      "updated_at": "2026-12-02T22:02:03+00:00"
+      "updated_at": "2026-12-02T22:04:07+00:00"
     }
   ],
   "strategies": [
@@ -114,35 +54,35 @@
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-02T22:03:36+00:00"
+      "updated": "2026-12-02T22:04:07+00:00"
     },
     {
       "name": "services_it",
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.27,
       "status": "candidate",
-      "updated": "2026-12-02T22:03:36+00:00"
+      "updated": "2026-12-02T22:04:07+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-02T22:03:36+00:00"
+      "updated": "2026-12-02T22:04:07+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-02T22:03:36+00:00"
+      "updated": "2026-12-02T22:04:07+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-02T22:03:36+00:00"
+      "updated": "2026-12-02T22:04:07+00:00"
     }
   ],
   "agents": [
@@ -170,7 +110,7 @@
     {
       "name": "financial",
       "enabled": 1,
-      "last_run": "2026-12-02T22:03:37+00:00",
+      "last_run": "2026-12-02T22:04:07+00:00",
       "last_status": "ok",
       "errors": 0
     },
@@ -184,14 +124,14 @@
     {
       "name": "security",
       "enabled": 1,
-      "last_run": "2026-12-02T22:03:37+00:00",
+      "last_run": "2026-12-02T22:04:07+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "strategy",
       "enabled": 1,
-      "last_run": "2026-12-02T22:03:36+00:00",
+      "last_run": "2026-12-02T22:04:07+00:00",
       "last_status": "ok",
       "errors": 2
     }
@@ -218,6 +158,34 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 89,
+      "ts": "2026-12-02T22:04:07+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 3 agenti eseguiti"
+    },
+    {
+      "id": 88,
+      "ts": "2026-12-02T22:04:07+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 87,
+      "ts": "2026-12-02T22:04:07+00:00",
+      "agent": "financial",
+      "level": "info",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; quotazioni crypto aggiornate 3/3"
+    },
+    {
+      "id": 86,
+      "ts": "2026-12-02T22:04:07+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
     {
       "id": 85,
       "ts": "2026-12-02T22:03:37+00:00",
