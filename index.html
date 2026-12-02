@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>APS — Command Center</title>
+  <title>APS · Core Command</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg: #07090e;
-      --surface: #0f131c;
-      --surface-2: #151b28;
-      --surface-3: #1b2232;
+      --bg: #05070c;
+      --surface: rgba(13, 18, 29, 0.82);
+      --surface-solid: #0d121d;
+      --surface-2: rgba(20, 27, 43, 0.88);
+      --surface-3: rgba(28, 37, 58, 0.95);
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f4f6fb;
-      --muted: #8a96ad;
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f7fc;
+      --muted: #8a97b0;
+      --active-color: #ff5e3a;
       --accent: #ff5e3a;
       --accent-soft: rgba(255, 94, 58, 0.15);
       --green: #22c55e;
@@ -29,41 +32,45 @@
       --purple-soft: rgba(168, 85, 247, 0.15);
       --teal: #14b8a6;
       --teal-soft: rgba(20, 184, 166, 0.15);
-      --radius: 16px;
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.15);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%, rgba(255, 94, 58, 0.09), transparent 38%),
-        radial-gradient(circle at 90% 5%, rgba(56, 189, 248, 0.08), transparent 42%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% -5%, color-mix(in srgb, var(--active-color) 22%, transparent), transparent 70%),
+        radial-gradient(circle at 12% 75%, rgba(56, 189, 248, 0.07), transparent 40%),
+        radial-gradient(circle at 88% 70%, rgba(168, 85, 247, 0.07), transparent 40%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.45;
-      padding-bottom: 48px;
+      line-height: 1.48;
+      padding-bottom: 56px;
+      transition: background-image 0.4s ease;
     }
 
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    .app-shell {
-      max-width: 1320px;
+    .container {
+      max-width: 1340px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* TOP HEADER */
+    /* HEADER */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
-      background: rgba(15, 19, 28, 0.9);
-      backdrop-filter: blur(12px);
+      padding: 14px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       margin-bottom: 14px;
@@ -75,33 +82,34 @@
       gap: 12px;
     }
 
-    .brand-pulse {
-      width: 12px;
-      height: 12px;
+    .brand-orb {
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
+      background: var(--active-color);
+      box-shadow: 0 0 16px var(--active-color);
+      transition: all 0.3s ease;
     }
 
     .brand h1 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .brand p {
-      font-size: 0.76rem;
+    .brand span {
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
-    .top-actions {
+    .top-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .pill-badge {
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -113,9 +121,9 @@
       background: var(--surface-2);
     }
 
-    .pill-badge.live { color: var(--green); background: var(--green-soft); border-color: rgba(34, 197, 94, 0.35); }
-    .pill-badge.warn { color: var(--amber); background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.35); }
-    .pill-badge.err  { color: var(--accent); background: var(--accent-soft); border-color: rgba(255, 94, 58, 0.35); }
+    .badge.live { color: var(--green); background: var(--green-soft); border-color: rgba(34, 197, 94, 0.32); }
+    .badge.warn { color: var(--amber); background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.32); }
+    .badge.err  { color: var(--rose); background: var(--rose-soft); border-color: rgba(244, 63, 94, 0.32); }
 
     .btn {
       font-family: inherit;
@@ -130,24 +138,25 @@
       transition: all 0.16s ease;
     }
 
-    .btn:hover { border-color: var(--accent); background: var(--surface-3); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { border-color: var(--active-color); background: var(--surface-3); transform: translateY(-1px); }
+    .btn.primary { background: var(--active-color); border-color: var(--active-color); color: #fff; }
 
-    /* NAVIGATION TABS (ONE SCREEN PER AGENT) */
-    .nav-tabs {
+    /* NAV DOCK */
+    .nav-dock {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 6px;
+      padding: 7px;
       background: var(--surface);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       scrollbar-width: none;
     }
-    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-dock::-webkit-scrollbar { display: none; }
 
-    .tab-btn {
+    .nav-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -155,48 +164,183 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      padding: 10px 14px;
-      border-radius: 11px;
-      font-size: 0.83rem;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.18s ease;
     }
 
-    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+    .nav-pill:hover { color: var(--text); background: var(--surface-2); }
 
-    .tab-btn.active {
+    .nav-pill.active {
       color: #fff;
       background: var(--surface-3);
-      border-color: var(--border-strong);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      border-color: color-mix(in srgb, var(--pill-color, var(--accent)) 55%, transparent);
+      box-shadow: 0 0 20px color-mix(in srgb, var(--pill-color, var(--accent)) 18%, transparent);
     }
 
-    .tab-dot {
+    .nav-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
     }
 
-    .tab-count {
+    .nav-count {
       font-size: 0.7rem;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.09);
     }
 
-    /* VIEWS */
-    .view-section { display: none; animation: fadeIn 0.18s ease; }
-    .view-section.active { display: block; }
+    /* PERSISTENT 3D CORE STAGE */
+    .core-stage {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @media (max-width: 960px) { .core-stage { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #core-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--active-color) 20%, #101624) 0%, #06080f 75%);
+    }
+
+    #core-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #core-canvas:active { cursor: grabbing; }
+
+    .core-overlay-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-size: 0.73rem;
+      color: rgba(245, 247, 252, 0.78);
+    }
+
+    .satellite-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .sat-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sat-chip:hover { color: var(--text); border-color: var(--border-strong); }
+    .sat-chip.selected {
+      color: #fff;
+      background: var(--surface-3);
+      border-color: var(--active-color);
+    }
+
+    /* NUCLEUS FOCUS BOX */
+    .nucleus-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      height: calc(100% - 36px);
+    }
+
+    .nucleus-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nucleus-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mini-cell {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .mini-cell span { display: block; font-size: 0.69rem; color: var(--muted); }
+    .mini-cell strong { font-size: 0.88rem; }
+
+    /* ACTIVITY VIEWS */
+    .view-pane { display: none; animation: viewEnter 0.22s ease; }
+    .view-pane.active { display: block; }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* AGENT HERO BANNER */
-    .agent-hero {
+    .section-banner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -204,188 +348,116 @@
       gap: 14px;
       padding: 18px 20px;
       border-radius: var(--radius);
-      background: linear-gradient(135deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
+      background: linear-gradient(125deg, color-mix(in srgb, var(--active-color) 14%, var(--surface-2)), var(--surface));
+      border: 1px solid color-mix(in srgb, var(--active-color) 32%, var(--border));
       margin-bottom: 16px;
     }
 
-    .agent-hero h2 {
-      font-size: 1.25rem;
+    .section-banner h2 {
+      font-size: 1.22rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    .agent-hero p {
+    .section-banner p {
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 4px;
-      max-width: 720px;
+      margin-top: 3px;
+      max-width: 760px;
     }
 
-    /* GRIDS & CARDS */
-    .kpi-grid {
+    .kpi-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-row { grid-template-columns: 1fr; } }
 
-    .kpi-card {
+    .kpi-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px 16px;
     }
 
     .kpi-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .kpi-val { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 0.77rem; color: var(--muted); margin-top: 5px; }
+    .kpi-num { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 
-    .grid-2 {
+    .split-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
       margin-bottom: 16px;
     }
 
-    .grid-3 {
+    .split-wide {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 16px;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 920px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    @media (max-width: 940px) {
+      .split-2, .split-wide { grid-template-columns: 1fr; }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* AGENT OVERVIEW CARDS */
-    .agent-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .agent-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-    }
-
-    .agent-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .agent-card-name {
-      font-weight: 700;
-      font-size: 0.98rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .agent-card-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .agent-card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* LIST ITEMS */
-    .item-stack { display: flex; flex-direction: column; gap: 10px; }
-
-    .item-box {
+    .tile {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 13px 15px;
+      transition: border-color 0.16s ease;
     }
 
-    .item-box.highlight-green { border-color: rgba(34, 197, 94, 0.4); background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), var(--surface-2)); }
-    .item-box.highlight-purple { border-color: rgba(168, 85, 247, 0.4); background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), var(--surface-2)); }
-    .item-box.highlight-amber { border-color: rgba(245, 158, 11, 0.4); background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), var(--surface-2)); }
+    .tile:hover { border-color: var(--border-strong); }
+    .tile.ok     { border-color: rgba(34, 197, 94, 0.38); background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), var(--surface-2)); }
+    .tile.live   { border-color: rgba(168, 85, 247, 0.42); background: linear-gradient(135deg, rgba(168, 85, 247, 0.09), var(--surface-2)); }
+    .tile.signal { border-color: rgba(245, 158, 11, 0.38); background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), var(--surface-2)); }
 
-    .item-top {
+    .tile-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .item-title { font-weight: 700; font-size: 0.92rem; }
-    .item-meta { font-size: 0.76rem; color: var(--muted); }
+    .tile-title { font-weight: 700; font-size: 0.92rem; }
+    .tile-sub { font-size: 0.77rem; color: var(--muted); }
 
-    .tag {
+    .chip {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .tag-green  { background: var(--green-soft); color: var(--green); }
-    .tag-amber  { background: var(--amber-soft); color: var(--amber); }
-    .tag-blue   { background: var(--blue-soft); color: var(--blue); }
-    .tag-purple { background: var(--purple-soft); color: var(--purple); }
-    .tag-red    { background: var(--accent-soft); color: var(--accent); }
+    .chip-green  { background: var(--green-soft); color: var(--green); }
+    .chip-amber  { background: var(--amber-soft); color: var(--amber); }
+    .chip-blue   { background: var(--blue-soft); color: var(--blue); }
+    .chip-purple { background: var(--purple-soft); color: var(--purple); }
+    .chip-rose   { background: var(--rose-soft); color: var(--rose); }
+    .chip-teal   { background: var(--teal-soft); color: var(--teal); }
 
-    .progress-track {
+    .bar-bg {
       height: 7px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 999px;
@@ -393,335 +465,473 @@
       margin-top: 8px;
     }
 
-    .progress-bar {
+    .bar-fg {
       height: 100%;
       border-radius: 999px;
       background: var(--green);
       transition: width 0.35s ease;
     }
 
-    /* LOGS */
-    .log-row {
+    .news-card {
+      background: var(--surface-2);
+      border-left: 3px solid var(--active-color);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .news-card h4 { font-size: 0.86rem; font-weight: 700; margin-bottom: 4px; }
+    .news-card p { font-size: 0.79rem; color: var(--muted); }
+
+    .log-line {
       display: grid;
-      grid-template-columns: 78px 104px 62px 1fr;
+      grid-template-columns: 76px 102px 62px 1fr;
       gap: 8px;
       align-items: center;
       font-size: 0.78rem;
       padding: 9px 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
     }
 
-    @media (max-width: 640px) {
-      .log-row { grid-template-columns: 1fr; gap: 3px; }
-    }
+    @media (max-width: 640px) { .log-line { grid-template-columns: 1fr; gap: 3px; } }
 
-    .lvl-info  { color: var(--blue); font-weight: 600; }
+    .lvl-info  { color: var(--blue); font-weight: 700; }
     .lvl-warn  { color: var(--amber); font-weight: 700; }
-    .lvl-error { color: var(--accent); font-weight: 700; }
+    .lvl-error { color: var(--rose); font-weight: 700; }
 
-    pre.md-preview {
+    pre.md-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 16px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      color: #dbe3f3;
+      color: #dbe4f6;
       white-space: pre-wrap;
-      overflow-x: auto;
       line-height: 1.55;
     }
 
-    a.ext-link {
+    a.link-out {
       color: var(--blue);
-      text-decoration: none;
+      font-size: 0.79rem;
       font-weight: 600;
-      font-size: 0.8rem;
+      text-decoration: none;
     }
-    a.ext-link:hover { text-decoration: underline; }
+    a.link-out:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- TOP HEADER -->
+  <div class="container">
+    <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-pulse"></div>
+        <div class="brand-orb"></div>
         <div>
-          <h1>APS · Autonomous Profit System</h1>
-          <p class="mono" id="sync-label">Sincronizzazione stato...</p>
+          <h1>APS · Core Command</h1>
+          <span class="mono" id="sync-status">Sincronizzazione nucleo...</span>
         </div>
       </div>
-      <div class="top-actions">
-        <span id="conn-badge" class="pill-badge warn">Caricamento...</span>
-        <button class="btn" onclick="switchTab('security')">Audit (<span id="top-warn-count">0</span>)</button>
+      <div class="top-controls">
+        <span id="conn-pill" class="badge warn">Caricamento...</span>
+        <button class="btn" onclick="openSection('security')">Alert (<span id="alert-count">0</span>)</button>
         <button class="btn primary" onclick="loadState()">Aggiorna</button>
       </div>
     </header>
 
-    <!-- NAVIGATION BAR: 1 TAB PER AGENT -->
-    <nav class="nav-tabs" id="nav-tabs">
-      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
-        <span class="tab-dot" style="background: var(--accent);"></span> Panoramica
+    <!-- NAVIGATION DOCK -->
+    <nav class="nav-dock" id="nav-dock">
+      <button class="nav-pill active" data-sec="core" style="--pill-color:#ff5e3a" onclick="openSection('core')">
+        <span class="nav-dot" style="background:#ff5e3a"></span> Nucleo
       </button>
-      <button class="tab-btn" data-tab="basketball" onclick="switchTab('basketball')">
-        <span class="tab-dot" style="background: var(--purple);"></span> Basket (Pronostici & Live)
-        <span class="tab-count mono" id="badge-bets">0</span>
+      <button class="nav-pill" data-sec="basketball" style="--pill-color:#a855f7" onclick="openSection('basketball')">
+        <span class="nav-dot" style="background:#a855f7"></span> Basket
+        <span class="nav-count mono" id="nav-cnt-bets">0</span>
       </button>
-      <button class="tab-btn" data-tab="market" onclick="switchTab('market')">
-        <span class="tab-dot" style="background: var(--amber);"></span> Market Research
-        <span class="tab-count mono" id="badge-opps">0</span>
+      <button class="nav-pill" data-sec="market" style="--pill-color:#f59e0b" onclick="openSection('market')">
+        <span class="nav-dot" style="background:#f59e0b"></span> Market
+        <span class="nav-count mono" id="nav-cnt-opps">0</span>
       </button>
-      <button class="tab-btn" data-tab="strategy" onclick="switchTab('strategy')">
-        <span class="tab-dot" style="background: var(--blue);"></span> Strategy
+      <button class="nav-pill" data-sec="strategy" style="--pill-color:#38bdf8" onclick="openSection('strategy')">
+        <span class="nav-dot" style="background:#38bdf8"></span> Strategy
       </button>
-      <button class="tab-btn" data-tab="financial" onclick="switchTab('financial')">
-        <span class="tab-dot" style="background: var(--green);"></span> Financial & Budget
+      <button class="nav-pill" data-sec="financial" style="--pill-color:#22c55e" onclick="openSection('financial')">
+        <span class="nav-dot" style="background:#22c55e"></span> Financial
       </button>
-      <button class="tab-btn" data-tab="automation" onclick="switchTab('automation')">
-        <span class="tab-dot" style="background: var(--teal);"></span> Automation & Report
+      <button class="nav-pill" data-sec="automation" style="--pill-color:#14b8a6" onclick="openSection('automation')">
+        <span class="nav-dot" style="background:#14b8a6"></span> Automation
       </button>
-      <button class="tab-btn" data-tab="security" onclick="switchTab('security')">
-        <span class="tab-dot" style="background: #f43f5e;"></span> Security & Log
+      <button class="nav-pill" data-sec="security" style="--pill-color:#f43f5e" onclick="openSection('security')">
+        <span class="nav-dot" style="background:#f43f5e"></span> Security
       </button>
     </nav>
 
-    <!-- ==================== 1. PANORAMICA ==================== -->
-    <section id="view-overview" class="view-section active">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Capitale Reale</span><span class="mono">EUR</span></div>
-          <div class="kpi-val mono" id="ov-capital">20.00 €</div>
-          <div class="kpi-sub">Iniziale: <span id="ov-initial">20.00 €</span> · Netto: <span id="ov-net">+0.00 €</span></div>
+    <!-- PERSISTENT 3D NUCLEUS + FOCUS INSPECTOR -->
+    <section class="core-stage">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">⚛️ Nucleo 3D Interattivo</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn primary" id="btn-formation-orbit" onclick="setFormation('orbit')">Orbita</button>
+            <button class="btn" id="btn-formation-wave" onclick="setFormation('wave')">Onda</button>
+          </div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Budget Esperimenti</span><span>⚡ TEST</span></div>
-          <div class="kpi-val mono" id="ov-exp" style="color: var(--green);">10.00 €</div>
-          <div class="progress-track"><div class="progress-bar" id="ov-exp-bar" style="width:100%"></div></div>
+        <div id="core-canvas-wrap">
+          <canvas id="core-canvas"></canvas>
+          <div class="core-overlay-tag mono">
+            <span id="core-mode-label">NUCLEO · ATTIVO</span>
+            <span>Trascina per ruotare · Tocca un nodo</span>
+          </div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Strategia Top</span><span>🏆 RANK #1</span></div>
-          <div class="kpi-val" id="ov-top-strat" style="font-size:1.15rem; padding-top:4px;">digital_products</div>
-          <div class="kpi-sub" id="ov-top-score">Score 7.36 · active</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Basket Paper (Simulazione)</span><span>🏀 PAPER</span></div>
-          <div class="kpi-val mono" id="ov-bets-open">0 aperte</div>
-          <div class="kpi-sub" id="ov-bets-perf">Chiuse: 0 · PnL: +0.00</div>
-        </div>
+        <div class="satellite-bar" id="satellite-bar"></div>
       </div>
 
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-head">
-          <div class="card-title">Moduli Attivi — Tocca un agente per aprire la sua schermata</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);">6 Agenti</span>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">🎛️ Ispettore Modulo</div>
+          <button class="btn" id="btn-jump-sec" onclick="openSection(focusedModule)">Apri sezione →</button>
         </div>
-        <div class="grid-3" id="overview-agents-grid"></div>
-      </div>
+        <div class="nucleus-box">
+          <div>
+            <div class="tile-top">
+              <div>
+                <div class="nucleus-title" id="foc-title">NUCLEO CENTRALE</div>
+                <div class="nucleus-desc" id="foc-desc">Centro di coordinamento del sistema e dei suoi agenti operativi.</div>
+              </div>
+              <span class="badge live" id="foc-badge">ATTIVO</span>
+            </div>
+          </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Ultimi Eventi di Sistema</div>
-          <button class="btn" onclick="switchTab('security')">Tutti i log →</button>
+          <div class="mini-grid">
+            <div class="mini-cell"><span>Ultimo Run</span><strong class="mono" id="foc-run">—</strong></div>
+            <div class="mini-cell"><span>Errori</span><strong class="mono" id="foc-err">0</strong></div>
+            <div class="mini-cell"><span>Capitale Reale</span><strong class="mono" id="foc-cap">20.00 €</strong></div>
+            <div class="mini-cell"><span>Stato Operativo</span><strong id="foc-state">Sincronizzato</strong></div>
+          </div>
+
+          <div class="tile" style="padding:10px 12px;">
+            <div class="tile-sub mono" id="foc-last-msg">Pronto al monitoraggio.</div>
+          </div>
         </div>
-        <div class="item-stack" id="overview-logs"></div>
       </div>
     </section>
 
-    <!-- ==================== 2. BASKETBALL AGENT ==================== -->
-    <section id="view-basketball" class="view-section">
-      <div class="agent-hero">
+    <!-- ==================== SEZIONE 1: NUCLEO ==================== -->
+    <section id="pane-core" class="view-pane active">
+      <div class="section-banner">
         <div>
-          <h2>🏀 BasketballAgent <span class="tag tag-purple">SOLO PAPER BETTING</span></h2>
-          <p>Diviso in due motori: <strong>Pronostici Pre-match</strong> (1 sola quota per evento con miglior rapporto rischio/quota su h2h, spreads, totals) e <strong>Live Quarti</strong> (giocate su Q1–Q4 con quota migliore e quota target minima d'ingresso).</p>
+          <h2>Nucleo del Sistema</h2>
+          <p>Vista d'insieme su cassa reale, strategia in testa, attività basket (pronostici pre-match e live sui quarti) e segnali raccolti.</p>
         </div>
-        <span class="pill-badge" id="basket-api-status">Verifica ODDS_API_KEY...</span>
+        <span class="badge live">Sistema Operativo</span>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Pronostici Aperti</span><span>PRE-MATCH</span></div>
-          <div class="kpi-val mono" id="bk-pre-open">0</div>
-          <div class="kpi-sub">1 selezione per evento (R/R ott.)</div>
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Capitale Attuale</span><span class="mono">LEDGER</span></div>
+          <div class="kpi-num mono" id="c-cap">20.00 €</div>
+          <div class="kpi-note">Riserva bloccata: <span id="c-res">10.00 €</span></div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Setup Live Quarti</span><span>Q1–Q4</span></div>
-          <div class="kpi-val mono" id="bk-live-open">0</div>
-          <div class="kpi-sub">Con target quota d'ingresso</div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Budget Esperimenti</span><span>APPROVAZIONE</span></div>
+          <div class="kpi-num mono" id="c-exp" style="color:var(--green)">10.00 €</div>
+          <div class="bar-bg"><div class="bar-fg" id="c-exp-bar" style="width:100%"></div></div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Strategia Leader</span><span>RANK #1</span></div>
+          <div class="kpi-num" id="c-top-strat" style="font-size:1.15rem; padding-top:4px;">digital_products</div>
+          <div class="kpi-note" id="c-top-sub">Score 7.36 · active</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Basket Paper</span><span>PRE + LIVE</span></div>
+          <div class="kpi-num mono" id="c-bets">0 aperte</div>
+          <div class="kpi-note" id="c-bets-sub">PnL simulato: +0.00</div>
+        </div>
+      </div>
+
+      <div class="split-wide">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Attività & Moduli — Accesso Diretto</div>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">6 Agenti</span>
+          </div>
+          <div class="split-2" style="margin-bottom:0;" id="core-activity-cards"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Bollettino & Notizie di Sistema</div>
+            <span class="chip chip-blue">Live Feed</span>
+          </div>
+          <div class="stack" id="core-news-feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 2: BASKET ==================== -->
+    <section id="pane-basketball" class="view-pane">
+      <div class="section-banner">
+        <div>
+          <h2>🏀 Basket — Pronostici & Live Quarti</h2>
+          <p>Due binari distinti in sola simulazione (paper betting, stake fisso): <strong>Pronostici</strong> con una sola scelta per evento sul miglior rapporto rischio/quota, e <strong>Live</strong> sui singoli quarti con quota migliore e quota target d'ingresso.</p>
+        </div>
+        <span class="badge warn" id="bk-feed-badge">Verifica ODDS_API_KEY...</span>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Pronostici Aperti</span><span>1 / EVENTO</span></div>
+          <div class="kpi-num mono" id="bk-cnt-pre">0</div>
+          <div class="kpi-note">Selezione singola R/R ottimale</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>Live Quarti</span><span>Q1–Q4</span></div>
+          <div class="kpi-num mono" id="bk-cnt-live">0</div>
+          <div class="kpi-note">Con quota target d'ingresso</div>
+        </div>
+        <div class="kpi-box">
           <div class="kpi-label"><span>Hit Rate & Yield</span><span>CHIUSE</span></div>
-          <div class="kpi-val mono" id="bk-hitrate">—</div>
-          <div class="kpi-sub" id="bk-yield">Yield: — · ROI: —</div>
+          <div class="kpi-num mono" id="bk-hit">—</div>
+          <div class="kpi-note" id="bk-yield-roi">Yield: — · ROI: —</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>PnL Simulato</span><span>STAKE FISSO</span></div>
-          <div class="kpi-val mono" id="bk-pnl">+0.00</div>
-          <div class="kpi-sub" id="bk-dd">Max Drawdown: 0.00</div>
+        <div class="kpi-box">
+          <div class="kpi-label"><span>PnL Simulato</span><span>NO MARTINGALA</span></div>
+          <div class="kpi-num mono" id="bk-pnl">+0.00</div>
+          <div class="kpi-note" id="bk-dd">Max Drawdown: 0.00</div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <!-- SEZIONE PRE-MATCH -->
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">🎯 Pronostici Pre-match (1 scelta / evento)</div>
-            <span class="tag tag-blue">Rischio / Quota</span>
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">🎯 Pronostici Pre-Match (1 Quota per Evento)</div>
+            <span class="chip chip-green">Rischio / Quota</span>
           </div>
-          <div class="item-stack" id="bk-prematch-list"></div>
+          <div class="stack" id="bk-list-pre"></div>
         </div>
 
-        <!-- SEZIONE LIVE QUARTI -->
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">⚡ Live — Singoli Quarti (Q1–Q4)</div>
-            <span class="tag tag-purple">Quota Target</span>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">⚡ Live — Singoli Quarti (Quota & Target)</div>
+            <span class="chip chip-purple">Quarti Live</span>
           </div>
-          <div class="item-stack" id="bk-live-list"></div>
+          <div class="stack" id="bk-list-live"></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Storico Ultime Giocate Chiuse</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Nessuna martingala · Stake 1.0</span>
+      <div class="split-wide">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Storico Giocate Chiuse</div>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">Esiti & PnL</span>
+          </div>
+          <div class="stack" id="bk-list-closed"></div>
         </div>
-        <div class="item-stack" id="bk-closed-list"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Note Operative Basket</div>
+            <span class="chip chip-purple">Regole</span>
+          </div>
+          <div class="stack">
+            <div class="news-card">
+              <h4>Una sola giocata per evento pre-match</h4>
+              <p>Confronta mercati h2h, spread e totali e trattiene solo l'esito con miglior equilibrio tra probabilità stimata, edge e quota.</p>
+            </div>
+            <div class="news-card">
+              <h4>Focus quarti in tempo reale</h4>
+              <p>Sui mercati live evidenzia la quota migliore attuale e la quota target minima per entrare con margine.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 3. MARKET RESEARCH AGENT ==================== -->
-    <section id="view-market" class="view-section">
-      <div class="agent-hero">
+    <!-- ==================== SEZIONE 3: MARKET ==================== -->
+    <section id="pane-market" class="view-pane">
+      <div class="section-banner">
         <div>
-          <h2>📡 MarketResearchAgent <span class="tag tag-amber">HACKER NEWS SIGNALS</span></h2>
-          <p>Scansiona post con segnali concreti di monetizzazione (MRR, ARR, clienti paganti, Gumroad, Stripe), filtra il rumore open-source/postmortem e calcola un <strong>Monetization Score (0–100)</strong> classificando la nicchia.</p>
+          <h2>📡 Market Research — Segnali & Nicchie</h2>
+          <p>Ricerca continua di progetti e attività con segnali concreti di ricavo (MRR, ARR, clienti paganti, Gumroad, Stripe) e classificazione per nicchia.</p>
         </div>
-        <span class="pill-badge live" id="mkt-total-badge">0 opportunità</span>
+        <span class="badge live" id="mkt-badge">0 segnali</span>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Opportunità Monetizzate Rilevate (ordinate per Score)</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Top Signals</span>
+      <div class="split-wide">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Opportunità Rilevate</div>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">Ordinate per Score</span>
+          </div>
+          <div class="stack" id="mkt-list"></div>
         </div>
-        <div class="item-stack" id="mkt-opp-list"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Radar Nicchie & Notizie</div>
+            <span class="chip chip-amber">Trend</span>
+          </div>
+          <div class="stack" id="mkt-radar"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 4. STRATEGY AGENT ==================== -->
-    <section id="view-strategy" class="view-section">
-      <div class="agent-hero">
+    <!-- ==================== SEZIONE 4: STRATEGY ==================== -->
+    <section id="pane-strategy" class="view-pane">
+      <div class="section-banner">
         <div>
-          <h2>🧭 StrategyAgent <span class="tag tag-blue">SCORING & NICCHIE</span></h2>
-          <p>Valuta ogni modello di business su 7 criteri pesati (capitale, tempo, facilità, potenziale, rischio, automazione, sostenibilità) e integra un bonus dinamico dai segnali reali di mercato.</p>
+          <h2>🧭 Strategy — Ranking & Posizionamento</h2>
+          <p>Confronta le iniziative disponibili in base a capitale richiesto, rapidità, facilità esecutiva, potenziale, rischio, automazione e sostenibilità.</p>
         </div>
-        <span class="pill-badge live" id="str-top-badge">Top: —</span>
+        <span class="badge live" id="str-badge">Leader: —</span>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Classifica Strategie</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Scala 0 – 10</span>
+      <div class="split-wide">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Classifica Strategie</div>
+            <span class="mono" style="font-size:0.74rem; color:var(--muted);">Punteggio / 10</span>
+          </div>
+          <div class="stack" id="str-list"></div>
         </div>
-        <div class="item-stack" id="str-list"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Focus Strategico</div>
+            <span class="chip chip-blue">Priorità</span>
+          </div>
+          <div class="stack" id="str-notes"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 5. FINANCIAL AGENT ==================== -->
-    <section id="view-financial" class="view-section">
-      <div class="agent-hero">
+    <!-- ==================== SEZIONE 5: FINANCIAL ==================== -->
+    <section id="pane-financial" class="view-pane">
+      <div class="section-banner">
         <div>
-          <h2>💶 FinancialAgent & Budget Guard <span class="tag tag-green">DENARO REALE</span></h2>
-          <p>Controlla la cassa reale separata dalle simulazioni. La riserva da 10.00 EUR resta intoccabile e nessuna spesa sul budget esperimenti avviene senza approvazione esplicita.</p>
+          <h2>💶 Financial — Cassa Reale & Budget Guard</h2>
+          <p>Monitoraggio del capitale reale, della riserva protetta e delle richieste di spesa soggette ad approvazione esplicita.</p>
         </div>
-        <span class="pill-badge live" id="fin-guard-badge">Riserva Protetta</span>
+        <span class="badge live" id="fin-badge">Riserva Protetta</span>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
+      <div class="kpi-row">
+        <div class="kpi-box">
           <div class="kpi-label"><span>Capitale Iniziale</span><span>LEDGER</span></div>
-          <div class="kpi-val mono" id="fin-init">20.00 €</div>
+          <div class="kpi-num mono" id="fin-init">20.00 €</div>
+          <div class="kpi-note">Base di partenza</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-box">
           <div class="kpi-label"><span>Capitale Attuale</span><span>DISPONIBILE</span></div>
-          <div class="kpi-val mono" id="fin-curr">20.00 €</div>
+          <div class="kpi-num mono" id="fin-curr">20.00 €</div>
+          <div class="kpi-note" id="fin-net-note">Netto: +0.00 €</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-box">
           <div class="kpi-label"><span>Ricavi / Costi</span><span>REALI</span></div>
-          <div class="kpi-val mono" id="fin-rev-cost">0.00 / 0.00 €</div>
+          <div class="kpi-num mono" id="fin-rc">0.00 / 0.00 €</div>
+          <div class="kpi-note">Movimenti registrati</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-box">
           <div class="kpi-label"><span>Riserva Intoccabile</span><span>🔒 LOCKED</span></div>
-          <div class="kpi-val mono" id="fin-res" style="color: var(--blue);">10.00 €</div>
+          <div class="kpi-num mono" id="fin-res" style="color:var(--blue)">10.00 €</div>
+          <div class="kpi-note" id="fin-exp-note">Esperimenti residui: 10.00 €</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Richieste di Approvazione Spesa</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);">Tabella approvals</span>
+      <div class="split-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Richieste di Approvazione</div>
+            <span class="chip chip-green">Controllo Spese</span>
+          </div>
+          <div class="stack" id="fin-approvals"></div>
         </div>
-        <div class="item-stack" id="fin-approvals-list"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Regole di Cassa</div>
+            <span class="chip chip-blue">Policy</span>
+          </div>
+          <div class="stack">
+            <div class="news-card">
+              <h4>Riserva separata dal budget test</h4>
+              <p>La riserva resta fuori dalle spese operative; il budget esperimenti richiede autorizzazione esplicita prima di registrare costi.</p>
+            </div>
+            <div class="news-card">
+              <h4>Separazione tra simulazione e reale</h4>
+              <p>Le giocate su Basket sono tracciate a parte come simulazione e non alterano la cassa reale.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 6. AUTOMATION AGENT ==================== -->
-    <section id="view-automation" class="view-section">
-      <div class="agent-hero">
+    <!-- ==================== SEZIONE 6: AUTOMATION ==================== -->
+    <section id="pane-automation" class="view-pane">
+      <div class="section-banner">
         <div>
-          <h2>⚙️ AutomationAgent <span class="tag tag-blue">REPORT IPHONE</span></h2>
-          <p>Genera automaticamente il riepilogo leggibile su iPhone in <span class="mono">docs/report.md</span> combinando cassa reale, ranking strategie, simulazioni basket e segnali di mercato.</p>
+          <h2>⚙️ Automation — Report & Sincronizzazione</h2>
+          <p>Compila il report Markdown leggibile da iPhone (<span class="mono">docs/report.md</span>) con un colpo d'occhio su finanze, strategie, basket e segnali.</p>
         </div>
-        <button class="btn" onclick="copyReportMd()">Copia Markdown</button>
+        <button class="btn primary" onclick="copyReport()">Copia Report</button>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Anteprima Live <span class="mono" style="color:var(--muted);">docs/report.md</span></div>
-          <span class="mono" id="auto-copy-status" style="font-size:0.75rem; color:var(--green);"></span>
+      <div class="split-wide">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Anteprima Report Markdown</div>
+            <span class="mono" id="auto-copied" style="font-size:0.75rem; color:var(--green);"></span>
+          </div>
+          <pre class="md-box" id="auto-preview"></pre>
         </div>
-        <pre class="md-preview" id="auto-md-preview"></pre>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Stato Automazioni</div>
+            <span class="chip chip-teal">Sync</span>
+          </div>
+          <div class="stack" id="auto-status-cards"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 7. SECURITY AGENT ==================== -->
-    <section id="view-security" class="view-section">
-      <div class="agent-hero">
+    <!-- ==================== SEZIONE 7: SECURITY ==================== -->
+    <section id="pane-security" class="view-pane">
+      <div class="section-banner">
         <div>
-          <h2>🛡️ SecurityAgent & Audit Log <span class="tag tag-red">INTEGRITÀ SISTEMA</span></h2>
-          <p>Verifica che non esistano costi senza approvazione, che la riserva non sia intaccata e che nessun agente accumuli errori consecutivi.</p>
+          <h2>🛡️ Security — Audit & Registro Log</h2>
+          <p>Controlla anomalie di spesa, coerenza dei cicli, errori degli agenti e cronologia completa dei messaggi di sistema.</p>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn primary" data-sec-filter="all" onclick="setSecFilter('all', this)">Tutti</button>
-          <button class="btn" data-sec-filter="warn" onclick="setSecFilter('warn', this)">Warn & Error</button>
-          <button class="btn" data-sec-filter="basketball" onclick="setSecFilter('basketball', this)">Basketball</button>
-          <button class="btn" data-sec-filter="market" onclick="setSecFilter('market', this)">Market</button>
-          <button class="btn" data-sec-filter="security" onclick="setSecFilter('security', this)">Security</button>
+          <button class="btn primary" data-lf="all" onclick="setLogFilter('all', this)">Tutti</button>
+          <button class="btn" data-lf="warn" onclick="setLogFilter('warn', this)">Warn / Error</button>
+          <button class="btn" data-lf="basketball" onclick="setLogFilter('basketball', this)">Basket</button>
+          <button class="btn" data-lf="market" onclick="setLogFilter('market', this)">Market</button>
+          <button class="btn" data-lf="security" onclick="setLogFilter('security', this)">Security</button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Registro Operazioni & Audit</div>
-          <span class="mono" style="font-size:0.75rem; color:var(--muted);" id="sec-log-count">0 righe</span>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Registro Eventi</div>
+          <span class="mono" id="sec-count" style="font-size:0.74rem; color:var(--muted);">0 voci</span>
         </div>
-        <div class="item-stack" id="sec-logs-list"></div>
+        <div class="stack" id="sec-logs"></div>
       </div>
     </section>
   </div>
 
   <script>
-    const FALLBACK_STATE = {
+    const FALLBACK = {
       finance: {
         initial_capital: 20.0,
         costs: 0.0,
         revenue: 0.0,
         net_profit: 0.0,
         current_capital: 20.0,
-        roi_pct: null,
         reserve_locked: 10.0,
         experiment_budget_left: 10.0
       },
@@ -733,48 +943,54 @@
         { name: "basketball_paper", description: "Analisi basket (solo paper betting, ricerca)", score: 5.18, status: "paper_only" }
       ],
       agents: [
-        { name: "basketball", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
-        { name: "market", enabled: 1, last_run: "2026-12-02T14:42:48+00:00", last_status: "ok", errors: 0 },
-        { name: "strategy", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
-        { name: "financial", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
-        { name: "automation", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 },
-        { name: "security", enabled: 1, last_run: "2026-12-02T15:42:50+00:00", last_status: "ok", errors: 0 }
+        { name: "basketball", enabled: 1, last_run: "2026-12-02T18:30:00+00:00", last_status: "ok", errors: 0 },
+        { name: "market", enabled: 1, last_run: "2026-12-02T18:30:00+00:00", last_status: "ok", errors: 0 },
+        { name: "strategy", enabled: 1, last_run: "2026-12-02T18:30:00+00:00", last_status: "ok", errors: 0 },
+        { name: "financial", enabled: 1, last_run: "2026-12-02T18:30:00+00:00", last_status: "ok", errors: 0 },
+        { name: "automation", enabled: 1, last_run: "2026-12-02T18:30:00+00:00", last_status: "ok", errors: 0 },
+        { name: "security", enabled: 1, last_run: "2026-12-02T18:30:00+00:00", last_status: "ok", errors: 0 }
       ],
       opportunities: [
         {
           id: 1,
           source: "hacker_news",
           niche: "AI & Automations",
-          monetization_score: 68,
-          monetization_signal: "gumroad, revenue",
-          title: "Why platform teams fail (and AI makes it worse)",
-          url: "https://willdady.com/why-platform-teams-fail",
-          points: 24,
+          monetization_score: 72,
+          monetization_signal: "$4.2k/mo, gumroad, paying users",
+          title: "How a solo builder reached $4.2k MRR with micro workflows",
+          url: "https://news.ycombinator.com",
+          points: 84,
           status: "new"
         }
       ],
       paper_bets: [],
       approvals: [],
       logs: [
-        { id: 22, ts: "2026-12-02T15:42:50+00:00", agent: "orchestrator", level: "info", msg: "Ciclo completato: 6 agenti eseguiti" },
-        { id: 21, ts: "2026-12-02T15:42:50+00:00", agent: "security", level: "info", msg: "Audit OK" },
-        { id: 20, ts: "2026-12-02T15:42:50+00:00", agent: "financial", level: "info", msg: "Capitale 20.00 EUR, costi 0.00, ricavi 0.00" },
-        { id: 19, ts: "2026-12-02T15:42:50+00:00", agent: "strategy", level: "info", msg: "Ranking aggiornato, migliore: digital_products (7.36)" },
-        { id: 6, ts: "2026-12-02T14:42:48+00:00", agent: "basketball", level: "warn", msg: "ODDS_API_KEY mancante: nessun dato recuperato" }
+        { id: 30, ts: "2026-12-02T18:30:00+00:00", agent: "orchestrator", level: "info", msg: "Ciclo completato: moduli allineati" },
+        { id: 29, ts: "2026-12-02T18:30:00+00:00", agent: "security", level: "info", msg: "Audit OK — riserva e approvazioni verificate" },
+        { id: 28, ts: "2026-12-02T18:30:00+00:00", agent: "financial", level: "info", msg: "Capitale 20.00 EUR, costi 0.00, ricavi 0.00" },
+        { id: 27, ts: "2026-12-02T18:30:00+00:00", agent: "strategy", level: "info", msg: "Ranking aggiornato, leader: digital_products (7.36)" },
+        { id: 26, ts: "2026-12-02T18:30:00+00:00", agent: "basketball", level: "warn", msg: "ODDS_API_KEY mancante: nessun dato recuperato" }
       ]
     };
 
-    const AGENT_CARDS_META = {
-      basketball: { icon: "🏀", title: "BasketballAgent", color: "#a855f7", desc: "Pronostici pre-match (1 quota/evento R/R) + Live singoli quarti Q1–Q4 con quota target." },
-      market:     { icon: "📡", title: "MarketResearchAgent", color: "#f59e0b", desc: "Scansione segnali monetizzati su Hacker News con score 0–100 e filtro nicchie." },
-      strategy:   { icon: "🧭", title: "StrategyAgent", color: "#38bdf8", desc: "Ranking pesato delle iniziative con bonus dinamico dai segnali di mercato." },
-      financial:  { icon: "💶", title: "FinancialAgent", color: "#22c55e", desc: "Controllo cassa reale, riserva intoccabile e approvazioni spese." },
-      automation: { icon: "⚙️", title: "AutomationAgent", color: "#14b8a6", desc: "Generazione report Markdown per iPhone e sincronizzazione stato." },
-      security:   { icon: "🛡️", title: "SecurityAgent", color: "#f43f5e", desc: "Audit integrità ledger, controllo soglie e monitoraggio errori agenti." }
+    const MODULES = {
+      core:       { color: "#ff5e3a", hex: 0xff5e3a, icon: "⚛️", name: "NUCLEO CENTRALE", desc: "Cuore del sistema: sincronizza stato, KPI, attività e notifiche." },
+      basketball: { color: "#a855f7", hex: 0xa855f7, icon: "🏀", name: "BASKETBALL", desc: "Pronostici pre-match (1 quota per evento su miglior R/R) e live sui singoli quarti con quota target." },
+      market:     { color: "#f59e0b", hex: 0xf59e0b, icon: "📡", name: "MARKET RESEARCH", desc: "Individua opportunità con segnali concreti di monetizzazione e filtra le nicchie." },
+      strategy:   { color: "#38bdf8", hex: 0x38bdf8, icon: "🧭", name: "STRATEGY", desc: "Calcola il ranking delle iniziative in base ai pesi e ai segnali raccolti." },
+      financial:  { color: "#22c55e", hex: 0x22c55e, icon: "💶", name: "FINANCIAL", desc: "Gestisce cassa reale, riserva intoccabile e richieste di approvazione." },
+      automation: { color: "#14b8a6", hex: 0x14b8a6, icon: "⚙️", name: "AUTOMATION", desc: "Aggiorna il report Markdown per consultazione rapida anche da iPhone." },
+      security:   { color: "#f43f5e", hex: 0xf43f5e, icon: "🛡️", name: "SECURITY", desc: "Sorveglia integrità del ledger, soglie di spesa e stabilità dei moduli." }
     };
 
-    let state = FALLBACK_STATE;
-    let secFilter = "all";
+    const SATELLITE_KEYS = ["basketball", "market", "strategy", "financial", "automation", "security"];
+
+    let state = FALLBACK;
+    let activeSection = "core";
+    let focusedModule = "core";
+    let logFilter = "all";
+    let formationMode = "orbit";
 
     function fmtTime(iso) {
       if (!iso) return "—";
@@ -785,29 +1001,59 @@
       }
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === "view-" + tabName));
+    function applyThemeColor(secKey) {
+      const mod = MODULES[secKey] || MODULES.core;
+      document.documentElement.style.setProperty("--active-color", mod.color);
+      document.getElementById("core-mode-label").textContent = `${mod.name} · ATTIVO`;
+      if (coreLight && ringLight) {
+        coreLight.color.setHex(mod.hex);
+        ringLight.color.setHex(mod.hex);
+      }
+      if (nucleusMat) {
+        nucleusMat.emissive.setHex(mod.hex);
+      }
+    }
+
+    function openSection(secKey) {
+      if (!MODULES[secKey]) return;
+      activeSection = secKey;
+      focusedModule = secKey;
+
+      document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", p.dataset.sec === secKey));
+      document.querySelectorAll(".view-pane").forEach(v => v.classList.toggle("active", v.id === "pane-" + secKey));
+
+      applyThemeColor(secKey);
+      renderSatelliteChips();
+      updateInspector();
+      highlightSatellite(secKey);
+    }
+
+    function focusSatellite(key) {
+      focusedModule = key;
+      renderSatelliteChips();
+      updateInspector();
+      highlightSatellite(key);
+      applyThemeColor(key);
     }
 
     async function loadState() {
-      const badge = document.getElementById("conn-badge");
+      const pill = document.getElementById("conn-pill");
       try {
         const res = await fetch("./dashboard/public/data/state.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         state = await res.json();
-        badge.textContent = "LIVE · state.json";
-        badge.className = "pill-badge live";
+        pill.textContent = "LIVE · state.json";
+        pill.className = "badge live";
       } catch {
-        state = FALLBACK_STATE;
-        badge.textContent = "LOCALE · fallback";
-        badge.className = "pill-badge warn";
+        state = FALLBACK;
+        pill.textContent = "LOCALE · fallback";
+        pill.className = "badge warn";
       }
       renderAll();
     }
 
     function renderAll() {
-      const f = state.finance || FALLBACK_STATE.finance;
+      const f = state.finance || FALLBACK.finance;
       const strategies = [...(state.strategies || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
       const opps = [...(state.opportunities || [])].sort((a, b) => (b.monetization_score || b.points || 0) - (a.monetization_score || a.points || 0));
       const bets = state.paper_bets || [];
@@ -816,242 +1062,517 @@
 
       const openBets = bets.filter(b => b.status === "open");
       const closedBets = bets.filter(b => b.status === "won" || b.status === "lost");
-      const prematchOpen = openBets.filter(b => String(b.market || "").startsWith("prematch:") || !String(b.market || "").startsWith("live:"));
+      const preOpen = openBets.filter(b => !String(b.market || "").startsWith("live:"));
       const liveOpen = openBets.filter(b => String(b.market || "").startsWith("live:"));
 
-      const warnCount = logs.filter(l => l.level === "warn" || l.level === "error").length;
-      document.getElementById("top-warn-count").textContent = warnCount;
-      document.getElementById("badge-bets").textContent = openBets.length;
-      document.getElementById("badge-opps").textContent = opps.length;
+      const alerts = logs.filter(l => l.level === "warn" || l.level === "error").length;
+      document.getElementById("alert-count").textContent = alerts;
+      document.getElementById("nav-cnt-bets").textContent = openBets.length;
+      document.getElementById("nav-cnt-opps").textContent = opps.length;
       if (agents.length) {
-        document.getElementById("sync-label").textContent = "Ultimo sync: " + fmtTime(agents[0].last_run);
+        document.getElementById("sync-status").textContent = "Ultimo sync: " + fmtTime(agents[0].last_run);
       }
 
-      // 1. OVERVIEW
-      document.getElementById("ov-capital").textContent = Number(f.current_capital ?? 20).toFixed(2) + " €";
-      document.getElementById("ov-initial").textContent = Number(f.initial_capital ?? 20).toFixed(2) + " €";
+      const cap = Number(f.current_capital ?? 20);
+      const initCap = Number(f.initial_capital ?? 20);
       const net = Number(f.net_profit ?? 0);
-      document.getElementById("ov-net").textContent = (net >= 0 ? "+" : "") + net.toFixed(2) + " €";
+      const rev = Number(f.revenue ?? 0);
+      const cost = Number(f.costs ?? 0);
+      const resv = Number(f.reserve_locked ?? 10);
       const expLeft = Number(f.experiment_budget_left ?? 10);
-      document.getElementById("ov-exp").textContent = expLeft.toFixed(2) + " €";
-      document.getElementById("ov-exp-bar").style.width = Math.max(0, Math.min(100, (expLeft / 10) * 100)) + "%";
+
+      // 1. NUCLEO OVERVIEW
+      document.getElementById("c-cap").textContent = cap.toFixed(2) + " €";
+      document.getElementById("c-res").textContent = resv.toFixed(2) + " €";
+      document.getElementById("c-exp").textContent = expLeft.toFixed(2) + " €";
+      document.getElementById("c-exp-bar").style.width = Math.max(0, Math.min(100, (expLeft / 10) * 100)) + "%";
 
       if (strategies.length) {
-        document.getElementById("ov-top-strat").textContent = strategies[0].name;
-        document.getElementById("ov-top-score").textContent = `Score ${Number(strategies[0].score).toFixed(2)} · ${strategies[0].status}`;
+        document.getElementById("c-top-strat").textContent = strategies[0].name;
+        document.getElementById("c-top-sub").textContent = `Score ${Number(strategies[0].score).toFixed(2)} · ${strategies[0].status}`;
       }
 
-      const wonCount = closedBets.filter(b => b.status === "won").length;
-      const pnlSum = closedBets.reduce((acc, b) => acc + Number(b.pnl || 0), 0);
-      document.getElementById("ov-bets-open").textContent = `${openBets.length} aperte`;
-      document.getElementById("ov-bets-perf").textContent = `Chiuse: ${closedBets.length} · PnL: ${pnlSum >= 0 ? "+" : ""}${pnlSum.toFixed(2)}`;
+      const won = closedBets.filter(b => b.status === "won").length;
+      const pnl = closedBets.reduce((s, b) => s + Number(b.pnl || 0), 0);
+      document.getElementById("c-bets").textContent = `${openBets.length} aperte`;
+      document.getElementById("c-bets-sub").textContent = `PnL simulato: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}`;
 
-      document.getElementById("overview-agents-grid").innerHTML = Object.entries(AGENT_CARDS_META).map(([key, meta]) => {
+      document.getElementById("core-activity-cards").innerHTML = SATELLITE_KEYS.map(key => {
+        const m = MODULES[key];
         const ag = agents.find(a => a.name === key) || {};
         const hasWarn = logs.some(l => l.agent === key && (l.level === "warn" || l.level === "error"));
         return `
-          <div class="agent-card" onclick="switchTab('${key}')">
-            <div>
-              <div class="agent-card-top">
-                <div class="agent-card-name">${meta.icon} ${meta.title}</div>
-                <span class="tag ${hasWarn ? 'tag-amber' : 'tag-green'}">${hasWarn ? 'WARN' : 'OK'}</span>
-              </div>
-              <p class="agent-card-desc" style="margin-top:8px;">${meta.desc}</p>
+          <div class="tile" style="cursor:pointer;" onclick="openSection('${key}')">
+            <div class="tile-top">
+              <div class="tile-title">${m.icon} ${m.name}</div>
+              <span class="chip ${hasWarn ? 'chip-amber' : 'chip-green'}">${hasWarn ? 'ATTENZIONE' : 'OK'}</span>
             </div>
-            <div class="agent-card-foot">
-              <span class="mono">Run: ${fmtTime(ag.last_run)}</span>
-              <span style="color:${meta.color}; font-weight:700;">Apri schermata →</span>
-            </div>
+            <div class="tile-sub" style="margin-bottom:8px;">${m.desc}</div>
+            <div class="tile-sub mono" style="color:${m.color};">Run: ${fmtTime(ag.last_run)} · Apri →</div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("overview-logs").innerHTML = logs.slice(0, 6).map(renderLogRow).join("");
+      const topOppTitle = opps.length ? opps[0].title : "Nessun nuovo segnale";
+      const topStratName = strategies.length ? strategies[0].name : "—";
+      document.getElementById("core-news-feed").innerHTML = `
+        <div class="news-card">
+          <h4>Radar Mercato</h4>
+          <p>Segnale principale: <strong>${topOppTitle}</strong> (${opps.length} totali monitorati).</p>
+        </div>
+        <div class="news-card">
+          <h4>Priorità Strategica</h4>
+          <p>In testa al ranking: <strong>${topStratName}</strong> con valutazione ponderata.</p>
+        </div>
+        <div class="news-card">
+          <h4>Attività Basket</h4>
+          <p>Pronostici aperti: <strong>${preOpen.length}</strong> · Setup live sui quarti: <strong>${liveOpen.length}</strong>.</p>
+        </div>
+      `;
 
-      // 2. BASKETBALL
-      const noKeyWarn = logs.some(l => l.agent === "basketball" && String(l.msg).includes("ODDS_API_KEY"));
-      const bkStatus = document.getElementById("basket-api-status");
-      bkStatus.textContent = noKeyWarn ? "ODDS_API_KEY mancante" : "Feed Quote Attivo";
-      bkStatus.className = noKeyWarn ? "pill-badge warn" : "pill-badge live";
+      // 2. BASKET
+      const noKey = logs.some(l => l.agent === "basketball" && String(l.msg).includes("ODDS_API_KEY"));
+      const bkBadge = document.getElementById("bk-feed-badge");
+      bkBadge.textContent = noKey ? "ODDS_API_KEY mancante" : "Feed Quote Attivo";
+      bkBadge.className = noKey ? "badge warn" : "badge live";
 
-      document.getElementById("bk-pre-open").textContent = prematchOpen.length;
-      document.getElementById("bk-live-open").textContent = liveOpen.length;
-      const hitRate = closedBets.length ? ((wonCount / closedBets.length) * 100).toFixed(1) + "%" : "—";
-      const totalStaked = closedBets.reduce((acc, b) => acc + Number(b.stake || 0), 0);
-      const yieldPct = totalStaked > 0 ? ((pnlSum / totalStaked) * 100).toFixed(1) + "%" : "—";
-      const initBank = Number(f.initial_capital || 20) || 20;
-      const roiPct = closedBets.length ? ((pnlSum / initBank) * 100).toFixed(1) + "%" : "—";
+      document.getElementById("bk-cnt-pre").textContent = preOpen.length;
+      document.getElementById("bk-cnt-live").textContent = liveOpen.length;
+      const hitRate = closedBets.length ? ((won / closedBets.length) * 100).toFixed(1) + "%" : "—";
+      const stakedSum = closedBets.reduce((s, b) => s + Number(b.stake || 0), 0);
+      const yieldStr = stakedSum > 0 ? ((pnl / stakedSum) * 100).toFixed(1) + "%" : "—";
+      const roiStr = closedBets.length ? ((pnl / (initCap || 20)) * 100).toFixed(1) + "%" : "—";
+      document.getElementById("bk-hit").textContent = hitRate;
+      document.getElementById("bk-yield-roi").textContent = `Yield: ${yieldStr} · ROI: ${roiStr}`;
+      document.getElementById("bk-pnl").textContent = (pnl >= 0 ? "+" : "") + pnl.toFixed(2);
+      document.getElementById("bk-dd").textContent = `Chiuse: ${closedBets.length} · Stake fisso`;
 
-      document.getElementById("bk-hitrate").textContent = hitRate;
-      document.getElementById("bk-yield").textContent = `Yield: ${yieldPct} · ROI: ${roiPct}`;
-      document.getElementById("bk-pnl").textContent = (pnlSum >= 0 ? "+" : "") + pnlSum.toFixed(2);
-      document.getElementById("bk-dd").textContent = `Stake fisso · Chiuse: ${closedBets.length}`;
-
-      document.getElementById("bk-prematch-list").innerHTML = prematchOpen.length
-        ? prematchOpen.map(b => `
-            <div class="item-box highlight-green">
-              <div class="item-top">
+      document.getElementById("bk-list-pre").innerHTML = preOpen.length
+        ? preOpen.map(b => `
+            <div class="tile ok">
+              <div class="tile-top">
                 <div>
-                  <div class="item-title">${b.match || "Partita"}</div>
-                  <div class="item-meta mono">${b.league || ""} · ${b.bookmaker || ""}</div>
+                  <div class="tile-title">${b.match || "Evento"}</div>
+                  <div class="tile-sub mono">${b.league || ""} · ${b.bookmaker || ""}</div>
                 </div>
-                <span class="tag tag-green mono">@ ${Number(b.odds || 0).toFixed(2)}</span>
+                <span class="chip chip-green mono">@ ${Number(b.odds || 0).toFixed(2)}</span>
               </div>
-              <div style="font-size:0.86rem; font-weight:600; margin-bottom:4px;">${b.selection || ""}</div>
-              <div class="item-meta">${b.reason || ""}</div>
+              <div style="font-weight:700; font-size:0.88rem; margin-bottom:4px;">${b.selection || ""}</div>
+              <div class="tile-sub">${b.reason || ""}</div>
             </div>
           `).join("")
-        : `<div class="item-meta">Nessun pronostico pre-match aperto al momento.</div>`;
+        : `<div class="tile-sub">Nessun pronostico pre-match aperto al momento.</div>`;
 
-      document.getElementById("bk-live-list").innerHTML = liveOpen.length
+      document.getElementById("bk-list-live").innerHTML = liveOpen.length
         ? liveOpen.map(b => `
-            <div class="item-box highlight-purple">
-              <div class="item-top">
+            <div class="tile live">
+              <div class="tile-top">
                 <div>
-                  <div class="item-title">${b.match || "Partita Live"}</div>
-                  <div class="item-meta mono">${b.market || ""} · ${b.bookmaker || ""}</div>
+                  <div class="tile-title">${b.match || "Partita Live"}</div>
+                  <div class="tile-sub mono">${b.market || ""} · ${b.bookmaker || ""}</div>
                 </div>
-                <span class="tag tag-purple mono">@ ${Number(b.odds || 0).toFixed(2)}</span>
+                <span class="chip chip-purple mono">@ ${Number(b.odds || 0).toFixed(2)}</span>
               </div>
-              <div style="font-size:0.86rem; font-weight:600; margin-bottom:4px;">${b.selection || ""}</div>
-              <div class="item-meta">${b.reason || ""}</div>
+              <div style="font-weight:700; font-size:0.88rem; margin-bottom:4px;">${b.selection || ""}</div>
+              <div class="tile-sub">${b.reason || ""}</div>
             </div>
           `).join("")
-        : `<div class="item-meta">Nessuna giocata live sui quarti attiva al momento.</div>`;
+        : `<div class="tile-sub">Nessuna giocata live sui quarti attiva al momento.</div>`;
 
-      document.getElementById("bk-closed-list").innerHTML = closedBets.length
+      document.getElementById("bk-list-closed").innerHTML = closedBets.length
         ? closedBets.slice(-10).reverse().map(b => `
-            <div class="item-box">
-              <div class="item-top">
-                <div class="item-title">${b.match || ""} — <span class="mono">${b.selection || ""}</span></div>
-                <span class="tag ${b.status === 'won' ? 'tag-green' : 'tag-red'} mono">${b.status.toUpperCase()} (${Number(b.pnl || 0) >= 0 ? '+' : ''}${Number(b.pnl || 0).toFixed(2)})</span>
+            <div class="tile">
+              <div class="tile-top">
+                <div class="tile-title">${b.match || ""} · <span class="mono">${b.selection || ""}</span></div>
+                <span class="chip ${b.status === 'won' ? 'chip-green' : 'chip-rose'} mono">${b.status.toUpperCase()} (${Number(b.pnl || 0) >= 0 ? '+' : ''}${Number(b.pnl || 0).toFixed(2)})</span>
               </div>
-              <div class="item-meta mono">Quota @ ${Number(b.odds || 0).toFixed(2)} · Stake ${Number(b.stake || 1).toFixed(2)}</div>
+              <div class="tile-sub mono">Quota @ ${Number(b.odds || 0).toFixed(2)} · Stake ${Number(b.stake || 1).toFixed(2)}</div>
             </div>
           `).join("")
-        : `<div class="item-meta">Nessuna giocata simulata ancora chiusa.</div>`;
+        : `<div class="tile-sub">Ancora nessuna giocata chiusa.</div>`;
 
       // 3. MARKET
-      document.getElementById("mkt-total-badge").textContent = `${opps.length} segnali rilevati`;
-      document.getElementById("mkt-opp-list").innerHTML = opps.length
+      document.getElementById("mkt-badge").textContent = `${opps.length} segnali`;
+      document.getElementById("mkt-list").innerHTML = opps.length
         ? opps.map(o => `
-            <div class="item-box highlight-amber">
-              <div class="item-top">
+            <div class="tile signal">
+              <div class="tile-top">
                 <div>
-                  <div class="item-title">${o.title}</div>
-                  <div class="item-meta mono">${o.niche || o.keyword || "General"} · ${o.points || 0} punti HN</div>
+                  <div class="tile-title">${o.title}</div>
+                  <div class="tile-sub mono">${o.niche || o.keyword || "General"} · ${o.points || 0} pt</div>
                 </div>
-                <span class="tag tag-amber mono">Score ${o.monetization_score ?? o.points ?? 0}</span>
+                <span class="chip chip-amber mono">Score ${o.monetization_score ?? o.points ?? 0}</span>
               </div>
-              ${o.monetization_signal ? `<div class="item-meta" style="margin-bottom:6px;">Segnali: <strong>${o.monetization_signal}</strong></div>` : ""}
-              <a class="ext-link" href="${o.url}" target="_blank" rel="noopener">Apri fonte ↗</a>
+              ${o.monetization_signal ? `<div class="tile-sub" style="margin-bottom:6px;">Segnali: <strong>${o.monetization_signal}</strong></div>` : ""}
+              <a class="link-out" href="${o.url}" target="_blank" rel="noopener">Apri fonte ↗</a>
             </div>
           `).join("")
-        : `<div class="item-meta">Nessun segnale di mercato salvato.</div>`;
+        : `<div class="tile-sub">Nessun segnale di mercato disponibile.</div>`;
+
+      const nicheCounts = {};
+      opps.forEach(o => {
+        const k = o.niche || o.keyword || "General";
+        nicheCounts[k] = (nicheCounts[k] || 0) + 1;
+      });
+      document.getElementById("mkt-radar").innerHTML = Object.keys(nicheCounts).length
+        ? Object.entries(nicheCounts).map(([nic, cnt]) => `
+            <div class="news-card">
+              <h4>${nic}</h4>
+              <p><strong>${cnt}</strong> ${cnt === 1 ? "segnale" : "segnali"} con evidenza di monetizzazione tracciati nel database.</p>
+            </div>
+          `).join("")
+        : `<div class="news-card"><h4>Radar in attesa</h4><p>Avvia il modulo market per raccogliere nuovi segnali.</p></div>`;
 
       // 4. STRATEGY
       if (strategies.length) {
-        document.getElementById("str-top-badge").textContent = `Top: ${strategies[0].name} (${Number(strategies[0].score).toFixed(2)})`;
+        document.getElementById("str-badge").textContent = `Leader: ${strategies[0].name} (${Number(strategies[0].score).toFixed(2)})`;
       }
       document.getElementById("str-list").innerHTML = strategies.map((s, idx) => `
-        <div class="item-box ${s.status === 'active' ? 'highlight-green' : ''}">
-          <div class="item-top">
+        <div class="tile ${s.status === 'active' ? 'ok' : ''}">
+          <div class="tile-top">
             <div>
-              <div class="item-title">#${idx + 1} · ${s.name} <span class="tag ${s.status === 'active' ? 'tag-green' : s.status === 'paper_only' ? 'tag-amber' : 'tag-blue'}">${s.status}</span></div>
-              <div class="item-meta" style="margin-top:4px;">${s.description || ""}</div>
+              <div class="tile-title">#${idx + 1} · ${s.name} <span class="chip ${s.status === 'active' ? 'chip-green' : s.status === 'paper_only' ? 'chip-amber' : 'chip-blue'}">${s.status}</span></div>
+              <div class="tile-sub" style="margin-top:4px;">${s.description || ""}</div>
             </div>
-            <span class="tag tag-blue mono" style="font-size:0.82rem;">${Number(s.score || 0).toFixed(2)} / 10</span>
+            <span class="chip chip-blue mono">${Number(s.score || 0).toFixed(2)}</span>
           </div>
-          <div class="progress-track"><div class="progress-bar" style="width:${Math.min(100, Number(s.score || 0) * 10)}%; background: var(--blue);"></div></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:${Math.min(100, Number(s.score || 0) * 10)}%; background:var(--blue);"></div></div>
+        </div>
+      `).join("");
+
+      document.getElementById("str-notes").innerHTML = strategies.slice(0, 3).map(s => `
+        <div class="news-card">
+          <h4>${s.name} · Score ${Number(s.score).toFixed(2)}</h4>
+          <p>${s.description}</p>
         </div>
       `).join("");
 
       // 5. FINANCIAL
-      document.getElementById("fin-init").textContent = Number(f.initial_capital ?? 20).toFixed(2) + " €";
-      document.getElementById("fin-curr").textContent = Number(f.current_capital ?? 20).toFixed(2) + " €";
-      document.getElementById("fin-rev-cost").textContent = `${Number(f.revenue ?? 0).toFixed(2)} / ${Number(f.costs ?? 0).toFixed(2)} €`;
-      document.getElementById("fin-res").textContent = Number(f.reserve_locked ?? 10).toFixed(2) + " €";
+      document.getElementById("fin-init").textContent = initCap.toFixed(2) + " €";
+      document.getElementById("fin-curr").textContent = cap.toFixed(2) + " €";
+      document.getElementById("fin-net-note").textContent = `Netto: ${net >= 0 ? "+" : ""}${net.toFixed(2)} €`;
+      document.getElementById("fin-rc").textContent = `${rev.toFixed(2)} / ${cost.toFixed(2)} €`;
+      document.getElementById("fin-res").textContent = resv.toFixed(2) + " €";
+      document.getElementById("fin-exp-note").textContent = `Esperimenti residui: ${expLeft.toFixed(2)} €`;
+
+      const finBadge = document.getElementById("fin-badge");
+      const lowCap = cap < resv;
+      finBadge.textContent = lowCap ? "Sotto Riserva" : "Riserva Protetta";
+      finBadge.className = lowCap ? "badge err" : "badge live";
 
       const approvals = state.approvals || [];
-      document.getElementById("fin-approvals-list").innerHTML = approvals.length
+      document.getElementById("fin-approvals").innerHTML = approvals.length
         ? approvals.map(a => `
-            <div class="item-box">
-              <div class="item-top">
-                <div class="item-title">${a.strategy} — ${Number(a.amount || 0).toFixed(2)} €</div>
-                <span class="tag ${a.status === 'approved' ? 'tag-green' : a.status === 'pending' ? 'tag-amber' : 'tag-red'}">${a.status}</span>
+            <div class="tile">
+              <div class="tile-top">
+                <div class="tile-title">${a.strategy} · ${Number(a.amount || 0).toFixed(2)} €</div>
+                <span class="chip ${a.status === 'approved' ? 'chip-green' : a.status === 'pending' ? 'chip-amber' : 'chip-rose'}">${a.status}</span>
               </div>
-              <div class="item-meta">${a.reason || ""}</div>
+              <div class="tile-sub">${a.reason || ""}</div>
             </div>
           `).join("")
-        : `<div class="item-meta">Nessuna richiesta di spesa in attesa (0.00 EUR spesi).</div>`;
+        : `<div class="tile-sub">Nessuna richiesta di spesa pendente.</div>`;
 
-      // 6. AUTOMATION REPORT PREVIEW
+      // 6. AUTOMATION
       const mdLines = [
         `# Report APS - ${new Date().toISOString().slice(0, 19)}Z`,
         ``,
         `## Finanza (valori reali)`,
-        `- Capitale iniziale: ${Number(f.initial_capital ?? 20).toFixed(2)} EUR`,
-        `- Capitale attuale: ${Number(f.current_capital ?? 20).toFixed(2)} EUR`,
-        `- Costi: ${Number(f.costs ?? 0).toFixed(2)} EUR | Ricavi: ${Number(f.revenue ?? 0).toFixed(2)} EUR`,
+        `- Capitale iniziale: ${initCap.toFixed(2)} EUR`,
+        `- Capitale attuale: ${cap.toFixed(2)} EUR`,
+        `- Costi: ${cost.toFixed(2)} EUR | Ricavi: ${rev.toFixed(2)} EUR`,
         `- Profitto netto: ${net >= 0 ? "+" : ""}${net.toFixed(2)} EUR`,
         ``,
         `## Strategie`,
         ...strategies.map(s => `- ${s.name}: ${Number(s.score).toFixed(2)} (${s.status})`),
         ``,
         `## Basket (SIMULAZIONE, non denaro reale)`,
-        `- Aperte: ${openBets.length} (Pronostici: ${prematchOpen.length} | Live quarti: ${liveOpen.length})`,
-        `- Chiuse: ${closedBets.length} | Hit rate: ${hitRate} | PnL: ${pnlSum >= 0 ? "+" : ""}${pnlSum.toFixed(2)}`,
+        `- Aperte: ${openBets.length} (Pronostici: ${preOpen.length} | Live quarti: ${liveOpen.length})`,
+        `- Chiuse: ${closedBets.length} | Hit rate: ${hitRate} | PnL: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}`,
         ``,
         `## Segnali di mercato`,
         ...(opps.length ? opps.slice(0, 5).map(o => `- [Score ${o.monetization_score ?? o.points ?? 0}] ${o.title} (${o.url})`) : [`- Nessun segnale salvato.`])
       ];
-      document.getElementById("auto-md-preview").textContent = mdLines.join("\n");
+      document.getElementById("auto-preview").textContent = mdLines.join("\n");
 
-      // 7. SECURITY & LOGS
-      renderSecLogs();
-    }
-
-    function renderLogRow(l) {
-      return `
-        <div class="log-row">
-          <span class="mono" style="color:var(--muted);">${fmtTime(l.ts)}</span>
-          <span class="mono">${l.agent}</span>
-          <span class="mono lvl-${l.level}">${String(l.level || "info").toUpperCase()}</span>
-          <span>${l.msg}</span>
+      document.getElementById("auto-status-cards").innerHTML = `
+        <div class="news-card">
+          <h4>Formato iPhone-ready</h4>
+          <p>Report Markdown strutturato per lettura rapida su schermo ridotto senza elementi superflui.</p>
+        </div>
+        <div class="news-card">
+          <h4>Dati allineati</h4>
+          <p>Legge direttamente valori reali del ledger, classifica strategie, simulazioni basket e segnali raccolti.</p>
         </div>
       `;
+
+      // 7. SECURITY
+      renderLogs();
+      renderSatelliteChips();
+      updateInspector();
     }
 
-    function setSecFilter(filter, btn) {
-      secFilter = filter;
-      document.querySelectorAll("[data-sec-filter]").forEach(b => b.classList.remove("primary"));
+    function renderSatelliteChips() {
+      document.getElementById("satellite-bar").innerHTML = SATELLITE_KEYS.map(k => {
+        const m = MODULES[k];
+        const sel = focusedModule === k;
+        return `<button class="sat-chip ${sel ? 'selected' : ''}" onclick="focusSatellite('${k}')">${m.icon} ${k}</button>`;
+      }).join("");
+    }
+
+    function updateInspector() {
+      const m = MODULES[focusedModule] || MODULES.core;
+      const f = state.finance || FALLBACK.finance;
+      const agents = state.agents || [];
+      const logs = state.logs || [];
+
+      const ag = agents.find(a => a.name === focusedModule);
+      const modLogs = logs.filter(l => focusedModule === "core" || l.agent === focusedModule);
+      const lastMsg = modLogs.length ? modLogs[0].msg : "Modulo pronto";
+      const hasWarn = modLogs.some(l => l.level === "warn" || l.level === "error");
+
+      document.getElementById("foc-title").textContent = `${m.icon} ${m.name}`;
+      document.getElementById("foc-desc").textContent = m.desc;
+      document.getElementById("foc-run").textContent = ag ? fmtTime(ag.last_run) : (logs.length ? fmtTime(logs[0].ts) : "—");
+      document.getElementById("foc-err").textContent = ag ? (ag.errors ?? 0) : 0;
+      document.getElementById("foc-cap").textContent = Number(f.current_capital ?? 20).toFixed(2) + " €";
+      document.getElementById("foc-state").textContent = hasWarn ? "Segnalazione" : "Operativo";
+      document.getElementById("foc-last-msg").textContent = lastMsg;
+
+      const badge = document.getElementById("foc-badge");
+      badge.textContent = hasWarn ? "ATTENZIONE" : "ATTIVO";
+      badge.className = hasWarn ? "badge warn" : "badge live";
+
+      const jumpBtn = document.getElementById("btn-jump-sec");
+      jumpBtn.textContent = focusedModule === "core" ? "Vai a Basket →" : `Apri ${focusedModule} →`;
+      jumpBtn.onclick = () => openSection(focusedModule === "core" ? "basketball" : focusedModule);
+    }
+
+    function setLogFilter(filter, btn) {
+      logFilter = filter;
+      document.querySelectorAll("[data-lf]").forEach(b => b.classList.remove("primary"));
       if (btn) btn.classList.add("primary");
-      renderSecLogs();
+      renderLogs();
     }
 
-    function renderSecLogs() {
+    function renderLogs() {
       const logs = state.logs || [];
       const filtered = logs.filter(l => {
-        if (secFilter === "all") return true;
-        if (secFilter === "warn") return l.level === "warn" || l.level === "error";
-        return l.agent === secFilter;
+        if (logFilter === "all") return true;
+        if (logFilter === "warn") return l.level === "warn" || l.level === "error";
+        return l.agent === logFilter;
       });
-      document.getElementById("sec-log-count").textContent = `${filtered.length} righe`;
-      document.getElementById("sec-logs-list").innerHTML = filtered.length
-        ? filtered.map(renderLogRow).join("")
-        : `<div class="item-meta">Nessun log per questo filtro.</div>`;
+      document.getElementById("sec-count").textContent = `${filtered.length} voci`;
+      document.getElementById("sec-logs").innerHTML = filtered.length
+        ? filtered.map(l => `
+            <div class="log-line">
+              <span class="mono" style="color:var(--muted);">${fmtTime(l.ts)}</span>
+              <span class="mono">${l.agent}</span>
+              <span class="mono lvl-${l.level}">${String(l.level || "info").toUpperCase()}</span>
+              <span>${l.msg}</span>
+            </div>
+          `).join("")
+        : `<div class="tile-sub">Nessun evento per questo filtro.</div>`;
     }
 
-    async function copyReportMd() {
-      const txt = document.getElementById("auto-md-preview").textContent;
+    async function copyReport() {
+      const txt = document.getElementById("auto-preview").textContent;
       try {
         await navigator.clipboard.writeText(txt);
-        const el = document.getElementById("auto-copy-status");
-        el.textContent = "Copiato negli appunti!";
-        setTimeout(() => { el.textContent = ""; }, 2500);
+        const el = document.getElementById("auto-copied");
+        el.textContent = "Copiato!";
+        setTimeout(() => { el.textContent = ""; }, 2200);
       } catch {}
     }
 
+    // THREE.JS INTERACTIVE NUCLEUS
+    let scene, camera, renderer, nucleusMesh, wireShell, ringMesh, particles, coreLight, ringLight, nucleusMat;
+    const satMeshes = {};
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let isDragging = false;
+    let prevX = 0, prevY = 0;
+    let camYaw = 0, camPitch = 0.34;
+
+    function setFormation(mode) {
+      formationMode = mode;
+      document.getElementById("btn-formation-orbit").classList.toggle("primary", mode === "orbit");
+      document.getElementById("btn-formation-wave").classList.toggle("primary", mode === "wave");
+      if (ringMesh) ringMesh.visible = mode === "orbit";
+    }
+
+    function init3D() {
+      const wrap = document.getElementById("core-canvas-wrap");
+      const canvas = document.getElementById("core-canvas");
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(44, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+
+      coreLight = new THREE.PointLight(0xff5e3a, 2.2, 14);
+      coreLight.position.set(0, 0.6, 1.5);
+      scene.add(coreLight);
+
+      ringLight = new THREE.DirectionalLight(0xff5e3a, 1.3);
+      ringLight.position.set(4, 5, 4);
+      scene.add(ringLight);
+
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+      fillLight.position.set(-4, -2, -4);
+      scene.add(fillLight);
+
+      // Nucleus core
+      nucleusMat = new THREE.MeshStandardMaterial({
+        color: 0x161d2e,
+        metalness: 0.78,
+        roughness: 0.2,
+        emissive: 0xff5e3a,
+        emissiveIntensity: 0.28
+      });
+      nucleusMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.76, 1), nucleusMat);
+      scene.add(nucleusMesh);
+
+      // Wireframe aura
+      wireShell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.04, 1),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.14 })
+      );
+      scene.add(wireShell);
+
+      // Orbit ring
+      ringMesh = new THREE.Mesh(
+        new THREE.RingGeometry(2.15, 2.19, 72),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15, side: THREE.DoubleSide })
+      );
+      ringMesh.rotation.x = Math.PI / 2;
+      scene.add(ringMesh);
+
+      // Ambient star particles
+      const pCount = 120;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount * 3; i += 3) {
+        const r = 2.8 + Math.random() * 2.5;
+        const th = Math.random() * Math.PI * 2;
+        const ph = (Math.random() - 0.5) * Math.PI;
+        pPos[i] = r * Math.cos(th) * Math.cos(ph);
+        pPos[i + 1] = r * Math.sin(ph);
+        pPos[i + 2] = r * Math.sin(th) * Math.cos(ph);
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x9fb2d4, size: 0.045, transparent: true, opacity: 0.55 }));
+      scene.add(particles);
+
+      // Satellites
+      SATELLITE_KEYS.forEach((key, idx) => {
+        const m = new THREE.Mesh(
+          new THREE.SphereGeometry(0.25, 24, 24),
+          new THREE.MeshStandardMaterial({ color: MODULES[key].hex, metalness: 0.35, roughness: 0.28 })
+        );
+        m.userData = { key, idx };
+        scene.add(m);
+        satMeshes[key] = m;
+      });
+
+      highlightSatellite(focusedModule);
+
+      canvas.addEventListener("pointerdown", e => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener("pointerup", e => {
+        if (!isDragging) return;
+        const moved = Math.hypot(e.clientX - prevX, e.clientY - prevY);
+        isDragging = false;
+        if (moved < 5) {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(Object.values(satMeshes));
+          if (hits.length) {
+            focusSatellite(hits[0].object.userData.key);
+          } else {
+            focusSatellite("core");
+          }
+        }
+      });
+
+      window.addEventListener("pointermove", e => {
+        if (!isDragging) return;
+        camYaw += (e.clientX - prevX) * 0.008;
+        camPitch = Math.max(-0.4, Math.min(1.1, camPitch + (e.clientY - prevY) * 0.006));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = wrap.clientWidth / wrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      });
+
+      animate3D();
+    }
+
+    function highlightSatellite(activeKey) {
+      Object.entries(satMeshes).forEach(([k, mesh]) => {
+        const isSel = k === activeKey;
+        mesh.scale.setScalar(isSel ? 1.42 : 0.92);
+        mesh.material.emissive = new THREE.Color(isSel ? MODULES[k].hex : 0x000000);
+        mesh.material.emissiveIntensity = isSel ? 0.5 : 0;
+      });
+    }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      const t = performance.now() * 0.0008;
+
+      if (!isDragging) {
+        camYaw += 0.0022;
+      }
+      const dist = 6.3;
+      camera.position.x = Math.sin(camYaw) * Math.cos(camPitch) * dist;
+      camera.position.y = Math.sin(camPitch) * dist;
+      camera.position.z = Math.cos(camYaw) * Math.cos(camPitch) * dist;
+      camera.lookAt(0, 0, 0);
+
+      nucleusMesh.rotation.y += 0.01;
+      nucleusMesh.rotation.x += 0.004;
+      const pulse = 1 + Math.sin(t * 3.2) * 0.04;
+      nucleusMesh.scale.setScalar(pulse);
+
+      wireShell.rotation.y -= 0.006;
+      wireShell.rotation.z += 0.003;
+      particles.rotation.y += 0.0012;
+
+      SATELLITE_KEYS.forEach((k, idx) => {
+        const mesh = satMeshes[k];
+        if (formationMode === "orbit") {
+          const ang = t + (idx / SATELLITE_KEYS.length) * Math.PI * 2;
+          mesh.position.x += (Math.cos(ang) * 2.17 - mesh.position.x) * 0.12;
+          mesh.position.z += (Math.sin(ang) * 2.17 - mesh.position.z) * 0.12;
+          mesh.position.y += (Math.sin(t * 2.4 + idx) * 0.22 - mesh.position.y) * 0.12;
+        } else {
+          const x = (idx - 2.5) * 0.85;
+          const y = Math.sin(t * 2.5 + idx * 0.9) * 0.75;
+          const z = Math.cos(t * 1.8 + idx) * 0.7;
+          mesh.position.x += (x - mesh.position.x) * 0.12;
+          mesh.position.y += (y - mesh.position.y) * 0.12;
+          mesh.position.z += (z - mesh.position.z) * 0.12;
+        }
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    init3D();
     loadState();
   </script>
 </body>
