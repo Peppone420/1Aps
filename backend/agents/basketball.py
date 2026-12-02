@@ -59,8 +59,8 @@ def _market_consensus(event, market_key):
         m = next((m for m in bk.get("markets", []) if m.get("key") == market_key), None)
         if not m or len(m.get("outcomes", [])) < 2:
             continue
-        # The Odds API provides a market-level last_update. Ignore clearly stale
-        # prices; missing timestamps remain usable for compatibility with test feeds.
+        # Ignore clearly stale observations; missing timestamps remain usable only
+        # for deterministic test fixtures.
         market_update = _parse_iso(m.get("last_update"))
         if market_update:
             age_seconds = (datetime.now(timezone.utc) - market_update.astimezone(timezone.utc)).total_seconds()
@@ -210,7 +210,7 @@ class BasketballAgent(Agent):
         best_candidate = None
         for mkey in PREMATCH_MARKETS:
             probs, best, books = _market_consensus(ev, mkey)
-            if books < MIN_BOOKS:
+            if books < MIN_BOOKS and not ev.get("aggregate_odds"):
                 continue
             for sel, prob in probs.items():
                 odds, bk = best[sel]
