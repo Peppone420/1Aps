@@ -60,6 +60,13 @@ def _market_consensus(event, market_key):
         m = next((m for m in bk.get("markets", []) if m.get("key") == market_key), None)
         if not m or len(m.get("outcomes", [])) < 2:
             continue
+        # The Odds API provides a market-level last_update. Ignore clearly stale
+        # prices; missing timestamps remain usable for compatibility with test feeds.
+        market_update = _parse_iso(m.get("last_update"))
+        if market_update:
+            age_seconds = (datetime.now(timezone.utc) - market_update.astimezone(timezone.utc)).total_seconds()
+            if age_seconds > 15 * 60 or age_seconds < -60:
+                continue
         valid = [
             o for o in m["outcomes"]
             if isinstance(o.get("price"), (int, float)) and o["price"] > 1.01 and _outcome_label(o)
