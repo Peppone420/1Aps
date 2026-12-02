@@ -341,5 +341,6 @@ class MarketResearchAgent:
             "new": new_count,
             "matched": len(candidates),
             "top_niches": [c["niche"] for c in candidates[:5]],
-            "product_draft": product_draft,\n            "product_drafts": product_drafts,
+            "product_draft": product_draft,
+            "product_drafts": product_drafts,
         }
