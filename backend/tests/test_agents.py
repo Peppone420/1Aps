@@ -2,7 +2,8 @@ import unittest, tempfile, os
 from backend.core import db
 from backend.agents.basketball import BasketballAgent, consensus
 from backend.agents.public_odds import parse_public_page
-from backend.agents.market import MarketResearchAgent\nfrom backend.agents.financial import FinancialAgent
+from backend.agents.market import MarketResearchAgent
+from backend.agents.financial import FinancialAgent
 from backend.agents.automation import AutomationAgent
 from backend.orchestrator import run_cycle
 
