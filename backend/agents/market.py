@@ -64,7 +64,7 @@ class MarketResearchAgent:
     ]
 
     NOISE_SIGNALS: List[re.Pattern[str]] = [
-        re.compile(r"\b(?:ask hn:|looking for feedback|idea validation|what should i build|closed us|account closed|funds held)\b", re.IGNORECASE),
+        re.compile(r"(?:ask hn:|\b(?:looking for feedback|idea validation|what should i build|closed us|account closed|funds held)\b)", re.IGNORECASE),
         re.compile(r"\b(?:free and open source|open-source alternative|mit license|agpl)\b", re.IGNORECASE),
         re.compile(r"\b(?:layoffs?|shutdown|shutting down|postmortem)\b", re.IGNORECASE),
     ]
