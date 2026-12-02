@@ -45,21 +45,21 @@
   {
    "name": "strategy",
    "enabled": 1,
-   "last_run": "2026-12-02T14:42:48+00:00",
+   "last_run": "2026-12-02T14:44:17+00:00",
    "last_status": "ok",
    "errors": 0
   },
   {
    "name": "financial",
    "enabled": 1,
-   "last_run": "2026-12-02T14:42:48+00:00",
+   "last_run": "2026-12-02T14:44:17+00:00",
    "last_status": "ok",
    "errors": 0
   },
   {
    "name": "security",
    "enabled": 1,
-   "last_run": "2026-12-02T14:42:48+00:00",
+   "last_run": "2026-12-02T14:44:17+00:00",
    "last_status": "ok",
    "errors": 0
   },
@@ -107,6 +107,34 @@
   "max_drawdown": 0.0
  },
  "logs": [
+  {
+   "id": 14,
+   "ts": "2026-12-02T14:44:17+00:00",
+   "agent": "orchestrator",
+   "level": "info",
+   "msg": "Ciclo completato: 3 agenti eseguiti"
+  },
+  {
+   "id": 13,
+   "ts": "2026-12-02T14:44:17+00:00",
+   "agent": "security",
+   "level": "info",
+   "msg": "Audit OK"
+  },
+  {
+   "id": 12,
+   "ts": "2026-12-02T14:44:17+00:00",
+   "agent": "financial",
+   "level": "info",
+   "msg": "Capitale 20.00 EUR, costi 0.00, ricavi 0.00"
+  },
+  {
+   "id": 11,
+   "ts": "2026-12-02T14:44:17+00:00",
+   "agent": "strategy",
+   "level": "info",
+   "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+  },
   {
    "id": 10,
    "ts": "2026-12-02T14:42:48+00:00",
