@@ -10,6 +10,8 @@ import re
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from urllib.parse import urlparse
+from urllib.error import HTTPError
+from urllib.robotparser import RobotFileParser
 
 from ..core import http
 
@@ -19,6 +21,31 @@ DEFAULT_PAGES = [
     "https://betwatch.io/odds/nba",
 ]
 USER_AGENT = "APS-public-odds-monitor/1.0 (+https://github.com/Peppone420/1Aps)"
+_ROBOTS_CACHE = {}
+
+
+def _robots_allows(url):
+    parsed = urlparse(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    if origin not in _ROBOTS_CACHE:
+        parser = RobotFileParser()
+        parser.set_url(origin + "/robots.txt")
+        try:
+            parser.read()
+            _ROBOTS_CACHE[origin] = parser
+        except HTTPError as exc:
+            # A missing robots.txt means no published crawler exclusions.
+            _ROBOTS_CACHE[origin] = True if exc.code == 404 else False
+        except Exception:
+            # Fail closed on network errors or inaccessible robots policies.
+            _ROBOTS_CACHE[origin] = False
+    policy = _ROBOTS_CACHE[origin]
+    if policy is True:
+        return True
+    if policy is False:
+        return False
+    return policy.can_fetch(USER_AGENT, url)
+
 
 
 class _ScriptJSON(HTMLParser):
@@ -286,6 +313,8 @@ def fetch_public_events(url=None):
         if host not in {"www.covers.com", "covers.com", "betwatch.io", "www.betwatch.io", "scanodds.com", "www.scanodds.com"}:
             continue
         try:
+            if not _robots_allows(page):
+                continue
             html = http.get_text(page, timeout=20, user_agent=USER_AGENT)
             events.extend(parse_public_page(html, page))
         except Exception:
