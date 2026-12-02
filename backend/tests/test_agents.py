@@ -45,8 +45,8 @@ class T(unittest.TestCase):
         <html><body>
           <div>North America: NBA</div>
           <div>7:00 PM Philadelphia 76ers vs Denver Nuggets</div>
-          <div>Philadelphia 76ers: +192</div>
-          <div>Denver Nuggets: -250</div>
+          <div>Philadelphia 76ers +192</div>
+          <div>Denver Nuggets -250</div>
         </body></html>
         """
         events = parse_public_page(html, "https://scanodds.com/en-us/basketball/")
