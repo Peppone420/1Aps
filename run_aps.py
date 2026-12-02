@@ -100,13 +100,17 @@ def export_state(conn, out_path: Path):
         "SELECT id, ts, agent, level, msg FROM logs ORDER BY id DESC LIMIT 120",
     )
 
-    financial_alerts = rows_to_dicts(conn, "SELECT * FROM financial_alerts ORDER BY id DESC LIMIT 100")\n    crypto_analysis = rows_to_dicts(conn, "SELECT * FROM crypto_analysis ORDER BY symbol")\n    market_quotes = rows_to_dicts(conn, "SELECT * FROM market_quotes ORDER BY symbol")
+    financial_alerts = rows_to_dicts(conn, "SELECT * FROM financial_alerts ORDER BY id DESC LIMIT 100")
+    crypto_analysis = rows_to_dicts(conn, "SELECT * FROM crypto_analysis ORDER BY symbol")
+    market_quotes = rows_to_dicts(conn, "SELECT * FROM market_quotes ORDER BY symbol")
     basketball_quotes = rows_to_dicts(conn, "SELECT * FROM basketball_quotes ORDER BY CASE WHEN league='basketball_nba' THEN 0 ELSE 1 END, commence_time, home_team LIMIT 300")
 
     payload = {
         "generated_at": db.now(),
         "finance": fin,
-        "market_quotes": market_quotes,\n        "financial_alerts": financial_alerts,\n        "crypto_analysis": crypto_analysis,
+        "market_quotes": market_quotes,
+        "financial_alerts": financial_alerts,
+        "crypto_analysis": crypto_analysis,
         "basketball_quotes": basketball_quotes,
         "strategies": strategies,
         "agents": agents,
