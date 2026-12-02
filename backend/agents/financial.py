@@ -11,8 +11,8 @@ from ..core import budget, db, http
 
 COINS = ("btc-bitcoin", "eth-ethereum", "sol-solana")
 OFFICIAL_FEEDS = (
-    ("SEC", "https://www.sec.gov/news/pressreleases.rss", "regulatory"),
-    ("SEC Investor Alerts", "https://www.sec.gov/rss/investor/alerts", "investor_protection"),
+    ("SEC", "https://www.sec.gov/rss/news/press.xml", "regulatory"),
+    ("SEC Investor Alerts", "https://www.sec.gov/rss/investor/alertsandbulletins.xml", "investor_protection"),
     ("ECB", "https://www.ecb.europa.eu/rss/press.html", "macro"),
     ("Federal Reserve", "https://www.federalreserve.gov/feeds/press_all.xml", "macro"),
 )
