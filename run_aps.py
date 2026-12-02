@@ -14,7 +14,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend.core import budget, db  # noqa: E402
-from backend.agents.paid_work import MARKETPLACE_SEARCHES  # noqa: E402
 
 
 def load_orchestrator_fn():
@@ -92,10 +91,6 @@ def export_state(conn, out_path: Path):
         conn,
         "SELECT * FROM paper_bets ORDER BY id DESC LIMIT 100",
     )
-    paid_work_opportunities = rows_to_dicts(
-        conn,
-        "SELECT * FROM paid_work_opportunities WHERE status='new' ORDER BY score DESC, discovered_at DESC LIMIT 50",
-    )
 
     product_drafts = []
     drafts_dir = ROOT / "products" / "drafts"
@@ -132,8 +127,6 @@ def export_state(conn, out_path: Path):
         "strategies": strategies,
         "agents": agents,
         "opportunities": opportunities,
-        "paid_work_opportunities": paid_work_opportunities,
-        "marketplace_searches": MARKETPLACE_SEARCHES,
         "product_drafts": product_drafts,
         "paper_bets": paper_bets,
         "approvals": approvals,
