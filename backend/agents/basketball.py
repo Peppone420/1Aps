@@ -1,90 +1,354 @@
 import os
+from datetime import datetime, timezone
 from .base import Agent
 from ..core import db, http, metrics
 
-MIN_ODDS = 1.50
+MIN_ODDS = 1.55
+MAX_ODDS = 6.50
 MIN_EDGE = 0.03       # +3% valore atteso
-MIN_BOOKS = 3
+MIN_BOOKS = 2
 STAKE = 1.0           # stake fisso, mai martingala
+STALE_DAYS = 7
 BASE = "https://api.the-odds-api.com/v4/sports"
 
-def consensus(event):
-    """Probabilita' di consenso senza margine del bookmaker + miglior quota per ogni squadra."""
+PREMATCH_MARKETS = ["h2h", "spreads", "totals"]
+LIVE_QUARTER_MARKETS = [
+    "h2h_q1", "spreads_q1", "totals_q1",
+    "h2h_q2", "spreads_q2", "totals_q2",
+    "h2h_q3", "spreads_q3", "totals_q3",
+    "h2h_q4", "spreads_q4", "totals_q4",
+    "totals", "spreads", "h2h",
+]
+
+
+def _norm(name):
+    return " ".join(str(name or "").strip().lower().split())
+
+
+def _parse_iso(ts_str):
+    if not ts_str:
+        return None
+    try:
+        return datetime.fromisoformat(str(ts_str).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def _detect_quarter(market_key, ev):
+    mk = (market_key or "").lower()
+    for q in ("q1", "q2", "q3", "q4", "1st", "2nd", "3rd", "4th"):
+        if q in mk:
+            return q.upper()
+    # Stima del quarto in corso da commence_time (approssimazione ~12 min/quarto + pause)
+    commence_dt = _parse_iso(ev.get("commence_time"))
+    if commence_dt:
+        elapsed_min = max(0.0, (datetime.now(timezone.utc) - commence_dt).total_seconds() / 60.0)
+        q_idx = min(4, int(elapsed_min // 15) + 1)
+        return f"Q{q_idx}"
+    return "Q1"
+
+
+def _outcome_label(outcome):
+    name = str(outcome.get("name") or "").strip()
+    point = outcome.get("point")
+    if point is not None:
+        pt_str = f"{float(point):+g}" if name.lower() not in ("over", "under") else f"{float(point):g}"
+        return f"{name} {pt_str}".strip()
+    return name
+
+
+def _market_consensus(event, market_key):
+    """Calcola consenso de-vigged e miglior quota per ciascun esito in un dato mercato."""
     probs, best, books = {}, {}, 0
     for bk in event.get("bookmakers", []):
-        m = next((m for m in bk.get("markets", []) if m["key"] == "h2h"), None)
-        if not m or len(m["outcomes"]) != 2:
+        m = next((m for m in bk.get("markets", []) if m.get("key") == market_key), None)
+        if not m or len(m.get("outcomes", [])) < 2:
+            continue
+        valid = [
+            o for o in m["outcomes"]
+            if isinstance(o.get("price"), (int, float)) and o["price"] > 1.01 and _outcome_label(o)
+        ]
+        if len(valid) < 2:
             continue
         books += 1
-        inv = {o["name"]: 1 / o["price"] for o in m["outcomes"]}
+        inv = {_outcome_label(o): 1.0 / float(o["price"]) for o in valid}
         tot = sum(inv.values())
-        for o in m["outcomes"]:
-            probs.setdefault(o["name"], []).append(inv[o["name"]] / tot)
-            if o["price"] > best.get(o["name"], (0, ""))[0]:
-                best[o["name"]] = (o["price"], bk["title"])
-    return {t: sum(v) / len(v) for t, v in probs.items()}, best, books
+        for o in valid:
+            label = _outcome_label(o)
+            price = float(o["price"])
+            probs.setdefault(label, []).append(inv[label] / tot)
+            if price > best.get(label, (0.0, ""))[0]:
+                best[label] = (price, bk.get("title", "unknown"))
+    return {k: sum(v) / len(v) for k, v in probs.items()}, best, books
+
+
+def _risk_reward_score(prob, odds, edge):
+    """Bilancia valore atteso, probabilita' e contenimento del rischio (evita quote troppo lunghe)."""
+    risk_factor = max(0.25, 1.0 - max(0.0, odds - 2.0) * 0.14)
+    return round(edge * 100.0 * prob * risk_factor * 10.0, 4)
+
+
+def _target_odds(prob, edge=MIN_EDGE):
+    """Quota minima da raggiungere per mantenere almeno MIN_EDGE data la probabilita' stimata."""
+    if prob <= 0:
+        return None
+    fair = 1.0 / prob
+    return round(max(MIN_ODDS, fair * (1.0 + edge)), 2)
+
 
 class BasketballAgent(Agent):
-    """Solo paper betting. Stima = consenso de-vigged dei bookmaker; cerca la quota migliore (line shopping).
-    Non e' un modello predittivo: affidabilita' dichiarata di conseguenza."""
+    """Paper betting diviso in due sezioni:
+    1) Pronostici (pre-match): 1 sola scelta per evento con miglior rapporto rischio/quota su vari mercati.
+    2) Live: giocate sui singoli quarti con quota migliore e quota target minima d'ingresso.
+    """
     name = "basketball"
-    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "360"))
+    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", "180"))
 
     def __init__(self, fetch=None, key=None, leagues=None):
         self.fetch = fetch or http.get_json
         self.key = key if key is not None else os.environ.get("ODDS_API_KEY", "")
-        self.leagues = leagues or os.environ.get("BASKET_LEAGUES", "basketball_nba").split(",")
+        raw_leagues = leagues if leagues is not None else os.environ.get("BASKET_LEAGUES", "basketball_nba").split(",")
+        self.leagues = [lg.strip() for lg in raw_leagues if lg.strip()]
+
+    def _already_open_or_done(self, conn, event_id, section, selection):
+        row = conn.execute(
+            "SELECT 1 FROM paper_bets WHERE event_id=? AND market=? AND selection=?",
+            (event_id, section, selection),
+        ).fetchone()
+        return row is not None
+
+    def _insert_bet(self, conn, payload):
+        conn.execute(
+            """INSERT INTO paper_bets(ts,league,match,market,odds,p_est,stake,event_id,selection,commence,bookmaker,reason,reliability)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                db.now(),
+                payload["league"],
+                payload["match"],
+                payload["market"],
+                payload["odds"],
+                payload["p_est"],
+                STAKE,
+                payload["event_id"],
+                payload["selection"],
+                payload["commence"],
+                payload["bookmaker"],
+                payload["reason"],
+                payload["reliability"],
+            ),
+        )
 
     def run(self, conn):
         if not self.key:
             db.log(conn, self.name, "warn", "ODDS_API_KEY mancante: nessun dato recuperato")
             return {"skipped": "no_api_key"}
-        settled = self.settle(conn)
-        opened = 0
-        for lg in self.leagues:
-            events = self.fetch(f"{BASE}/{lg}/odds?regions=eu&markets=h2h&oddsFormat=decimal&apiKey={self.key}")
-            for ev in events:
-                opened += self.evaluate(conn, lg, ev)
-        db.log(conn, self.name, "info", f"{opened} giocate simulate aperte, {settled} chiuse")
-        return {"opened": opened, "settled": settled}
 
-    def evaluate(self, conn, lg, ev):
-        p, best, books = consensus(ev)
-        if books < MIN_BOOKS:
+        settled = self.settle(conn)
+        prematch_opened = 0
+        live_opened = 0
+
+        pre_mkts = ",".join(PREMATCH_MARKETS)
+        live_mkts = ",".join(LIVE_QUARTER_MARKETS)
+
+        for lg in self.leagues:
+            # 1. Sezione PRONOSTICI (eventi non ancora iniziati, 1 quota per evento)
+            try:
+                pre_events = self.fetch(
+                    f"{BASE}/{lg}/odds?regions=eu&markets={pre_mkts}&oddsFormat=decimal&apiKey={self.key}"
+                )
+            except Exception as exc:
+                db.log(conn, self.name, "warn", f"Errore fetch pre-match {lg}: {exc}")
+                pre_events = []
+
+            if isinstance(pre_events, list):
+                for ev in pre_events:
+                    prematch_opened += self.evaluate_prematch(conn, lg, ev)
+
+            # 2. Sezione LIVE (eventi gia' avviati, focus singoli quarti + quota target)
+            try:
+                live_events = self.fetch(
+                    f"{BASE}/{lg}/odds?regions=eu&markets={live_mkts}&oddsFormat=decimal&apiKey={self.key}"
+                )
+            except Exception as exc:
+                db.log(conn, self.name, "warn", f"Errore fetch live {lg}: {exc}")
+                live_events = []
+
+            if isinstance(live_events, list):
+                for ev in live_events:
+                    live_opened += self.evaluate_live(conn, lg, ev)
+
+        total_opened = prematch_opened + live_opened
+        db.log(
+            conn,
+            self.name,
+            "info",
+            f"Aperte {total_opened} (prematch: {prematch_opened}, live: {live_opened}), chiuse {settled}",
+        )
+        return {
+            "opened": total_opened,
+            "prematch_opened": prematch_opened,
+            "live_opened": live_opened,
+            "settled": settled,
+        }
+
+    def evaluate_prematch(self, conn, lg, ev):
+        """Sceglie UNA sola giocata per evento (non solo h2h) con miglior rapporto rischio/quota."""
+        commence_dt = _parse_iso(ev.get("commence_time"))
+        if commence_dt and commence_dt <= datetime.now(timezone.utc):
             return 0
-        n = 0
-        for team, prob in p.items():
-            odds, bk = best[team]
-            e = metrics.edge(prob, odds)
-            if odds < MIN_ODDS or e < MIN_EDGE:
+
+        if conn.execute("SELECT 1 FROM paper_bets WHERE event_id=? AND market LIKE 'prematch:%'", (ev["id"],)).fetchone():
+            return 0
+
+        best_candidate = None
+        for mkey in PREMATCH_MARKETS:
+            probs, best, books = _market_consensus(ev, mkey)
+            if books < MIN_BOOKS:
                 continue
-            if conn.execute("SELECT 1 FROM paper_bets WHERE event_id=? AND selection=?", (ev["id"], team)).fetchone():
-                continue
-            reason = (f"Consenso {books} bookmaker: p={prob:.3f} (implicita a {odds}: {metrics.implied_prob(odds):.3f}); "
-                      f"quota migliore da {bk}, valore atteso {e*100:+.1f}%")
-            conn.execute("""INSERT INTO paper_bets(ts,league,match,market,odds,p_est,stake,event_id,selection,commence,bookmaker,reason,reliability)
-                            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                         (db.now(), lg, f"{ev['home_team']} - {ev['away_team']}", "h2h", odds, round(prob, 4), STAKE,
-                          ev["id"], team, ev.get("commence_time"), bk, reason, "bassa" if books < 6 else "media"))
-            n += 1
+            for sel, prob in probs.items():
+                odds, bk = best[sel]
+                if not (MIN_ODDS <= odds <= MAX_ODDS):
+                    continue
+                edge = metrics.edge(prob, odds)
+                if edge < MIN_EDGE:
+                    continue
+                rr_score = _risk_reward_score(prob, odds, edge)
+                if best_candidate is None or rr_score > best_candidate["rr_score"]:
+                    best_candidate = {
+                        "mkey": mkey,
+                        "selection": sel,
+                        "odds": odds,
+                        "bookmaker": bk,
+                        "prob": prob,
+                        "edge": edge,
+                        "books": books,
+                        "rr_score": rr_score,
+                    }
+
+        if not best_candidate:
+            return 0
+
+        c = best_candidate
+        t_odds = _target_odds(c["prob"], MIN_EDGE)
+        reason = (
+            f"[PRONOSTICO | {c['mkey']}] Scelta unica evento (score R/R {c['rr_score']}): "
+            f"p={c['prob']:.1%}, quota migliore {c['odds']:.2f} ({c['bookmaker']}), "
+            f"target >= {t_odds:.2f}, edge {c['edge']*100:+.1f}%, book {c['books']}"
+        )
+        self._insert_bet(
+            conn,
+            {
+                "league": lg,
+                "match": f"{ev.get('home_team', '?')} - {ev.get('away_team', '?')}",
+                "market": f"prematch:{c['mkey']}",
+                "odds": c["odds"],
+                "p_est": round(c["prob"], 4),
+                "event_id": ev["id"],
+                "selection": f"{c['selection']} [target>={t_odds:.2f}]",
+                "commence": ev.get("commence_time"),
+                "bookmaker": c["bookmaker"],
+                "reason": reason,
+                "reliability": "media" if c["books"] >= 5 else "bassa",
+            },
+        )
         conn.commit()
-        return n
+        return 1
+
+    def evaluate_live(self, conn, lg, ev):
+        """Valuta giocate sui quarti per eventi live, indicando quota migliore e quota target d'ingresso."""
+        commence_dt = _parse_iso(ev.get("commence_time"))
+        if not commence_dt or commence_dt > datetime.now(timezone.utc):
+            return 0
+
+        opened = 0
+        for mkey in LIVE_QUARTER_MARKETS:
+            probs, best, books = _market_consensus(ev, mkey)
+            if books < MIN_BOOKS:
+                continue
+            quarter = _detect_quarter(mkey, ev)
+            for sel, prob in probs.items():
+                odds, bk = best[sel]
+                if not (MIN_ODDS <= odds <= MAX_ODDS):
+                    continue
+                edge = metrics.edge(prob, odds)
+                t_odds = _target_odds(prob, MIN_EDGE)
+                # Entra subito se ha gia' edge >= MIN_EDGE oppure registra il setup con quota target da raggiungere
+                if edge < MIN_EDGE and odds < t_odds:
+                    continue
+                market_tag = f"live:{quarter}:{mkey}"
+                label = f"[{quarter}] {sel}"
+                if self._already_open_or_done(conn, ev["id"], market_tag, label):
+                    continue
+                entry_status = "ENTRATA OK" if edge >= MIN_EDGE else f"ATTENDI QUOTA >= {t_odds:.2f}"
+                reason = (
+                    f"[LIVE {quarter} | {mkey}] {entry_status}: p={prob:.1%}, "
+                    f"quota migliore {odds:.2f} ({bk}), target >= {t_odds:.2f}, edge {edge*100:+.1f}%"
+                )
+                self._insert_bet(
+                    conn,
+                    {
+                        "league": lg,
+                        "match": f"{ev.get('home_team', '?')} - {ev.get('away_team', '?')}",
+                        "market": market_tag,
+                        "odds": odds,
+                        "p_est": round(prob, 4),
+                        "event_id": ev["id"],
+                        "selection": label,
+                        "commence": ev.get("commence_time"),
+                        "bookmaker": bk,
+                        "reason": reason,
+                        "reliability": "bassa",
+                    },
+                )
+                opened += 1
+        if opened:
+            conn.commit()
+        return opened
 
     def settle(self, conn):
         open_bets = conn.execute("SELECT * FROM paper_bets WHERE status='open'").fetchall()
+        if not open_bets:
+            return 0
+
+        now_utc = datetime.now(timezone.utc)
         n = 0
         for lg in {b["league"] for b in open_bets}:
-            scores = self.fetch(f"{BASE}/{lg}/scores?daysFrom=3&apiKey={self.key}")
+            try:
+                scores = self.fetch(f"{BASE}/{lg}/scores?daysFrom=3&apiKey={self.key}")
+            except Exception as exc:
+                db.log(conn, self.name, "warn", f"Errore fetch scores {lg}: {exc}")
+                continue
+            if not isinstance(scores, list):
+                continue
+
             done = {s["id"]: s for s in scores if s.get("completed") and s.get("scores")}
-            for b in [b for b in open_bets if b["league"] == lg and b["event_id"] in done]:
-                sc = {x["name"]: float(x["score"]) for x in done[b["event_id"]]["scores"]}
-                top = max(sc.values())
-                if list(sc.values()).count(top) > 1:
-                    status, pnl = "void", 0.0
+            for b in [b for b in open_bets if b["league"] == lg]:
+                if b["event_id"] in done:
+                    # I parziali di singolo quarto non sono sempre separati in /scores:
+                    # per i mercati non-h2h senza linea numerica completa si chiude in void per evitare referti errati.
+                    if not str(b["market"]).endswith(":h2h") or "over" in _norm(b["selection"]) or "under" in _norm(b["selection"]) or "+" in b["selection"] or "-" in b["selection"].split("]")[-1]:
+                        conn.execute("UPDATE paper_bets SET status='void', pnl=0.0 WHERE id=?", (b["id"],))
+                        n += 1
+                        continue
+                    sc = {_norm(x.get("name")): float(x["score"]) for x in done[b["event_id"]]["scores"] if x.get("score") is not None}
+                    raw_sel = b["selection"].split("]")[-1].split("[target")[0].strip()
+                    sel_key = _norm(raw_sel)
+                    if not sc or sel_key not in sc:
+                        db.log(conn, self.name, "warn", f"Referto incompleto per event_id={b['event_id']} ({b['selection']})")
+                        continue
+                    top = max(sc.values())
+                    if list(sc.values()).count(top) > 1:
+                        status, pnl = "void", 0.0
+                    else:
+                        won = sc[sel_key] == top
+                        status, pnl = ("won" if won else "lost"), metrics.settle(b["stake"], b["odds"], won)
+                    conn.execute("UPDATE paper_bets SET status=?, pnl=? WHERE id=?", (status, pnl, b["id"]))
+                    n += 1
                 else:
-                    won = sc.get(b["selection"]) == top
-                    status, pnl = ("won" if won else "lost"), metrics.settle(b["stake"], b["odds"], won)
-                conn.execute("UPDATE paper_bets SET status=?, pnl=? WHERE id=?", (status, pnl, b["id"]))
-                n += 1
-        conn.commit()
+                    commence_dt = _parse_iso(b["commence"])
+                    if commence_dt and (now_utc - commence_dt).days >= STALE_DAYS:
+                        conn.execute("UPDATE paper_bets SET status='void', pnl=0.0 WHERE id=?", (b["id"],))
+                        n += 1
+        if n:
+            conn.commit()
         return n
