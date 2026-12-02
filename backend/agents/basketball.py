@@ -93,7 +93,8 @@ def _target_odds(prob, edge=MIN_EDGE):
 class BasketballAgent(Agent):
     """Paper analysis of pre-match and live full-game markets from public sources."""
     name = "basketball"
-    _default_interval = "180" if os.environ.get("ODSS_PRIVATE_MODE", "").strip() == "1" and os.environ.get("ODSS_API_KEY") else "0"\n    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", _default_interval))
+    _default_interval = "180" if os.environ.get("ODSS_PRIVATE_MODE", "").strip() == "1" and os.environ.get("ODSS_API_KEY") else "0"
+    interval_min = int(os.environ.get("BASKET_INTERVAL_MIN", _default_interval))
 
     def __init__(self, fetch=None, key=None, leagues=None):
         # Production uses public HTML pages; custom fetch is only a test seam.
