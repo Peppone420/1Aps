@@ -96,6 +96,8 @@ class T(unittest.TestCase):
         spam = dict(listing, id="welcome", title="Welcome to Clawlancer! Introduce yourself")
         self.assertIsNone(agent._clawlancer_record(spam))
         self.assertIsNone(agent._clawlancer_record(dict(listing, listing_type="FIXED")))
+        penny_listing = dict(listing, id="penny", title="Write one short slogan", description="One tagline for a coffee shop.", price_wei="10000")
+        self.assertIsNone(agent._clawlancer_record(penny_listing))
 
     def test_clawlancer_fetch_is_public_read_only_and_parses_listings(self):
         from backend.agents.microtasks import MicrotaskAgent
@@ -183,7 +185,8 @@ class T(unittest.TestCase):
         self.assertIsNone(agent._classify_taskmarket("Build a chain explorer UI", ["javascript"]))
         self.assertEqual(agent._classify_taskmarket("Translate product descriptions", [])[0], "translation")
         tiny_copy = agent._classify_taskmarket('Tagline with "harbour" for a tide-pool guide', [])
-        self.assertEqual(tiny_copy, ("copywriting", 5, 180))
+        self.assertEqual(tiny_copy, ("copywriting", 2, 80))
+        self.assertEqual(agent._estimate_scope("copywriting", "One tagline", 2, 80), (2, 80))
         spam = "Grow US Social Media Following for Brand Accounts on Instagram and TikTok"
         self.assertIsNotNone(agent.EXCLUDE.search(spam))
         self.assertIsNone(agent._classify_taskmarket(spam, []))
