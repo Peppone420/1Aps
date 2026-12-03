@@ -1,4 +1,6 @@
+import hashlib
 import logging
+import xml.etree.ElementTree as ET
 import re
 import sqlite3
 import time
@@ -17,6 +19,9 @@ class MarketResearchAgent:
     """Ricerca quotidiana di modelli alternativi per generare entrate online."""
 
     ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
+    DEVTO_API_URL = "https://dev.to/api/articles"
+    DEVTO_TAGS = ("indiehackers", "saas", "buildinpublic", "sideproject", "entrepreneurship", "aitools")
+    RSS_FEEDS = {"indie_hackers": "https://www.indiehackers.com/feed.xml"}
     INTERVAL_MINUTES = 360  # 6 ore
     name = "market"
     interval_min = 1440  # ricerca strategica una volta al giorno
