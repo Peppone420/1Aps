@@ -537,7 +537,7 @@ class MicrotaskAgent:
                     category, currency, amount = record["category"], record["currency"], record["budget_original"]
                     budget_eur = record["budget_eur"]
                     economics_json = json.dumps(record, ensure_ascii=False)
-                    score = float(record["expected_net_eur_per_1000_tokens"])
+                    score = float(record.get("expected_net_eur_per_1000_tokens") or record.get("net_eur_per_1000_tokens") or 0.0)
                     decision = record["decision"]
                 else:
                     title, url = item["title"], item["url"]
