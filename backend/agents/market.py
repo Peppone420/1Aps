@@ -21,7 +21,6 @@ class MarketResearchAgent:
     ALGOLIA_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date"
     DEVTO_API_URL = "https://dev.to/api/articles"
     DEVTO_TAGS = ("indiehackers", "saas", "buildinpublic", "sideproject", "entrepreneurship", "aitools")
-    RSS_FEEDS = {"indie_hackers": "https://www.indiehackers.com/feed.xml"}
     RSS_FEEDS = {
         "lobsters": "https://lobste.rs/rss",
     }
