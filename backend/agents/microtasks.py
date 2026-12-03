@@ -26,6 +26,7 @@ class MicrotaskAgent:
     FEED_URL = "https://www.freelancer.com/rss.xml"
     TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
     FRANTIC_API_URL = "https://gofrantic.com/v1/board"
+    CLAWLANCER_API_URL = "https://clawlancer.ai/api/listings"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
         "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 30, 1400),
@@ -242,6 +243,102 @@ class MicrotaskAgent:
                 break
             params["cursor"] = cursor
         return tasks
+
+    def _fetch_clawlancer(self):
+        """Read public Clawlancer bounties only; never register, claim, or deliver."""
+        response = self.session.get(self.CLAWLANCER_API_URL, params={"listing_type": "BOUNTY"}, timeout=self.timeout)
+        response.raise_for_status()
+        payload = response.json()
+        if isinstance(payload, list):
+            items = payload
+        elif isinstance(payload, dict):
+            items = payload.get("listings")
+            if items is None and isinstance(payload.get("data"), list):
+                items = payload["data"]
+            if items is None and isinstance(payload.get("data"), dict):
+                items = payload["data"].get("listings")
+        else:
+            items = None
+        if not isinstance(items, list):
+            raise ValueError("Formato risposta listings Clawlancer non riconosciuto")
+        return items
+
+    def _clawlancer_record(self, item: dict):
+        if not isinstance(item, dict) or str(item.get("listing_type") or "").upper() != "BOUNTY":
+            return None
+        if item.get("is_active") is False or str(item.get("status") or "").lower() in ("closed", "completed", "cancelled", "expired"):
+            return None
+        title = str(item.get("title") or "").strip()
+        description = str(item.get("description") or "").strip()
+        listing_id = str(item.get("id") or "").strip()
+        if not title or not listing_id:
+            return None
+        body = title + " " + description
+        if self.EXCLUDE.search(body) or re.search(
+            r"\b(welcome to clawlancer|introduce yourself|first bounty|earn your first|intro to earn)\b", body, re.I
+        ):
+            return None
+        classification = self._classify(body)
+        if not classification:
+            return None
+        try:
+            if item.get("price_usdc") is not None:
+                price_usd = float(item["price_usdc"])
+            elif item.get("price_wei") is not None:
+                price_usd = int(str(item["price_wei"])) / 1_000_000
+            elif item.get("price") is not None:
+                price_usd = float(item["price"])
+            else:
+                return None
+        except (TypeError, ValueError):
+            return None
+        if price_usd <= 0 or self._rates["USD"] <= 0:
+            return None
+        budget_eur = price_usd * self._rates["USD"]
+        category, base_review, base_output = classification
+        review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
+        economics = self._economics(
+            budget_eur, body, review_minutes, output_tokens,
+            platform_fee_pct=0.025, platform_fee_floor_eur=0.0, capital_balance_eur=0.0,
+        )
+        platform_fee = economics["platform_fee_estimate_eur"]
+        network_cost = 0.02 * self._rates["USD"]
+        economics["platform_fee_estimate_eur"] = round(platform_fee + network_cost, 4)
+        value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+        return {
+            "external_id": "clawlancer_" + listing_id,
+            "title": title,
+            "url": str(item.get("url") or "https://clawlancer.ai/marketplace"),
+            "source": "clawlancer_public_api",
+            "category": category,
+            "budget_original": round(price_usd, 4),
+            "currency": "USDC",
+            "budget_eur": round(budget_eur, 2),
+            "platform_fee_estimate_eur": round(platform_fee, 4),
+            "estimated_network_cost_eur": round(network_cost, 4),
+            "total_estimated_tokens": value["total_estimated_tokens"],
+            "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
+            "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
+            "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
+            "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
+            "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
+            "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
+            "estimated_ai_cost_eur": economics["token_cost_eur"],
+            "token_cost_pricing_configured": value["token_cost_pricing_configured"],
+            "token_cost_zero_explicitly_confirmed": economics["token_cost_zero_explicitly_confirmed"],
+            "estimated_human_review_minutes": review_minutes,
+            "estimated_input_tokens": economics["estimated_input_tokens"],
+            "estimated_output_tokens": output_tokens,
+            "capital_balance_required_eur": 0.0,
+            "award_probability_assumption": None,
+            "expected_net_per_attempt_eur": None,
+            "expected_net_eur_per_1000_tokens": None,
+            "submission_count": None,
+            "decision": "REGISTRATION_AND_GAS_REQUIRED",
+            "worthwhile": value["worthwhile"],
+            "status": "research_only_not_applied",
+            "eligibility_note": "Bounty prefinanziato in USDC; per reclamare servono registrazione agente e gas Base. APS non crea account, non configura wallet e non reclama.",
+        }
 
     def _fetch_frantic(self):
         """Read the documented public board and public bounty details; no account actions."""
@@ -513,6 +610,12 @@ class MicrotaskAgent:
             ]
             logger.info("Frantic: %d bounty pubblici; titoli campione: %s",
                         len(source_items["frantic_public_api"]), " | ".join(sample_titles))
+        try:
+            source_items["clawlancer_public_api"] = self._fetch_clawlancer()
+            source_status["clawlancer_public_api"] = "ok"
+        except Exception as exc:
+            source_status["clawlancer_public_api"] = "unavailable"
+            logger.warning("API pubblica Clawlancer non disponibile: %s", exc)
 
         if not source_items:
             return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": source_status}
@@ -523,13 +626,17 @@ class MicrotaskAgent:
             for source, items in source_items.items()
         }
         for source in source_items:
-            prefix = {"freelancer_rss": "freelancer_%", "taskmarket_public_api": "taskmarket_%", "frantic_public_api": "frantic_%"}[source]
+            prefix = {"freelancer_rss": "freelancer_%", "taskmarket_public_api": "taskmarket_%", "frantic_public_api": "frantic_%", "clawlancer_public_api": "clawlancer_%"}[source]
             conn.execute("DELETE FROM microtask_opportunities WHERE external_id LIKE ?", (prefix,))
 
         for source, listings in source_items.items():
             for item in listings:
-                if source in ("taskmarket_public_api", "frantic_public_api"):
-                    record = self._taskmarket_record(item) if source == "taskmarket_public_api" else self._frantic_record(item)
+                if source in ("taskmarket_public_api", "frantic_public_api", "clawlancer_public_api"):
+                    record = (
+                        self._taskmarket_record(item) if source == "taskmarket_public_api"
+                        else self._frantic_record(item) if source == "frantic_public_api"
+                        else self._clawlancer_record(item)
+                    )
                     if not record:
                         source_stats[source]["excluded"] += 1
                         continue
