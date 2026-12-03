@@ -22,7 +22,7 @@ class T(unittest.TestCase):
     def test_microtask_value_score_rewards_token_efficiency_and_low_time(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
-        economics = {"estimated_input_tokens": 800, "platform_fee_estimate_eur": 0.50, "token_cost_eur": 0.001}
+        economics = {"estimated_input_tokens": 800, "platform_fee_estimate_eur": 0.50, "token_cost_eur": 0.001, "token_cost_pricing_configured": True}
         result = agent._value_metrics(3.0, economics, 10, 200)
         self.assertTrue(result["worthwhile"])
         self.assertGreater(result["net_eur_per_1000_tokens"], 1.0)
@@ -31,10 +31,19 @@ class T(unittest.TestCase):
     def test_microtask_value_score_rejects_high_platform_fee_on_tiny_gig(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
-        economics = {"estimated_input_tokens": 500, "platform_fee_estimate_eur": 5.0, "token_cost_eur": 0.001}
+        economics = {"estimated_input_tokens": 500, "platform_fee_estimate_eur": 5.0, "token_cost_eur": 0.001, "token_cost_pricing_configured": True}
         result = agent._value_metrics(3.0, economics, 5, 100)
         self.assertFalse(result["worthwhile"])
         self.assertEqual(result["decision"], "REJECT_OR_REDUNDANT_PLATFORM_FEE")
+    def test_microtask_value_score_does_not_assume_unpriced_tokens_are_free(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        economics = {"estimated_input_tokens": 800, "platform_fee_estimate_eur": 0.20, "token_cost_eur": 0.0}
+        result = agent._value_metrics(3.0, economics, 5, 100)
+        self.assertFalse(result["worthwhile"])
+        self.assertIsNone(result["net_if_awarded_after_fee_and_ai_eur"])
+        self.assertEqual(result["decision"], "TOKEN_COST_UNPRICED_REVIEW_REQUIRED")
+        self.assertAlmostEqual(result["net_if_awarded_before_ai_cost_eur"], 2.80)
     def test_microtask_executor_requires_human_and_client_approval(self):
         from backend.agents.microtask_executor import MicrotaskDraftExecutor
         task = {"human_approved": True, "ai_use_authorized": False,
