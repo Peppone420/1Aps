@@ -31,7 +31,7 @@ class MicrotaskDraftExecutor:
         self.session = session or requests.Session()
         self.timeout = timeout
         self.max_output_tokens = int(max_output_tokens or os.getenv("APS_MICROTASK_MAX_OUTPUT_TOKENS", "1200"))
-        self.max_cost_eur = float(max_cost_eur if max_cost_eur is not None else os.getenv("APS_MICROTASK_MAX_AI_COST_EUR", "0.02"))
+        self.max_cost_eur = float(max_cost_eur if max_cost_eur is not None else os.getenv("APS_MICROTASK_MAX_AI_COST_EUR", "0"))
         self.input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
         self.output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
 
