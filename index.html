@@ -107,6 +107,8 @@ function row(title,right,sub){return `<article class="row-card"><div class="row-
 function empty(msg){return `<div class="empty-box">${msg}</div>`}
 function renderMicrotaskPanel(){
  const tasks=state.microtask_opportunities||[];
+ const scan=(state.logs||[]).find(l=>l.agent==='microtasks'&&l.level==='info');
+ const scanLine=scan?'<div class="content-desc" style="margin-top:5px">'+esc(scan.msg||'')+'</div>':'';
  const rows=tasks.map(t=>{
   const priced=Boolean(t.token_cost_pricing_configured);
   const ratioLabel=priced?"€/1k token netti stimati":"€/1k token prima del costo AI";
@@ -122,7 +124,7 @@ function renderMicrotaskPanel(){
    "<br>Netto dopo fee e AI: "+finalNet+" · Netto dopo fee, prima del costo AI: "+money(t.net_if_awarded_before_ai_cost_eur||0)+" · Saldo minimo piattaforma: "+money(t.capital_balance_required_eur||0)+currencyNote+
    "<br>"+(priced?"Tariffe token configurate":"ATTENZIONE: costo token non verificato; opportunità non conteggiata come conveniente")+" · Probabilità euristica di aggiudicazione: "+num(Number(t.award_probability_assumption||0)*100,0)+"% (non è una statistica storica) · <a href=\""+esc(t.url||"#")+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--cyan)\">Apri annuncio ↗</a>");
  }).join("");
- return "<div class=\"content-head\" style=\"margin:22px 0 10px\"><div><h2 class=\"content-title\">Micro-commesse · lavoretti occasionali</h2><div class=\"content-desc\">Priorità al netto per 1.000 token e al tempo umano. Se le tariffe AI non sono configurate, il netto finale resta non verificato e il lavoro non viene marcato conveniente.</div></div><span class=\"state-tag\">"+tasks.filter(t=>t.worthwhile).length+" CONVENIENTI</span></div><div class=\"cards-list\">"+(rows||empty("Nessuna micro-commessa compatibile nel feed pubblico consultato."))+"</div>";
+ return "<div class=\"content-head\" style=\"margin:22px 0 10px\"><div><h2 class=\"content-title\">Micro-commesse · lavoretti occasionali</h2><div class=\"content-desc\">Priorità al netto per 1.000 token e al tempo umano. Se le tariffe AI non sono configurate, il netto finale resta non verificato e il lavoro non viene marcato conveniente.</div>"+scanLine+"</div><span class=\"state-tag\">"+tasks.filter(t=>t.worthwhile).length+" CONVENIENTI</span></div><div class=\"cards-list\">"+(rows||empty("Nessuna micro-commessa compatibile nel feed pubblico consultato."))+"</div>";
 }
 function renderDetail(){
  const v=ALL_VIEWS.find(x=>x.id===activeView)||ALL_VIEWS[0],f=state.finance||{},box=$("detailView");
