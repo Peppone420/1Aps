@@ -133,6 +133,10 @@ class MicrotaskAgent:
         fee_floor = 5.0 * self._rates["USD"]
         platform_fee = max(budget_eur * 0.10, fee_floor)
         fixed_cost = max(0.0, platform_fee - budget_eur * 0.10)
+        input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "0"))
+        output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "0"))
+        pricing_configured = input_rate > 0 and output_rate > 0
+        zero_cost_confirmed = os.getenv("APS_MICROTASK_TOKEN_COST_CONFIRMED_ZERO", "").lower() == "true"
         data = {
             "price_eur": budget_eur,
             "expected_sales_30d": 1,
@@ -144,8 +148,8 @@ class MicrotaskAgent:
             "human_ops_minutes_30d": 5,
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
-            "input_eur_per_million_tokens": float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION", "0")),
-            "output_eur_per_million_tokens": float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION", "0")),
+            "input_eur_per_million_tokens": input_rate,
+            "output_eur_per_million_tokens": output_rate,
             "target_hourly_eur": float(os.getenv("APS_TARGET_HOURLY_EUR", "15")),
         }
         result = evaluate_project(data)
@@ -155,28 +159,45 @@ class MicrotaskAgent:
         result["estimated_output_tokens"] = output_tokens
         result["estimated_human_review_minutes"] = review_minutes
         result["award_probability_assumption"] = data["probability_of_sale"]
+        result["token_cost_pricing_configured"] = pricing_configured or zero_cost_confirmed
+        result["token_cost_zero_explicitly_confirmed"] = zero_cost_confirmed
+        result["token_input_rate_eur_per_million"] = input_rate
+        result["token_output_rate_eur_per_million"] = output_rate
         return result
 
     def _value_metrics(self, budget_eur: float, economics: dict, review_minutes: int, output_tokens: int):
-        """Rank small gigs by payout per token and human minute."""
+        """Rank small gigs without pretending unpriced tokens are free."""
         total_tokens = max(1, int(economics["estimated_input_tokens"]) + int(output_tokens))
-        net_awarded = max(0.0, budget_eur - economics["platform_fee_estimate_eur"] - economics["token_cost_eur"])
-        net_per_1000_tokens = net_awarded * 1000 / total_tokens
-        net_per_human_hour = net_awarded * 60 / max(1, review_minutes)
+        net_before_ai = budget_eur - economics["platform_fee_estimate_eur"]
+        pricing_configured = bool(economics.get("token_cost_pricing_configured", False))
+        net_after_ai = net_before_ai - float(economics["token_cost_eur"]) if pricing_configured else None
+        net_for_screen = max(0.0, net_after_ai if net_after_ai is not None else net_before_ai)
+        net_per_1000_tokens = net_for_screen * 1000 / total_tokens
+        net_per_human_hour = net_for_screen * 60 / max(1, review_minutes)
         min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
         min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
-        worthwhile = net_awarded > 0 and net_per_human_hour >= min_hourly and net_per_1000_tokens >= min_per_1000
-        if net_awarded <= 0:
+        worthwhile = (
+            pricing_configured and net_after_ai is not None and net_after_ai > 0
+            and net_per_human_hour >= min_hourly and net_per_1000_tokens >= min_per_1000
+        )
+        if net_before_ai <= 0:
             decision = "REJECT_OR_REDUNDANT_PLATFORM_FEE"
+        elif not pricing_configured:
+            decision = "TOKEN_COST_UNPRICED_REVIEW_REQUIRED"
+        elif net_after_ai <= 0:
+            decision = "REJECT_OR_AI_COST_EXCEEDS_MARGIN"
         elif not worthwhile:
             decision = "LOW_TOKEN_OR_TIME_EFFICIENCY"
         else:
             decision = "SHORT_TASK_WORTH_REVIEWING"
         return {
-            "net_if_awarded_after_fee_and_ai_eur": round(net_awarded, 2),
+            "net_if_awarded_before_ai_cost_eur": round(net_before_ai, 2),
+            "net_if_awarded_after_fee_and_ai_eur": round(net_after_ai, 2) if net_after_ai is not None else None,
             "total_estimated_tokens": total_tokens,
             "net_eur_per_1000_tokens": round(net_per_1000_tokens, 4),
+            "net_before_ai_eur_per_1000_tokens": round(net_before_ai * 1000 / total_tokens, 4),
             "net_eur_per_human_hour_if_awarded": round(net_per_human_hour, 2),
+            "token_cost_pricing_configured": pricing_configured,
             "min_net_hourly_threshold_eur": min_hourly,
             "min_net_per_1000_tokens_threshold_eur": min_per_1000,
             "worthwhile": worthwhile,
@@ -240,12 +261,15 @@ class MicrotaskAgent:
                 "budget_eur": round(budget_eur, 2),
                 "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
                 "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
+                "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
                 "total_estimated_tokens": value["total_estimated_tokens"],
                 "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
                 "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
                 "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
                 "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
                 "estimated_ai_cost_eur": economics["token_cost_eur"],
+                "token_cost_pricing_configured": value["token_cost_pricing_configured"],
+                "token_cost_zero_explicitly_confirmed": economics["token_cost_zero_explicitly_confirmed"],
                 "estimated_human_review_minutes": review_minutes,
                 "estimated_input_tokens": economics["estimated_input_tokens"],
                 "estimated_output_tokens": output_tokens,
