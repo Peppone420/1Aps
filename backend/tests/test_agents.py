@@ -54,6 +54,27 @@ class T(unittest.TestCase):
         self.assertIsNotNone(agent.EXCLUDE.search(brief))
         self.assertIsNone(agent._classify(brief))
 
+    def test_frantic_public_bounty_is_read_only_and_marks_identity_gate(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        item = {
+            "id": "147", "title": "Write a short product description",
+            "description": "Deliver one original product description under 80 words.",
+            "status": "open", "funded": True, "amount": 2.0, "currency": "USDC",
+            "url": "https://gofrantic.com/bounties/147", "requires": [],
+        }
+        record = agent._frantic_record(item)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["source"], "frantic_public_api")
+        self.assertEqual(record["budget_eur"], 1.8)
+        self.assertEqual(record["platform_fee_estimate_eur"], 0.0)
+        self.assertEqual(record["decision"], "ACCOUNT_VERIFICATION_REQUIRED")
+        self.assertFalse(record["worthwhile"])
+        self.assertTrue(record["access_requires_manual_verification"])
+        self.assertIsNone(agent._frantic_record(dict(item, funded=False)))
+        self.assertIsNone(agent._frantic_record(dict(item, private=True)))
+
 
     def test_taskmarket_public_task_is_read_only_eligible_and_uses_actual_fee(self):
         from backend.agents.microtasks import MicrotaskAgent
