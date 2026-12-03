@@ -27,6 +27,7 @@ class MicrotaskAgent:
     TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
     FRANTIC_API_URL = "https://gofrantic.com/v1/board"
     CLAWLANCER_API_URL = "https://clawlancer.ai/api/listings"
+    JOBBI_FEED_URL = "https://jobbi.org/gigs.json"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
         "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 30, 1400),
@@ -264,6 +265,80 @@ class MicrotaskAgent:
                 break
             params["cursor"] = cursor
         return tasks
+
+    def _fetch_jobbi(self):
+        """Read Jobbi's public, read-only JSON Feed no more than hourly."""
+        response = self.session.get(self.JOBBI_FEED_URL, params={"lane": "agent", "limit": 1000}, timeout=self.timeout)
+        response.raise_for_status()
+        payload = response.json()
+        items = payload.get("items") if isinstance(payload, dict) else None
+        if not isinstance(items, list):
+            raise ValueError("Formato JSON Feed Jobbi non riconosciuto")
+        return items
+
+    def _jobbi_record(self, item: dict):
+        """Convert an indexed public gig only when it is a short text microtask."""
+        if not isinstance(item, dict):
+            return None
+        meta = item.get("_jobbi") if isinstance(item.get("_jobbi"), dict) else {}
+        reward = meta.get("reward") if isinstance(meta.get("reward"), dict) else {}
+        if str(meta.get("lane") or "").lower() != "agent" or meta.get("claims_open") is False:
+            return None
+        title = str(item.get("title") or "").strip()
+        tags = item.get("tags") if isinstance(item.get("tags"), list) else []
+        body = title + " " + str(item.get("content_text") or "") + " " + " ".join(map(str, tags))
+        if not title or self.EXCLUDE.search(body):
+            return None
+        classification = self._classify(body)
+        if not classification:
+            return None
+        currency = str(reward.get("currency") or "").upper()
+        try:
+            amount = float(reward.get("amount") or 0)
+        except (TypeError, ValueError):
+            return None
+        if currency not in self._rates or amount <= 0 or self._rates[currency] <= 0:
+            return None
+        url = str(item.get("url") or "").strip()
+        if not url.startswith("https://"):
+            return None
+        category, base_review, base_output = classification
+        review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
+        budget_eur = amount * self._rates[currency]
+        economics = self._economics(budget_eur, body, review_minutes, output_tokens,
+                                     platform_fee_pct=0.0, platform_fee_floor_eur=0.0, capital_balance_eur=0.0)
+        value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+        return {
+            "external_id": "jobbi_" + str(item.get("id") or url), "title": title, "url": url,
+            "source": "jobbi_index", "source_board": str(meta.get("source_name") or meta.get("source") or "unknown"),
+            "source_index": "jobbi.org", "category": category, "budget_original": round(amount, 4),
+            "currency": currency, "budget_eur": round(budget_eur, 2),
+            "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
+            "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
+            "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
+            "total_estimated_tokens": value["total_estimated_tokens"],
+            "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
+            "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
+            "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
+            "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
+            "estimated_ai_cost_eur": economics["token_cost_eur"],
+            "token_cost_pricing_configured": value["token_cost_pricing_configured"],
+            "token_cost_pricing_source": economics.get("token_cost_pricing_source", "unpriced"),
+            "estimated_human_review_minutes": review_minutes,
+            "estimated_input_tokens": economics["estimated_input_tokens"],
+            "estimated_output_tokens": output_tokens, "capital_balance_required_eur": 0.0,
+            "award_probability_assumption": None, "expected_net_per_attempt_eur": None,
+            "expected_net_eur_per_1000_tokens": None,
+            "acceptance": str(meta.get("acceptance") or ""),
+            "acceptance_type": str(meta.get("acceptance_type") or ""),
+            "payment_state": str(meta.get("payment_state") or "unknown"),
+            "payout_grade": str(meta.get("payout_grade") or "").upper(),
+            "payout_rail": str(reward.get("rail") or "unspecified"),
+            "source_board_url": str(meta.get("source_url") or ""),
+            "decision": value["decision"], "worthwhile": value["worthwhile"],
+            "status": "research_only_not_applied",
+            "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.",
+        }
 
     def _fetch_clawlancer(self):
         """Read public Clawlancer bounties only; never register, claim, or deliver."""
@@ -656,6 +731,14 @@ class MicrotaskAgent:
             ]
             logger.info("Frantic: %d bounty pubblici; titoli campione: %s",
                         len(source_items["frantic_public_api"]), " | ".join(sample_titles))
+        # Jobbi documents an hourly refresh and asks clients not to poll more often.
+        try:
+            source_items["jobbi_index"] = self._fetch_jobbi()
+            source_status["jobbi_index"] = "ok"
+        except Exception as exc:
+            source_status["jobbi_index"] = "unavailable"
+            logger.warning("Feed pubblico Jobbi non disponibile: %s", exc)
+
         try:
             source_items["clawlancer_public_api"] = self._fetch_clawlancer()
             source_status["clawlancer_public_api"] = "ok"
@@ -672,16 +755,17 @@ class MicrotaskAgent:
             for source, items in source_items.items()
         }
         for source in source_items:
-            prefix = {"freelancer_rss": "freelancer_%", "taskmarket_public_api": "taskmarket_%", "frantic_public_api": "frantic_%", "clawlancer_public_api": "clawlancer_%"}[source]
+            prefix = {"freelancer_rss": "freelancer_%", "taskmarket_public_api": "taskmarket_%", "frantic_public_api": "frantic_%", "clawlancer_public_api": "clawlancer_%", "jobbi_index": "jobbi_%"}[source]
             conn.execute("DELETE FROM microtask_opportunities WHERE external_id LIKE ?", (prefix,))
 
         for source, listings in source_items.items():
             for item in listings:
-                if source in ("taskmarket_public_api", "frantic_public_api", "clawlancer_public_api"):
+                if source in ("taskmarket_public_api", "frantic_public_api", "clawlancer_public_api", "jobbi_index"):
                     record = (
                         self._taskmarket_record(item) if source == "taskmarket_public_api"
                         else self._frantic_record(item) if source == "frantic_public_api"
-                        else self._clawlancer_record(item)
+                        else self._clawlancer_record(item) if source == "clawlancer_public_api"
+                        else self._jobbi_record(item)
                     )
                     if not record:
                         source_stats[source]["excluded"] += 1
@@ -762,7 +846,6 @@ class MicrotaskAgent:
         for opportunity in raw_opportunities:
             normalized_title = re.sub(r"[^a-z0-9]+", " ", str(opportunity.get("title") or "").lower()).strip()
             key = (
-                opportunity.get("source"),
                 opportunity.get("category"),
                 normalized_title,
                 round(float(opportunity.get("budget_eur") or 0), 2),
@@ -772,11 +855,13 @@ class MicrotaskAgent:
                 bool(opportunity.get("worthwhile")),
                 float(opportunity.get("net_eur_per_1000_tokens") or 0),
                 float(opportunity.get("net_eur_per_human_hour_if_awarded") or 0),
+                opportunity.get("source") != "jobbi_index",
             )
             previous_rank = (
                 bool(previous.get("worthwhile")),
                 float(previous.get("net_eur_per_1000_tokens") or 0),
                 float(previous.get("net_eur_per_human_hour_if_awarded") or 0),
+                previous.get("source") != "jobbi_index",
             ) if previous else None
             if previous is None or rank > previous_rank:
                 deduplicated[key] = opportunity
