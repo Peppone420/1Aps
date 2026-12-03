@@ -38,7 +38,7 @@ class MicrotaskAgent:
     }
     EXCLUDE = re.compile(
         r"\b(hourly|full.?time|part.?time|long.?term|monthly retainer|commission only|"
-        r"sales agent|online support|virtual assistant|administrative support|customer support|customer service|academic essay|write my thesis|exam|impersonat|fake review|"
+        r"sales agent|online support|virtual assistant|administrative support|customer support|customer service|email marketing|marketing strategy|marketing automation|klaviyo|shopify|google adwords|adwords|sales funnel|campaign|academic essay|write my thesis|exam|impersonat|fake review|"
         r"employment certificate|identity document|passport|bank statement|medical record|"
         r"video editing|video editor|graphic design|logo design|powerpoint|presentation slide|welcome screen|"
         r"software development|programming|build an app|smart contract|physical task|in.?person|onsite|"
