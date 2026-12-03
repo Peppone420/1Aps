@@ -25,6 +25,7 @@ class MicrotaskAgent:
     interval_min = 30
     FEED_URL = "https://www.freelancer.com/rss.xml"
     TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
+    FRANTIC_API_URL = "https://api.gofrantic.com/v1/board"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
         "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 30, 1400),
@@ -242,6 +243,126 @@ class MicrotaskAgent:
             params["cursor"] = cursor
         return tasks
 
+    def _fetch_frantic(self):
+        """Read the public Frantic board only; never enlist, claim, or submit."""
+        response = self.session.get(self.FRANTIC_API_URL, timeout=self.timeout)
+        response.raise_for_status()
+        payload = response.json()
+        if isinstance(payload, list):
+            items = payload
+        elif isinstance(payload, dict):
+            items = None
+            for key in ("bounties", "items", "open", "tasks", "board"):
+                value = payload.get(key)
+                if isinstance(value, list):
+                    items = value
+                    break
+            if items is None and isinstance(payload.get("data"), dict):
+                nested = payload["data"]
+                for key in ("bounties", "items", "open", "tasks"):
+                    if isinstance(nested.get(key), list):
+                        items = nested[key]
+                        break
+            if items is None:
+                raise ValueError("Formato risposta Frantic non riconosciuto")
+        else:
+            raise ValueError("Formato risposta Frantic non riconosciuto")
+        return items
+
+    def _frantic_record(self, item: dict):
+        """Convert a public, funded Frantic bounty into a conservative microtask estimate."""
+        if not isinstance(item, dict):
+            return None
+        status = str(item.get("status") or item.get("state") or "").lower()
+        if status and status not in ("open", "funded", "claimable", "open_for_claims"):
+            return None
+        if item.get("funded") is False or item.get("isFunded") is False:
+            return None
+        if item.get("private") is True or item.get("isPrivate") is True:
+            return None
+        title = str(item.get("title") or item.get("name") or "").strip()
+        description = str(item.get("description") or item.get("brief") or item.get("body") or "").strip()
+        bounty_id = str(item.get("id") or item.get("bountyId") or "").strip()
+        url = str(item.get("url") or item.get("href") or item.get("link") or "").strip()
+        if not title or not bounty_id or not url.startswith("https://"):
+            return None
+        body = title + " " + description
+        if self.EXCLUDE.search(body):
+            return None
+        tags = item.get("tags") if isinstance(item.get("tags"), list) else []
+        classification = self._classify_taskmarket(title, tags)
+        if not classification:
+            return None
+        currency = str(item.get("currency") or item.get("token") or "USD").upper()
+        try:
+            amount = float(item.get("amount") or item.get("reward") or item.get("price") or item.get("payout") or 0)
+        except (TypeError, ValueError):
+            return None
+        if amount <= 0 or currency not in ("USD", "USDC") or self._rates["USD"] <= 0:
+            return None
+        budget_eur = amount * self._rates["USD"]
+        # Frantic's public charter says the worker receives the posted price;
+        # fees are charged on the demand side, not deducted from worker payout.
+        category, base_review, base_output = classification
+        review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
+        economics = self._economics(
+            budget_eur, body, review_minutes, output_tokens,
+            platform_fee_pct=0.0, platform_fee_floor_eur=0.0, capital_balance_eur=0.0,
+        )
+        value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+        requirements = item.get("requires") if isinstance(item.get("requires"), list) else []
+        eligibility = str(item.get("eligibility") or item.get("requirements") or "")
+        access_gate = bool(requirements) or bool(re.search(
+            r"verified email|email verification|identity verification|github account", eligibility, re.I
+        ))
+        win_probability = 0.20
+        slots_left = item.get("slots_left", item.get("slotsLeft"))
+        try:
+            slots_left = max(0, int(slots_left)) if slots_left is not None else None
+        except (TypeError, ValueError):
+            slots_left = None
+        net_if_awarded = value["net_if_awarded_after_fee_and_ai_eur"]
+        if net_if_awarded is None:
+            net_if_awarded = value["net_if_awarded_before_ai_cost_eur"]
+        expected_net = net_if_awarded * win_probability
+        expected_per_1000 = expected_net * 1000 / value["total_estimated_tokens"] if value["total_estimated_tokens"] else 0.0
+        return {
+            "external_id": "frantic_" + bounty_id,
+            "title": title,
+            "url": url,
+            "source": "frantic_public_api",
+            "category": category,
+            "budget_original": round(amount, 4),
+            "currency": currency,
+            "budget_eur": round(budget_eur, 2),
+            "platform_fee_estimate_eur": 0.0,
+            "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
+            "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
+            "total_estimated_tokens": value["total_estimated_tokens"],
+            "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
+            "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
+            "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
+            "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
+            "estimated_ai_cost_eur": economics["token_cost_eur"],
+            "token_cost_pricing_configured": value["token_cost_pricing_configured"],
+            "token_cost_zero_explicitly_confirmed": economics["token_cost_zero_explicitly_confirmed"],
+            "estimated_human_review_minutes": review_minutes,
+            "estimated_input_tokens": economics["estimated_input_tokens"],
+            "estimated_output_tokens": output_tokens,
+            "capital_balance_required_eur": 0.0,
+            "award_probability_assumption": win_probability,
+            "expected_net_per_attempt_eur": round(expected_net, 4),
+            "expected_net_eur_per_1000_tokens": round(expected_per_1000, 4),
+            "submission_count": None,
+            "slots_left": slots_left,
+            "eligibility_note": "Verifica email/identità Frantic richiesta per accedere ai bounty pagati; nessun account o claim eseguito da APS.",
+            "access_requires_manual_verification": True,
+            "source_requirements": requirements,
+            "decision": "ACCOUNT_VERIFICATION_REQUIRED",
+            "worthwhile": False,
+            "status": "research_only_not_applied",
+        }
+
     @staticmethod
     def _taskmarket_title(description: str):
         first = (description or "").strip().splitlines()[0] if description else "Taskmarket microtask"
@@ -383,6 +504,12 @@ class MicrotaskAgent:
         except Exception as exc:
             source_status["taskmarket_public_api"] = "unavailable"
             logger.warning("API pubblica Taskmarket non disponibile: %s", exc)
+        try:
+            source_items["frantic_public_api"] = self._fetch_frantic()
+            source_status["frantic_public_api"] = "ok"
+        except Exception as exc:
+            source_status["frantic_public_api"] = "unavailable"
+            logger.warning("Board pubblico Frantic non disponibile: %s", exc)
 
         if not source_items:
             return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": source_status}
@@ -393,13 +520,13 @@ class MicrotaskAgent:
             for source, items in source_items.items()
         }
         for source in source_items:
-            prefix = "freelancer_%" if source == "freelancer_rss" else "taskmarket_%"
+            prefix = {"freelancer_rss": "freelancer_%", "taskmarket_public_api": "taskmarket_%", "frantic_public_api": "frantic_%"}[source]
             conn.execute("DELETE FROM microtask_opportunities WHERE external_id LIKE ?", (prefix,))
 
         for source, listings in source_items.items():
             for item in listings:
-                if source == "taskmarket_public_api":
-                    record = self._taskmarket_record(item)
+                if source in ("taskmarket_public_api", "frantic_public_api"):
+                    record = self._taskmarket_record(item) if source == "taskmarket_public_api" else self._frantic_record(item)
                     if not record:
                         source_stats[source]["excluded"] += 1
                         continue
