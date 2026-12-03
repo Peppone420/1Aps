@@ -726,7 +726,32 @@ class MicrotaskAgent:
         conn.commit()
 
         rows = conn.execute("SELECT economics_json FROM microtask_opportunities").fetchall()
-        opportunities = [json.loads(row[0]) for row in rows]
+        raw_opportunities = [json.loads(row[0]) for row in rows]
+        # Collapse repeated marketplace copies of the same brief so the radar
+        # counts distinct small jobs, not duplicated listings.
+        deduplicated = {}
+        for opportunity in raw_opportunities:
+            normalized_title = re.sub(r"[^a-z0-9]+", " ", str(opportunity.get("title") or "").lower()).strip()
+            key = (
+                opportunity.get("source"),
+                opportunity.get("category"),
+                normalized_title,
+                round(float(opportunity.get("budget_eur") or 0), 2),
+            )
+            previous = deduplicated.get(key)
+            rank = (
+                bool(opportunity.get("worthwhile")),
+                float(opportunity.get("net_eur_per_1000_tokens") or 0),
+                float(opportunity.get("net_eur_per_human_hour_if_awarded") or 0),
+            )
+            previous_rank = (
+                bool(previous.get("worthwhile")),
+                float(previous.get("net_eur_per_1000_tokens") or 0),
+                float(previous.get("net_eur_per_human_hour_if_awarded") or 0),
+            ) if previous else None
+            if previous is None or rank > previous_rank:
+                deduplicated[key] = opportunity
+        opportunities = list(deduplicated.values())
         opportunities.sort(key=lambda x: (x.get("worthwhile", False), x.get("net_eur_per_1000_tokens", 0), x.get("net_eur_per_human_hour_if_awarded", 0)), reverse=True)
         scanned = sum(len(items) for items in source_items.values())
         logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
