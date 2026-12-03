@@ -36,7 +36,7 @@ class MicrotaskAgent:
         r"sales agent|academic essay|write my thesis|exam|impersonat|fake review|"
         r"employment certificate|identity document|passport|bank statement|medical record|"
         r"video editing|video editor|graphic design|logo design|powerpoint design|"
-        r"amazon mcf|fulfillment|warehouse setup)\\b",
+        r"amazon mcf|fulfillment|warehouse setup)\b",
         re.I,
     )
     MONEY = re.compile(
