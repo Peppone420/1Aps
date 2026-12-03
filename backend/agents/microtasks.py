@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 class MicrotaskAgent:
     name = "microtasks"
-    interval_min = 30
+    interval_min = 60
     FEED_URL = "https://www.freelancer.com/rss.xml"
     TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
     FRANTIC_API_URL = "https://gofrantic.com/v1/board"
@@ -57,7 +57,7 @@ class MicrotaskAgent:
         self.timeout = timeout
         self.session = session or requests.Session()
         self.session.headers.update({"User-Agent": "APS-MicrotaskResearch/1.0"})
-        self._rates = {"USD": 0.0, "GBP": 0.0, "EUR": 1.0}
+        self._rates = {"USD": 0.0, "USDC": 0.0, "USDT": 0.0, "GBP": 0.0, "EUR": 1.0}
 
     def _ensure_table(self, conn):
         conn.execute("""
@@ -82,7 +82,7 @@ class MicrotaskAgent:
             usd_eur = float(rates.get("EUR", 0))
             gbp_eur = float(rates.get("EUR", 0)) / float(rates.get("GBP", 0)) if rates.get("GBP") else 0
             if usd_eur > 0:
-                self._rates.update({"USD": usd_eur, "GBP": gbp_eur})
+                self._rates.update({"USD": usd_eur, "USDC": usd_eur, "USDT": usd_eur, "GBP": gbp_eur})
         except Exception as exc:
             logger.warning("Cambio valute non disponibile: %s", exc)
 
