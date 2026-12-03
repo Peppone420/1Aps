@@ -341,6 +341,9 @@ class T(unittest.TestCase):
         market._fetch_hits = lambda query, min_ts: [
             {"title": "SaaS MRR paying customers", "url": "http://x", "points": 50, "objectID": "1"}
         ]
+        market._fetch_devto_articles = lambda: []
+        market._fetch_rss_items = lambda: []
+        market._fetch_github_issues = lambda: []
         class MarketTestAdapter:
             name = "market"
             interval_min = 1440
