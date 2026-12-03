@@ -86,3 +86,10 @@ Per attivare l'AI Builder senza inserire credenziali nel codice:
 5. Per provarlo subito dopo aver salvato il secret: **Actions → APS → Run workflow**, lascia `action=run` e imposta `force_market=true`. Questa opzione forza una sola ricerca Market; senza selezionarla resta attiva la cadenza quotidiana.
 
 Il builder AI analizza solo il miglior segnale quotidiano e produce una specifica MVP non pubblicata. Registra i token e il tempo umano stimato. Finché non esistono prove di acquisto, il motore economico imposta le vendite verificate a zero e restituisce `NEEDS_DEMAND_EVIDENCE`: è intenzionalmente prudente. Il costo monetario dei token resta a zero per il piano gratuito; i prezzi per milione di token possono essere configurati solo se in futuro si autorizza un piano a pagamento. Nessuna pubblicazione, acquisto, advertising o transazione automatica.
+
+
+## Micro-commesse AI-assisted
+
+L'agente `microtasks` controlla in sola lettura il feed pubblico dei nuovi progetti Freelancer.com e filtra incarichi a prezzo fisso compatibili con trascrizione, copywriting, traduzione, proofreading, sintesi, data entry e ricerca web. Stima il compenso in EUR, la commissione del marketplace (10% o minimo 5 USD), i token AI in base alle tariffe configurate, il tempo umano di revisione e un tasso prudenziale di aggiudicazione. Usa il cambio USD/EUR pubblico Frankfurter quando disponibile; se il cambio non è disponibile, non valuta budget in valuta estera.
+
+Le opportunità vengono esportate in `dashboard/public/data/state.json` sotto `microtask_opportunities`, con link originale, stima dei costi, capitale minimo da mantenere sul conto (dato informativo, non speso) e decisione economica. L'agente non crea account, non invia candidature, non accetta incarichi, non contatta clienti e non effettua pagamenti. Le stime non garantiscono l'aggiudicazione o il pagamento; ogni incarico richiede revisione umana e approvazione esplicita prima di qualsiasi azione.
