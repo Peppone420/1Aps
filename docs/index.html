@@ -119,7 +119,8 @@ function renderMicrotaskPanel(){
   const expectedRatio=Number(t.expected_net_eur_per_1000_tokens??t.net_eur_per_1000_tokens??0);
   const expectedAttempt=Number(t.expected_net_per_attempt_eur??0);
   const sourceLabel=t.source==="taskmarket_public_api"?"Taskmarket · mercato agenti":t.source==="frantic_public_api"?"Frantic · bounty pubblici":t.source==="clawlancer_public_api"?"Clawlancer · bounty USDC":"Freelancer · feed pubblico";
-  const expectedLabel=t.expected_net_per_attempt_eur==null?"Valore atteso non stimato":"Valore atteso: "+money(expectedAttempt)+" per tentativo · "+num(expectedRatio,3)+" €/1k token attesi";
+  const expectedHourly=t.expected_net_eur_per_human_hour==null?"": " · "+num(t.expected_net_eur_per_human_hour)+" €/h attesi dopo competizione";
+  const expectedLabel=t.expected_net_per_attempt_eur==null?"Valore atteso non stimato":"Valore atteso: "+money(expectedAttempt)+" per tentativo · "+num(expectedRatio,3)+" €/1k token attesi"+expectedHourly;
   const probabilityLabel=t.award_probability_assumption==null?"Probabilità di aggiudicazione non stimata":"Probabilità euristica di aggiudicazione: "+num(Number(t.award_probability_assumption)*100,0)+"% (non è una statistica storica)";
   const pricingSourceLabel=t.token_cost_pricing_source==="google_paid_standard_fallback"?"Tariffa prudenziale Gemini standard":t.token_cost_pricing_source==="explicit_zero_cost_confirmation"?"Costo zero dichiarato (verificare quota)":"Tariffa token personalizzata";
   const networkCostLabel=Number(t.estimated_network_cost_eur||0)>0?" · Gas stimato: "+money(t.estimated_network_cost_eur):"";
