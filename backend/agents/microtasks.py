@@ -296,7 +296,13 @@ class MicrotaskAgent:
             return None
         budget_eur = price_usd * self._rates["USD"]
         category, base_review, base_output = classification
-        review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
+        if category == "copywriting" and re.search(
+            r"\b(taglines?|slogans?|short copy|ad headlines?|meta descriptions?|email subjects?|product blurbs?|captions?)\b",
+            body, re.I,
+        ):
+            review_minutes, output_tokens = 5, 180
+        else:
+            review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
         economics = self._economics(
             budget_eur, body, review_minutes, output_tokens,
             platform_fee_pct=0.025, platform_fee_floor_eur=0.0, capital_balance_eur=0.0,
