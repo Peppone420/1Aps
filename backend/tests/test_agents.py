@@ -23,7 +23,7 @@ class T(unittest.TestCase):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
         economics = {"estimated_input_tokens": 800, "platform_fee_estimate_eur": 0.50, "token_cost_eur": 0.001, "token_cost_pricing_configured": True}
-        result = agent._value_metrics(3.0, economics, 10, 200)
+        result = agent._value_metrics(3.0, economics, 5, 200)
         self.assertTrue(result["worthwhile"])
         self.assertGreater(result["net_eur_per_1000_tokens"], 1.0)
         self.assertEqual(result["decision"], "SHORT_TASK_WORTH_REVIEWING")
