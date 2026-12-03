@@ -71,8 +71,8 @@ function renderNavigation(){
 }
 function renderTopBar(){
  const fin=state.finance||{},alerts=countAlerts(),ok=Boolean(state.generated_at);
- $("syncInfo").textContent=`Ultimo aggiornamento: ${state.generated_at||"in attesa"} · ${activeView.toUpperCase()}`;
- $("livePill").textContent=ok?"SISTEMA SINCRONIZZATO":"IN ATTESA";
+ $("syncInfo").textContent=state.load_error?`ERRORE DATI: ${state.load_error} · premi Aggiorna`:`Ultimo aggiornamento: ${state.generated_at||"in attesa"} · ${activeView.toUpperCase()}`;
+ $("livePill").textContent=ok?"SISTEMA SINCRONIZZATO":state.load_error?"ERRORE DATI":"IN ATTESA";
  $("topDot").className="dot"+(ok?" ok":"");$("sideDot").className="dot"+(ok?" ok":"");
  $("sideConnection").textContent=ok?"Connessione dati attiva":"In attesa di sincronizzazione";
  $("alertPill").textContent=`◇ ${alerts} ALERT`; $("alertPill").style.color=alerts?"var(--amber)":"var(--green)";
@@ -197,9 +197,31 @@ function switchMode(m){animMode=m;$("modeOrbitBtn").classList.toggle("active",m=
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 async function refreshDashboard(manual=false){
  const btn=$("btnRefresh");btn.disabled=true;btn.textContent="↻  Aggiornamento…";
- try{let payload=null,lastError=null;for(const base of ["data/state.json","dashboard/public/data/state.json"]){try{const endpoint=`${base}?nocache=${Date.now()}_${Math.random().toString(36).slice(2,7)}`;const res=await fetch(endpoint,{cache:"no-store",headers:{"Cache-Control":"no-cache, no-store, must-revalidate","Pragma":"no-cache"}});if(!res.ok)throw new Error(`${base}: HTTP ${res.status}`);payload=await res.json();break;}catch(err){lastError=err;}}if(!payload)throw(lastError||new Error("state.json non trovato"));state=Object.assign(state,payload||{});if(manual)toast("Dati aggiornati correttamente");}
- catch(e){console.warn("Errore caricamento state.json:",e);if(manual)toast("Aggiornamento non riuscito · verifica la connessione");}
- finally{btn.disabled=false;btn.textContent="↻  Aggiorna";renderAll()}
+ try{
+  let payload=null,lastError=null;
+  const projectBase=(location.pathname==="/1Aps"||location.pathname.startsWith("/1Aps/"))?"/1Aps/":"/";
+  const candidates=[projectBase+"data/state.json",projectBase+"dashboard/public/data/state.json","./data/state.json","./dashboard/public/data/state.json"];
+  for(const base of [...new Set(candidates)]){
+   try{
+    const endpoint=base+(base.includes("?")?"&":"?")+"nocache="+Date.now();
+    const res=await fetch(endpoint,{cache:"no-store",headers:{"Cache-Control":"no-cache, no-store, must-revalidate","Pragma":"no-cache"}});
+    if(!res.ok)throw new Error(`${base}: HTTP ${res.status}`);
+    const data=await res.json();
+    if(!data||!data.generated_at)throw new Error(`${base}: JSON senza generated_at`);
+    payload=data;break;
+   }catch(err){lastError=err;}
+  }
+  if(!payload)throw(lastError||new Error("state.json non trovato"));
+  state=Object.assign(state,payload,{load_error:null});
+  if(manual)toast("Dati aggiornati correttamente");
+ }catch(e){
+  const msg=String(e?.message||e||"errore sconosciuto");
+  console.error("Errore caricamento state.json:",e);
+  state.load_error=msg;
+  if(manual)toast("Dati non caricati: "+msg);
+ }finally{
+  btn.disabled=false;btn.textContent="↻  Aggiorna";renderAll();
+ }
 }
 function renderAll(){renderNavigation();renderTopBar();renderMetrics();renderDetail()}
 
