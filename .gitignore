@@ -1,0 +1,3 @@
+# Private client briefs and AI-generated work must never enter the public repository.
+private_work/
+*.task-brief.json
