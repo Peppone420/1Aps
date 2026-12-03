@@ -324,7 +324,7 @@ class T(unittest.TestCase):
             self.assertTrue(selected["shortlist_eligible"])
             self.assertTrue(all(selected["shortlist_checks"].values()))
             self.assertTrue(selected["shortlist_reasons"])
-            vague = dict(base, id="0x" + "f" * 64, description="Please help with some writing when you have time.")
+            vague = dict(base, id="0x" + "f" * 64, description="Tagline with lantern for a lighthouse museum. Please write something suitable when you have time.")
             self.assertFalse(agent._apply_shortlist_policy(agent._taskmarket_record(vague))["shortlist_eligible"])
             crowded = dict(base, id="0x" + "a" * 64, submissionCount=19)
             self.assertFalse(agent._apply_shortlist_policy(agent._taskmarket_record(crowded))["shortlist_eligible"])
