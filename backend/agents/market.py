@@ -22,14 +22,16 @@ class MarketResearchAgent:
     DEVTO_API_URL = "https://dev.to/api/articles"
     DEVTO_TAGS = ("indiehackers", "saas", "buildinpublic", "sideproject", "entrepreneurship", "aitools")
     RSS_FEEDS = {"indie_hackers": "https://www.indiehackers.com/feed.xml"}
-    REDDIT_FEEDS = {
-        "reddit_saas": "https://www.reddit.com/r/SaaS/new/.rss",
-        "reddit_smallbusiness": "https://www.reddit.com/r/smallbusiness/new/.rss",
-        "reddit_sideproject": "https://www.reddit.com/r/SideProject/new/.rss",
-        "reddit_entrepreneur": "https://www.reddit.com/r/Entrepreneur/new/.rss",
-        "reddit_nocode": "https://www.reddit.com/r/nocode/new/.rss",
-        "reddit_automation": "https://www.reddit.com/r/automation/new/.rss",
+    RSS_FEEDS = {
+        "lobsters": "https://lobste.rs/rss",
     }
+    STACKEXCHANGE_URL = "https://api.stackexchange.com/2.3/search/advanced"
+    STACKEXCHANGE_QUERIES = (
+        "looking for software tool",
+        "manual workflow spreadsheet",
+        "alternative to SaaS",
+        "automate repetitive task",
+    )
     GITHUB_ISSUES_URL = "https://api.github.com/search/issues"
     GITHUB_ISSUE_QUERIES = (
         '"looking for" "tool" in:title,body',
@@ -279,10 +281,38 @@ class MarketResearchAgent:
                 logger.warning("Fonte GitHub Issues non disponibile (query=%s): %s", query, exc)
         return items
 
+    def _fetch_stackexchange_questions(self) -> List[Dict[str, Any]]:
+        """Search public Stack Exchange questions for recurring workflow pain."""
+        items: List[Dict[str, Any]] = []
+        for query in self.STACKEXCHANGE_QUERIES:
+            try:
+                response = self._session.get(
+                    self.STACKEXCHANGE_URL,
+                    params={"site": "stackoverflow", "q": query, "pagesize": 30,
+                            "order": "desc", "sort": "creation", "filter": "withbody"},
+                    timeout=self.timeout,
+                )
+                response.raise_for_status()
+                payload = response.json()
+                for question in payload.get("items", []) if isinstance(payload, dict) else []:
+                    if not isinstance(question, dict):
+                        continue
+                    items.append({
+                        "title": question.get("title", ""),
+                        "url": question.get("link", ""),
+                        "description": re.sub(r"<[^>]+>", " ", question.get("body", "") or ""),
+                        "created_at": question.get("creation_date", 0),
+                        "comments_count": question.get("answer_count", 0),
+                        "_market_source": "stackoverflow",
+                    })
+            except Exception as exc:
+                logger.warning("Fonte Stack Exchange non disponibile (query=%s): %s", query, exc)
+        return items
+
     def _fetch_rss_items(self) -> List[Dict[str, Any]]:
         """Read public RSS/Atom feeds without credentials or page scraping."""
         items: List[Dict[str, Any]] = []
-        feeds = {**self.RSS_FEEDS, **self.REDDIT_FEEDS}
+        feeds = self.RSS_FEEDS
         for source, feed_url in feeds.items():
             try:
                 response = self._session.get(feed_url, timeout=self.timeout)
