@@ -266,7 +266,7 @@ class MarketResearchAgent:
         return f"{source}_{digest}"
 
     def _candidate_from_external(self, item: Dict[str, Any], source: str, now_ts: int) -> Optional[Dict[str, Any]]:
-        title = re.sub(r"\\s+", " ", str(item.get("title") or "").strip())
+        title = re.sub(r"\s+", " ", str(item.get("title") or "").strip())
         url = str(item.get("url") or item.get("canonical_url") or "").strip()
         body = re.sub(r"\\s+", " ", str(item.get("description") or item.get("body_markdown") or "").strip())
         if not title or not url.startswith(("http://", "https://")):
@@ -438,7 +438,7 @@ class MarketResearchAgent:
                     """INSERT OR IGNORE INTO opportunities (
                         external_id, title, url, source, niche, monetization_signal,
                         monetization_score, points, num_comments, created_at, discovered_at, evidence_level
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (item["external_id"], item["title"], item["url"], item["source"],
                      item["niche"], item["monetization_signal"], item["monetization_score"],
                      item["points"], item["num_comments"], item["created_at"], item["discovered_at"],
