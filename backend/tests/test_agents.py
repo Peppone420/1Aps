@@ -43,6 +43,13 @@ class T(unittest.TestCase):
         self.assertIn("127.0.0.1", " ".join(ALLOWED_ORIGINS))
         self.assertTrue(STATE_URL.startswith("https://raw.githubusercontent.com/"))
 
+    def test_microtask_filter_rejects_marketing_campaigns_as_non_microtasks(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        brief = "Klaviyo Email Marketing Specialist for a 48-hour promotional campaign"
+        self.assertIsNotNone(agent.EXCLUDE.search(brief))
+        self.assertIsNone(agent._classify(brief))
+
     def test_microtask_filter_rejects_broad_support_and_large_document_gigs(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
