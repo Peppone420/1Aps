@@ -93,3 +93,6 @@ Il builder AI analizza solo il miglior segnale quotidiano e produce una specific
 L'agente `microtasks` controlla in sola lettura il feed pubblico dei nuovi progetti Freelancer.com e filtra incarichi a prezzo fisso compatibili con trascrizione, copywriting, traduzione, proofreading, sintesi, data entry e ricerca web. Stima il compenso in EUR, la commissione del marketplace (10% o minimo 5 USD), i token AI in base alle tariffe configurate, il tempo umano di revisione e un tasso prudenziale di aggiudicazione. Usa il cambio USD/EUR pubblico Frankfurter quando disponibile; se il cambio non è disponibile, non valuta budget in valuta estera.
 
 Le opportunità vengono esportate in `dashboard/public/data/state.json` sotto `microtask_opportunities`, con link originale, stima dei costi, capitale minimo da mantenere sul conto (dato informativo, non speso) e decisione economica. L'agente non crea account, non invia candidature, non accetta incarichi, non contatta clienti e non effettua pagamenti. Le stime non garantiscono l'aggiudicazione o il pagamento; ogni incarico richiede revisione umana e approvazione esplicita prima di qualsiasi azione.
+
+
+Per forzare una scansione immediata delle micro-commesse: Actions → APS → Run workflow, scegli `action=run` e imposta `force_microtasks=true`. Il flag forza una sola esecuzione e non cambia la cadenza ordinaria.
