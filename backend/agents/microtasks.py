@@ -27,9 +27,9 @@ class MicrotaskAgent:
     TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
-        "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy", 30, 1400),
+        "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 12, 450),
         "translation": (r"translat|locali[sz]", 20, 1100),
-        "proofreading": (r"proofread|grammar correction|grammar check|copy edit|text proofreading|spelling correction", 15, 700),
+        "proofreading": (r"proofread|grammar correction|grammar check|copy edit|text proofreading|spelling correction", 10, 450),
         "data_entry": (r"data entry|data clean|spreadsheet|excel|google sheets|web research|lead list|data extraction", 20, 900),
         "summarization": (r"summar(y|ize)|meeting notes|research brief", 15, 700),
     }
@@ -227,7 +227,9 @@ class MicrotaskAgent:
         """Read-only public task discovery; no wallet, auth, claims or submissions."""
         params = {"status": "open", "limit": 50, "sort": "newest"}
         tasks = []
-        for _ in range(2):
+        # Read a wider window than the previous 100 items; the classifier below
+        # keeps only short, relevant text tasks and the DB deduplicates stable IDs.
+        for _ in range(5):
             response = self.session.get(self.TASKMARKET_API_URL, params=params, timeout=self.timeout)
             response.raise_for_status()
             payload = response.json()
@@ -252,7 +254,7 @@ class MicrotaskAgent:
         strict = {
             "transcription": r"\b(transcrib(e|ing|tion)|audio to text|speech to text)\b",
             "translation": r"\b(translat(e|ion|ing)|locali[sz](e|ation|ing))\b",
-            "copywriting": r"\b(copywrit(ing|er)|product descriptions?|ad copy|write .*?(descriptions?|listing copy|email copy|blog post))\b",
+            "copywriting": r"\b(copywrit(ing|er)|product descriptions?|ad copy|taglines?|slogans?|short copy|ad headlines?|meta descriptions?|email subjects?|call to action|product blurbs?|social media captions?|write .*?(descriptions?|listing copy|email copy|blog post|tagline|slogan|caption))\b",
             "proofreading": r"\b(proofread(ing)?|grammar correction|spelling correction|copy edit)\b",
             "data_entry": r"\b(data entry|data-entry|spreadsheet|google sheets|excel|lead list|data extraction|clean data|enter data)\b",
             "summarization": r"\b(summar(y|ize|ise|ization|isation)|meeting notes|research brief|research summary|web research)\b",
@@ -309,6 +311,14 @@ class MicrotaskAgent:
         value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
         submissions = max(0, int(task.get("submissionCount") or 0))
         win_probability = min(0.50, 1.0 / (submissions + 1.0))
+        awarded_net = value["net_if_awarded_after_fee_and_ai_eur"]
+        if awarded_net is None:
+            awarded_net = value["net_if_awarded_before_ai_cost_eur"]
+        expected_net = awarded_net * win_probability
+        expected_net_per_1000_tokens = (
+            expected_net * 1000 / value["total_estimated_tokens"]
+            if value["total_estimated_tokens"] else 0.0
+        )
         return {
             "external_id": "taskmarket_" + task_id,
             "title": title,
@@ -340,7 +350,8 @@ class MicrotaskAgent:
             "mode": task.get("mode"),
             "expiry_time": expiry or None,
             "chain_currency_note": "USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione",
-            "expected_net_per_attempt_eur": round((value["net_if_awarded_after_fee_and_ai_eur"] if value["net_if_awarded_after_fee_and_ai_eur"] is not None else value["net_if_awarded_before_ai_cost_eur"]) * win_probability, 2),
+            "expected_net_per_attempt_eur": round(expected_net, 4),
+            "expected_net_eur_per_1000_tokens": round(expected_net_per_1000_tokens, 4),
             "decision": value["decision"],
             "worthwhile": value["worthwhile"],
             "status": "research_only_not_applied",
@@ -390,7 +401,7 @@ class MicrotaskAgent:
                     category, currency, amount = record["category"], record["currency"], record["budget_original"]
                     budget_eur = record["budget_eur"]
                     economics_json = json.dumps(record, ensure_ascii=False)
-                    score = float(record["net_eur_per_1000_tokens"])
+                    score = float(record["expected_net_eur_per_1000_tokens"])
                     decision = record["decision"]
                 else:
                     title, url = item["title"], item["url"]
