@@ -244,73 +244,71 @@ class MicrotaskAgent:
         return tasks
 
     def _fetch_frantic(self):
-        """Read the public Frantic board only; never enlist, claim, or submit."""
+        """Read the documented public board and public bounty details; no account actions."""
         response = self.session.get(self.FRANTIC_API_URL, timeout=self.timeout)
         response.raise_for_status()
         payload = response.json()
-
-        def find_bounty_list(value):
-            if isinstance(value, list):
-                matches = [
-                    row for row in value
-                    if isinstance(row, dict) and
-                    (row.get("title") or row.get("name")) and
-                    (row.get("id") or row.get("bountyId") or row.get("number"))
-                ]
-                return matches if matches else None
-            if isinstance(value, dict):
-                # Prefer board-specific collections before walking arbitrary metadata.
-                for key in ("bounties", "openBounties", "open_bounties", "items", "open", "tasks", "board"):
-                    if key in value:
-                        found = find_bounty_list(value[key])
-                        if found is not None:
-                            return found
-                for nested in value.values():
-                    found = find_bounty_list(nested)
-                    if found is not None:
-                        return found
-            return None
-
-        items = find_bounty_list(payload)
-        if items is None:
-            keys = list(payload.keys())[:20] if isinstance(payload, dict) else [type(payload).__name__]
-            raise ValueError(f"Formato Frantic non riconosciuto; chiavi={keys}")
-        return items
+        board = payload.get("board", {}) if isinstance(payload, dict) else {}
+        items = board.get("open_bounties", []) if isinstance(board, dict) else []
+        if not isinstance(items, list):
+            raise ValueError("Formato open_bounties Frantic non riconosciuto")
+        enriched = []
+        for item in items[:30]:
+            if not isinstance(item, dict):
+                continue
+            detail_url = item.get("api_url")
+            detail = {}
+            if isinstance(detail_url, str) and detail_url.startswith("https://gofrantic.com/"):
+                try:
+                    detail_response = self.session.get(detail_url, timeout=self.timeout)
+                    detail_response.raise_for_status()
+                    detail_payload = detail_response.json()
+                    if isinstance(detail_payload, dict) and isinstance(detail_payload.get("bounty"), dict):
+                        detail = detail_payload["bounty"]
+                except Exception as exc:
+                    logger.info("Dettaglio bounty Frantic non disponibile (%s): %s", item.get("number"), exc)
+            enriched.append({**item, **detail})
+        return enriched
 
     def _frantic_record(self, item: dict):
         """Convert a public, funded Frantic bounty into a conservative microtask estimate."""
         if not isinstance(item, dict):
             return None
-        status = str(item.get("status") or item.get("state") or "").lower()
-        if status and status not in ("open", "funded", "claimable", "open_for_claims"):
-            return None
-        if item.get("funded") is False or item.get("isFunded") is False:
-            return None
-        if item.get("private") is True or item.get("isPrivate") is True:
-            return None
-        title = str(item.get("title") or item.get("name") or "").strip()
-        description = str(item.get("description") or item.get("brief") or item.get("body") or "").strip()
-        bounty_id = str(item.get("id") or item.get("bountyId") or item.get("number") or "").strip()
-        url = str(item.get("url") or item.get("href") or item.get("link") or "").strip()
+        title = str(item.get("title") or "").strip()
+        description = str(item.get("description") or item.get("note") or "").strip()
+        bounty_id = str(item.get("number") or item.get("id") or "").strip()
+        url = str(item.get("page_url") or item.get("url") or "").strip()
+        funded = item.get("funded") is True
+        work_status = str(item.get("work_status") or "").lower()
+        slots = item.get("claim_slots") if isinstance(item.get("claim_slots"), dict) else {}
+        slots_left = slots.get("available")
+        actions = item.get("actions") if isinstance(item.get("actions"), dict) else {}
+        claim_action = actions.get("claim") if isinstance(actions.get("claim"), dict) else {}
+        claim_state = str(claim_action.get("state") or "").lower()
         if not title or not bounty_id or not url.startswith("https://"):
+            return None
+        if not funded or work_status not in ("open", "available", ""):
+            return None
+        try:
+            if slots_left is not None and int(slots_left) <= 0:
+                return None
+        except (TypeError, ValueError):
+            return None
+        if claim_state in ("configured_closed", "unavailable"):
             return None
         body = title + " " + description
         if self.EXCLUDE.search(body):
             return None
-        tags = item.get("tags") if isinstance(item.get("tags"), list) else []
-        classification = self._classify_taskmarket(title, tags)
+        classification = self._classify(body)
         if not classification:
             return None
-        currency = str(item.get("currency") or item.get("token") or "USD").upper()
         try:
-            amount = float(item.get("amount") or item.get("reward") or item.get("price") or item.get("payout") or item.get("rewardUsd") or item.get("priceUsd") or item.get("workerPrice") or 0)
+            amount = float(item.get("price_usd") or 0)
         except (TypeError, ValueError):
             return None
-        if amount <= 0 or currency not in ("USD", "USDC") or self._rates["USD"] <= 0:
+        if amount <= 0 or self._rates["USD"] <= 0:
             return None
         budget_eur = amount * self._rates["USD"]
-        # Frantic's public charter says the worker receives the posted price;
-        # fees are charged on the demand side, not deducted from worker payout.
         category, base_review, base_output = classification
         review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
         economics = self._economics(
@@ -318,22 +316,9 @@ class MicrotaskAgent:
             platform_fee_pct=0.0, platform_fee_floor_eur=0.0, capital_balance_eur=0.0,
         )
         value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
-        requirements = item.get("requires") if isinstance(item.get("requires"), list) else []
-        eligibility = str(item.get("eligibility") or item.get("requirements") or "")
-        access_gate = bool(requirements) or bool(re.search(
-            r"verified email|email verification|identity verification|github account", eligibility, re.I
-        ))
-        win_probability = 0.20
-        slots_left = item.get("slots_left", item.get("slotsLeft"))
-        try:
-            slots_left = max(0, int(slots_left)) if slots_left is not None else None
-        except (TypeError, ValueError):
-            slots_left = None
-        net_if_awarded = value["net_if_awarded_after_fee_and_ai_eur"]
-        if net_if_awarded is None:
-            net_if_awarded = value["net_if_awarded_before_ai_cost_eur"]
-        expected_net = net_if_awarded * win_probability
-        expected_per_1000 = expected_net * 1000 / value["total_estimated_tokens"] if value["total_estimated_tokens"] else 0.0
+        requirements = claim_action.get("requires") if isinstance(claim_action.get("requires"), list) else []
+        if claim_state == "requires_identity" and not requirements:
+            requirements = ["verified identity/email"]
         return {
             "external_id": "frantic_" + bounty_id,
             "title": title,
@@ -341,7 +326,7 @@ class MicrotaskAgent:
             "source": "frantic_public_api",
             "category": category,
             "budget_original": round(amount, 4),
-            "currency": currency,
+            "currency": "USD",
             "budget_eur": round(budget_eur, 2),
             "platform_fee_estimate_eur": 0.0,
             "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
@@ -358,15 +343,16 @@ class MicrotaskAgent:
             "estimated_input_tokens": economics["estimated_input_tokens"],
             "estimated_output_tokens": output_tokens,
             "capital_balance_required_eur": 0.0,
-            "award_probability_assumption": win_probability,
-            "expected_net_per_attempt_eur": round(expected_net, 4),
-            "expected_net_eur_per_1000_tokens": round(expected_per_1000, 4),
+            "award_probability_assumption": None,
+            "expected_net_per_attempt_eur": None,
+            "expected_net_eur_per_1000_tokens": None,
             "submission_count": None,
             "slots_left": slots_left,
-            "eligibility_note": "Verifica email/identità Frantic richiesta per accedere ai bounty pagati; nessun account o claim eseguito da APS.",
+            "claim_state": claim_state,
+            "eligibility_note": "Pagamento in USDC su Base; claim richiede identità/account Frantic e wallet configurato. APS non registra account, non configura wallet e non reclama.",
             "access_requires_manual_verification": True,
             "source_requirements": requirements,
-            "decision": "ACCOUNT_VERIFICATION_REQUIRED",
+            "decision": "MANUAL_ELIGIBILITY_AND_CRYPTO_PAYOUT_CHECK",
             "worthwhile": False,
             "status": "research_only_not_applied",
         }
