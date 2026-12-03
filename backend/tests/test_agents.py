@@ -477,6 +477,7 @@ class T(unittest.TestCase):
         self.assertIsNone(agent._classify("video editing and PowerPoint design"))
         self.assertIsNotNone(agent._classify("proofread this product description"))
         self.assertIsNotNone(agent.EXCLUDE.search("employment certificate verification"))
+        self.assertIsNotNone(agent.EXCLUDE.search("Grow US Social Media Following for Brand Accounts"))
         short_review, _ = agent._estimate_scope("transcription", "transcribe 10 minutes audio", 20, 900)
         long_review, _ = agent._estimate_scope("transcription", "transcribe 3 hours audio", 20, 900)
         self.assertGreater(long_review, short_review)
