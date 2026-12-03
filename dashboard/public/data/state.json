@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T02:03:50+00:00",
+  "generated_at": "2026-12-03T02:04:58+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -21,7 +21,7 @@
       "quote_time": "2026-12-03T02:02:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T02:03:44+00:00"
+      "updated_at": "2026-12-03T02:04:53+00:00"
     },
     {
       "symbol": "ETH",
@@ -33,7 +33,7 @@
       "quote_time": "2026-12-03T02:03:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T02:03:44+00:00"
+      "updated_at": "2026-12-03T02:04:53+00:00"
     },
     {
       "symbol": "SOL",
@@ -45,7 +45,7 @@
       "quote_time": "2026-12-03T02:02:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T02:03:44+00:00"
+      "updated_at": "2026-12-03T02:04:53+00:00"
     }
   ],
   "financial_alerts": [
@@ -95,21 +95,21 @@
       "label": "Bitcoin",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 59204.86, \"sma20\": 61349.2545, \"sma50\": 71668.095, \"rsi14\": 36.73102785782901, \"return30d_pct\": -23.255339764923953, \"return90d_pct\": -26.283290727659914, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T02:03:44+00:00"
+      "updated_at": "2026-12-03T02:04:53+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 1657.2, \"sma20\": 1718.2044999999998, \"sma50\": 2061.4278, \"rsi14\": 36.4765633266321, \"return30d_pct\": -27.028062403952436, \"return90d_pct\": -33.30140343957402, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T02:03:44+00:00"
+      "updated_at": "2026-12-03T02:04:53+00:00"
     },
     {
       "symbol": "SOL",
       "label": "Solana",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 70.92, \"sma20\": 71.6405, \"sma50\": 86.5536, \"rsi14\": 43.02325581395348, \"return30d_pct\": -23.453858607663246, \"return90d_pct\": -31.025092394475774, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T02:03:44+00:00"
+      "updated_at": "2026-12-03T02:04:53+00:00"
     }
   ],
   "basketball_quotes": [
@@ -272,16 +272,16 @@
       "event_id": "scanodds-la-clippers-minnesota-timberwolves",
       "home_team": "LA Clippers",
       "away_team": "Minnesota Timberwolves",
-      "commence_time": "2026-12-03T02:03:47.898632+00:00",
+      "commence_time": "2026-12-03T02:04:55.881457+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 2.55,
       "away_odds": 1.5208,
       "outcomes_json": "[{\"name\": \"LA Clippers\", \"price\": 2.55}, {\"name\": \"Minnesota Timberwolves\", \"price\": 1.5208}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 8,
@@ -289,16 +289,16 @@
       "event_id": "scanodds-phoenix-suns-sacramento-kings",
       "home_team": "Phoenix Suns",
       "away_team": "Sacramento Kings",
-      "commence_time": "2026-12-03T02:03:47.898632+00:00",
+      "commence_time": "2026-12-03T02:04:55.881457+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.2703,
       "away_odds": 3.8,
       "outcomes_json": "[{\"name\": \"Phoenix Suns\", \"price\": 1.2703}, {\"name\": \"Sacramento Kings\", \"price\": 3.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 42,
@@ -330,9 +330,9 @@
       "away_odds": 1.4695,
       "outcomes_json": "[{\"name\": \"American International Yellow Jackets\", \"price\": 2.51}, {\"name\": \"Adelphi Panthers\", \"price\": 1.4695}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 57,
@@ -347,9 +347,9 @@
       "away_odds": 4.4,
       "outcomes_json": "[{\"name\": \"Anderson (SC) Trojans\", \"price\": 1.1799}, {\"name\": \"Emory & Henry Wasps\", \"price\": 4.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 63,
@@ -364,9 +364,9 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"Assumption Greyhound\", \"price\": 1.3704}, {\"name\": \"Pace Setters\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 58,
@@ -381,9 +381,9 @@
       "away_odds": 1.8197,
       "outcomes_json": "[{\"name\": \"Barry Buccaneers\", \"price\": 1.8772}, {\"name\": \"Lynn Fighting Knights\", \"price\": 1.8197}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 75,
@@ -398,9 +398,9 @@
       "away_odds": 2.7,
       "outcomes_json": "[{\"name\": \"Bentley Falcons\", \"price\": 1.4049}, {\"name\": \"Southern New Hampshire Penmen\", \"price\": 2.7}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 69,
@@ -415,9 +415,9 @@
       "away_odds": 2.7,
       "outcomes_json": "[{\"name\": \"Bluefield State Big Blues\", \"price\": 1.4049}, {\"name\": \"Johnson C. Smith Golden Bulls\", \"price\": 2.7}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 43,
@@ -449,9 +449,9 @@
       "away_odds": 1.8621,
       "outcomes_json": "[{\"name\": \"Charleston (WV) Golden Eagles\", \"price\": 1.813}, {\"name\": \"Fairmont State Fighting Falcons\", \"price\": 1.8621}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 90,
@@ -483,9 +483,9 @@
       "away_odds": 2.15,
       "outcomes_json": "[{\"name\": \"Chestnut Hill Griffins\", \"price\": 1.6211}, {\"name\": \"Holy Family Tigers\", \"price\": 2.15}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 26,
@@ -551,9 +551,9 @@
       "away_odds": 6.6,
       "outcomes_json": "[{\"name\": \"Davis & Elkins Senators\", \"price\": 1.08}, {\"name\": \"West Virginia Wesleyan Bobcats\", \"price\": 6.6}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 38,
@@ -585,9 +585,9 @@
       "away_odds": 1.7519,
       "outcomes_json": "[{\"name\": \"Drury Panthers\", \"price\": 1.9615}, {\"name\": \"Rockhurst Hawks\", \"price\": 1.7519}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 80,
@@ -687,9 +687,9 @@
       "away_odds": 1.9259,
       "outcomes_json": "[{\"name\": \"Flagler Saints\", \"price\": 1.7812}, {\"name\": \"Augusta Jaguars\", \"price\": 1.9259}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 67,
@@ -704,9 +704,9 @@
       "away_odds": 1.8475,
       "outcomes_json": "[{\"name\": \"Florida Tech Panthers\", \"price\": 1.8475}, {\"name\": \"Eckerd Tritons\", \"price\": 1.8475}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 61,
@@ -721,9 +721,9 @@
       "away_odds": 1.5587,
       "outcomes_json": "[{\"name\": \"Francis Marion Patriots\", \"price\": 2.27}, {\"name\": \"Emmanuel (GA) Lions\", \"price\": 1.5587}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 72,
@@ -738,9 +738,9 @@
       "away_odds": 1.5814,
       "outcomes_json": "[{\"name\": \"Franklin Pierce Ravens\", \"price\": 2.22}, {\"name\": \"Southern Connecticut State Owls\", \"price\": 1.5814}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 10,
@@ -772,9 +772,9 @@
       "away_odds": 4.4,
       "outcomes_json": "[{\"name\": \"Georgia College Bobcats\", \"price\": 1.1701}, {\"name\": \"Clayton State Lakers\", \"price\": 4.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 60,
@@ -789,9 +789,9 @@
       "away_odds": 7.55,
       "outcomes_json": "[{\"name\": \"Glenville State Pioneers\", \"price\": 1.055}, {\"name\": \"Point Park Pioneers\", \"price\": 7.55}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 77,
@@ -806,9 +806,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Goldey-Beacom Lightning\", \"price\": 1.4695}, {\"name\": \"Wilmington Wildcats\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 15,
@@ -857,9 +857,9 @@
       "away_odds": 2.1,
       "outcomes_json": "[{\"name\": \"Illinois Springfield Prairie Stars\", \"price\": 1.6494}, {\"name\": \"Indianapolis Greyhounds\", \"price\": 2.1}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 33,
@@ -908,9 +908,9 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"Lander Bearcats\", \"price\": 1.3704}, {\"name\": \"Columbus State Cougars\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 94,
@@ -925,9 +925,9 @@
       "away_odds": 1.6494,
       "outcomes_json": "[{\"name\": \"Lincoln Missouri Blue Tigers\", \"price\": 2.1}, {\"name\": \"Missouri St Louis Tritons\", \"price\": 1.6494}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 83,
@@ -1010,9 +1010,9 @@
       "away_odds": 1.1799,
       "outcomes_json": "[{\"name\": \"Mars Hill Lions\", \"price\": 4.4}, {\"name\": \"Lenoir-Rhyne Bears\", \"price\": 1.1799}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 45,
@@ -1078,9 +1078,9 @@
       "away_odds": 2.8,
       "outcomes_json": "[{\"name\": \"Miami Hurricanes\", \"price\": 1.4098}, {\"name\": \"Alabama Crimson Tide\", \"price\": 2.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 12,
@@ -1112,9 +1112,9 @@
       "away_odds": 1.6494,
       "outcomes_json": "[{\"name\": \"Middle Georgia State Knights\", \"price\": 2.1}, {\"name\": \"Georgia Southwestern Hurricanes\", \"price\": 1.6494}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 103,
@@ -1129,9 +1129,9 @@
       "away_odds": 7.5,
       "outcomes_json": "[{\"name\": \"Mississippi State Bulldogs\", \"price\": 1.071}, {\"name\": \"Georgia Tech Yellow Jackets\", \"price\": 7.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 95,
@@ -1146,9 +1146,9 @@
       "away_odds": 2.17,
       "outcomes_json": "[{\"name\": \"Missouri S&T Miners\", \"price\": 1.6098}, {\"name\": \"McKendree Bearcats\", \"price\": 2.17}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 78,
@@ -1248,9 +1248,9 @@
       "away_odds": 5.8,
       "outcomes_json": "[{\"name\": \"Nevada Wolf Pack\", \"price\": 1.13}, {\"name\": \"Pacific Tigers\", \"price\": 5.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 23,
@@ -1299,9 +1299,9 @@
       "away_odds": 1.2,
       "outcomes_json": "[{\"name\": \"Northwest Missouri State Bearcats\", \"price\": 4.1}, {\"name\": \"Washburn Ichabods\", \"price\": 1.2}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 51,
@@ -1384,9 +1384,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Palm Beach Atlantic Sailfish\", \"price\": 1.4695}, {\"name\": \"Embry-Riddle (FL) Eagles\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 53,
@@ -1469,9 +1469,9 @@
       "away_odds": 1.9009,
       "outcomes_json": "[{\"name\": \"San Francisco Dons\", \"price\": 1.8475}, {\"name\": \"UNLV Rebels\", \"price\": 1.9009}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 106,
@@ -1486,9 +1486,9 @@
       "away_odds": 6.3,
       "outcomes_json": "[{\"name\": \"Santa Clara Broncos\", \"price\": 1.11}, {\"name\": \"Fresno State Bulldogs\", \"price\": 6.3}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 41,
@@ -1571,9 +1571,9 @@
       "away_odds": 1.6803,
       "outcomes_json": "[{\"name\": \"Southwest Baptist Bearcats\", \"price\": 2.05}, {\"name\": \"William Jewell Cardinals\", \"price\": 1.6803}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 13,
@@ -1605,9 +1605,9 @@
       "away_odds": 2.38,
       "outcomes_json": "[{\"name\": \"Tampa Spartans\", \"price\": 1.5102}, {\"name\": \"Rollins Tars\", \"price\": 2.38}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 102,
@@ -1622,9 +1622,9 @@
       "away_odds": 5.45,
       "outcomes_json": "[{\"name\": \"Texas A&M Aggies\", \"price\": 1.1391}, {\"name\": \"Stanford Cardinal\", \"price\": 5.45}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 87,
@@ -1656,9 +1656,9 @@
       "away_odds": 3.8,
       "outcomes_json": "[{\"name\": \"Thomas Jefferson Rams\", \"price\": 1.2299}, {\"name\": \"Georgian Court Lions\", \"price\": 3.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 76,
@@ -1707,9 +1707,9 @@
       "away_odds": 7.4,
       "outcomes_json": "[{\"name\": \"USC Trojans\", \"price\": 1.08}, {\"name\": \"Washington Huskies\", \"price\": 7.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 29,
@@ -1741,9 +1741,9 @@
       "away_odds": 3.4,
       "outcomes_json": "[{\"name\": \"Upper Iowa Peacocks\", \"price\": 1.2703}, {\"name\": \"Truman State Bulldogs\", \"price\": 3.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 100,
@@ -1775,9 +1775,9 @@
       "away_odds": 1.7519,
       "outcomes_json": "[{\"name\": \"Valdosta State Blazers\", \"price\": 1.9615}, {\"name\": \"Alabama Huntsville Chargers\", \"price\": 1.7519}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 52,
@@ -1826,9 +1826,9 @@
       "away_odds": 2.56,
       "outcomes_json": "[{\"name\": \"Wheeling Cardinals\", \"price\": 1.4505}, {\"name\": \"Concord Mountain Lions\", \"price\": 2.56}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 31,
@@ -1860,9 +1860,9 @@
       "away_odds": 7.3,
       "outcomes_json": "[{\"name\": \"Wyoming Cowboys\", \"price\": 1.08}, {\"name\": \"Austin Peay Governors\", \"price\": 7.3}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T02:03:47.898632+00:00",
+      "observed_at": "2026-12-03T02:04:55.881457+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T02:03:50+00:00"
+      "updated_at": "2026-12-03T02:04:58+00:00"
     },
     {
       "id": 19,
@@ -1973,35 +1973,35 @@
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-03T02:03:50+00:00"
+      "updated": "2026-12-03T02:04:58+00:00"
     },
     {
       "name": "services_it",
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.27,
       "status": "candidate",
-      "updated": "2026-12-03T02:03:50+00:00"
+      "updated": "2026-12-03T02:04:58+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-03T02:03:50+00:00"
+      "updated": "2026-12-03T02:04:58+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-03T02:03:50+00:00"
+      "updated": "2026-12-03T02:04:58+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-03T02:03:50+00:00"
+      "updated": "2026-12-03T02:04:58+00:00"
     }
   ],
   "agents": [
@@ -2035,14 +2035,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:44+00:00",
+      "last_run": "2026-12-03T02:04:53+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 2775,
+      "last_duration_ms": 3580,
       "last_result_summary": "{\"scanned\":934,\"eligible\":9,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"taskmarket_0xfedfbd98badce031aeed044bb63d20810940d8fc8775337563f63bccbfb9f8f6\",\"title\":\"Tagline with \\\"signal\\\" for a night bus line\",\"description\":\"Tagline with \\\"signal\\\" for a night bus line\\n\\nWrite one original tagline for a night bus line. It must contain the word \\\"signal\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"signal\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\",\"url\":\"https://taskmarket.dev/tasks/0xfedfbd98badce031aeed044bb63d20810940d8fc8775337563f63bccbfb9f8f6\",\"source\":\"taskmarket_public_api\",\"category\":\"copywriting\",\"budget_original\":0.25,\"currency\":\"USD_STABLECOIN\",\"budget_eur\":0.",
-      "last_success": "2026-12-03T02:03:44+00:00",
+      "last_success": "2026-12-03T02:04:53+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2055,14 +2055,14 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:50+00:00",
+      "last_run": "2026-12-03T02:04:58+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 3798,
+      "last_duration_ms": 3661,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-03T02:03:50+00:00",
+      "last_success": "2026-12-03T02:04:58+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2075,14 +2075,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:50+00:00",
+      "last_run": "2026-12-03T02:04:58+00:00",
       "last_status": "ok",
       "errors": 2,
-      "last_duration_ms": 0,
+      "last_duration_ms": 1,
       "last_result_summary": "{\"top\":\"digital_products\",\"ranking\":[{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"services_it\",\"score\":7.27,\"status\":\"candidate\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-03T02:03:50+00:00",
+      "last_success": "2026-12-03T02:04:58+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2115,14 +2115,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:46+00:00",
+      "last_run": "2026-12-03T02:04:54+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 2425,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59453.197372676776,\"previous_close\":null,\"change_pct\":-0.4399999976158142,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:03:44+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1666.5391171008866,\"previous_close\":null,\"change_pct\":0.15000000596046448,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:03:44+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.25502776387496,\"previous_close\":null,\"change_pct\":-1.4600000381469727,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:03:44+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59204.86,\"sma20\":61349.2545,\"s",
-      "last_success": "2026-12-03T02:03:46+00:00",
+      "last_duration_ms": 1260,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59453.197372676776,\"previous_close\":null,\"change_pct\":-0.4399999976158142,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:04:53+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1666.5391171008866,\"previous_close\":null,\"change_pct\":0.15000000596046448,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:04:53+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.25502776387496,\"previous_close\":null,\"change_pct\":-1.4600000381469727,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:04:53+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59204.86,\"sma20\":61349.2545,\"s",
+      "last_success": "2026-12-03T02:04:54+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2135,14 +2135,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:41+00:00",
+      "last_run": "2026-12-03T02:04:49+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 0,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-03T02:03:41+00:00",
+      "last_success": "2026-12-03T02:04:49+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2258,14 +2258,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:44+00:00",
+      "last_run": "2026-12-03T02:04:53+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 2775,
+      "last_duration_ms": 3580,
       "last_result_summary": "{\"scanned\":934,\"eligible\":9,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"taskmarket_0xfedfbd98badce031aeed044bb63d20810940d8fc8775337563f63bccbfb9f8f6\",\"title\":\"Tagline with \\\"signal\\\" for a night bus line\",\"description\":\"Tagline with \\\"signal\\\" for a night bus line\\n\\nWrite one original tagline for a night bus line. It must contain the word \\\"signal\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"signal\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\",\"url\":\"https://taskmarket.dev/tasks/0xfedfbd98badce031aeed044bb63d20810940d8fc8775337563f63bccbfb9f8f6\",\"source\":\"taskmarket_public_api\",\"category\":\"copywriting\",\"budget_original\":0.25,\"currency\":\"USD_STABLECOIN\",\"budget_eur\":0.",
-      "last_success": "2026-12-03T02:03:44+00:00",
+      "last_success": "2026-12-03T02:04:53+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2278,14 +2278,14 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:50+00:00",
+      "last_run": "2026-12-03T02:04:58+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 3798,
+      "last_duration_ms": 3661,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-03T02:03:50+00:00",
+      "last_success": "2026-12-03T02:04:58+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2298,14 +2298,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:50+00:00",
+      "last_run": "2026-12-03T02:04:58+00:00",
       "last_status": "ok",
       "errors": 2,
-      "last_duration_ms": 0,
+      "last_duration_ms": 1,
       "last_result_summary": "{\"top\":\"digital_products\",\"ranking\":[{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"services_it\",\"score\":7.27,\"status\":\"candidate\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-03T02:03:50+00:00",
+      "last_success": "2026-12-03T02:04:58+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2338,14 +2338,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:46+00:00",
+      "last_run": "2026-12-03T02:04:54+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 2425,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59453.197372676776,\"previous_close\":null,\"change_pct\":-0.4399999976158142,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:03:44+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1666.5391171008866,\"previous_close\":null,\"change_pct\":0.15000000596046448,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:03:44+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.25502776387496,\"previous_close\":null,\"change_pct\":-1.4600000381469727,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:03:44+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59204.86,\"sma20\":61349.2545,\"s",
-      "last_success": "2026-12-03T02:03:46+00:00",
+      "last_duration_ms": 1260,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59453.197372676776,\"previous_close\":null,\"change_pct\":-0.4399999976158142,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:04:53+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1666.5391171008866,\"previous_close\":null,\"change_pct\":0.15000000596046448,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:04:53+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.25502776387496,\"previous_close\":null,\"change_pct\":-1.4600000381469727,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T02:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T02:04:53+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59204.86,\"sma20\":61349.2545,\"s",
+      "last_success": "2026-12-03T02:04:54+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2358,14 +2358,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T02:03:41+00:00",
+      "last_run": "2026-12-03T02:04:49+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 0,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-03T02:03:41+00:00",
+      "last_success": "2026-12-03T02:04:49+00:00",
       "consecutive_errors": 0,
-      "total_runs": 5,
+      "total_runs": 6,
       "registered": true
     },
     {
@@ -2463,7 +2463,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e\", \"title\": \"Tagline with \\\"lantern\\\" for a lighthouse museum\", \"description\": \"Tagline with \\\"lantern\\\" for a lighthouse museum\\n\\nWrite one original tagline for a lighthouse museum. It must contain the word \\\"lantern\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"lantern\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03571428571428571, \"submission_count\": 27, \"recent_activity_count\": 27, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:02:17.154Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0082, \"expected_net_eur_per_1000_tokens\": 0.0055, \"expected_net_eur_per_human_hour\": 0.25, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 4%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.008 EUR\", \"rendimento atteso: 0.25 EUR/h\", \"efficienza attesa: 0.006 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0055,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"lantern\" for a lighthouse museum\n\nWrite one original tagline for a lighthouse museum. It must contain the word \"lantern\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"lantern\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2532,7 +2532,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0xfedfbd98badce031aeed044bb63d20810940d8fc8775337563f63bccbfb9f8f6\", \"title\": \"Tagline with \\\"signal\\\" for a night bus line\", \"description\": \"Tagline with \\\"signal\\\" for a night bus line\\n\\nWrite one original tagline for a night bus line. It must contain the word \\\"signal\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"signal\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0xfedfbd98badce031aeed044bb63d20810940d8fc8775337563f63bccbfb9f8f6\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03571428571428571, \"submission_count\": 27, \"recent_activity_count\": 27, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:01:32.963Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0082, \"expected_net_eur_per_1000_tokens\": 0.0055, \"expected_net_eur_per_human_hour\": 0.25, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 4%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.008 EUR\", \"rendimento atteso: 0.25 EUR/h\", \"efficienza attesa: 0.006 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0055,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"signal\" for a night bus line\n\nWrite one original tagline for a night bus line. It must contain the word \"signal\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"signal\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2601,7 +2601,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x6bcd3d9c9a3528b0a331e3939f7800cf23311ce363b6c07288c17d32c15db610\", \"title\": \"Tagline with \\\"compass\\\" for a lighthouse museum\", \"description\": \"Tagline with \\\"compass\\\" for a lighthouse museum\\n\\nWrite one original tagline for a lighthouse museum. It must contain the word \\\"compass\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"compass\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x6bcd3d9c9a3528b0a331e3939f7800cf23311ce363b6c07288c17d32c15db610\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.034482758620689655, \"submission_count\": 28, \"recent_activity_count\": 28, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:07:14.298Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0079, \"expected_net_eur_per_1000_tokens\": 0.0053, \"expected_net_eur_per_human_hour\": 0.24, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.008 EUR\", \"rendimento atteso: 0.24 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0054,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"compass\" for a lighthouse museum\n\nWrite one original tagline for a lighthouse museum. It must contain the word \"compass\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"compass\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2670,7 +2670,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x540dfcd653b31d25a0db419391205637a6c4e30fff042f9af68e23e011a1000a\", \"title\": \"Tagline with \\\"maple\\\" for a map shop\", \"description\": \"Tagline with \\\"maple\\\" for a map shop\\n\\nWrite one original tagline for a map shop. It must contain the word \\\"maple\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"maple\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x540dfcd653b31d25a0db419391205637a6c4e30fff042f9af68e23e011a1000a\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.034482758620689655, \"submission_count\": 28, \"recent_activity_count\": 28, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:04:24.163Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0079, \"expected_net_eur_per_1000_tokens\": 0.0053, \"expected_net_eur_per_human_hour\": 0.24, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.008 EUR\", \"rendimento atteso: 0.24 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0054,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"maple\" for a map shop\n\nWrite one original tagline for a map shop. It must contain the word \"maple\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"maple\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2739,7 +2739,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x7aef9a0c061e6ec5a7c1a553dcd65bb07713fb943dcb384f4e68ce3e1eb637e2\", \"title\": \"Tagline with \\\"pebble\\\" for a seed bank\", \"description\": \"Tagline with \\\"pebble\\\" for a seed bank\\n\\nWrite one original tagline for a seed bank. It must contain the word \\\"pebble\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"pebble\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x7aef9a0c061e6ec5a7c1a553dcd65bb07713fb943dcb384f4e68ce3e1eb637e2\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03333333333333333, \"submission_count\": 29, \"recent_activity_count\": 29, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:06:32.493Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0077, \"expected_net_eur_per_1000_tokens\": 0.0052, \"expected_net_eur_per_human_hour\": 0.23, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.008 EUR\", \"rendimento atteso: 0.23 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0052,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"pebble\" for a seed bank\n\nWrite one original tagline for a seed bank. It must contain the word \"pebble\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"pebble\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2808,7 +2808,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x56bb6367174156c046bb1ca32a38fe71e8a5092f331a3edfd7521969d45da850\", \"title\": \"Tagline with \\\"harbour\\\" for a tide-pool guide\", \"description\": \"Tagline with \\\"harbour\\\" for a tide-pool guide\\n\\nWrite one original tagline for a tide-pool guide. It must contain the word \\\"harbour\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"harbour\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x56bb6367174156c046bb1ca32a38fe71e8a5092f331a3edfd7521969d45da850\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03225806451612903, \"submission_count\": 30, \"recent_activity_count\": 30, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:07:55.813Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0074, \"expected_net_eur_per_1000_tokens\": 0.005, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.005,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"harbour\" for a tide-pool guide\n\nWrite one original tagline for a tide-pool guide. It must contain the word \"harbour\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"harbour\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2877,7 +2877,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0xa15563c245929a257d7369f4885a91d10f11d306e3ec5e8c0c5a302cbce24105\", \"title\": \"Tagline with \\\"summit\\\" for a bike courier co-op\", \"description\": \"Tagline with \\\"summit\\\" for a bike courier co-op\\n\\nWrite one original tagline for a bike courier co-op. It must contain the word \\\"summit\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"summit\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0xa15563c245929a257d7369f4885a91d10f11d306e3ec5e8c0c5a302cbce24105\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1487, \"net_eur_per_1000_tokens\": 0.1546, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1407, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03225806451612903, \"submission_count\": 30, \"recent_activity_count\": 30, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:05:48.773Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0074, \"expected_net_eur_per_1000_tokens\": 0.005, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.005,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"summit\" for a bike courier co-op\n\nWrite one original tagline for a bike courier co-op. It must contain the word \"summit\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"summit\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2946,7 +2946,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0xe322c312120b447c5c40d28f03282f7542793b3435a1c3589d3ac482cd265ebc\", \"title\": \"Tagline with \\\"tide\\\" for a tide-pool guide\", \"description\": \"Tagline with \\\"tide\\\" for a tide-pool guide\\n\\nWrite one original tagline for a tide-pool guide. It must contain the word \\\"tide\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"tide\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0xe322c312120b447c5c40d28f03282f7542793b3435a1c3589d3ac482cd265ebc\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03125, \"submission_count\": 31, \"recent_activity_count\": 31, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:05:05.990Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0072, \"expected_net_eur_per_1000_tokens\": 0.0049, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0048,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"tide\" for a tide-pool guide\n\nWrite one original tagline for a tide-pool guide. It must contain the word \"tide\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"tide\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -3015,7 +3015,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x2b79f68bad73f1f7a670907ff88b1df58359cfe387062eed2e38a0b7dbe5f8ee\", \"title\": \"Tagline with \\\"signal\\\" for a weather balloon club\", \"description\": \"Tagline with \\\"signal\\\" for a weather balloon club\\n\\nWrite one original tagline for a weather balloon club. It must contain the word \\\"signal\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"signal\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x2b79f68bad73f1f7a670907ff88b1df58359cfe387062eed2e38a0b7dbe5f8ee\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03125, \"submission_count\": 31, \"recent_activity_count\": 31, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:03:41.778Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0072, \"expected_net_eur_per_1000_tokens\": 0.0049, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0048,
-      "discovered_at": 1796263424,
+      "discovered_at": 1796263493,
       "description": "Tagline with \"signal\" for a weather balloon club\n\nWrite one original tagline for a weather balloon club. It must contain the word \"signal\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"signal\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -3078,6 +3078,76 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 609,
+      "ts": "2026-12-03T02:04:58+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 5 agenti eseguiti con successo"
+    },
+    {
+      "id": 608,
+      "ts": "2026-12-03T02:04:58+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 607,
+      "ts": "2026-12-03T02:04:58+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
+    },
+    {
+      "id": 606,
+      "ts": "2026-12-03T02:04:58+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Quote grezze salvate: 41 righe da 41 eventi pubblici"
+    },
+    {
+      "id": 605,
+      "ts": "2026-12-03T02:04:54+00:00",
+      "agent": "financial",
+      "level": "warn",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1352, nuovi alert 0, feed news non disponibili: 2"
+    },
+    {
+      "id": 604,
+      "ts": "2026-12-03T02:04:53+00:00",
+      "agent": "microtasks",
+      "level": "info",
+      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=0, esclusi=8, non_classificati=9, senza_budget=3 (ok); taskmarket_public_api: letti=249, accettati=10, esclusi=239, non_classificati=0, senza_budget=0 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); jobbi_index: letti=615, accettati=0, esclusi=615, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 9 opportunità compatibili totali."
+    },
+    {
+      "id": 603,
+      "ts": "2026-12-03T02:04:49+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 602,
+      "ts": "2026-12-03T02:04:49+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "Piano ciclo: security, microtasks, financial, basketball, strategy; rinviati/esclusi: 2; limite: nessuno"
+    },
+    {
+      "id": 601,
+      "ts": "2026-12-03T02:04:49+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "SKIP automation: intervallo non scaduto"
+    },
+    {
+      "id": 600,
+      "ts": "2026-12-03T02:04:49+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "SKIP market: intervallo non scaduto"
+    },
     {
       "id": 599,
       "ts": "2026-12-03T02:03:50+00:00",
@@ -3847,76 +3917,6 @@
       "agent": "basketball",
       "level": "info",
       "msg": "Quote grezze salvate: 52 righe da 52 eventi pubblici"
-    },
-    {
-      "id": 489,
-      "ts": "2026-12-03T01:22:39+00:00",
-      "agent": "microtasks",
-      "level": "error",
-      "msg": "key=lambda x: (x.get(\"worthwhile\", False), x.get(\"expected_net_eur_per_1000_tokens\", x.get(\"net_eur_per_1000_tokens\", 0)), x.get(\"expected_net_eur_per_human_hour\", x.get(\"net_eur_per_human_hour_if_awarded\", 0))), reverse=True)\nTypeError: '<' not supported between instances of 'float' and 'NoneType'\n"
-    },
-    {
-      "id": 488,
-      "ts": "2026-12-03T01:19:37+00:00",
-      "agent": "orchestrator",
-      "level": "info",
-      "msg": "Ciclo completato: 5 agenti eseguiti"
-    },
-    {
-      "id": 487,
-      "ts": "2026-12-03T01:19:37+00:00",
-      "agent": "security",
-      "level": "info",
-      "msg": "Audit OK"
-    },
-    {
-      "id": 486,
-      "ts": "2026-12-03T01:19:37+00:00",
-      "agent": "financial",
-      "level": "warn",
-      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1352, nuovi alert 0, feed news non disponibili: 2"
-    },
-    {
-      "id": 485,
-      "ts": "2026-12-03T01:19:34+00:00",
-      "agent": "strategy",
-      "level": "info",
-      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
-    },
-    {
-      "id": 484,
-      "ts": "2026-12-03T01:19:34+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
-    },
-    {
-      "id": 483,
-      "ts": "2026-12-03T01:19:34+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Quote grezze salvate: 52 righe da 52 eventi pubblici"
-    },
-    {
-      "id": 482,
-      "ts": "2026-12-03T01:19:32+00:00",
-      "agent": "microtasks",
-      "level": "info",
-      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=1, esclusi=8, non_classificati=9, senza_budget=2 (ok); taskmarket_public_api: letti=250, accettati=10, esclusi=240, non_classificati=0, senza_budget=0 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 10 opportunità compatibili totali."
-    },
-    {
-      "id": 481,
-      "ts": "2026-12-03T01:18:49+00:00",
-      "agent": "orchestrator",
-      "level": "info",
-      "msg": "Ciclo completato: 5 agenti eseguiti"
-    },
-    {
-      "id": 480,
-      "ts": "2026-12-03T01:18:49+00:00",
-      "agent": "security",
-      "level": "info",
-      "msg": "Audit OK"
     }
   ]
 }
