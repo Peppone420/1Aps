@@ -35,7 +35,7 @@ class MicrotaskAgent:
         r"\b(hourly|full.?time|part.?time|long.?term|monthly retainer|commission only|"
         r"sales agent|academic essay|write my thesis|exam|impersonat|fake review|"
         r"employment certificate|identity document|passport|bank statement|medical record|"
-        r"video editing|video editor|graphic design|logo design|powerpoint design|"
+        r"video editing|video editor|graphic design|logo design|powerpoint|presentation slide|welcome screen|"
         r"amazon mcf|fulfillment|warehouse setup)\b",
         re.I,
     )
@@ -181,6 +181,8 @@ class MicrotaskAgent:
         except Exception as exc:
             logger.warning("Feed Freelancer non disponibile: %s", exc)
             return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": "unavailable"}
+        # Keep only currently open feed items; do not display stale jobs as active.
+        conn.execute("DELETE FROM microtask_opportunities")
         now = int(time.time())
         opportunities = []
         for item in listings:
