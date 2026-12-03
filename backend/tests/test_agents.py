@@ -47,6 +47,14 @@ class T(unittest.TestCase):
         self.assertEqual(result["decision"], "TOKEN_COST_UNPRICED_REVIEW_REQUIRED")
         self.assertAlmostEqual(result["net_if_awarded_before_ai_cost_eur"], 2.80)
 
+    def test_microtask_excludes_social_followers_and_engagement_gigs(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        brief = "Grow US Social Media Following for Brand Accounts on Instagram and TikTok"
+        self.assertIsNotNone(agent.EXCLUDE.search(brief))
+        self.assertIsNone(agent._classify(brief))
+
+
     def test_taskmarket_public_task_is_read_only_eligible_and_uses_actual_fee(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
