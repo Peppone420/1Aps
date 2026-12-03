@@ -37,6 +37,12 @@ class T(unittest.TestCase):
         result = agent._value_metrics(3.0, economics, 5, 100)
         self.assertFalse(result["worthwhile"])
         self.assertEqual(result["decision"], "REJECT_OR_REDUNDANT_PLATFORM_FEE")
+    def test_local_microtask_bridge_is_loopback_scoped(self):
+        from tools.microtask_local_server import ALLOWED_ORIGINS, STATE_URL
+        self.assertIn("https://peppone420.github.io", ALLOWED_ORIGINS)
+        self.assertIn("127.0.0.1", " ".join(ALLOWED_ORIGINS))
+        self.assertTrue(STATE_URL.startswith("https://raw.githubusercontent.com/"))
+
     def test_jobbi_index_accepts_short_text_task_and_preserves_original_board(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
