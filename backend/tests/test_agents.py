@@ -306,6 +306,29 @@ class T(unittest.TestCase):
         self.assertFalse(crowded["worthwhile"])
         self.assertEqual(crowded["decision"], "LOW_EXPECTED_VALUE_AFTER_COMPETITION")
 
+    def test_strict_shortlist_requires_clear_scope_freshness_probability_and_pricing(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        from unittest.mock import patch
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0, "USDC": 0.90, "USDT": 0.90}
+        base = {
+            "id": "0x" + "e" * 64, "status": "open", "mode": "bounty",
+            "description": 'Write one original tagline for a lighthouse museum. It must contain "lantern" and be 4 to 10 words long. Submit a JSON file.',
+            "reward": "10000000", "expiryTime": "2099-12-31T23:59:59Z",
+            "platformFeeBps": 0, "submissionCount": 0, "tags": [],
+            "stakeRequired": False, "claimedBy": None,
+        }
+        with patch.dict(os.environ, {"APS_MICROTASK_MIN_NET_HOURLY_EUR": "5", "APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS": "0.10"}):
+            record = agent._taskmarket_record(base)
+            selected = agent._apply_shortlist_policy(record)
+            self.assertTrue(selected["shortlist_eligible"])
+            self.assertTrue(all(selected["shortlist_checks"].values()))
+            self.assertTrue(selected["shortlist_reasons"])
+            vague = dict(base, id="0x" + "f" * 64, description="Please help with some writing when you have time.")
+            self.assertFalse(agent._apply_shortlist_policy(agent._taskmarket_record(vague))["shortlist_eligible"])
+            crowded = dict(base, id="0x" + "a" * 64, submissionCount=19)
+            self.assertFalse(agent._apply_shortlist_policy(agent._taskmarket_record(crowded))["shortlist_eligible"])
+
     def test_taskmarket_skips_expired_staked_and_non_bounty_tasks(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
