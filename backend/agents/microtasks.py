@@ -251,8 +251,8 @@ class MicrotaskAgent:
         text = (title + " " + " ".join(str(tag) for tag in tags)).lower()
         strict = {
             "transcription": r"\b(transcrib(e|ing|tion)|audio to text|speech to text)\b",
-            "copywriting": r"\b(copywrit(ing|er)|product descriptions?|ad copy|write .*?(descriptions?|listing copy|email copy|blog post))\b",
             "translation": r"\b(translat(e|ion|ing)|locali[sz](e|ation|ing))\b",
+            "copywriting": r"\b(copywrit(ing|er)|product descriptions?|ad copy|write .*?(descriptions?|listing copy|email copy|blog post))\b",
             "proofreading": r"\b(proofread(ing)?|grammar correction|spelling correction|copy edit)\b",
             "data_entry": r"\b(data entry|data-entry|spreadsheet|google sheets|excel|lead list|data extraction|clean data|enter data)\b",
             "summarization": r"\b(summar(y|ize|ise|ization|isation)|meeting notes|research brief|research summary|web research)\b",
