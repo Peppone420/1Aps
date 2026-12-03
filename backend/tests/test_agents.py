@@ -85,6 +85,20 @@ class T(unittest.TestCase):
         self.assertIsNone(agent._taskmarket_record(expired))
         self.assertIsNone(agent._taskmarket_record(staked))
         self.assertIsNone(agent._taskmarket_record(pitch))
+
+    def test_microtask_economics_treats_empty_github_pricing_variables_as_unconfigured(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        from unittest.mock import patch
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        with patch.dict(os.environ, {
+            "GEMINI_INPUT_EUR_PER_MILLION_TOKENS": "",
+            "GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS": "",
+        }):
+            result = agent._economics(2.0, "proofread a short product description", 5, 100,
+                                      platform_fee_pct=0.0, platform_fee_floor_eur=0.0)
+        self.assertFalse(result["token_cost_pricing_configured"])
+        self.assertEqual(result["token_cost_eur"], 0.0)
     def test_microtask_executor_requires_human_and_client_approval(self):
         from backend.agents.microtask_executor import MicrotaskDraftExecutor
         task = {"human_approved": True, "ai_use_authorized": False,
