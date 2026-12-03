@@ -387,6 +387,15 @@ class T(unittest.TestCase):
         with self.assertRaises(PermissionError):
             MicrotaskDraftExecutor.validate(task)
 
+    def test_microtask_executor_requires_explicit_positive_budget_cap(self):
+        from backend.agents.microtask_executor import MicrotaskDraftExecutor
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"APS_MICROTASK_MAX_AI_COST_EUR": ""}, clear=False):
+            executor = MicrotaskDraftExecutor(api_key="test")
+        self.assertEqual(executor.max_cost_eur, 0)
+        with self.assertRaises(PermissionError):
+            executor._preflight("short brief")
+
     def test_microtask_executor_rejects_missing_cost_rates_before_api_call(self):
         from backend.agents.microtask_executor import MicrotaskDraftExecutor
         executor = MicrotaskDraftExecutor(api_key="test", max_cost_eur=0.02)
