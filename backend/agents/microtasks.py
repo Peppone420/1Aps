@@ -371,6 +371,10 @@ class MicrotaskAgent:
             return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": source_status}
 
         now = int(time.time())
+        source_stats = {
+            source: {"read": len(items), "accepted": 0, "excluded": 0, "unclassified": 0, "no_budget": 0}
+            for source, items in source_items.items()
+        }
         for source in source_items:
             prefix = "freelancer_%" if source == "freelancer_rss" else "taskmarket_%"
             conn.execute("DELETE FROM microtask_opportunities WHERE external_id LIKE ?", (prefix,))
@@ -380,6 +384,7 @@ class MicrotaskAgent:
                 if source == "taskmarket_public_api":
                     record = self._taskmarket_record(item)
                     if not record:
+                        source_stats[source]["excluded"] += 1
                         continue
                     title, url = record["title"], record["url"]
                     category, currency, amount = record["category"], record["currency"], record["budget_original"]
@@ -391,11 +396,19 @@ class MicrotaskAgent:
                     title, url = item["title"], item["url"]
                     body = item["description"]
                     text = f"{title} {body}"
-                    if not title or not url.startswith("https://") or self.EXCLUDE.search(text):
+                    if not title or not url.startswith("https://"):
+                        source_stats[source]["excluded"] += 1
+                        continue
+                    if self.EXCLUDE.search(text):
+                        source_stats[source]["excluded"] += 1
                         continue
                     classification = self._classify(text)
+                    if not classification:
+                        source_stats[source]["unclassified"] += 1
+                        continue
                     budget = self._parse_budget(f"{title} {body}")
-                    if not classification or not budget:
+                    if not budget:
+                        source_stats[source]["no_budget"] += 1
                         continue
                     currency, amount, budget_eur = budget
                     category, base_review_minutes, base_output_tokens = classification
@@ -430,6 +443,7 @@ class MicrotaskAgent:
                         "status": "research_only_not_applied",
                     }
                     economics_json = json.dumps(record, ensure_ascii=False)
+                source_stats[source]["accepted"] += 1
                 conn.execute(
                     """INSERT OR REPLACE INTO microtask_opportunities
                     (external_id,title,url,category,currency,budget_original,budget_eur,
@@ -446,8 +460,10 @@ class MicrotaskAgent:
         scanned = sum(len(items) for items in source_items.values())
         logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
         source_summary = "; ".join(
-            f"{source}: {len(items)} letti ({source_status.get(source, 'unknown')})"
-            for source, items in source_items.items()
+            f"{source}: letti={stats['read']}, accettati={stats['accepted']}, esclusi={stats['excluded']}, "
+            f"non_classificati={stats['unclassified']}, senza_budget={stats['no_budget']} "
+            f"({source_status.get(source, 'unknown')})"
+            for source, stats in source_stats.items()
         )
         conn.execute(
             "INSERT INTO logs(ts,agent,level,msg) VALUES(?,?,?,?)",
