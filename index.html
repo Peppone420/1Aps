@@ -107,11 +107,19 @@ function row(title,right,sub){return `<article class="row-card"><div class="row-
 function empty(msg){return `<div class="empty-box">${msg}</div>`}
 function renderMicrotaskPanel(){
  const tasks=state.microtask_opportunities||[];
- const rows=tasks.map(t=>row(t.title||"Micro-commessa",String(t.decision||"DA ANALIZZARE")+" · "+num(t.net_eur_per_1000_tokens||0,3)+" €/1k token · "+num(t.net_eur_per_human_hour_if_awarded||0)+" €/h",
-  "Tipo: "+esc(t.category||"—")+" · Budget: "+money(t.budget_eur||0)+" · Fee: "+money(t.platform_fee_estimate_eur||0)+" · AI: "+money(t.estimated_ai_cost_eur||0)+" · Token stimati: "+num(t.total_estimated_tokens||0,0)+" · Revisione: "+num(t.estimated_human_review_minutes||0,0)+" min"+
-  "<br>Netto stimato se assegnato (dopo fee e AI, prima del tempo umano): "+money(t.net_if_awarded_before_human_time_eur||0)+" · Saldo minimo piattaforma: "+money(t.capital_balance_required_eur||0)+
-  "<br>Probabilità di aggiudicazione ipotizzata: "+num(Number(t.award_probability_assumption||0)*100,0)+"% · <a href=\""+esc(t.url||"#")+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--cyan)\">Apri annuncio ↗</a>")).join("");
- return "<div class=\"content-head\" style=\"margin:22px 0 10px\"><div><h2 class=\"content-title\">Micro-commesse · lavoretti occasionali</h2><div class=\"content-desc\">APS privilegia il netto per 1.000 token e il rendimento sul tempo umano. Nessun obiettivo di fatturato, nessuna candidatura automatica.</div></div><span class=\"state-tag\">"+tasks.filter(t=>t.worthwhile).length+" CONVENIENTI</span></div><div class=\"cards-list\">"+(rows||empty("Nessuna micro-commessa che supera le soglie di convenienza nel feed pubblico."))+"</div>";
+ const rows=tasks.map(t=>{
+  const priced=Boolean(t.token_cost_pricing_configured);
+  const ratioLabel=priced?"€/1k token netti stimati":"€/1k token prima del costo AI";
+  const hourlyLabel=priced?"€/h netti stimati":"€/h prima del costo AI";
+  const aiLabel=priced?money(t.estimated_ai_cost_eur||0):"non prezzato";
+  const finalNet=priced?money(t.net_if_awarded_before_human_time_eur||0):"non calcolabile";
+  const ratio=Number(t.net_eur_per_1000_tokens||0),hourly=Number(t.net_eur_per_human_hour_if_awarded||0);
+  return row(t.title||"Micro-commessa",String(t.decision||"DA ANALIZZARE")+" · "+num(ratio,3)+" "+ratioLabel+" · "+num(hourly)+" "+hourlyLabel,
+   "Tipo: "+esc(t.category||"—")+" · Budget: "+money(t.budget_eur||0)+" · Fee: "+money(t.platform_fee_estimate_eur||0)+" · Costo AI: "+aiLabel+" · Token stimati: "+num(t.total_estimated_tokens||0,0)+" · Revisione: "+num(t.estimated_human_review_minutes||0,0)+" min"+
+   "<br>Netto dopo fee e AI: "+finalNet+" · Netto dopo fee, prima del costo AI: "+money(t.net_if_awarded_before_ai_cost_eur||0)+" · Saldo minimo piattaforma: "+money(t.capital_balance_required_eur||0)+
+   "<br>"+(priced?"Tariffe token configurate":"ATTENZIONE: costo token non verificato; opportunità non conteggiata come conveniente")+" · Probabilità di aggiudicazione ipotizzata: "+num(Number(t.award_probability_assumption||0)*100,0)+"% · <a href=\""+esc(t.url||"#")+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--cyan)\">Apri annuncio ↗</a>");
+ }).join("");
+ return "<div class=\"content-head\" style=\"margin:22px 0 10px\"><div><h2 class=\"content-title\">Micro-commesse · lavoretti occasionali</h2><div class=\"content-desc\">Priorità al netto per 1.000 token e al tempo umano. Se le tariffe AI non sono configurate, il netto finale resta non verificato e il lavoro non viene marcato conveniente.</div></div><span class=\"state-tag\">"+tasks.filter(t=>t.worthwhile).length+" CONVENIENTI</span></div><div class=\"cards-list\">"+(rows||empty("Nessuna micro-commessa compatibile nel feed pubblico consultato."))+"</div>";
 }
 function renderDetail(){
  const v=ALL_VIEWS.find(x=>x.id===activeView)||ALL_VIEWS[0],f=state.finance||{},box=$("detailView");
