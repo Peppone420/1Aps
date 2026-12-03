@@ -93,8 +93,12 @@ class Handler(BaseHTTPRequestHandler):
                          if str(x.get("external_id")) == external_id), None)
             if not task:
                 raise ValueError("Annuncio non presente nello snapshot APS aggiornato")
-            if task.get("worthwhile") is not True or task.get("decision") != "SHORT_TASK_WORTH_REVIEWING":
-                raise PermissionError("L'annuncio non supera più i filtri di convenienza")
+            if task.get("shortlist_eligible") is not True or task.get("worthwhile") is not True or task.get("decision") != "SHORT_TASK_WORTH_REVIEWING":
+                raise PermissionError("L'annuncio non supera più i filtri severi della shortlist")
+            if task.get("status_verified") is not True or task.get("estimated_human_review_minutes", 10**9) > 15:
+                raise PermissionError("Stato dell'annuncio o tempo umano non idonei")
+            if not task.get("shortlist_checks") or not all(task["shortlist_checks"].values()):
+                raise PermissionError("Uno o più controlli di selezione non risultano superati")
             if task.get("token_cost_pricing_configured") is not True:
                 raise PermissionError("Costo token non verificato: generazione bloccata")
             if not str(task.get("description") or "").strip():
