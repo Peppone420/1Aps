@@ -13,6 +13,10 @@ class AgentRegistryTests(unittest.TestCase):
   paid=next(x for x in data if x["name"]=="paid_work")
   self.assertTrue(market["registered"]); self.assertEqual(market["last_status"],"ok")
   self.assertFalse(paid["registered"]); self.assertEqual(paid["last_status"],"mai registrato")
+ def test_legacy_market_class_name_is_merged(self):
+  data=catalog_with_runtime([{"name":"market","last_run":"2026-12-03T01:00:00+00:00"},{"name":"MarketResearchAgent","last_run":"2026-12-02T21:00:00+00:00"}])
+  self.assertEqual(sum(x["name"]=="market" for x in data),1)
+  self.assertNotIn("MarketResearchAgent",{x["name"] for x in data})
  def test_build_agents_match_managed_catalog(self):
   actual={getattr(x,"name","") for x in build_agents()}
   expected={x["name"] for x in AGENT_CATALOG if x["lifecycle"]=="managed"}
