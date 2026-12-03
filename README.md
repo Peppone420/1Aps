@@ -47,7 +47,7 @@ Nessun accesso al conto Bet365 e nessuna giocata automatica.
 
 ## Market Agent: ricerca quotidiana di entrate online
 
-Il Market Agent **non è un cercalavoro**: non cerca annunci di impiego, turni, contratti o tariffe orarie e non usa Fiverr/Upwork come obiettivo. Una volta al giorno analizza fonti pubbliche indipendenti per individuare modelli alternativi di monetizzazione, problemi ricorrenti e nicchie commerciali: Hacker News (Algolia), DEV.to, Indie Hackers (RSS), Reddit (subreddit SaaS, smallbusiness, SideProject, Entrepreneur, no-code e automazione) e GitHub Issues (richieste e problemi aperti nei progetti pubblici). Le fonti esterne sono best-effort: se una piattaforma limita l'accesso o non risponde, l'agente registra l'errore e continua con le altre.
+Il Market Agent **non è un cercalavoro**: non cerca annunci di impiego, turni, contratti o tariffe orarie e non usa Fiverr/Upwork come obiettivo. Una volta al giorno analizza fonti pubbliche indipendenti per individuare modelli alternativi di monetizzazione, problemi ricorrenti e nicchie commerciali: Hacker News (Algolia), DEV.to, Lobsters (RSS), Stack Exchange/Stack Overflow (domande tecniche pubbliche) e GitHub Issues (richieste e problemi aperti nei progetti pubblici). Le fonti esterne sono best-effort: se una piattaforma limita l'accesso o non risponde, l'agente registra l'errore e continua con le altre.
 
 Aree di ricerca:
 - prodotti digitali, template, guide, risorse e asset con licenza;
@@ -59,7 +59,7 @@ Aree di ricerca:
 - servizi digitali standardizzabili e automatizzabili;
 - print-on-demand e altri modelli emergenti, valutati anche per costi e margini.
 
-Il sistema cerca prove e casi reali (ricavi dichiarati, clienti paganti, prezzi, vendite, richieste di funzionalità e problemi discussi), ma distingue sempre le dichiarazioni degli autori dai risultati verificati. Ogni opportunità conserva fonte e URL; i duplicati sono evitati con un identificatore stabile. Reddit e GitHub Issues sono fonti di domanda/problemi, non prove di fatturato. Ogni idea va valutata per capitale iniziale, costi ricorrenti, tempo di avvio, competenze, concorrenza, margine potenziale, rischi, dipendenza dalle piattaforme e possibilità di automazione. Il punteggio è euristico e non costituisce una previsione di guadagno.
+Il sistema cerca prove e casi reali (ricavi dichiarati, clienti paganti, prezzi, vendite, richieste di funzionalità e problemi discussi), ma distingue sempre le dichiarazioni degli autori dai risultati verificati. Ogni opportunità conserva fonte e URL; i duplicati sono evitati con un identificatore stabile. Stack Exchange e GitHub Issues sono fonti di domanda/problemi, non prove di fatturato. Le fonti RSS/API vengono interrogate senza login e in modalità best-effort, rispettando limiti e disponibilità dei servizi. Ogni idea va valutata per capitale iniziale, costi ricorrenti, tempo di avvio, competenze, concorrenza, margine potenziale, rischi, dipendenza dalle piattaforme e possibilità di automazione. Il punteggio è euristico e non costituisce una previsione di guadagno.
 
 L'agente può preparare bozze di prodotti digitali e piani di validazione. Non apre account, non pubblica, non compra traffico, non paga servizi, non firma contratti e non effettua transazioni senza approvazione esplicita. Nessun reddito è garantito.
 
