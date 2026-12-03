@@ -136,8 +136,9 @@ class MicrotaskAgent:
         fee_floor = 5.0 * self._rates["USD"] if platform_fee_floor_eur is None else platform_fee_floor_eur
         platform_fee = max(budget_eur * platform_fee_pct, fee_floor)
         fixed_cost = max(0.0, platform_fee - budget_eur * platform_fee_pct)
-        input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "0"))
-        output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "0"))
+        # GitHub Actions exposes unset repository variables as empty strings.
+        input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS") or "0")
+        output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS") or "0")
         pricing_configured = input_rate > 0 and output_rate > 0
         zero_cost_confirmed = os.getenv("APS_MICROTASK_TOKEN_COST_CONFIRMED_ZERO", "").lower() == "true"
         data = {
