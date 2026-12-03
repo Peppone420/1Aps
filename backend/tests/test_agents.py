@@ -557,26 +557,34 @@ class T(unittest.TestCase):
                 self.calls += 1
                 return FakeResponse()
 
-        with tempfile.TemporaryDirectory() as tmp:
-            session = FakeSession()
-            builder = GeminiProductBuilder(api_key="test-key", session=session)
-            result = builder.build({
-                "title": "SaaS founders discuss MRR and paying customers",
-                "url": "https://news.ycombinator.com/item?id=123",
-                "niche": "FinTech, Billing & SaaS Ops",
-                "monetization_score": 70,
-                "monetization_signal": "MRR, paying customers",
-                "points": 30,
-                "num_comments": 10
-            }, tmp)
-            self.assertEqual(session.calls, 1)
-            self.assertTrue(result["ai_generated"])
-            self.assertEqual(result["status"], "draft_unpublished")
-            self.assertEqual(result["decision"], "NEEDS_DEMAND_EVIDENCE")
-            with open(os.path.join(result["path"], "unit_economics.json"), encoding="utf-8") as fh:
-                economics = json.load(fh)
-            self.assertEqual(economics["usage"]["total_tokens"], 800)
-            self.assertEqual(economics["inputs"]["expected_sales_30d"], 0)
+        from unittest.mock import patch
+        market_ai_env = {
+            "APS_MARKET_AI_ENABLED": "true",
+            "APS_MARKET_MAX_AI_COST_EUR": "0.10",
+            "GEMINI_INPUT_EUR_PER_MILLION_TOKENS": "1.0",
+            "GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS": "2.0",
+        }
+        with patch.dict(os.environ, market_ai_env):
+          with tempfile.TemporaryDirectory() as tmp:
+              session = FakeSession()
+              builder = GeminiProductBuilder(api_key="test-key", session=session)
+              result = builder.build({
+                  "title": "SaaS founders discuss MRR and paying customers",
+                  "url": "https://news.ycombinator.com/item?id=123",
+                  "niche": "FinTech, Billing & SaaS Ops",
+                  "monetization_score": 70,
+                  "monetization_signal": "MRR, paying customers",
+                  "points": 30,
+                  "num_comments": 10
+              }, tmp)
+              self.assertEqual(session.calls, 1)
+              self.assertTrue(result["ai_generated"])
+              self.assertEqual(result["status"], "draft_unpublished")
+              self.assertEqual(result["decision"], "NEEDS_DEMAND_EVIDENCE")
+              with open(os.path.join(result["path"], "unit_economics.json"), encoding="utf-8") as fh:
+                  economics = json.load(fh)
+              self.assertEqual(economics["usage"]["total_tokens"], 800)
+              self.assertEqual(economics["inputs"]["expected_sales_30d"], 0)
 
     def test_product_factory_creates_unpublished_payhip_package(self):
         import tempfile
