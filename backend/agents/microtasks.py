@@ -27,7 +27,7 @@ class MicrotaskAgent:
     TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
-        "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 12, 450),
+        "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 30, 1400),
         "translation": (r"translat|locali[sz]", 20, 1100),
         "proofreading": (r"proofread|grammar correction|grammar check|copy edit|text proofreading|spelling correction", 10, 450),
         "data_entry": (r"data entry|data clean|spreadsheet|excel|google sheets|web research|lead list|data extraction", 20, 900),
@@ -262,6 +262,12 @@ class MicrotaskAgent:
         for category, pattern in strict.items():
             if re.search(pattern, text, re.I):
                 minutes, tokens = self.CATEGORIES[category][1:]
+                if category == "copywriting" and re.search(
+                    r"\b(taglines?|slogans?|short copy|ad headlines?|meta descriptions?|email subjects?|product blurbs?)\b",
+                    text, re.I,
+                ):
+                    # Tiny copy tasks have a much smaller output/review envelope.
+                    return category, 5, 180
                 return category, minutes, tokens
         return None
 
