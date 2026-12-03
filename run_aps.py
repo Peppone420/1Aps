@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from backend.core import budget, db  # noqa: E402
+from backend.agents.registry import catalog_with_runtime  # noqa: E402
 
 
 def load_orchestrator_fn():
@@ -79,10 +80,8 @@ def export_state(conn, out_path: Path):
         conn,
         "SELECT name, description, score, status, updated FROM strategies ORDER BY score DESC",
     )
-    agents = rows_to_dicts(
-        conn,
-        "SELECT name, enabled, last_run, last_status, errors FROM agents ORDER BY name ASC",
-    )
+    runtime_agents = rows_to_dicts(conn, "SELECT * FROM agents ORDER BY name ASC")
+    agents = catalog_with_runtime(runtime_agents)
     opportunities = rows_to_dicts(
         conn,
         "SELECT * FROM opportunities ORDER BY id DESC LIMIT 30",
@@ -130,6 +129,7 @@ def export_state(conn, out_path: Path):
         "basketball_quotes": basketball_quotes,
         "strategies": strategies,
         "agents": agents,
+        "agent_catalog": agents,
         "opportunities": opportunities,
         "microtask_opportunities": [dict(row, **(json.loads(row.get("economics_json") or "{}"))) for row in microtask_opportunities],
         "product_drafts": product_drafts,
