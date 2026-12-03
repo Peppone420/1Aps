@@ -282,7 +282,8 @@ class MarketResearchAgent:
     def _fetch_rss_items(self) -> List[Dict[str, Any]]:
         """Read public RSS/Atom feeds without credentials or page scraping."""
         items: List[Dict[str, Any]] = []
-        feeds = {**self.RSS_FEEDS, **self.REDDIT_FEEDS}\n        for source, feed_url in feeds.items():
+        feeds = {**self.RSS_FEEDS, **self.REDDIT_FEEDS}
+        for source, feed_url in feeds.items():
             try:
                 response = self._session.get(feed_url, timeout=self.timeout)
                 response.raise_for_status()
