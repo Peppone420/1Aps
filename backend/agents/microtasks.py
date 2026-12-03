@@ -1,0 +1,212 @@
+"""AI-assisted fixed-price microtask discovery and unit-economics screening.
+
+Read-only public listings. Never bids, accepts, messages, purchases, or payments.
+"""
+import html
+import json
+import logging
+import os
+import re
+import sqlite3
+import time
+import xml.etree.ElementTree as ET
+from typing import Any, Dict, List, Optional
+
+import requests
+
+from ..core.unit_economics import evaluate_project
+
+logger = logging.getLogger(__name__)
+
+
+class MicrotaskAgent:
+    name = "microtasks"
+    interval_min = 360
+    FEED_URL = "https://www.freelancer.com/rss.xml"
+    CATEGORIES = {
+        "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
+        "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ", 30, 1400),
+        "translation": (r"translat|locali[sz]", 20, 1100),
+        "proofreading": (r"proofread|edit(ing)?|grammar|校正", 15, 700),
+        "data_entry": (r"data entry|data clean|spreadsheet|excel|google sheets|web research|lead list", 20, 900),
+        "summarization": (r"summar(y|ize)|meeting notes|research brief", 15, 700),
+    }
+    EXCLUDE = re.compile(
+        r"\b(hourly|full.?time|part.?time|long.?term|monthly retainer|commission only|"
+        r"sales agent|academic essay|write my thesis|exam|impersonat|fake review)\b",
+        re.I,
+    )
+    MONEY = re.compile(
+        r"(?:(USD|US\$|\$|EUR|€|GBP|£)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)|"
+        r"([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(USD|EUR|GBP))",
+        re.I,
+    )
+
+    def __init__(self, db_path: Optional[str] = None, session=None, timeout: int = 15):
+        self.db_path = db_path
+        self.timeout = timeout
+        self.session = session or requests.Session()
+        self.session.headers.update({"User-Agent": "APS-MicrotaskResearch/1.0"})
+        self._rates = {"USD": 0.0, "GBP": 0.0, "EUR": 1.0}
+
+    def _ensure_table(self, conn):
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS microtask_opportunities (
+                external_id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL,
+                category TEXT NOT NULL, currency TEXT NOT NULL, budget_original REAL NOT NULL,
+                budget_eur REAL NOT NULL, economics_json TEXT NOT NULL,
+                decision TEXT NOT NULL, score REAL NOT NULL, discovered_at INTEGER NOT NULL
+            )
+        """)
+        conn.commit()
+
+    def _fetch_rates(self):
+        try:
+            response = self.session.get(
+                "https://api.frankfurter.app/latest",
+                params={"from": "USD", "to": "EUR,GBP"},
+                timeout=self.timeout,
+            )
+            response.raise_for_status()
+            rates = response.json().get("rates", {})
+            usd_eur = float(rates.get("EUR", 0))
+            gbp_eur = float(rates.get("EUR", 0)) / float(rates.get("GBP", 0)) if rates.get("GBP") else 0
+            if usd_eur > 0:
+                self._rates.update({"USD": usd_eur, "GBP": gbp_eur})
+        except Exception as exc:
+            logger.warning("Cambio valute non disponibile: %s", exc)
+
+    def _parse_budget(self, text: str):
+        matches = list(self.MONEY.finditer(text))
+        if not matches:
+            return None
+        match = matches[0]
+        currency = (match.group(1) or match.group(4) or "").upper()
+        amount_text = match.group(2) or match.group(3)
+        currency = "USD" if currency in ("$", "US$") else "EUR" if currency == "€" else "GBP" if currency == "£" else currency
+        try:
+            amount = float(amount_text.replace(",", ""))
+        except ValueError:
+            return None
+        if currency not in self._rates or amount <= 0 or self._rates[currency] <= 0:
+            return None
+        return currency, amount, amount * self._rates[currency]
+
+    def _classify(self, text: str):
+        for category, (pattern, review_minutes, output_tokens) in self.CATEGORIES.items():
+            if re.search(pattern, text, re.I):
+                return category, review_minutes, output_tokens
+        return None
+
+    def _economics(self, budget_eur: float, body: str, review_minutes: int, output_tokens: int):
+        words = len(re.findall(r"\w+", body))
+        input_tokens = max(1200, int(words * 1.5) + 1200)
+        fee_floor = 5.0 * self._rates["USD"]
+        platform_fee = max(budget_eur * 0.10, fee_floor)
+        fixed_cost = max(0.0, platform_fee - budget_eur * 0.10)
+        data = {
+            "price_eur": budget_eur,
+            "expected_sales_30d": 1,
+            "probability_of_sale": float(os.getenv("APS_MICROTASK_WIN_PROBABILITY", "0.20")),
+            "platform_fee_pct": 0.10,
+            "payment_fee_eur_per_sale": 0.0,
+            "fixed_cost_eur": fixed_cost,
+            "human_build_minutes": review_minutes,
+            "human_ops_minutes_30d": 5,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "input_eur_per_million_tokens": float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION", "0")),
+            "output_eur_per_million_tokens": float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION", "0")),
+            "target_hourly_eur": float(os.getenv("APS_TARGET_HOURLY_EUR", "15")),
+        }
+        result = evaluate_project(data)
+        result["platform_fee_estimate_eur"] = round(platform_fee, 2)
+        result["capital_balance_required_eur"] = round(20.0 * self._rates["USD"], 2)
+        result["estimated_input_tokens"] = input_tokens
+        result["estimated_output_tokens"] = output_tokens
+        result["estimated_human_review_minutes"] = review_minutes
+        result["award_probability_assumption"] = data["probability_of_sale"]
+        return result
+
+    def _fetch_feed(self):
+        response = self.session.get(self.FEED_URL, timeout=self.timeout)
+        response.raise_for_status()
+        root = ET.fromstring(response.text)
+        items = []
+        for node in root.findall(".//item"):
+            title = html.unescape(node.findtext("title") or "").strip()
+            url = (node.findtext("link") or "").strip()
+            description = html.unescape(node.findtext("description") or "")
+            description = re.sub(r"<[^>]+>", " ", description)
+            description = re.sub(r"\s+", " ", description).strip()
+            items.append({"title": title, "url": url, "description": description})
+        return items
+
+    def run(self, conn=None):
+        if conn is None:
+            raise RuntimeError("MicrotaskAgent richiede la connessione APS condivisa")
+        self._ensure_table(conn)
+        self._fetch_rates()
+        try:
+            listings = self._fetch_feed()
+        except Exception as exc:
+            logger.warning("Feed Freelancer non disponibile: %s", exc)
+            return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": "unavailable"}
+        now = int(time.time())
+        opportunities = []
+        for item in listings:
+            title, url = item["title"], item["url"]
+            body = item["description"]
+            text = f"{title} {body}"
+            if not title or not url.startswith("https://") or self.EXCLUDE.search(text):
+                continue
+            classification = self._classify(text)
+            budget = self._parse_budget(f"{title} {body}")
+            if not classification or not budget:
+                continue
+            currency, amount, budget_eur = budget
+            category, review_minutes, output_tokens = classification
+            economics = self._economics(budget_eur, body, review_minutes, output_tokens)
+            # Fixed-price listings only; low-value work is filtered by the platform's
+            # published minimum commission and the target net return per human hour.
+            net_if_awarded = budget_eur - economics["platform_fee_estimate_eur"] - economics["token_cost_eur"]
+            score = round(max(0, economics["net_eur_per_human_hour"] or 0), 2)
+            decision = economics["decision"]
+            external_id = "freelancer_" + __import__("hashlib").sha1(url.encode()).hexdigest()[:20]
+            record = {
+                "external_id": external_id, "title": title, "url": url,
+                "source": "freelancer_rss", "category": category,
+                "budget_original": amount, "currency": currency,
+                "budget_eur": round(budget_eur, 2),
+                "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
+                "net_if_awarded_before_human_time_eur": round(net_if_awarded, 2),
+                "estimated_ai_cost_eur": economics["token_cost_eur"],
+                "estimated_human_review_minutes": review_minutes,
+                "estimated_input_tokens": economics["estimated_input_tokens"],
+                "estimated_output_tokens": output_tokens,
+                "capital_balance_required_eur": economics["capital_balance_required_eur"],
+                "award_probability_assumption": economics["award_probability_assumption"],
+                "expected_net_30d_eur": economics["expected_net_30d_eur"],
+                "net_eur_per_human_hour": economics["net_eur_per_human_hour"],
+                "decision": decision,
+                "worthwhile": economics["worthwhile"],
+                "status": "research_only_not_applied",
+            }
+            opportunities.append(record)
+            conn.execute(
+                """INSERT OR REPLACE INTO microtask_opportunities
+                (external_id,title,url,category,currency,budget_original,budget_eur,
+                 economics_json,decision,score,discovered_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                (external_id,title,url,category,currency,amount,budget_eur,
+                 json.dumps(record, ensure_ascii=False),decision,score,now),
+            )
+        conn.commit()
+        opportunities.sort(key=lambda x: (x["worthwhile"], x["net_eur_per_human_hour"] or 0), reverse=True)
+        logger.info("MicrotaskAgent: %d annunci letti, %d incarichi compatibili", len(listings), len(opportunities))
+        return {
+            "scanned": len(listings), "eligible": len(opportunities),
+            "worthwhile": sum(1 for x in opportunities if x["worthwhile"]),
+            "opportunities": opportunities[:30], "source_status": "ok",
+            "policy": "solo ricerca; nessuna candidatura, accettazione, messaggio, acquisto o pagamento",
+        }
