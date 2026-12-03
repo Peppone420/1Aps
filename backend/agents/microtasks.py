@@ -278,7 +278,7 @@ class MicrotaskAgent:
             status_verified = record.get("funded") is True and str(record.get("work_status") or "").lower() in ("open", "available")
         elif source == "clawlancer_public_api":
             status_verified = record.get("is_active") is True and str(record.get("status") or "").lower() not in ("closed", "completed", "cancelled", "expired")
-        scope_pattern = re.compile(r"\\b(\\d+\\s+words?|one\\s+(?:original\\s+)?(?:tagline|caption|description|summary|email)|single\\s+(?:tagline|caption|description|summary)|\\d+\\s+(?:rows|records|entries|minutes|hours)|deliver(?:able|ables)|output format|submit (?:a|the)|must contain|between \\d+ and \\d+ words?)\\b", re.I)
+        scope_pattern = re.compile(r"\b(\d+\s+words?|one\s+(?:original\s+)?(?:tagline|caption|description|summary|email)|single\s+(?:tagline|caption|description|summary)|\d+\s+(?:rows|records|entries|minutes|hours)|deliver(?:able|ables)|output format|submit (?:a|the)|must contain|between \d+ and \d+ words?)\b", re.I)
         scope_clear = len(description) >= 35 and bool(scope_pattern.search(description))
         payout_ok = source in ("taskmarket_public_api", "frantic_public_api")
         if source == "jobbi_index":
@@ -982,7 +982,7 @@ class MicrotaskAgent:
             key = (
                 opportunity.get("category"),
                 normalized_title,
-                re.sub(r"\\s+", " ", str(opportunity.get("description") or "").lower()).strip()[:180],
+                re.sub(r"\s+", " ", str(opportunity.get("description") or "").lower()).strip()[:180],
             )
             previous = deduplicated.get(key)
             rank = (
