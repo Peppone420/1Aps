@@ -72,7 +72,9 @@ def run_cycle(conn, agents=None):
         conn.execute("INSERT OR IGNORE INTO agents(name) VALUES(?)", (name,))
         row = conn.execute("SELECT * FROM agents WHERE name=?", (name,)).fetchone()
         force_market = name == "market" and os.getenv("APS_FORCE_MARKET", "").lower() == "true"
-        if row and (not row["enabled"] or (not force_market and not due(row, interval_min))):
+        force_microtasks = name == "microtasks" and os.getenv("APS_FORCE_MICROTASKS", "").lower() == "true"
+        forced = force_market or force_microtasks
+        if row and (not row["enabled"] or (not forced and not due(row, interval_min))):
             continue
         try:
             results[name] = _call_agent_run(a, conn)
