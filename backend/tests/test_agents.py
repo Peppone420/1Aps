@@ -60,6 +60,46 @@ class T(unittest.TestCase):
         self.assertEqual(record["payout_rail"], "stripe")
         self.assertEqual(record["budget_eur"], 3.6)
         self.assertEqual(record["url"], "https://algora.io/bounties/123")
+        self.assertEqual(record["description"], "Write 80 words for a small product page.")
+        self.assertTrue(record["token_cost_pricing_configured"])
+        self.assertEqual(record["decision"], "SHORT_TASK_WORTH_REVIEWING")
+        self.assertTrue(record["worthwhile"])
+
+    def test_jobbi_index_rejects_false_positive_technical_titles(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0, "USDC": 0.90, "USDT": 0.90}
+        base_meta = {"lane": "agent", "claims_open": True,
+                     "reward": {"amount": 20, "currency": "USD", "rail": "stripe"},
+                     "payment_state": "funded", "payout_grade": "A", "acceptance": "first_come"}
+        titles = [
+            "AI Transcription Tool",
+            "feat: gem-based themes inheritance",
+            "BOUNTY: integrate AWS Comprehend as a utility to redact data",
+            "Add ScalaDays to conference data tracker",
+            "Build a bash script to output JSON summary",
+        ]
+        for title in titles:
+            item = {"id": title, "title": title, "url": "https://example.com/task",
+                    "content_text": "This description mentions transcription, summary and data entry.",
+                    "_jobbi": base_meta}
+            self.assertIsNone(agent._jobbi_record(item), title)
+
+    def test_jobbi_index_requires_funded_payout_grade_and_rail_for_shortlist(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0, "USDC": 0.90, "USDT": 0.90}
+        item = {
+            "id": "unverified:1", "title": "Write a short product description",
+            "url": "https://example.com/task", "content_text": "Write 80 words.",
+            "_jobbi": {"lane": "agent", "claims_open": True,
+                       "reward": {"amount": 20, "currency": "USD"},
+                       "payment_state": "unknown", "payout_grade": "C"},
+        }
+        record = agent._jobbi_record(item)
+        self.assertIsNotNone(record)
+        self.assertFalse(record["worthwhile"])
+        self.assertEqual(record["decision"], "PAYOUT_NOT_VERIFIED")
 
     def test_jobbi_index_rejects_non_agent_lane_and_unrelated_technical_tasks(self):
         from backend.agents.microtasks import MicrotaskAgent
