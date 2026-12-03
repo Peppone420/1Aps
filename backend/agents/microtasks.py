@@ -321,7 +321,7 @@ class MicrotaskAgent:
             "mode": task.get("mode"),
             "expiry_time": expiry or None,
             "chain_currency_note": "USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione",
-            "expected_net_per_attempt_eur": round((value["net_if_awarded_after_fee_and_ai_eur"] or value["net_if_awarded_before_ai_cost_eur"]) * win_probability, 2),
+            "expected_net_per_attempt_eur": round((value["net_if_awarded_after_fee_and_ai_eur"] if value["net_if_awarded_after_fee_and_ai_eur"] is not None else value["net_if_awarded_before_ai_cost_eur"]) * win_probability, 2),
             "decision": value["decision"],
             "worthwhile": value["worthwhile"],
             "status": "research_only_not_applied",
