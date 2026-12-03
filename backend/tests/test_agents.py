@@ -71,11 +71,38 @@ class T(unittest.TestCase):
         self.assertEqual(record["source"], "frantic_public_api")
         self.assertEqual(record["budget_eur"], 1.8)
         self.assertEqual(record["platform_fee_estimate_eur"], 0.0)
-        self.assertEqual(record["decision"], "ACCOUNT_VERIFICATION_REQUIRED")
+        self.assertEqual(record["decision"], "MANUAL_ELIGIBILITY_AND_CRYPTO_PAYOUT_CHECK")
         self.assertFalse(record["worthwhile"])
         self.assertTrue(record["access_requires_manual_verification"])
         self.assertIsNone(agent._frantic_record(dict(item, funded=False)))
         self.assertIsNone(agent._frantic_record(dict(item, claim_slots={"capacity": 1, "occupied": 1, "available": 0})))
+
+    def test_frantic_fetch_reads_documented_board_and_public_bounty_detail(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        class Response:
+            def __init__(self, payload): self.payload = payload
+            def raise_for_status(self): return None
+            def json(self): return self.payload
+        class Session:
+            def __init__(self): self.urls = []
+            def get(self, url, timeout):
+                self.urls.append(url)
+                if url == "https://gofrantic.com/v1/board":
+                    return Response({"ok": True, "board": {"open_bounties": [{
+                        "number": 147, "title": "Write product descriptions", "price_usd": 2.0,
+                        "funded": True, "work_status": "open", "claim_slots": {"available": 4},
+                        "url": "https://gofrantic.com/bounties/147",
+                        "api_url": "https://gofrantic.com/v1/bounties/147",
+                        "actions": {"claim": {"state": "requires_identity"}},
+                    }]}})
+                return Response({"ok": True, "bounty": {"description": "Write three descriptions under 50 words."}})
+        agent = MicrotaskAgent()
+        agent.session = Session()
+        items = agent._fetch_frantic()
+        self.assertEqual(len(items), 1)
+        self.assertIn("three descriptions", items[0]["description"])
+        self.assertEqual(len(agent.session.urls), 2)
+
 
 
     def test_taskmarket_public_task_is_read_only_eligible_and_uses_actual_fee(self):
