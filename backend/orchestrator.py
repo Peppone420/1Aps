@@ -24,16 +24,16 @@ def _agent_name(agent):
 
 
 def _call_agent_run(agent, conn):
+    import inspect
     fn = agent.run
     try:
-        import inspect
         sig = inspect.signature(fn)
-        params = [p for p in sig.parameters.values()
-                  if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
-        has_varargs = any(p.kind == p.VAR_POSITIONAL for p in sig.parameters.values())
-        return fn(conn) if len(params) >= 1 or has_varargs else fn()
     except (ValueError, TypeError):
         return fn(conn)
+    params = [p for p in sig.parameters.values()
+              if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)]
+    has_varargs = any(p.kind == p.VAR_POSITIONAL for p in sig.parameters.values())
+    return fn(conn) if len(params) >= 1 or has_varargs else fn()
 
 
 def _result_summary(result, limit=1200):
