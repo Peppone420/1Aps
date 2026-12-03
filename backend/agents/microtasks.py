@@ -279,15 +279,15 @@ class MicrotaskAgent:
     def _classify_jobbi_title(self, title: str):
         """Jobbi is noisy: classify from the title only, never incidental body keywords."""
         text = title.lower()
-        if re.search(r"\\b(tool|software|api|code|script|build|integrat|implement|bug|feature|issue|plugin|developer|repository|github|logs?)\\b", text):
+        if re.search(r"\b(tool|software|api|code|script|build|integrat|implement|bug|feature|issue|plugin|developer|repository|github|logs?)\b", text):
             return None
         patterns = {
-            "transcription": r"\\b(transcribe|transcription task|audio transcription)\\b",
-            "copywriting": r"\\b(write|draft|create)\\b.{0,70}\\b(product description|tagline|slogan|short copy|ad headline|meta description|email subject|product blurb|caption)\\b|\\b(product description|tagline|slogan|short copy|ad headline|meta description|email subject|product blurb)\\b",
-            "translation": r"\\b(translate|translation task|locali[sz]e)\\b",
-            "proofreading": r"\\b(proofread|proofreading|grammar correction|spelling correction|copy edit)\\b",
-            "data_entry": r"\\b(data entry|enter data|spreadsheet update|clean spreadsheet|data cleanup|web research|lead list)\\b",
-            "summarization": r"\\b(summarize|summarise|write meeting notes|meeting notes|short summary)\\b",
+            "transcription": r"\b(transcribe|transcription task|audio transcription)\b",
+            "copywriting": r"\b(write|draft|create)\b.{0,70}\b(product description|tagline|slogan|short copy|ad headline|meta description|email subject|product blurb|caption)\b|\b(product description|tagline|slogan|short copy|ad headline|meta description|email subject|product blurb)\b",
+            "translation": r"\b(translate|translation task|locali[sz]e)\b",
+            "proofreading": r"\b(proofread|proofreading|grammar correction|spelling correction|copy edit)\b",
+            "data_entry": r"\b(data entry|enter data|spreadsheet update|clean spreadsheet|data cleanup|web research|lead list)\b",
+            "summarization": r"\b(summarize|summarise|write meeting notes|meeting notes|short summary)\b",
         }
         defaults = {
             "transcription": (10, 500), "copywriting": (5, 180),
@@ -327,7 +327,7 @@ class MicrotaskAgent:
         if not url.startswith("https://"):
             return None
         category, review_minutes, output_tokens = classification
-        words_match = re.search(r"\\b([0-9][0-9,]{0,5})\\s+words?\\b", body, re.I)
+        words_match = re.search(r"\b([0-9][0-9,]{0,5})\s+words?\b", body, re.I)
         requested_words = int(words_match.group(1).replace(",", "")) if words_match else 0
         if requested_words:
             output_tokens = max(output_tokens, int(requested_words * 1.5))
