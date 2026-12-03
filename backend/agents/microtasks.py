@@ -157,6 +157,32 @@ class MicrotaskAgent:
         result["award_probability_assumption"] = data["probability_of_sale"]
         return result
 
+    def _value_metrics(self, budget_eur: float, economics: dict, review_minutes: int, output_tokens: int):
+        """Rank small gigs by payout per token and human minute."""
+        total_tokens = max(1, int(economics["estimated_input_tokens"]) + int(output_tokens))
+        net_awarded = max(0.0, budget_eur - economics["platform_fee_estimate_eur"] - economics["token_cost_eur"])
+        net_per_1000_tokens = net_awarded * 1000 / total_tokens
+        net_per_human_hour = net_awarded * 60 / max(1, review_minutes)
+        min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
+        min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
+        worthwhile = net_awarded > 0 and net_per_human_hour >= min_hourly and net_per_1000_tokens >= min_per_1000
+        if net_awarded <= 0:
+            decision = "REJECT_OR_REDUNDANT_PLATFORM_FEE"
+        elif not worthwhile:
+            decision = "LOW_TOKEN_OR_TIME_EFFICIENCY"
+        else:
+            decision = "SHORT_TASK_WORTH_REVIEWING"
+        return {
+            "net_if_awarded_after_fee_and_ai_eur": round(net_awarded, 2),
+            "total_estimated_tokens": total_tokens,
+            "net_eur_per_1000_tokens": round(net_per_1000_tokens, 4),
+            "net_eur_per_human_hour_if_awarded": round(net_per_human_hour, 2),
+            "min_net_hourly_threshold_eur": min_hourly,
+            "min_net_per_1000_tokens_threshold_eur": min_per_1000,
+            "worthwhile": worthwhile,
+            "decision": decision,
+        }
+
     def _fetch_feed(self):
         response = self.session.get(self.FEED_URL, timeout=self.timeout)
         response.raise_for_status()
@@ -203,9 +229,9 @@ class MicrotaskAgent:
             economics = self._economics(budget_eur, body, review_minutes, output_tokens)
             # Fixed-price listings only; low-value work is filtered by the platform's
             # published minimum commission and the target net return per human hour.
-            net_if_awarded = budget_eur - economics["platform_fee_estimate_eur"] - economics["token_cost_eur"]
-            score = round(max(0, economics["net_eur_per_human_hour"] or 0), 2)
-            decision = economics["decision"]
+            value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+            score = round(value["net_eur_per_1000_tokens"], 4)
+            decision = value["decision"]
             external_id = "freelancer_" + __import__("hashlib").sha1(url.encode()).hexdigest()[:20]
             record = {
                 "external_id": external_id, "title": title, "url": url,
@@ -213,7 +239,12 @@ class MicrotaskAgent:
                 "budget_original": amount, "currency": currency,
                 "budget_eur": round(budget_eur, 2),
                 "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
-                "net_if_awarded_before_human_time_eur": round(net_if_awarded, 2),
+                "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
+                "total_estimated_tokens": value["total_estimated_tokens"],
+                "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
+                "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
+                "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
+                "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
                 "estimated_ai_cost_eur": economics["token_cost_eur"],
                 "estimated_human_review_minutes": review_minutes,
                 "estimated_input_tokens": economics["estimated_input_tokens"],
@@ -223,7 +254,7 @@ class MicrotaskAgent:
                 "expected_net_30d_eur": economics["expected_net_30d_eur"],
                 "net_eur_per_human_hour": economics["net_eur_per_human_hour"],
                 "decision": decision,
-                "worthwhile": economics["worthwhile"],
+                "worthwhile": value["worthwhile"],
                 "status": "research_only_not_applied",
             }
             opportunities.append(record)
@@ -236,11 +267,11 @@ class MicrotaskAgent:
                  json.dumps(record, ensure_ascii=False),decision,score,now),
             )
         conn.commit()
-        opportunities.sort(key=lambda x: (x["worthwhile"], x["net_eur_per_human_hour"] or 0), reverse=True)
+        opportunities.sort(key=lambda x: (x["worthwhile"], x["net_eur_per_1000_tokens"], x["net_eur_per_human_hour_if_awarded"]), reverse=True)
         logger.info("MicrotaskAgent: %d annunci letti, %d incarichi compatibili", len(listings), len(opportunities))
         return {
             "scanned": len(listings), "eligible": len(opportunities),
             "worthwhile": sum(1 for x in opportunities if x["worthwhile"]),
             "opportunities": opportunities[:30], "source_status": "ok",
-            "policy": "solo ricerca; nessuna candidatura, accettazione, messaggio, acquisto o pagamento",
+            "policy": "lavoretti sporadici; priorità a netto per 1.000 token e netto per ora umana; nessuna candidatura, accettazione, messaggio, acquisto o pagamento",
         }
