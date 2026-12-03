@@ -121,7 +121,10 @@ class MicrotaskAgent:
             else:
                 review = max(default_minutes, 60)
         elif category == "copywriting":
-            review = max(default_minutes, int(requested_words / 80) + 15) if requested_words else max(default_minutes, 45)
+            if default_minutes <= 5:
+                review = max(default_minutes, int(requested_words / 100) + 1) if requested_words else default_minutes
+            else:
+                review = max(default_minutes, int(requested_words / 80) + 15) if requested_words else max(default_minutes, 45)
         elif category == "translation":
             review = max(default_minutes, int(requested_words / 100) + 15) if requested_words else max(default_minutes, 45)
         elif category == "proofreading":
@@ -300,7 +303,7 @@ class MicrotaskAgent:
             r"\b(taglines?|slogans?|short copy|ad headlines?|meta descriptions?|email subjects?|product blurbs?|captions?)\b",
             body, re.I,
         ):
-            review_minutes, output_tokens = 5, 180
+            review_minutes, output_tokens = 2, 80
         else:
             review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
         economics = self._economics(
@@ -311,6 +314,14 @@ class MicrotaskAgent:
         network_cost = 0.02 * self._rates["USD"]
         economics["platform_fee_estimate_eur"] = round(platform_fee + network_cost, 4)
         value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+        # Do not clutter the radar with pennies that cannot cover Base gas or
+        # fail the user's minimum token/time-efficiency thresholds.
+        if (
+            value["net_if_awarded_before_ai_cost_eur"] <= 0
+            or value["net_eur_per_human_hour_if_awarded"] < value["min_net_hourly_threshold_eur"]
+            or value["net_eur_per_1000_tokens"] < value["min_net_per_1000_tokens_threshold_eur"]
+        ):
+            return None
         return {
             "external_id": "clawlancer_" + listing_id,
             "title": title,
@@ -485,7 +496,7 @@ class MicrotaskAgent:
                     text, re.I,
                 ):
                     # Tiny copy tasks have a much smaller output/review envelope.
-                    return category, 5, 180
+                    return category, 2, 80
                 return category, minutes, tokens
         return None
 
