@@ -142,11 +142,28 @@ class MicrotaskAgent:
         fee_floor = 5.0 * self._rates["USD"] if platform_fee_floor_eur is None else platform_fee_floor_eur
         platform_fee = max(budget_eur * platform_fee_pct, fee_floor)
         fixed_cost = max(0.0, platform_fee - budget_eur * platform_fee_pct)
-        # GitHub Actions exposes unset repository variables as empty strings.
-        input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS") or "0")
-        output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS") or "0")
-        pricing_configured = input_rate > 0 and output_rate > 0
+        # Prefer explicit EUR rates. If none are configured, use Google's
+        # published paid standard text rates as a conservative estimate rather
+        # than treating missing configuration as free tokens.
+        input_setting = os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS")
+        output_setting = os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS")
         zero_cost_confirmed = os.getenv("APS_MICROTASK_TOKEN_COST_CONFIRMED_ZERO", "").lower() == "true"
+        use_paid_fallback = os.getenv("APS_MICROTASK_USE_PAID_PRICE_FALLBACK", "true").lower() == "true"
+        pricing_source = "explicit_eur_rates"
+        if input_setting not in (None, "") and output_setting not in (None, ""):
+            input_rate = float(input_setting)
+            output_rate = float(output_setting)
+        elif zero_cost_confirmed:
+            input_rate = output_rate = 0.0
+            pricing_source = "explicit_zero_cost_confirmation"
+        elif use_paid_fallback and self._rates.get("USD", 0) > 0:
+            input_rate = 0.25 * self._rates["USD"]
+            output_rate = 1.50 * self._rates["USD"]
+            pricing_source = "google_paid_standard_fallback"
+        else:
+            input_rate = output_rate = 0.0
+            pricing_source = "unpriced"
+        pricing_configured = (input_rate > 0 and output_rate > 0) or zero_cost_confirmed
         data = {
             "price_eur": budget_eur,
             "expected_sales_30d": 1,
@@ -173,6 +190,7 @@ class MicrotaskAgent:
         result["token_cost_zero_explicitly_confirmed"] = zero_cost_confirmed
         result["token_input_rate_eur_per_million"] = input_rate
         result["token_output_rate_eur_per_million"] = output_rate
+        result["token_cost_pricing_source"] = pricing_source
         return result
 
     def _value_metrics(self, budget_eur: float, economics: dict, review_minutes: int, output_tokens: int):
@@ -343,6 +361,7 @@ class MicrotaskAgent:
             "estimated_ai_cost_eur": economics["token_cost_eur"],
             "token_cost_pricing_configured": value["token_cost_pricing_configured"],
             "token_cost_zero_explicitly_confirmed": economics["token_cost_zero_explicitly_confirmed"],
+            "token_cost_pricing_source": economics.get("token_cost_pricing_source", "unpriced"),
             "estimated_human_review_minutes": review_minutes,
             "estimated_input_tokens": economics["estimated_input_tokens"],
             "estimated_output_tokens": output_tokens,
