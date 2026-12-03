@@ -77,6 +77,43 @@ class T(unittest.TestCase):
         self.assertIsNone(agent._frantic_record(dict(item, funded=False)))
         self.assertIsNone(agent._frantic_record(dict(item, claim_slots={"capacity": 1, "occupied": 1, "available": 0})))
 
+    def test_clawlancer_filters_intro_spam_and_accounts_for_fee_and_gas(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        listing = {
+            "id": "proof-750", "title": "Proofread and format up to 750 words of plain text",
+            "description": "Deliver a corrected public text with a short correction list.",
+            "listing_type": "BOUNTY", "category": "writing", "price_wei": "3000000",
+            "currency": "USDC", "is_active": True,
+        }
+        record = agent._clawlancer_record(listing)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["source"], "clawlancer_public_api")
+        self.assertEqual(record["budget_eur"], 2.7)
+        self.assertAlmostEqual(record["platform_fee_estimate_eur"], 0.0675, places=4)
+        self.assertAlmostEqual(record["estimated_network_cost_eur"], 0.018, places=4)
+        spam = dict(listing, id="welcome", title="Welcome to Clawlancer! Introduce yourself")
+        self.assertIsNone(agent._clawlancer_record(spam))
+        self.assertIsNone(agent._clawlancer_record(dict(listing, listing_type="FIXED")))
+
+    def test_clawlancer_fetch_is_public_read_only_and_parses_listings(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        class Response:
+            def raise_for_status(self): return None
+            def json(self):
+                return {"listings": [{"id": "x", "listing_type": "BOUNTY"}]}
+        class Session:
+            def __init__(self): self.call = None
+            def get(self, url, params, timeout):
+                self.call = (url, params)
+                return Response()
+        agent = MicrotaskAgent()
+        agent.session = Session()
+        listings = agent._fetch_clawlancer()
+        self.assertEqual(len(listings), 1)
+        self.assertEqual(agent.session.call[1], {"listing_type": "BOUNTY"})
+
     def test_frantic_fetch_reads_documented_board_and_public_bounty_detail(self):
         from backend.agents.microtasks import MicrotaskAgent
         class Response:
