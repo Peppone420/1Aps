@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T01:19:37+00:00",
+  "generated_at": "2026-12-03T01:22:00+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -21,7 +21,7 @@
       "quote_time": "2026-12-03T01:17:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "symbol": "ETH",
@@ -33,7 +33,7 @@
       "quote_time": "2026-12-03T01:17:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T01:19:35+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "symbol": "SOL",
@@ -45,7 +45,7 @@
       "quote_time": "2026-12-03T01:17:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T01:19:35+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     }
   ],
   "financial_alerts": [
@@ -95,21 +95,21 @@
       "label": "Bitcoin",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 59116.23, \"sma20\": 61344.823, \"sma50\": 71666.3224, \"rsi14\": 36.509002818730345, \"return30d_pct\": -23.370226942034666, \"return90d_pct\": -26.393645045579206, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T01:19:35+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 1654.03, \"sma20\": 1718.0459999999998, \"sma50\": 2061.3644, \"rsi14\": 36.233498696712346, \"return30d_pct\": -27.167647874734158, \"return90d_pct\": -33.428988855393804, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T01:19:35+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "symbol": "SOL",
       "label": "Solana",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 70.77, \"sma20\": 71.63300000000001, \"sma50\": 86.55059999999999, \"rsi14\": 42.73656152820966, \"return30d_pct\": -23.615758229897477, \"return90d_pct\": -31.170978408869864, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T01:19:35+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     }
   ],
   "basketball_quotes": [
@@ -272,16 +272,16 @@
       "event_id": "scanodds-la-clippers-minnesota-timberwolves",
       "home_team": "LA Clippers",
       "away_team": "Minnesota Timberwolves",
-      "commence_time": "2026-12-03T01:19:33.277984+00:00",
+      "commence_time": "2026-12-03T01:21:56.774885+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 2.5,
       "away_odds": 1.5263,
       "outcomes_json": "[{\"name\": \"LA Clippers\", \"price\": 2.5}, {\"name\": \"Minnesota Timberwolves\", \"price\": 1.5263}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 8,
@@ -289,16 +289,16 @@
       "event_id": "scanodds-phoenix-suns-sacramento-kings",
       "home_team": "Phoenix Suns",
       "away_team": "Sacramento Kings",
-      "commence_time": "2026-12-03T01:19:33.277984+00:00",
+      "commence_time": "2026-12-03T01:21:56.774885+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.2703,
       "away_odds": 3.8,
       "outcomes_json": "[{\"name\": \"Phoenix Suns\", \"price\": 1.2703}, {\"name\": \"Sacramento Kings\", \"price\": 3.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 42,
@@ -330,9 +330,9 @@
       "away_odds": 1.4695,
       "outcomes_json": "[{\"name\": \"American International Yellow Jackets\", \"price\": 2.51}, {\"name\": \"Adelphi Panthers\", \"price\": 1.4695}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 57,
@@ -347,9 +347,9 @@
       "away_odds": 4.4,
       "outcomes_json": "[{\"name\": \"Anderson (SC) Trojans\", \"price\": 1.1799}, {\"name\": \"Emory & Henry Wasps\", \"price\": 4.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 63,
@@ -364,9 +364,9 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"Assumption Greyhound\", \"price\": 1.3704}, {\"name\": \"Pace Setters\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 58,
@@ -381,9 +381,9 @@
       "away_odds": 1.8197,
       "outcomes_json": "[{\"name\": \"Barry Buccaneers\", \"price\": 1.8772}, {\"name\": \"Lynn Fighting Knights\", \"price\": 1.8197}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 75,
@@ -398,9 +398,9 @@
       "away_odds": 2.7,
       "outcomes_json": "[{\"name\": \"Bentley Falcons\", \"price\": 1.4049}, {\"name\": \"Southern New Hampshire Penmen\", \"price\": 2.7}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 69,
@@ -415,9 +415,9 @@
       "away_odds": 2.7,
       "outcomes_json": "[{\"name\": \"Bluefield State Big Blues\", \"price\": 1.4049}, {\"name\": \"Johnson C. Smith Golden Bulls\", \"price\": 2.7}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 43,
@@ -449,9 +449,9 @@
       "away_odds": 1.8621,
       "outcomes_json": "[{\"name\": \"Charleston (WV) Golden Eagles\", \"price\": 1.813}, {\"name\": \"Fairmont State Fighting Falcons\", \"price\": 1.8621}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 90,
@@ -483,9 +483,9 @@
       "away_odds": 2.15,
       "outcomes_json": "[{\"name\": \"Chestnut Hill Griffins\", \"price\": 1.6211}, {\"name\": \"Holy Family Tigers\", \"price\": 2.15}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 26,
@@ -551,9 +551,9 @@
       "away_odds": 6.6,
       "outcomes_json": "[{\"name\": \"Davis & Elkins Senators\", \"price\": 1.08}, {\"name\": \"West Virginia Wesleyan Bobcats\", \"price\": 6.6}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 38,
@@ -585,9 +585,9 @@
       "away_odds": 1.7519,
       "outcomes_json": "[{\"name\": \"Drury Panthers\", \"price\": 1.9615}, {\"name\": \"Rockhurst Hawks\", \"price\": 1.7519}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 80,
@@ -670,9 +670,9 @@
       "away_odds": 2.56,
       "outcomes_json": "[{\"name\": \"Ferrum Panthers\", \"price\": 1.4505}, {\"name\": \"Belmont Abbey Crusaders\", \"price\": 2.56}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 71,
@@ -687,9 +687,9 @@
       "away_odds": 1.9259,
       "outcomes_json": "[{\"name\": \"Flagler Saints\", \"price\": 1.7812}, {\"name\": \"Augusta Jaguars\", \"price\": 1.9259}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 67,
@@ -704,9 +704,9 @@
       "away_odds": 1.8475,
       "outcomes_json": "[{\"name\": \"Florida Tech Panthers\", \"price\": 1.8475}, {\"name\": \"Eckerd Tritons\", \"price\": 1.8475}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 61,
@@ -721,9 +721,9 @@
       "away_odds": 1.5587,
       "outcomes_json": "[{\"name\": \"Francis Marion Patriots\", \"price\": 2.27}, {\"name\": \"Emmanuel (GA) Lions\", \"price\": 1.5587}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 72,
@@ -738,9 +738,9 @@
       "away_odds": 1.5814,
       "outcomes_json": "[{\"name\": \"Franklin Pierce Ravens\", \"price\": 2.22}, {\"name\": \"Southern Connecticut State Owls\", \"price\": 1.5814}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 10,
@@ -772,9 +772,9 @@
       "away_odds": 4.4,
       "outcomes_json": "[{\"name\": \"Georgia College Bobcats\", \"price\": 1.1701}, {\"name\": \"Clayton State Lakers\", \"price\": 4.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 60,
@@ -789,9 +789,9 @@
       "away_odds": 7.55,
       "outcomes_json": "[{\"name\": \"Glenville State Pioneers\", \"price\": 1.055}, {\"name\": \"Point Park Pioneers\", \"price\": 7.55}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 77,
@@ -806,9 +806,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Goldey-Beacom Lightning\", \"price\": 1.4695}, {\"name\": \"Wilmington Wildcats\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 15,
@@ -857,9 +857,9 @@
       "away_odds": 2.1,
       "outcomes_json": "[{\"name\": \"Illinois Springfield Prairie Stars\", \"price\": 1.6494}, {\"name\": \"Indianapolis Greyhounds\", \"price\": 2.1}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 33,
@@ -908,9 +908,9 @@
       "away_odds": 2.85,
       "outcomes_json": "[{\"name\": \"Lander Bearcats\", \"price\": 1.3704}, {\"name\": \"Columbus State Cougars\", \"price\": 2.85}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 94,
@@ -925,9 +925,9 @@
       "away_odds": 1.6494,
       "outcomes_json": "[{\"name\": \"Lincoln Missouri Blue Tigers\", \"price\": 2.1}, {\"name\": \"Missouri St Louis Tritons\", \"price\": 1.6494}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 83,
@@ -1010,9 +1010,9 @@
       "away_odds": 1.1799,
       "outcomes_json": "[{\"name\": \"Mars Hill Lions\", \"price\": 4.4}, {\"name\": \"Lenoir-Rhyne Bears\", \"price\": 1.1799}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 45,
@@ -1078,9 +1078,9 @@
       "away_odds": 2.77,
       "outcomes_json": "[{\"name\": \"Miami Hurricanes\", \"price\": 1.4202}, {\"name\": \"Alabama Crimson Tide\", \"price\": 2.77}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 12,
@@ -1112,9 +1112,9 @@
       "away_odds": 1.6494,
       "outcomes_json": "[{\"name\": \"Middle Georgia State Knights\", \"price\": 2.1}, {\"name\": \"Georgia Southwestern Hurricanes\", \"price\": 1.6494}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 103,
@@ -1129,9 +1129,9 @@
       "away_odds": 7.4,
       "outcomes_json": "[{\"name\": \"Mississippi State Bulldogs\", \"price\": 1.08}, {\"name\": \"Georgia Tech Yellow Jackets\", \"price\": 7.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 95,
@@ -1146,9 +1146,9 @@
       "away_odds": 2.17,
       "outcomes_json": "[{\"name\": \"Missouri S&T Miners\", \"price\": 1.6098}, {\"name\": \"McKendree Bearcats\", \"price\": 2.17}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 78,
@@ -1180,9 +1180,9 @@
       "away_odds": 1.8475,
       "outcomes_json": "[{\"name\": \"Mount Olive Trojans\", \"price\": 1.8475}, {\"name\": \"Barton Bulldogs\", \"price\": 1.8475}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 86,
@@ -1231,9 +1231,9 @@
       "away_odds": 3.55,
       "outcomes_json": "[{\"name\": \"Nebraska Cornhuskers\", \"price\": 1.2703}, {\"name\": \"Ohio State Buckeyes\", \"price\": 3.55}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 105,
@@ -1248,9 +1248,9 @@
       "away_odds": 5.8,
       "outcomes_json": "[{\"name\": \"Nevada Wolf Pack\", \"price\": 1.13}, {\"name\": \"Pacific Tigers\", \"price\": 5.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 23,
@@ -1299,9 +1299,9 @@
       "away_odds": 1.2,
       "outcomes_json": "[{\"name\": \"Northwest Missouri State Bearcats\", \"price\": 4.1}, {\"name\": \"Washburn Ichabods\", \"price\": 1.2}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 51,
@@ -1384,9 +1384,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Palm Beach Atlantic Sailfish\", \"price\": 1.4695}, {\"name\": \"Embry-Riddle (FL) Eagles\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 53,
@@ -1401,9 +1401,9 @@
       "away_odds": 1.8772,
       "outcomes_json": "[{\"name\": \"Post Eagles\", \"price\": 1.8197}, {\"name\": \"Felician Golden Falcons\", \"price\": 1.8772}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 21,
@@ -1435,9 +1435,9 @@
       "away_odds": 1.2703,
       "outcomes_json": "[{\"name\": \"Saint Leo Lions\", \"price\": 3.4}, {\"name\": \"Florida Southern Moccasins\", \"price\": 1.2703}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 82,
@@ -1469,9 +1469,9 @@
       "away_odds": 1.9009,
       "outcomes_json": "[{\"name\": \"San Francisco Dons\", \"price\": 1.8475}, {\"name\": \"UNLV Rebels\", \"price\": 1.9009}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 106,
@@ -1486,9 +1486,9 @@
       "away_odds": 6.3,
       "outcomes_json": "[{\"name\": \"Santa Clara Broncos\", \"price\": 1.11}, {\"name\": \"Fresno State Bulldogs\", \"price\": 6.3}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 41,
@@ -1537,9 +1537,9 @@
       "away_odds": 2.08,
       "outcomes_json": "[{\"name\": \"Southern Miss Golden Eagles\", \"price\": 1.6993}, {\"name\": \"Tulane Green Waves\", \"price\": 2.08}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 24,
@@ -1554,9 +1554,9 @@
       "away_odds": 1.4695,
       "outcomes_json": "[{\"name\": \"Southern Wesleyan Warriors\", \"price\": 2.51}, {\"name\": \"Young Harris Mountain Lions\", \"price\": 1.4695}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 97,
@@ -1571,9 +1571,9 @@
       "away_odds": 1.6803,
       "outcomes_json": "[{\"name\": \"Southwest Baptist Bearcats\", \"price\": 2.05}, {\"name\": \"William Jewell Cardinals\", \"price\": 1.6803}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 13,
@@ -1605,9 +1605,9 @@
       "away_odds": 2.38,
       "outcomes_json": "[{\"name\": \"Tampa Spartans\", \"price\": 1.5102}, {\"name\": \"Rollins Tars\", \"price\": 2.38}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 102,
@@ -1622,9 +1622,9 @@
       "away_odds": 5.8,
       "outcomes_json": "[{\"name\": \"Texas A&M Aggies\", \"price\": 1.13}, {\"name\": \"Stanford Cardinal\", \"price\": 5.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 87,
@@ -1656,9 +1656,9 @@
       "away_odds": 3.8,
       "outcomes_json": "[{\"name\": \"Thomas Jefferson Rams\", \"price\": 1.2299}, {\"name\": \"Georgian Court Lions\", \"price\": 3.8}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 76,
@@ -1707,9 +1707,9 @@
       "away_odds": 7.4,
       "outcomes_json": "[{\"name\": \"USC Trojans\", \"price\": 1.08}, {\"name\": \"Washington Huskies\", \"price\": 7.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 29,
@@ -1741,9 +1741,9 @@
       "away_odds": 3.4,
       "outcomes_json": "[{\"name\": \"Upper Iowa Peacocks\", \"price\": 1.2703}, {\"name\": \"Truman State Bulldogs\", \"price\": 3.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 100,
@@ -1758,9 +1758,9 @@
       "away_odds": 1.8475,
       "outcomes_json": "[{\"name\": \"Utah Utes\", \"price\": 1.885}, {\"name\": \"California Golden Bears\", \"price\": 1.8475}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 81,
@@ -1775,9 +1775,9 @@
       "away_odds": 1.7519,
       "outcomes_json": "[{\"name\": \"Valdosta State Blazers\", \"price\": 1.9615}, {\"name\": \"Alabama Huntsville Chargers\", \"price\": 1.7519}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 52,
@@ -1826,9 +1826,9 @@
       "away_odds": 2.56,
       "outcomes_json": "[{\"name\": \"Wheeling Cardinals\", \"price\": 1.4505}, {\"name\": \"Concord Mountain Lions\", \"price\": 2.56}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 31,
@@ -1843,9 +1843,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Wingate Bulldogs\", \"price\": 1.4695}, {\"name\": \"Chowan Hawks\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 99,
@@ -1860,9 +1860,9 @@
       "away_odds": 7.2,
       "outcomes_json": "[{\"name\": \"Wyoming Cowboys\", \"price\": 1.08}, {\"name\": \"Austin Peay Governors\", \"price\": 7.2}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 19,
@@ -1938,16 +1938,16 @@
       "event_id": "scanodds-bridgeport-purple-knights-dominican-ny-chargers",
       "home_team": "Bridgeport Purple Knights",
       "away_team": "Dominican (NY) Chargers",
-      "commence_time": "2026-12-03T01:19:33.277984+00:00",
+      "commence_time": "2026-12-03T01:21:56.774885+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.8,
       "away_odds": 1.9009,
       "outcomes_json": "[{\"name\": \"Bridgeport Purple Knights\", \"price\": 1.8}, {\"name\": \"Dominican (NY) Chargers\", \"price\": 1.9009}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     },
     {
       "id": 44,
@@ -1955,16 +1955,16 @@
       "event_id": "scanodds-erskine-flying-fleet-shorter-hawks",
       "home_team": "Erskine Flying Fleet",
       "away_team": "Shorter Hawks",
-      "commence_time": "2026-12-03T01:19:33.277984+00:00",
+      "commence_time": "2026-12-03T01:21:56.774885+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 2.7,
       "away_odds": 1.4,
       "outcomes_json": "[{\"name\": \"Erskine Flying Fleet\", \"price\": 2.7}, {\"name\": \"Shorter Hawks\", \"price\": 1.4}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T01:19:33.277984+00:00",
+      "observed_at": "2026-12-03T01:21:56.774885+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-03T01:19:34+00:00"
+      "updated_at": "2026-12-03T01:21:58+00:00"
     }
   ],
   "strategies": [
@@ -1973,35 +1973,35 @@
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-03T01:19:34+00:00"
+      "updated": "2026-12-03T01:21:58+00:00"
     },
     {
       "name": "services_it",
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.27,
       "status": "candidate",
-      "updated": "2026-12-03T01:19:34+00:00"
+      "updated": "2026-12-03T01:21:58+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-03T01:19:34+00:00"
+      "updated": "2026-12-03T01:21:58+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-03T01:19:34+00:00"
+      "updated": "2026-12-03T01:21:58+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-03T01:19:34+00:00"
+      "updated": "2026-12-03T01:21:58+00:00"
     }
   ],
   "agents": [
@@ -2015,21 +2015,21 @@
     {
       "name": "automation",
       "enabled": 1,
-      "last_run": "2026-12-03T00:21:06+00:00",
+      "last_run": "2026-12-03T01:21:58+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "basketball",
       "enabled": 1,
-      "last_run": "2026-12-03T01:19:34+00:00",
+      "last_run": "2026-12-03T01:21:58+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "financial",
       "enabled": 1,
-      "last_run": "2026-12-03T01:19:37+00:00",
+      "last_run": "2026-12-03T01:22:00+00:00",
       "last_status": "ok",
       "errors": 0
     },
@@ -2043,27 +2043,199 @@
     {
       "name": "microtasks",
       "enabled": 1,
-      "last_run": "2026-12-03T01:19:32+00:00",
-      "last_status": "ok",
-      "errors": 2
+      "last_run": "2026-12-03T01:21:55+00:00",
+      "last_status": "error: '<' not supported between instances of 'float' and 'NoneType'",
+      "errors": 3
     },
     {
       "name": "security",
       "enabled": 1,
-      "last_run": "2026-12-03T01:19:37+00:00",
+      "last_run": "2026-12-03T01:22:00+00:00",
       "last_status": "ok",
       "errors": 0
     },
     {
       "name": "strategy",
       "enabled": 1,
-      "last_run": "2026-12-03T01:19:34+00:00",
+      "last_run": "2026-12-03T01:21:58+00:00",
       "last_status": "ok",
       "errors": 2
     }
   ],
   "opportunities": [],
   "microtask_opportunities": [
+    {
+      "external_id": "jobbi_algora:daytona/content#13",
+      "title": "AI Transcription Tool",
+      "url": "https://github.com/daytona/content/issues/13",
+      "category": "transcription",
+      "currency": "USD",
+      "budget_original": 150.0,
+      "budget_eur": 138.17,
+      "economics_json": "{\"external_id\": \"jobbi_algora:daytona/content#13\", \"title\": \"AI Transcription Tool\", \"url\": \"https://github.com/daytona/content/issues/13\", \"source\": \"jobbi_index\", \"source_board\": \"Algora\", \"source_index\": \"jobbi.org\", \"category\": \"transcription\", \"budget_original\": 150.0, \"currency\": \"USD\", \"budget_eur\": 138.17, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 138.17, \"net_if_awarded_before_ai_cost_eur\": 138.17, \"total_estimated_tokens\": 2176, \"net_eur_per_1000_tokens\": 63.4977, \"net_eur_per_human_hour_if_awarded\": 138.17, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 60, \"estimated_input_tokens\": 1276, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Maintainer merges the PR and rewards the bounty\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"B\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://algora.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 63.4977,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "Algora",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 138.17,
+      "net_if_awarded_before_ai_cost_eur": 138.17,
+      "total_estimated_tokens": 2176,
+      "net_eur_per_1000_tokens": 63.4977,
+      "net_eur_per_human_hour_if_awarded": 138.17,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0015,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 60,
+      "estimated_input_tokens": 1276,
+      "estimated_output_tokens": 900,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Maintainer merges the PR and rewards the bounty",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "B",
+      "payout_rail": "stripe",
+      "source_board_url": "https://algora.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
+      "external_id": "jobbi_issuehunt:jekyll/jekyll#7344",
+      "title": "feat: gem-based themes inheritance",
+      "url": "https://oss.issuehunt.io/r/jekyll/jekyll/issues/7344",
+      "category": "summarization",
+      "currency": "USD",
+      "budget_original": 62.0,
+      "budget_eur": 57.11,
+      "economics_json": "{\"external_id\": \"jobbi_issuehunt:jekyll/jekyll#7344\", \"title\": \"feat: gem-based themes inheritance\", \"url\": \"https://oss.issuehunt.io/r/jekyll/jekyll/issues/7344\", \"source\": \"jobbi_index\", \"source_board\": \"IssueHunt\", \"source_index\": \"jobbi.org\", \"category\": \"summarization\", \"budget_original\": 62.0, \"currency\": \"USD\", \"budget_eur\": 57.11, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 57.11, \"net_if_awarded_before_ai_cost_eur\": 57.11, \"total_estimated_tokens\": 1978, \"net_eur_per_1000_tokens\": 28.8726, \"net_eur_per_human_hour_if_awarded\": 114.22, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0013, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 30, \"estimated_input_tokens\": 1278, \"estimated_output_tokens\": 700, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"C\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://oss.issuehunt.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 28.8726,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "IssueHunt",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 57.11,
+      "net_if_awarded_before_ai_cost_eur": 57.11,
+      "total_estimated_tokens": 1978,
+      "net_eur_per_1000_tokens": 28.8726,
+      "net_eur_per_human_hour_if_awarded": 114.22,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0013,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 30,
+      "estimated_input_tokens": 1278,
+      "estimated_output_tokens": 700,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "C",
+      "payout_rail": "stripe",
+      "source_board_url": "https://oss.issuehunt.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
+      "external_id": "jobbi_algora:arakoodev/EdgeChains#290",
+      "title": "BOUNTY: integrate AWS Comprehend as a utility to redact data",
+      "url": "https://github.com/arakoodev/EdgeChains/issues/290",
+      "category": "transcription",
+      "currency": "USD",
+      "budget_original": 50.0,
+      "budget_eur": 46.06,
+      "economics_json": "{\"external_id\": \"jobbi_algora:arakoodev/EdgeChains#290\", \"title\": \"BOUNTY: integrate AWS Comprehend as a utility to redact data\", \"url\": \"https://github.com/arakoodev/EdgeChains/issues/290\", \"source\": \"jobbi_index\", \"source_board\": \"Algora\", \"source_index\": \"jobbi.org\", \"category\": \"transcription\", \"budget_original\": 50.0, \"currency\": \"USD\", \"budget_eur\": 46.06, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 46.06, \"net_if_awarded_before_ai_cost_eur\": 46.06, \"total_estimated_tokens\": 2170, \"net_eur_per_1000_tokens\": 21.224, \"net_eur_per_human_hour_if_awarded\": 46.06, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 60, \"estimated_input_tokens\": 1270, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Maintainer merges the PR and rewards the bounty\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"B\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://algora.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 21.224,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "Algora",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 46.06,
+      "net_if_awarded_before_ai_cost_eur": 46.06,
+      "total_estimated_tokens": 2170,
+      "net_eur_per_1000_tokens": 21.224,
+      "net_eur_per_human_hour_if_awarded": 46.06,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0015,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 60,
+      "estimated_input_tokens": 1270,
+      "estimated_output_tokens": 900,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Maintainer merges the PR and rewards the bounty",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "B",
+      "payout_rail": "stripe",
+      "source_board_url": "https://algora.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
+      "external_id": "jobbi_issuehunt:BoostIO/Boostnote#3011",
+      "title": "Mouse click to create markdown notes is not idempotent",
+      "url": "https://oss.issuehunt.io/r/BoostIO/Boostnote/issues/3011",
+      "category": "summarization",
+      "currency": "USD",
+      "budget_original": 40.0,
+      "budget_eur": 36.85,
+      "economics_json": "{\"external_id\": \"jobbi_issuehunt:BoostIO/Boostnote#3011\", \"title\": \"Mouse click to create markdown notes is not idempotent\", \"url\": \"https://oss.issuehunt.io/r/BoostIO/Boostnote/issues/3011\", \"source\": \"jobbi_index\", \"source_board\": \"IssueHunt\", \"source_index\": \"jobbi.org\", \"category\": \"summarization\", \"budget_original\": 40.0, \"currency\": \"USD\", \"budget_eur\": 36.85, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 36.84, \"net_if_awarded_before_ai_cost_eur\": 36.85, \"total_estimated_tokens\": 1997, \"net_eur_per_1000_tokens\": 18.45, \"net_eur_per_human_hour_if_awarded\": 73.69, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0013, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 30, \"estimated_input_tokens\": 1297, \"estimated_output_tokens\": 700, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"C\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://oss.issuehunt.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 18.45,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "IssueHunt",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 36.84,
+      "net_if_awarded_before_ai_cost_eur": 36.85,
+      "total_estimated_tokens": 1997,
+      "net_eur_per_1000_tokens": 18.45,
+      "net_eur_per_human_hour_if_awarded": 73.69,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0013,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 30,
+      "estimated_input_tokens": 1297,
+      "estimated_output_tokens": 700,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "C",
+      "payout_rail": "stripe",
+      "source_board_url": "https://oss.issuehunt.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
     {
       "external_id": "freelancer_cdc0609bc56c2968cfed",
       "title": "Data Entry & Online Support",
@@ -2075,7 +2247,7 @@
       "economics_json": "{\"external_id\": \"freelancer_cdc0609bc56c2968cfed\", \"title\": \"Data Entry & Online Support\", \"url\": \"https://www.freelancer.com/projects/data-management/Data-Entry-Online-Support.html\", \"source\": \"freelancer_rss\", \"category\": \"data_entry\", \"budget_original\": 25.0, \"currency\": \"USD\", \"budget_eur\": 23.03, \"platform_fee_estimate_eur\": 4.61, \"net_if_awarded_before_human_time_eur\": 18.42, \"net_if_awarded_before_ai_cost_eur\": 18.42, \"total_estimated_tokens\": 2172, \"net_eur_per_1000_tokens\": 8.4794, \"net_eur_per_human_hour_if_awarded\": 27.63, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1272, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 18.42, \"award_probability_assumption\": 0.2, \"expected_net_30d_eur\": 1.84, \"net_eur_per_human_hour\": 2.45, \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\"}",
       "decision": "SHORT_TASK_WORTH_REVIEWING",
       "score": 8.4794,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "freelancer_rss",
       "platform_fee_estimate_eur": 4.61,
       "net_if_awarded_before_human_time_eur": 18.42,
@@ -2099,6 +2271,221 @@
       "status": "research_only_not_applied"
     },
     {
+      "external_id": "jobbi_algora:speakers-in-tech/conference-data#4",
+      "title": "Add ScalaDays to conference data tracker",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/4",
+      "category": "data_entry",
+      "currency": "USD",
+      "budget_original": 10.0,
+      "budget_eur": 9.21,
+      "economics_json": "{\"external_id\": \"jobbi_algora:speakers-in-tech/conference-data#4\", \"title\": \"Add ScalaDays to conference data tracker\", \"url\": \"https://github.com/speakers-in-tech/conference-data/issues/4\", \"source\": \"jobbi_index\", \"source_board\": \"Algora\", \"source_index\": \"jobbi.org\", \"category\": \"data_entry\", \"budget_original\": 10.0, \"currency\": \"USD\", \"budget_eur\": 9.21, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 9.21, \"net_if_awarded_before_ai_cost_eur\": 9.21, \"total_estimated_tokens\": 2185, \"net_eur_per_1000_tokens\": 4.2151, \"net_eur_per_human_hour_if_awarded\": 13.82, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1285, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Maintainer merges the PR and rewards the bounty\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"B\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://algora.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 4.2151,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "Algora",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 9.21,
+      "net_if_awarded_before_ai_cost_eur": 9.21,
+      "total_estimated_tokens": 2185,
+      "net_eur_per_1000_tokens": 4.2151,
+      "net_eur_per_human_hour_if_awarded": 13.82,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0015,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 40,
+      "estimated_input_tokens": 1285,
+      "estimated_output_tokens": 900,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Maintainer merges the PR and rewards the bounty",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "B",
+      "payout_rail": "stripe",
+      "source_board_url": "https://algora.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
+      "external_id": "jobbi_algora:speakers-in-tech/conference-data#10",
+      "title": "Add CodeMash to the conference data tracker",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/10",
+      "category": "data_entry",
+      "currency": "USD",
+      "budget_original": 10.0,
+      "budget_eur": 9.21,
+      "economics_json": "{\"external_id\": \"jobbi_algora:speakers-in-tech/conference-data#10\", \"title\": \"Add CodeMash to the conference data tracker\", \"url\": \"https://github.com/speakers-in-tech/conference-data/issues/10\", \"source\": \"jobbi_index\", \"source_board\": \"Algora\", \"source_index\": \"jobbi.org\", \"category\": \"data_entry\", \"budget_original\": 10.0, \"currency\": \"USD\", \"budget_eur\": 9.21, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 9.21, \"net_if_awarded_before_ai_cost_eur\": 9.21, \"total_estimated_tokens\": 2187, \"net_eur_per_1000_tokens\": 4.2112, \"net_eur_per_human_hour_if_awarded\": 13.82, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1287, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Maintainer merges the PR and rewards the bounty\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"B\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://algora.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 4.2112,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "Algora",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 9.21,
+      "net_if_awarded_before_ai_cost_eur": 9.21,
+      "total_estimated_tokens": 2187,
+      "net_eur_per_1000_tokens": 4.2112,
+      "net_eur_per_human_hour_if_awarded": 13.82,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0015,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 40,
+      "estimated_input_tokens": 1287,
+      "estimated_output_tokens": 900,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Maintainer merges the PR and rewards the bounty",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "B",
+      "payout_rail": "stripe",
+      "source_board_url": "https://algora.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
+      "external_id": "jobbi_algora:speakers-in-tech/conference-data#11",
+      "title": "Add QCon to the conference data tracker",
+      "url": "https://github.com/speakers-in-tech/conference-data/issues/11",
+      "category": "data_entry",
+      "currency": "USD",
+      "budget_original": 10.0,
+      "budget_eur": 9.21,
+      "economics_json": "{\"external_id\": \"jobbi_algora:speakers-in-tech/conference-data#11\", \"title\": \"Add QCon to the conference data tracker\", \"url\": \"https://github.com/speakers-in-tech/conference-data/issues/11\", \"source\": \"jobbi_index\", \"source_board\": \"Algora\", \"source_index\": \"jobbi.org\", \"category\": \"data_entry\", \"budget_original\": 10.0, \"currency\": \"USD\", \"budget_eur\": 9.21, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 9.21, \"net_if_awarded_before_ai_cost_eur\": 9.21, \"total_estimated_tokens\": 2188, \"net_eur_per_1000_tokens\": 4.2093, \"net_eur_per_human_hour_if_awarded\": 13.82, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1288, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Maintainer merges the PR and rewards the bounty\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"B\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://algora.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 4.2093,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "Algora",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 9.21,
+      "net_if_awarded_before_ai_cost_eur": 9.21,
+      "total_estimated_tokens": 2188,
+      "net_eur_per_1000_tokens": 4.2093,
+      "net_eur_per_human_hour_if_awarded": 13.82,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0015,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 40,
+      "estimated_input_tokens": 1288,
+      "estimated_output_tokens": 900,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Maintainer merges the PR and rewards the bounty",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "B",
+      "payout_rail": "stripe",
+      "source_board_url": "https://algora.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
+      "external_id": "jobbi_issuehunt:BoostIO/BoostNote-App#206",
+      "title": "Embed 3rd party service like Youtube, Tweet, Gist...",
+      "url": "https://oss.issuehunt.io/r/BoostIO/BoostNote-App/issues/206",
+      "category": "data_entry",
+      "currency": "USD",
+      "budget_original": 7.0,
+      "budget_eur": 6.45,
+      "economics_json": "{\"external_id\": \"jobbi_issuehunt:BoostIO/BoostNote-App#206\", \"title\": \"Embed 3rd party service like Youtube, Tweet, Gist...\", \"url\": \"https://oss.issuehunt.io/r/BoostIO/BoostNote-App/issues/206\", \"source\": \"jobbi_index\", \"source_board\": \"IssueHunt\", \"source_index\": \"jobbi.org\", \"category\": \"data_entry\", \"budget_original\": 7.0, \"currency\": \"USD\", \"budget_eur\": 6.45, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 6.45, \"net_if_awarded_before_ai_cost_eur\": 6.45, \"total_estimated_tokens\": 2157, \"net_eur_per_1000_tokens\": 2.9887, \"net_eur_per_human_hour_if_awarded\": 9.67, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1257, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"C\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://oss.issuehunt.io\", \"decision\": \"SHORT_TASK_WORTH_REVIEWING\", \"worthwhile\": true, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "SHORT_TASK_WORTH_REVIEWING",
+      "score": 2.9887,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "IssueHunt",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 6.45,
+      "net_if_awarded_before_ai_cost_eur": 6.45,
+      "total_estimated_tokens": 2157,
+      "net_eur_per_1000_tokens": 2.9887,
+      "net_eur_per_human_hour_if_awarded": 9.67,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0015,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 40,
+      "estimated_input_tokens": 1257,
+      "estimated_output_tokens": 900,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "C",
+      "payout_rail": "stripe",
+      "source_board_url": "https://oss.issuehunt.io",
+      "worthwhile": true,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
+      "external_id": "jobbi_issuehunt:mui-org/material-ui#9427",
+      "title": "Expansion panel behaviour",
+      "url": "https://oss.issuehunt.io/r/mui-org/material-ui/issues/9427",
+      "category": "summarization",
+      "currency": "USD",
+      "budget_original": 2.0,
+      "budget_eur": 1.84,
+      "economics_json": "{\"external_id\": \"jobbi_issuehunt:mui-org/material-ui#9427\", \"title\": \"Expansion panel behaviour\", \"url\": \"https://oss.issuehunt.io/r/mui-org/material-ui/issues/9427\", \"source\": \"jobbi_index\", \"source_board\": \"IssueHunt\", \"source_index\": \"jobbi.org\", \"category\": \"summarization\", \"budget_original\": 2.0, \"currency\": \"USD\", \"budget_eur\": 1.84, \"platform_fee_estimate_eur\": 0.0, \"net_if_awarded_before_human_time_eur\": 1.84, \"net_if_awarded_before_ai_cost_eur\": 1.84, \"total_estimated_tokens\": 1972, \"net_eur_per_1000_tokens\": 0.9336, \"net_eur_per_human_hour_if_awarded\": 3.68, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0013, \"token_cost_pricing_configured\": true, \"token_cost_pricing_source\": \"google_paid_standard_fallback\", \"estimated_human_review_minutes\": 30, \"estimated_input_tokens\": 1272, \"estimated_output_tokens\": 700, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": null, \"expected_net_per_attempt_eur\": null, \"expected_net_eur_per_1000_tokens\": null, \"acceptance\": \"Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward\", \"acceptance_type\": \"human-review\", \"payment_state\": \"escrowed\", \"payout_grade\": \"C\", \"payout_rail\": \"stripe\", \"source_board_url\": \"https://oss.issuehunt.io\", \"decision\": \"LOW_TOKEN_OR_TIME_EFFICIENCY\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"eligibility_note\": \"Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.\"}",
+      "decision": "LOW_TOKEN_OR_TIME_EFFICIENCY",
+      "score": 0.9336,
+      "discovered_at": 1796260914,
+      "source": "jobbi_index",
+      "source_board": "IssueHunt",
+      "source_index": "jobbi.org",
+      "platform_fee_estimate_eur": 0.0,
+      "net_if_awarded_before_human_time_eur": 1.84,
+      "net_if_awarded_before_ai_cost_eur": 1.84,
+      "total_estimated_tokens": 1972,
+      "net_eur_per_1000_tokens": 0.9336,
+      "net_eur_per_human_hour_if_awarded": 3.68,
+      "min_net_hourly_threshold_eur": 5.0,
+      "min_net_per_1000_tokens_threshold_eur": 0.1,
+      "estimated_ai_cost_eur": 0.0013,
+      "token_cost_pricing_configured": true,
+      "token_cost_pricing_source": "google_paid_standard_fallback",
+      "estimated_human_review_minutes": 30,
+      "estimated_input_tokens": 1272,
+      "estimated_output_tokens": 700,
+      "capital_balance_required_eur": 0.0,
+      "award_probability_assumption": null,
+      "expected_net_per_attempt_eur": null,
+      "expected_net_eur_per_1000_tokens": null,
+      "acceptance": "Submit a PR on GitHub; maintainer merges it and assigns the IssueHunt reward",
+      "acceptance_type": "human-review",
+      "payment_state": "escrowed",
+      "payout_grade": "C",
+      "payout_rail": "stripe",
+      "source_board_url": "https://oss.issuehunt.io",
+      "worthwhile": false,
+      "status": "research_only_not_applied",
+      "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento."
+    },
+    {
       "external_id": "taskmarket_0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e",
       "title": "Tagline with \"lantern\" for a lighthouse museum",
       "url": "https://taskmarket.dev/tasks/0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e",
@@ -2109,7 +2496,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e\", \"title\": \"Tagline with \\\"lantern\\\" for a lighthouse museum\", \"url\": \"https://taskmarket.dev/tasks/0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.038461538461538464, \"submission_count\": 25, \"recent_activity_count\": 25, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:02:17.154Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0088, \"expected_net_eur_per_1000_tokens\": 0.006, \"expected_net_eur_per_human_hour\": 0.27, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.006,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2150,7 +2537,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x6bcd3d9c9a3528b0a331e3939f7800cf23311ce363b6c07288c17d32c15db610\", \"title\": \"Tagline with \\\"compass\\\" for a lighthouse museum\", \"url\": \"https://taskmarket.dev/tasks/0x6bcd3d9c9a3528b0a331e3939f7800cf23311ce363b6c07288c17d32c15db610\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03571428571428571, \"submission_count\": 27, \"recent_activity_count\": 27, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:07:14.298Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0082, \"expected_net_eur_per_1000_tokens\": 0.0055, \"expected_net_eur_per_human_hour\": 0.25, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.0055,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2191,7 +2578,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x540dfcd653b31d25a0db419391205637a6c4e30fff042f9af68e23e011a1000a\", \"title\": \"Tagline with \\\"maple\\\" for a map shop\", \"url\": \"https://taskmarket.dev/tasks/0x540dfcd653b31d25a0db419391205637a6c4e30fff042f9af68e23e011a1000a\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03571428571428571, \"submission_count\": 27, \"recent_activity_count\": 27, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:04:24.163Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0082, \"expected_net_eur_per_1000_tokens\": 0.0055, \"expected_net_eur_per_human_hour\": 0.25, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.0055,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2232,7 +2619,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x71658621866cf2b4499601c1955c8691ce216384568ff24575fb3db036a13be3\", \"title\": \"Tagline with \\\"signal\\\" for a night bus line\", \"url\": \"https://taskmarket.dev/tasks/0x71658621866cf2b4499601c1955c8691ce216384568ff24575fb3db036a13be3\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03571428571428571, \"submission_count\": 27, \"recent_activity_count\": 27, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:02:59.585Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0082, \"expected_net_eur_per_1000_tokens\": 0.0055, \"expected_net_eur_per_human_hour\": 0.25, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.0055,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2273,7 +2660,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x7aef9a0c061e6ec5a7c1a553dcd65bb07713fb943dcb384f4e68ce3e1eb637e2\", \"title\": \"Tagline with \\\"pebble\\\" for a seed bank\", \"url\": \"https://taskmarket.dev/tasks/0x7aef9a0c061e6ec5a7c1a553dcd65bb07713fb943dcb384f4e68ce3e1eb637e2\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.034482758620689655, \"submission_count\": 28, \"recent_activity_count\": 28, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:06:32.493Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0079, \"expected_net_eur_per_1000_tokens\": 0.0054, \"expected_net_eur_per_human_hour\": 0.24, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.0054,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2314,7 +2701,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x56bb6367174156c046bb1ca32a38fe71e8a5092f331a3edfd7521969d45da850\", \"title\": \"Tagline with \\\"harbour\\\" for a tide-pool guide\", \"url\": \"https://taskmarket.dev/tasks/0x56bb6367174156c046bb1ca32a38fe71e8a5092f331a3edfd7521969d45da850\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03333333333333333, \"submission_count\": 29, \"recent_activity_count\": 29, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:07:55.813Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0077, \"expected_net_eur_per_1000_tokens\": 0.0052, \"expected_net_eur_per_human_hour\": 0.23, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.0052,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2355,7 +2742,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0xa15563c245929a257d7369f4885a91d10f11d306e3ec5e8c0c5a302cbce24105\", \"title\": \"Tagline with \\\"summit\\\" for a bike courier co-op\", \"url\": \"https://taskmarket.dev/tasks/0xa15563c245929a257d7369f4885a91d10f11d306e3ec5e8c0c5a302cbce24105\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1487, \"net_eur_per_1000_tokens\": 0.1546, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1407, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03333333333333333, \"submission_count\": 29, \"recent_activity_count\": 29, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:05:48.773Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0077, \"expected_net_eur_per_1000_tokens\": 0.0052, \"expected_net_eur_per_human_hour\": 0.23, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.0052,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2396,7 +2783,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0xe322c312120b447c5c40d28f03282f7542793b3435a1c3589d3ac482cd265ebc\", \"title\": \"Tagline with \\\"tide\\\" for a tide-pool guide\", \"url\": \"https://taskmarket.dev/tasks/0xe322c312120b447c5c40d28f03282f7542793b3435a1c3589d3ac482cd265ebc\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03225806451612903, \"submission_count\": 30, \"recent_activity_count\": 30, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:05:05.990Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0074, \"expected_net_eur_per_1000_tokens\": 0.005, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.005,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2437,7 +2824,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x2b79f68bad73f1f7a670907ff88b1df58359cfe387062eed2e38a0b7dbe5f8ee\", \"title\": \"Tagline with \\\"signal\\\" for a weather balloon club\", \"url\": \"https://taskmarket.dev/tasks/0x2b79f68bad73f1f7a670907ff88b1df58359cfe387062eed2e38a0b7dbe5f8ee\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03225806451612903, \"submission_count\": 30, \"recent_activity_count\": 30, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:03:41.778Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0074, \"expected_net_eur_per_1000_tokens\": 0.005, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"LOW_EXPECTED_VALUE_AFTER_COMPETITION\", \"worthwhile\": false, \"status\": \"research_only_not_applied\"}",
       "decision": "LOW_EXPECTED_VALUE_AFTER_COMPETITION",
       "score": 0.005,
-      "discovered_at": 1796260772,
+      "discovered_at": 1796260914,
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
       "platform_fee_bps": 0.0,
@@ -2472,6 +2859,55 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 495,
+      "ts": "2026-12-03T01:22:00+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 5 agenti eseguiti"
+    },
+    {
+      "id": 494,
+      "ts": "2026-12-03T01:22:00+00:00",
+      "agent": "security",
+      "level": "error",
+      "msg": "Agente 'microtasks' ha 3 errori consecutivi"
+    },
+    {
+      "id": 493,
+      "ts": "2026-12-03T01:22:00+00:00",
+      "agent": "financial",
+      "level": "warn",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1352, nuovi alert 0, feed news non disponibili: 2"
+    },
+    {
+      "id": 492,
+      "ts": "2026-12-03T01:21:58+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 491,
+      "ts": "2026-12-03T01:21:58+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
+    },
+    {
+      "id": 490,
+      "ts": "2026-12-03T01:21:58+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Quote grezze salvate: 52 righe da 52 eventi pubblici"
+    },
+    {
+      "id": 489,
+      "ts": "2026-12-03T01:21:55+00:00",
+      "agent": "microtasks",
+      "level": "error",
+      "msg": "key=lambda x: (x.get(\"worthwhile\", False), x.get(\"expected_net_eur_per_1000_tokens\", x.get(\"net_eur_per_1000_tokens\", 0)), x.get(\"expected_net_eur_per_human_hour\", x.get(\"net_eur_per_human_hour_if_awarded\", 0))), reverse=True)\nTypeError: '<' not supported between instances of 'float' and 'NoneType'\n"
+    },
     {
       "id": 488,
       "ts": "2026-12-03T01:19:37+00:00",
@@ -3259,55 +3695,6 @@
     {
       "id": 376,
       "ts": "2026-12-03T00:55:43+00:00",
-      "agent": "orchestrator",
-      "level": "info",
-      "msg": "Ciclo completato: 5 agenti eseguiti"
-    },
-    {
-      "id": 375,
-      "ts": "2026-12-03T00:55:43+00:00",
-      "agent": "security",
-      "level": "info",
-      "msg": "Audit OK"
-    },
-    {
-      "id": 374,
-      "ts": "2026-12-03T00:55:43+00:00",
-      "agent": "financial",
-      "level": "warn",
-      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 35, nuovi alert 0, feed news non disponibili: 3"
-    },
-    {
-      "id": 373,
-      "ts": "2026-12-03T00:55:27+00:00",
-      "agent": "strategy",
-      "level": "info",
-      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
-    },
-    {
-      "id": 372,
-      "ts": "2026-12-03T00:55:27+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
-    },
-    {
-      "id": 371,
-      "ts": "2026-12-03T00:55:27+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Quote grezze salvate: 67 righe da 67 eventi pubblici"
-    },
-    {
-      "id": 370,
-      "ts": "2026-12-03T00:55:24+00:00",
-      "agent": "microtasks",
-      "level": "info",
-      "msg": "Scansione completata: freelancer_rss: 20 letti (ok); taskmarket_public_api: 100 letti (ok); 1 opportunità compatibili totali."
-    },
-    {
-      "id": 369,
-      "ts": "2026-12-03T00:53:51+00:00",
       "agent": "orchestrator",
       "level": "info",
       "msg": "Ciclo completato: 5 agenti eseguiti"
