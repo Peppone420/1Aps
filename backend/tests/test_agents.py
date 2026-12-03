@@ -181,6 +181,27 @@ class T(unittest.TestCase):
         self.assertEqual(record["submission_count"], 3)
         self.assertFalse(record["worthwhile"])  # token rates are not assumed to be zero
 
+    def test_taskmarket_worthwhile_uses_expected_award_probability(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        base = {
+            "id": "0x" + "c" * 64, "status": "open", "mode": "bounty",
+            "description": 'Tagline with "harbour" for a tide-pool guide',
+            "reward": "2222222", "expiryTime": "2099-12-31T23:59:59Z",
+            "platformFeeBps": 0, "submissionCount": 0, "tags": [],
+            "stakeRequired": False, "claimedBy": None,
+        }
+        record = agent._taskmarket_record(base)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["estimated_human_review_minutes"], 2)
+        self.assertAlmostEqual(record["award_probability_assumption"], 0.5)
+        self.assertTrue(record["worthwhile"])
+        self.assertGreaterEqual(record["expected_net_eur_per_human_hour"], 5)
+        crowded = agent._taskmarket_record(dict(base, id="0x" + "d" * 64, submissionCount=9))
+        self.assertFalse(crowded["worthwhile"])
+        self.assertEqual(crowded["decision"], "LOW_EXPECTED_VALUE_AFTER_COMPETITION")
+
     def test_taskmarket_skips_expired_staked_and_non_bounty_tasks(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
