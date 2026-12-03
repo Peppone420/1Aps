@@ -32,6 +32,10 @@ def migrate(conn):
         have={r["name"] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
         for name,kind in cols:
             if name not in have: conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {kind}")
+    # Existing rows predate telemetry: preserve history without inventing duration data.
+    conn.execute("UPDATE agents SET total_runs=1 WHERE total_runs=0 AND last_run IS NOT NULL")
+    conn.execute("UPDATE agents SET last_success=last_run WHERE last_success IS NULL AND lower(coalesce(last_status,''))='ok' AND last_run IS NOT NULL")
+    conn.execute("UPDATE agents SET consecutive_errors=1 WHERE consecutive_errors=0 AND lower(coalesce(last_status,'')) LIKE 'error:%'")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_logs_ts ON logs(ts)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_paper_bets_status ON paper_bets(status)")
     conn.commit()
