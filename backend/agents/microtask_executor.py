@@ -15,9 +15,9 @@ import requests
 
 SUPPORTED = {"transcription", "copywriting", "translation", "proofreading", "data_entry", "summarization"}
 SENSITIVE = re.compile(
-    r"\\b(passport|national id|tax id|social security|bank account|iban|"
+    r"\b(passport|national id|tax id|social security|bank account|iban|"
     r"credit card|medical record|patient record|health record|password|"
-    r"private key|authentication code|one.?time password)\\b", re.I
+    r"private key|authentication code|one.?time password)\b", re.I
 )
 
 
@@ -118,7 +118,7 @@ class MicrotaskDraftExecutor:
         parts = (candidates[0].get("content") or {}).get("parts") or []
         raw = "".join(str(p.get("text", "")) for p in parts if isinstance(p, dict)).strip()
         if raw.startswith("```"):
-            raw = re.sub(r"^```(?:json)?\\s*|\\s*```$", "", raw, flags=re.I)
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.I)
         result = json.loads(raw)
         if not isinstance(result, dict) or not isinstance(result.get("draft"), str) or not result["draft"].strip():
             raise ValueError("Formato bozza Gemini non valido")
@@ -137,13 +137,13 @@ class MicrotaskDraftExecutor:
         qa = result.get("qa_checklist") or []
         uncertainties = result.get("uncertainties") or []
         draft_path.write_text(
-            "# BOZZA AI — NON CONSEGNARE SENZA REVISIONE\\n\\n"
-            f"**Incarico:** {title}\\n\\n{result['draft'].strip()}\\n\\n"
-            "## Controlli umani obbligatori\\n"
-            + "\\n".join(f"- [ ] {str(x)}" for x in qa)
-            + "\\n\\n## Incertezze da risolvere\\n"
-            + "\\n".join(f"- {str(x)}" for x in uncertainties)
-            + "\\n\\n**Stato:** bozza locale non consegnata.\\n",
+            "# BOZZA AI — NON CONSEGNARE SENZA REVISIONE\n\n"
+            f"**Incarico:** {title}\n\n{result['draft'].strip()}\n\n"
+            "## Controlli umani obbligatori\n"
+            + "\n".join(f"- [ ] {str(x)}" for x in qa)
+            + "\n\n## Incertezze da risolvere\n"
+            + "\n".join(f"- {str(x)}" for x in uncertainties)
+            + "\n\n**Stato:** bozza locale non consegnata.\n",
             encoding="utf-8"
         )
         metadata = {
