@@ -88,6 +88,17 @@ Per attivare l'AI Builder senza inserire credenziali nel codice:
 Il builder AI analizza solo il miglior segnale quotidiano e produce una specifica MVP non pubblicata. Registra i token e il tempo umano stimato. Finché non esistono prove di acquisto, il motore economico imposta le vendite verificate a zero e restituisce `NEEDS_DEMAND_EVIDENCE`: è intenzionalmente prudente. Il costo monetario dei token resta a zero per il piano gratuito; i prezzi per milione di token possono essere configurati solo se in futuro si autorizza un piano a pagamento. Nessuna pubblicazione, acquisto, advertising o transazione automatica.
 
 
+## Preparazione bozza con un clic (solo locale)
+
+Nella shortlist della dashboard compare **Prepara bozza AI** soltanto per annunci che superano i filtri di convenienza. Il pulsante funziona quando è avviato il bridge locale:
+
+1. Configura sul tuo computer `GEMINI_API_KEY`, `GEMINI_INPUT_EUR_PER_MILLION_TOKENS`, `GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS` e un tetto positivo `APS_MICROTASK_MAX_AI_COST_EUR`. Non inserire mai la chiave nella dashboard o in chat.
+2. Dalla cartella del repository avvia `python tools/microtask_local_server.py`.
+3. Lascia il processo attivo e apri la dashboard APS. Premi **Prepara bozza AI**, inserisci il riferimento preciso al consenso del cliente e conferma che il brief non contiene dati sensibili.
+4. Il bridge ascolta esclusivamente su `127.0.0.1:8765`, rilegge lo snapshot pubblico aggiornato, rivaluta l'id e chiama l'esecutore locale. Le bozze e i metadati restano in `private_work/drafts/` (ignorata da Git).
+
+Il clic avvia una sola bozza privata, non accetta l'incarico e non invia nulla. Se il consenso all'uso dell'AI non è esplicito, il costo token non è configurato, il brief è sensibile o l'annuncio non supera più i filtri, la richiesta viene bloccata prima della chiamata Gemini. L'evidenza del consenso viene registrata nei metadati locali; non caricare brief riservati o dati di terzi nel repository pubblico.
+
 ## Micro-commesse AI-assisted
 
 L'agente `microtasks` controlla in sola lettura cinque fonti: il feed pubblico dei nuovi progetti Freelancer.com, l'API pubblica Taskmarket (`GET /api/tasks`, senza autenticazione), il board pubblico Frantic (`GET /v1/board`), le bounty pubbliche Clawlancer (`GET /api/listings?listing_type=BOUNTY`) e il feed aggregato Jobbi (`GET /gigs.json?lane=agent&limit=1000`, senza chiavi). Jobbi dichiara che il feed è pubblico, read-only e aggiornato circa ogni ora: APS lo interroga al massimo ogni ora, accetta soltanto la corsia agent, conserva il collegamento al board originale e registra payout grade e rail senza considerarli garanzia di pagamento. Il feed aggrega anche board già letti direttamente: il radar deduplica i duplicati tra fonti e preferisce il record diretto quando il valore è equivalente. Il controllo microtask è programmato ogni 60 minuti per rispettare la frequenza dichiarata da Jobbi. Le ricompense USDC/USDT sono convertite in EUR usando il cambio USD/EUR come stima di stablecoin ancorate al dollaro; non è una garanzia di cambio, liquidità o incasso.
