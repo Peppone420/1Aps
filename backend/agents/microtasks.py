@@ -245,6 +245,23 @@ class MicrotaskAgent:
         first = re.sub(r"^#+\s*", "", first).strip()
         return first[:180] or "Taskmarket microtask"
 
+    def _classify_taskmarket(self, title: str, tags: list):
+        """Use title and explicit tags, not incidental words in a long brief."""
+        text = (title + " " + " ".join(str(tag) for tag in tags)).lower()
+        strict = {
+            "transcription": r"\b(transcrib(e|ing|tion)|audio to text|speech to text)\b",
+            "copywriting": r"\b(copywrit(ing|er)|product descriptions?|ad copy|write .*?(descriptions?|listing copy|email copy|blog post))\b",
+            "translation": r"\b(translat(e|ion|ing)|locali[sz](e|ation|ing))\b",
+            "proofreading": r"\b(proofread(ing)?|grammar correction|spelling correction|copy edit)\b",
+            "data_entry": r"\b(data entry|data-entry|spreadsheet|google sheets|excel|lead list|data extraction|clean data|enter data)\b",
+            "summarization": r"\b(summar(y|ize|ise|ization|isation)|meeting notes|research brief|research summary|web research)\b",
+        }
+        for category, pattern in strict.items():
+            if re.search(pattern, text, re.I):
+                minutes, tokens = self.CATEGORIES[category][1:]
+                return category, minutes, tokens
+        return None
+
     def _taskmarket_record(self, task: dict):
         if task.get("status") != "open" or task.get("mode") not in ("bounty", "benchmark"):
             return None
@@ -273,7 +290,8 @@ class MicrotaskAgent:
         body = description + " " + " ".join(str(tag) for tag in tags)
         if self.EXCLUDE.search(body):
             return None
-        classification = self._classify(body)
+        title = self._taskmarket_title(description)
+        classification = self._classify_taskmarket(title, tags)
         if not classification:
             return None
         try:
@@ -290,7 +308,6 @@ class MicrotaskAgent:
         value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
         submissions = max(0, int(task.get("submissionCount") or 0))
         win_probability = min(0.50, 1.0 / (submissions + 1.0))
-        title = self._taskmarket_title(description)
         return {
             "external_id": "taskmarket_" + task_id,
             "title": title,
