@@ -76,16 +76,16 @@ Le decisioni possibili sono:
 Le stime non sono ricavi garantiti: probabilità e vendite vanno motivate con evidenze e scenari prudente/base/ottimistico. Il calcolo non chiama modelli AI, non consuma token e non autorizza spese. L'integrazione di un modello generativo sarà opzionale, con tetto di costo per esecuzione e senza pubblicazione o acquisti automatici.
 
 
-### Attivazione Gemini gratuita
+### Attivazione Gemini Market (opt-in con tetto di costo)
 
-Per attivare l'AI Builder senza inserire credenziali nel codice:
+La sola presenza di `GEMINI_API_KEY` **non attiva** chiamate AI automatiche. Per abilitarle esplicitamente:
 1. In GitHub apri **Settings → Secrets and variables → Actions**.
 2. Crea il repository secret **`GEMINI_API_KEY`** con la chiave di Google AI Studio.
-3. Il workflow usa `gemini-3.1-flash-lite`, una sola richiesta per il ciclo giornaliero del Market Agent e un massimo di 1.600 token generati.
-4. Non configurare un metodo di fatturazione per questa prima fase. Se la quota gratuita non è disponibile o viene esaurita, la generazione fallisce senza passare a un modello a pagamento.
-5. Per provarlo subito dopo aver salvato il secret: **Actions → APS → Run workflow**, lascia `action=run` e imposta `force_market=true`. Questa opzione forza una sola ricerca Market; senza selezionarla resta attiva la cadenza quotidiana.
+3. Configura le Actions Variables `APS_MARKET_AI_ENABLED=true`, `APS_MARKET_MAX_AI_COST_EUR` (tetto positivo per singola chiamata), `GEMINI_INPUT_EUR_PER_MILLION_TOKENS` e `GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS` con tariffe aggiornate.
+4. Il workflow usa `gemini-3.1-flash-lite` e massimo 1.600 token generati. Prima della chiamata stima il costo sul prompt e sull'intero limite di output; se non può prezzare i token o supera il tetto, non chiama Gemini.
+5. Per disattivare l'AI basta impostare `APS_MARKET_AI_ENABLED=false` o rimuovere il tetto/tariffe. Senza opt-in e prezzi espliciti, il Market Agent può produrre solo la bozza locale non-AI.
 
-Il builder AI analizza solo il miglior segnale quotidiano e produce una specifica MVP non pubblicata. Registra i token e il tempo umano stimato. Finché non esistono prove di acquisto, il motore economico imposta le vendite verificate a zero e restituisce `NEEDS_DEMAND_EVIDENCE`: è intenzionalmente prudente. Il costo monetario dei token resta a zero per il piano gratuito; i prezzi per milione di token possono essere configurati solo se in futuro si autorizza un piano a pagamento. Nessuna pubblicazione, acquisto, advertising o transazione automatica.
+Il builder AI analizza solo il miglior segnale quotidiano e produce una specifica MVP non pubblicata. Registra i token e il tempo umano stimato. Finché non esistono prove di acquisto, il motore economico imposta le vendite verificate a zero e restituisce `NEEDS_DEMAND_EVIDENCE`: è intenzionalmente prudente. Il preflight è una stima conservativa, non un prezzo garantito dal provider; verifica sempre la fatturazione e non impostare un metodo di pagamento se non intendi autorizzare costi.
 
 
 ## Preparazione bozza con un clic (solo locale)
@@ -136,3 +136,12 @@ Attenzione: il feed Freelancer prevede una commissione minima di 5 USD sui proge
 **Fonti non integrate:** Microworkers documenta un tab Jobs per i worker, ma l'API pubblica descritta riguarda soprattutto campagne/attività dell'account; Clickworker espone un'API marketplace per clienti, con autenticazione e abilitazione. PaidTaskers è un aggregatore aggiornato manualmente ogni settimana e al momento le categorie transcription/chat risultano senza annunci: può essere utile come directory di piattaforme, non come feed primario di micro-commesse. APS non effettua scraping autenticato né aggira login o protezioni.
 
 **Taskmarket: sola lettura.** L'endpoint pubblico consente di cercare task aperti senza wallet o autenticazione. APS non esegue nessuna azione di partecipazione: la documentazione richiede un wallet per consegnare un risultato e le azioni successive possono richiedere firma/commissioni. Prima di considerare un task reale si devono controllare chain, stablecoin, requisiti, scadenza, modalità, numero di concorrenti e termini del richiedente. Non configurare chiavi o wallet nel repository.
+
+
+## Coordinatore APS e pianificazione agenti
+
+Il coordinatore `backend/coordinator.py` costruisce un piano deterministico a ogni ciclo: controlla stato enabled, ultimo avvio e intervallo configurato; salta gli agenti non ancora in scadenza; registra nel log le decisioni e rinvia gli agenti oltre il limite opzionale. L'ordine di priorità è Security, Microtask Scout, Market, Financial, Basketball, Strategy e Automation. I moduli di supporto e Paid Work Scout non vengono attivati dal coordinatore.
+
+- `APS_MAX_AGENTS_PER_CYCLE`: limite opzionale di agenti per ciclo; `0` (default) significa nessun limite. Gli agenti rinviati restano dovuti e saranno rivalutati al ciclo successivo.
+- Le chiamate Gemini del Market Agent sono separate dal semplice scheduling: richiedono `APS_MARKET_AI_ENABLED=true`, tariffe input/output positive e `APS_MARKET_MAX_AI_COST_EUR` positivo. La chiave API da sola non autorizza consumo token.
+- Il coordinatore non spende denaro, non invia candidature, non effettua ordini e non modifica lo stato dormant/support.
