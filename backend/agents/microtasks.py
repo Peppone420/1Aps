@@ -204,6 +204,7 @@ class MicrotaskAgent:
         net_for_screen = max(0.0, net_after_ai if net_after_ai is not None else net_before_ai)
         net_per_1000_tokens = net_for_screen * 1000 / total_tokens
         net_per_human_hour = net_for_screen * 60 / max(1, review_minutes)
+        fee_verified = source == "taskmarket_public_api" and record.get("platform_fee_bps") is not None
         min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
         min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
         worthwhile = (
@@ -288,8 +289,8 @@ class MicrotaskAgent:
             payout_ok = False
         min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
         min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
-        checks = {"token_cost_priced": priced, "net_positive": net > 0, "review_time_ok": review <= 15, "award_probability_ok": probability >= 0.15, "expected_hourly_ok": expected_hourly >= min_hourly, "expected_token_efficiency_ok": expected_per_1000 >= min_per_1000, "scope_clear": scope_clear, "status_verified": status_verified, "payout_ok": payout_ok}
-        reasons = ["costo token configurato" if priced else "costo token non verificato", "netto dopo fee e AI positivo" if net > 0 else "margine netto non positivo/non calcolabile", f"revisione stimata: {review} min", f"probabilità prudenziale: {probability:.0%}", "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile", "annuncio aperto/non scaduto verificato" if status_verified else "stato aperto o scadenza non verificabili", "pagamento/fee pubblicati; verificare rilascio" if payout_ok else "pagamento, requisiti o fee da verificare", f"netto atteso: {expected_net:.3f} EUR", f"rendimento atteso: {expected_hourly:.2f} EUR/h", f"efficienza attesa: {expected_per_1000:.3f} EUR/1.000 token"]
+        checks = {"token_cost_priced": priced, "fee_verified": fee_verified, "net_positive": net > 0, "review_time_ok": review <= 15, "award_probability_ok": probability >= 0.15, "expected_hourly_ok": expected_hourly >= min_hourly, "expected_token_efficiency_ok": expected_per_1000 >= min_per_1000, "scope_clear": scope_clear, "status_verified": status_verified, "payout_ok": payout_ok}
+        reasons = ["costo token configurato" if priced else "costo token non verificato", "commissione piattaforma dichiarata" if fee_verified else "commissione effettiva non verificata", "netto dopo fee e AI positivo" if net > 0 else "margine netto non positivo/non calcolabile", f"revisione stimata: {review} min", f"probabilità prudenziale: {probability:.0%}", "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile", "annuncio aperto/non scaduto verificato" if status_verified else "stato aperto o scadenza non verificabili", "pagamento/fee pubblicati; verificare rilascio" if payout_ok else "pagamento, requisiti o fee da verificare", f"netto atteso: {expected_net:.3f} EUR", f"rendimento atteso: {expected_hourly:.2f} EUR/h", f"efficienza attesa: {expected_per_1000:.3f} EUR/1.000 token"]
         eligible = all(checks.values())
         record.update({"expected_net_per_attempt_eur": round(expected_net, 4), "expected_net_eur_per_1000_tokens": round(expected_per_1000, 4), "expected_net_eur_per_human_hour": round(expected_hourly, 2), "shortlist_checks": checks, "shortlist_reasons": reasons, "status_verified": status_verified, "shortlist_eligible": eligible, "worthwhile": eligible, "decision": "SHORT_TASK_WORTH_REVIEWING" if eligible else "EXCLUDED_STRICT_FILTER"})
         return record
