@@ -215,6 +215,81 @@ class MarketResearchAgent:
             logger.warning("Errore durante la query Algolia '%s': %s", query, exc)
             return []
 
+
+    def _fetch_devto_articles(self) -> List[Dict[str, Any]]:
+        """Fetch public build-in-public and SaaS articles from DEV.to."""
+        items: List[Dict[str, Any]] = []
+        for tag in self.DEVTO_TAGS:
+            try:
+                response = self._session.get(self.DEVTO_API_URL,
+                    params={"tag": tag, "per_page": 30, "top": 30}, timeout=self.timeout)
+                response.raise_for_status()
+                payload = response.json()
+                if isinstance(payload, list):
+                    for article in payload:
+                        if isinstance(article, dict):
+                            article["_market_source"] = "devto"
+                            items.append(article)
+            except Exception as exc:
+                logger.warning("Fonte DEV.to non disponibile (tag=%s): %s", tag, exc)
+        return items
+
+    def _fetch_rss_items(self) -> List[Dict[str, Any]]:
+        """Read public RSS/Atom feeds without credentials or page scraping."""
+        items: List[Dict[str, Any]] = []
+        for source, feed_url in self.RSS_FEEDS.items():
+            try:
+                response = self._session.get(feed_url, timeout=self.timeout)
+                response.raise_for_status()
+                root = ET.fromstring(response.text)
+                entries = root.findall(".//item") + root.findall(".//{*}entry")
+                for entry in entries:
+                    title = entry.findtext("title") or ""
+                    link = entry.findtext("link") or ""
+                    if not link:
+                        node = entry.find("link")
+                        if node is not None:
+                            link = node.attrib.get("href", "")
+                    description = entry.findtext("description") or entry.findtext("{*}summary") or ""
+                    published = entry.findtext("pubDate") or entry.findtext("{*}published") or ""
+                    items.append({"title": title, "url": link,
+                        "description": re.sub(r"<[^>]+>", " ", description),
+                        "published_at": published, "_market_source": source})
+            except Exception as exc:
+                logger.warning("Feed RSS non disponibile (%s): %s", source, exc)
+        return items
+
+    @staticmethod
+    def _stable_external_id(source: str, url: str, title: str) -> str:
+        digest = hashlib.sha1((url or title).encode("utf-8")).hexdigest()[:20]
+        return f"{source}_{digest}"
+
+    def _candidate_from_external(self, item: Dict[str, Any], source: str, now_ts: int) -> Optional[Dict[str, Any]]:
+        title = re.sub(r"\\s+", " ", str(item.get("title") or "").strip())
+        url = str(item.get("url") or item.get("canonical_url") or "").strip()
+        body = re.sub(r"\\s+", " ", str(item.get("description") or item.get("body_markdown") or "").strip())
+        if not title or not url.startswith(("http://", "https://")):
+            return None
+        points = max(0, int(item.get("positive_reactions_count") or item.get("points") or 0))
+        comments = max(0, int(item.get("comments_count") or item.get("num_comments") or 0))
+        evaluation = self._evaluate_monetization(title, url, points, comments, body)
+        if not evaluation:
+            return None
+        created_at = now_ts
+        published = item.get("published_at") or item.get("created_at")
+        if published:
+            try:
+                from datetime import datetime
+                created_at = int(datetime.fromisoformat(str(published).replace("Z", "+00:00")).timestamp())
+            except (TypeError, ValueError):
+                pass
+        return {"external_id": self._stable_external_id(source, url, title),
+            "title": title, "url": url, "source": source, "niche": evaluation["niche"],
+            "monetization_signal": evaluation["monetization_signal"],
+            "monetization_score": evaluation["monetization_score"],
+            "evidence_level": evaluation["evidence_level"], "points": points,
+            "num_comments": comments, "created_at": created_at, "discovered_at": now_ts}
+
     def _detect_niche(self, title: str, url: str) -> str:
         text = f"{title} {url}".strip()
         best_niche = "General"
