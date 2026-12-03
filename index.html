@@ -105,8 +105,27 @@ function agentSummaryCards(keyword,note){
 function sectionHead(title,desc,tools=""){return `<div class="content-head"><div><h2 class="content-title">${title}</h2><div class="content-desc">${desc}</div></div>${tools?`<div class="content-tools">${tools}</div>`:""}</div>`}
 function row(title,right,sub){return `<article class="row-card"><div class="row-head"><span>${esc(title)}</span><span>${esc(right)}</span></div><div class="row-sub">${sub}</div></article>`}
 function empty(msg){return `<div class="empty-box">${msg}</div>`}
+async function prepareMicrotask(externalId){
+ const task=(state.microtask_opportunities||[]).find(x=>x.external_id===externalId);
+ if(!task||!task.worthwhile||!task.token_cost_pricing_configured||!task.description){toast("Incarico non idoneo alla preparazione AI");return}
+ const evidence=prompt("Indica dove il cliente autorizza esplicitamente l'uso dell'AI (URL o riferimento preciso). Non inserire dati personali.");
+ if(!evidence||evidence.trim().length<8){toast("Manca la prova del consenso del cliente");return}
+ if(!confirm("Confermi di aver verificato il consenso del cliente all'uso dell'AI e che il brief non contiene dati personali o sensibili? Il clic approva solo una BOZZA privata, non accetta né consegna il lavoro."))return;
+ try{
+  toast("Controllo locale e preparazione bozza…");
+  const response=await fetch("http://127.0.0.1:8765/api/microtasks/prepare",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({external_id:externalId,human_approved:true,ai_use_authorized:true,client_permission_evidence:evidence.trim(),data_is_non_sensitive:true})});
+  const result=await response.json().catch(()=>({error:"Risposta locale non valida"}));
+  if(!response.ok)throw new Error(result.error||"Preparazione non riuscita");
+  toast("Bozza privata creata: "+(result.draft_file||"controlla la cartella private_work/drafts"));
+ }catch(error){
+  const message=String(error.message||error);
+  if(message.includes("Failed to fetch")||message.includes("NetworkError"))toast("Avvia il preparatore locale: python tools/microtask_local_server.py");
+  else toast(message.slice(0,150));
+ }
+}
 function renderMicrotaskPanel(){
- const tasks=state.microtask_opportunities||[];
+ const allTasks=state.microtask_opportunities||[];
+ const tasks=allTasks.filter(t=>t.worthwhile&&t.token_cost_pricing_configured&&t.decision==="SHORT_TASK_WORTH_REVIEWING");
  const scan=(state.logs||[]).find(l=>l.agent==='microtasks'&&l.level==='info');
  const scanLine=scan?'<div class="content-desc" style="margin-top:5px">'+esc(scan.msg||'')+'</div>':'';
  const rows=tasks.map(t=>{
@@ -131,9 +150,9 @@ function renderMicrotaskPanel(){
   return row(t.title||"Micro-commessa",String(t.decision||"DA ANALIZZARE")+" · "+num(ratio,3)+" "+ratioLabel+" · "+num(hourly)+" "+hourlyLabel,
    "Fonte: "+sourceLabel+payoutInfo+" · Tipo: "+esc(t.category||"—")+" · Budget: "+money(t.budget_eur||0)+" · Fee: "+money(t.platform_fee_estimate_eur||0)+networkCostLabel+" · Costo AI: "+aiLabel+" · Token stimati: "+num(t.total_estimated_tokens||0,0)+" · Revisione: "+num(t.estimated_human_review_minutes||0,0)+" min"+competition+
    "<br>"+expectedLabel+(priced?"":" prima del costo AI")+" · Netto dopo fee e AI: "+finalNet+" · Netto dopo fee, prima del costo AI: "+money(t.net_if_awarded_before_ai_cost_eur||0)+" · Saldo minimo piattaforma: "+money(t.capital_balance_required_eur||0)+currencyNote+
-   "<br>"+(priced?pricingSourceLabel:"ATTENZIONE: costo token non verificato; opportunità non conteggiata come conveniente")+accessNote+" · "+probabilityLabel+" · <a href=\""+esc(t.url||"#")+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--cyan)\">Apri annuncio ↗</a>");
+   "<br>"+(priced?pricingSourceLabel:"ATTENZIONE: costo token non verificato; opportunità non conteggiata come conveniente")+accessNote+" · "+probabilityLabel+" · <a href=\""+esc(t.url||"#")+"\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--cyan)\">Apri annuncio ↗</a>"+(t.description?" · <button class=\"btn primary\" style=\"margin-top:8px\" onclick=\"prepareMicrotask('"+esc(t.external_id)+"')\">✦ Prepara bozza AI</button>":""));
  }).join("");
- return "<div class=\"content-head\" style=\"margin:22px 0 10px\"><div><h2 class=\"content-title\">Micro-commesse · lavoretti occasionali</h2><div class=\"content-desc\">Priorità al netto per 1.000 token e al tempo umano. Gli annunci duplicati vengono accorpati. Se mancano tariffe personalizzate, viene usato il listino standard Gemini a pagamento come stima prudenziale.</div>"+scanLine+"</div><span class=\"state-tag\">"+tasks.filter(t=>t.worthwhile).length+" CONVENIENTI</span></div><div class=\"cards-list\">"+(rows||empty("Nessuna micro-commessa compatibile nel feed pubblico consultato."))+"</div>";
+ return "<div class=\"content-head\" style=\"margin:22px 0 10px\"><div><h2 class=\"content-title\">Micro-commesse · shortlist</h2><div class=\"content-desc\">Mostriamo solo incarichi con costo AI stimato, margine positivo e soglie di tempo/token superate. I dati di Jobbi richiedono anche pagamento dichiarato funded, payout A/B e probabilità prudenziale. Il pulsante prepara solo una bozza privata.</div>"+scanLine+"</div><span class=\"state-tag\">"+tasks.length+" SELEZIONATE</span></div><div class=\"content-desc\" style=\"margin-bottom:10px\">"+Math.max(0,allTasks.length-tasks.length)+" annunci esclusi o da verificare · per avviare la bozza serve il preparatore locale attivo.</div><div class=\"cards-list\">"+(rows||empty("Nessuna micro-commessa supera al momento tutti i filtri. Meglio non lavorare su incarichi poco chiari o poco redditizi."))+"</div>";
 }
 function renderDetail(){
  const v=ALL_VIEWS.find(x=>x.id===activeView)||ALL_VIEWS[0],f=state.finance||{},box=$("detailView");
