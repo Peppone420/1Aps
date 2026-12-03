@@ -234,6 +234,66 @@ class MicrotaskAgent:
             "decision": decision,
         }
 
+    def _apply_shortlist_policy(self, record: dict):
+        """Strict cross-source gate for the dashboard's actionable shortlist."""
+        from datetime import datetime, timezone
+        source = str(record.get("source") or "")
+        description = str(record.get("description") or "").strip()
+        review = int(record.get("estimated_human_review_minutes") or 1000000)
+        priced = record.get("token_cost_pricing_configured") is True
+        net = record.get("net_if_awarded_before_human_time_eur")
+        if net is None:
+            net = record.get("net_if_awarded_after_fee_and_ai_eur")
+        try:
+            net = float(net)
+        except (TypeError, ValueError):
+            net = -1.0
+        try:
+            probability = float(record.get("award_probability_assumption"))
+        except (TypeError, ValueError):
+            probability = 0.0
+        try:
+            expected_net = float(record.get("expected_net_per_attempt_eur"))
+        except (TypeError, ValueError):
+            expected_net = net * probability
+        tokens = max(1, int(record.get("total_estimated_tokens") or 1))
+        expected_per_1000 = expected_net * 1000 / tokens
+        expected_hourly = expected_net * 60 / max(1, review)
+        status_verified = False
+        if source == "taskmarket_public_api":
+            expiry = str(record.get("expiry_time") or "")
+            try:
+                status_verified = datetime.fromisoformat(expiry.replace("Z", "+00:00")) > datetime.now(timezone.utc)
+            except (ValueError, TypeError):
+                status_verified = False
+        elif source == "jobbi_index":
+            status_verified = record.get("claims_open") is True
+            expiry = str(record.get("expires") or "")
+            if expiry:
+                try:
+                    status_verified = status_verified and datetime.fromisoformat(expiry.replace("Z", "+00:00")) > datetime.now(timezone.utc)
+                except ValueError:
+                    status_verified = False
+        elif source == "frantic_public_api":
+            status_verified = record.get("funded") is True and str(record.get("work_status") or "").lower() in ("open", "available")
+        elif source == "clawlancer_public_api":
+            status_verified = record.get("is_active") is True and str(record.get("status") or "").lower() not in ("closed", "completed", "cancelled", "expired")
+        scope_pattern = re.compile(r"\\b(\\d+\\s+words?|one\\s+(?:original\\s+)?(?:tagline|caption|description|summary|email)|single\\s+(?:tagline|caption|description|summary)|\\d+\\s+(?:rows|records|entries|minutes|hours)|deliver(?:able|ables)|output format|submit (?:a|the)|must contain|between \\d+ and \\d+ words?)\\b", re.I)
+        scope_clear = len(description) >= 35 and bool(scope_pattern.search(description))
+        payout_ok = source in ("taskmarket_public_api", "frantic_public_api")
+        if source == "jobbi_index":
+            payout_ok = str(record.get("payment_state") or "").lower() == "funded" and str(record.get("payout_grade") or "").upper() in ("A", "B") and str(record.get("payout_rail") or "unspecified") != "unspecified"
+            status_verified = status_verified and payout_ok
+        if source == "clawlancer_public_api":
+            payout_ok = False
+        min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
+        min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
+        checks = {"token_cost_priced": priced, "net_positive": net > 0, "review_time_ok": review <= 15, "award_probability_ok": probability >= 0.15, "expected_hourly_ok": expected_hourly >= min_hourly, "expected_token_efficiency_ok": expected_per_1000 >= min_per_1000, "scope_clear": scope_clear, "status_verified": status_verified, "payout_ok": payout_ok}
+        reasons = ["costo token configurato" if priced else "costo token non verificato", "netto dopo fee e AI positivo" if net > 0 else "margine netto non positivo/non calcolabile", f"revisione stimata: {review} min", f"probabilità prudenziale: {probability:.0%}", "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile", "annuncio aperto/non scaduto verificato" if status_verified else "stato aperto o scadenza non verificabili", "pagamento/fee pubblicati; verificare rilascio" if payout_ok else "pagamento, requisiti o fee da verificare", f"netto atteso: {expected_net:.3f} EUR", f"rendimento atteso: {expected_hourly:.2f} EUR/h", f"efficienza attesa: {expected_per_1000:.3f} EUR/1.000 token"]
+        eligible = all(checks.values())
+        record.update({"expected_net_per_attempt_eur": round(expected_net, 4), "expected_net_eur_per_1000_tokens": round(expected_per_1000, 4), "expected_net_eur_per_human_hour": round(expected_hourly, 2), "shortlist_checks": checks, "shortlist_reasons": reasons, "status_verified": status_verified, "shortlist_eligible": eligible, "worthwhile": eligible, "decision": "SHORT_TASK_WORTH_REVIEWING" if eligible else "EXCLUDED_STRICT_FILTER"})
+        return record
+
     def _fetch_feed(self):
         response = self.session.get(self.FEED_URL, timeout=self.timeout)
         response.raise_for_status()
@@ -394,6 +454,7 @@ class MicrotaskAgent:
             "acceptance": acceptance, "acceptance_type": str(meta.get("acceptance_type") or ""),
             "payment_state": payment_state, "payout_grade": payout_grade,
             "payout_rail": payout_rail, "source_board_url": str(meta.get("source_url") or ""),
+            "claims_open": meta.get("claims_open") is True, "expires": str(meta.get("expires") or ""),
             "decision": decision, "worthwhile": expected_worthwhile,
             "status": "research_only_not_applied",
             "eligibility_note": "Indice aggregato: verificare annuncio originale, fee reale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.",
@@ -481,6 +542,7 @@ class MicrotaskAgent:
             "title": title,
             "url": str(item.get("url") or "https://clawlancer.ai/marketplace"),
             "source": "clawlancer_public_api",
+            "description": description, "is_active": item.get("is_active") is True, "status": str(item.get("status") or ""),
             "category": category,
             "budget_original": round(price_usd, 4),
             "currency": "USDC",
@@ -595,6 +657,7 @@ class MicrotaskAgent:
             "title": title,
             "url": url,
             "source": "frantic_public_api",
+            "description": description, "funded": funded, "work_status": work_status,
             "category": category,
             "budget_original": round(amount, 4),
             "currency": "USD",
@@ -896,6 +959,8 @@ class MicrotaskAgent:
                         "status": "research_only_not_applied",
                     }
                     economics_json = json.dumps(record, ensure_ascii=False)
+                record = self._apply_shortlist_policy(record)
+                economics_json = json.dumps(record, ensure_ascii=False)
                 source_stats[source]["accepted"] += 1
                 conn.execute(
                     """INSERT OR REPLACE INTO microtask_opportunities
@@ -917,18 +982,18 @@ class MicrotaskAgent:
             key = (
                 opportunity.get("category"),
                 normalized_title,
-                round(float(opportunity.get("budget_eur") or 0), 2),
+                re.sub(r"\\s+", " ", str(opportunity.get("description") or "").lower()).strip()[:180],
             )
             previous = deduplicated.get(key)
             rank = (
-                bool(opportunity.get("worthwhile")),
-                float(opportunity.get("net_eur_per_1000_tokens") or 0),
+                bool(opportunity.get("shortlist_eligible")),
+                float(opportunity.get("expected_net_eur_per_1000_tokens") or 0),
                 float(opportunity.get("net_eur_per_human_hour_if_awarded") or 0),
                 opportunity.get("source") != "jobbi_index",
             )
             previous_rank = (
-                bool(previous.get("worthwhile")),
-                float(previous.get("net_eur_per_1000_tokens") or 0),
+                bool(previous.get("shortlist_eligible")),
+                float(previous.get("expected_net_eur_per_1000_tokens") or 0),
                 float(previous.get("net_eur_per_human_hour_if_awarded") or 0),
                 previous.get("source") != "jobbi_index",
             ) if previous else None
@@ -941,7 +1006,7 @@ class MicrotaskAgent:
             if external_id and external_id not in kept_ids:
                 conn.execute("DELETE FROM microtask_opportunities WHERE external_id = ?", (external_id,))
         conn.commit()
-        opportunities.sort(key=lambda x: (x.get("worthwhile", False), x.get("expected_net_eur_per_1000_tokens", x.get("net_eur_per_1000_tokens", 0)), x.get("expected_net_eur_per_human_hour", x.get("net_eur_per_human_hour_if_awarded", 0))), reverse=True)
+        opportunities.sort(key=lambda x: (x.get("shortlist_eligible", False), x.get("expected_net_eur_per_1000_tokens", 0), x.get("expected_net_eur_per_human_hour", 0)), reverse=True)
         scanned = sum(len(items) for items in source_items.values())
         logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
         source_summary = "; ".join(
