@@ -357,6 +357,24 @@ class T(unittest.TestCase):
         self.assertEqual(items[0]["_market_source"], "stackoverflow")
         self.assertIn("manual process", items[0]["description"])
 
+    def test_microtask_budget_and_profitability_screen(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent(db_path=None)
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        budget = agent._parse_budget("Fixed price $100 USD for transcription")
+        self.assertEqual(budget[0], "USD")
+        self.assertAlmostEqual(budget[2], 90.0)
+        category = agent._classify("Need 30 minutes of audio transcription")
+        self.assertEqual(category[0], "transcription")
+        economics = agent._economics(90.0, "Please transcribe the audio and proofread the result", 20, 900)
+        self.assertEqual(economics["platform_fee_estimate_eur"], 9.0)
+        self.assertEqual(economics["capital_balance_required_eur"], 18.0)
+        self.assertIn(economics["decision"], {
+            "NEEDS_DEMAND_EVIDENCE", "REJECT_OR_REDESIGN",
+            "REWORK_TIME_OR_PRICE", "PILOT_WITH_APPROVAL"
+        })
+        self.assertGreater(economics["estimated_input_tokens"], 0)
+
     def test_market_and_automation_and_throttle(self):
         tmp = tempfile.mkdtemp()
         market = MarketResearchAgent(db_path=os.path.join(tmp, "market.db"), product_output_dir=os.path.join(tmp, "products"))
