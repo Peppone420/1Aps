@@ -96,3 +96,14 @@ Le opportunità vengono esportate in `dashboard/public/data/state.json` sotto `m
 
 
 Per forzare una scansione immediata delle micro-commesse: Actions → APS → Run workflow, scegli `action=run` e imposta `force_microtasks=true`. Il flag forza una sola esecuzione e non cambia la cadenza ordinaria.
+
+
+### Preparazione AI di una micro-commessa approvata (solo locale)
+
+L'esecutore MicrotaskDraftExecutor è separato dal ciclo APS e non viene mai lanciato in automatico. Per preparare una bozza:
+1. Crea sul tuo computer un file JSON locale con human_approved: true, ai_use_authorized: true, client_permission_evidence (riferimento alla conferma scritta del cliente), data_is_non_sensitive: true, category, title e description.
+2. Configura localmente GEMINI_API_KEY nell'ambiente, senza inserirla in chat o nel repository. Configura anche GEMINI_INPUT_EUR_PER_MILLION_TOKENS e GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS con tariffe aggiornate e APS_MICROTASK_MAX_AI_COST_EUR con il tetto che autorizzi.
+3. Esegui: python tools/prepare_microtask.py percorso/al/brief.json
+4. La bozza resta nella cartella locale ignorata da Git private_work/drafts/. Va verificata da una persona prima di qualsiasi consegna.
+
+Se manca il consenso scritto all'uso dell'AI, l'approvazione umana, l'attestazione di dati non sensibili o una tariffa verificabile, l'esecuzione viene bloccata prima della chiamata Gemini. Sono bloccati anche indicatori di dati personali/finanziari/sanitari/credenziali e brief oltre 8.000 caratteri. Il limite di token e il tetto economico sono controlli di preflight, non una garanzia sul prezzo finale del provider: verifica sempre il piano e la fatturazione Gemini. Il modulo non invia candidature, non accetta incarichi, non contatta il cliente e non consegna il risultato.
