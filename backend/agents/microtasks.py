@@ -290,7 +290,7 @@ class MicrotaskAgent:
             return None
         title = str(item.get("title") or item.get("name") or "").strip()
         description = str(item.get("description") or item.get("brief") or item.get("body") or "").strip()
-        bounty_id = str(item.get("id") or item.get("bountyId") or "").strip()
+        bounty_id = str(item.get("id") or item.get("bountyId") or item.get("number") or "").strip()
         url = str(item.get("url") or item.get("href") or item.get("link") or "").strip()
         if not title or not bounty_id or not url.startswith("https://"):
             return None
@@ -303,7 +303,7 @@ class MicrotaskAgent:
             return None
         currency = str(item.get("currency") or item.get("token") or "USD").upper()
         try:
-            amount = float(item.get("amount") or item.get("reward") or item.get("price") or item.get("payout") or 0)
+            amount = float(item.get("amount") or item.get("reward") or item.get("price") or item.get("payout") or item.get("rewardUsd") or item.get("priceUsd") or item.get("workerPrice") or 0)
         except (TypeError, ValueError):
             return None
         if amount <= 0 or currency not in ("USD", "USDC") or self._rates["USD"] <= 0:
