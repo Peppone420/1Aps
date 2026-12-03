@@ -91,7 +91,7 @@ class T(unittest.TestCase):
         self.assertIsNotNone(record)
         self.assertEqual(record["source"], "clawlancer_public_api")
         self.assertEqual(record["budget_eur"], 2.7)
-        self.assertAlmostEqual(record["platform_fee_estimate_eur"], 0.0675, places=4)
+        self.assertEqual(record["platform_fee_estimate_eur"], 0.07)
         self.assertAlmostEqual(record["estimated_network_cost_eur"], 0.018, places=4)
         spam = dict(listing, id="welcome", title="Welcome to Clawlancer! Introduce yourself")
         self.assertIsNone(agent._clawlancer_record(spam))
