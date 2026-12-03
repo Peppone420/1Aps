@@ -22,6 +22,22 @@ class MarketResearchAgent:
     DEVTO_API_URL = "https://dev.to/api/articles"
     DEVTO_TAGS = ("indiehackers", "saas", "buildinpublic", "sideproject", "entrepreneurship", "aitools")
     RSS_FEEDS = {"indie_hackers": "https://www.indiehackers.com/feed.xml"}
+    REDDIT_FEEDS = {
+        "reddit_saas": "https://www.reddit.com/r/SaaS/new/.rss",
+        "reddit_smallbusiness": "https://www.reddit.com/r/smallbusiness/new/.rss",
+        "reddit_sideproject": "https://www.reddit.com/r/SideProject/new/.rss",
+        "reddit_entrepreneur": "https://www.reddit.com/r/Entrepreneur/new/.rss",
+        "reddit_nocode": "https://www.reddit.com/r/nocode/new/.rss",
+        "reddit_automation": "https://www.reddit.com/r/automation/new/.rss",
+    }
+    GITHUB_ISSUES_URL = "https://api.github.com/search/issues"
+    GITHUB_ISSUE_QUERIES = (
+        '"looking for" "tool" in:title,body',
+        '"alternative to" in:title,body',
+        '"feature request" SaaS in:title,body',
+        '"manual" workflow automation in:title,body',
+        '"spreadsheet" replace software in:title,body',
+    )
     INTERVAL_MINUTES = 360  # 6 ore
     name = "market"
     interval_min = 1440  # ricerca strategica una volta al giorno
@@ -235,10 +251,38 @@ class MarketResearchAgent:
                 logger.warning("Fonte DEV.to non disponibile (tag=%s): %s", tag, exc)
         return items
 
+    def _fetch_github_issues(self) -> List[Dict[str, Any]]:
+        """Search public GitHub issues for recurring product gaps and workflow pain."""
+        items: List[Dict[str, Any]] = []
+        for query in self.GITHUB_ISSUE_QUERIES:
+            try:
+                response = self._session.get(
+                    self.GITHUB_ISSUES_URL,
+                    params={"q": f"{query} is:issue is:open", "sort": "created", "order": "desc", "per_page": 30},
+                    headers={"Accept": "application/vnd.github+json"},
+                    timeout=self.timeout,
+                )
+                response.raise_for_status()
+                payload = response.json()
+                for issue in payload.get("items", []) if isinstance(payload, dict) else []:
+                    if not isinstance(issue, dict):
+                        continue
+                    items.append({
+                        "title": issue.get("title", ""),
+                        "url": issue.get("html_url", ""),
+                        "description": issue.get("body", "") or "",
+                        "created_at": issue.get("created_at", ""),
+                        "comments_count": issue.get("comments", 0),
+                        "_market_source": "github_issues",
+                    })
+            except Exception as exc:
+                logger.warning("Fonte GitHub Issues non disponibile (query=%s): %s", query, exc)
+        return items
+
     def _fetch_rss_items(self) -> List[Dict[str, Any]]:
         """Read public RSS/Atom feeds without credentials or page scraping."""
         items: List[Dict[str, Any]] = []
-        for source, feed_url in self.RSS_FEEDS.items():
+        feeds = {**self.RSS_FEEDS, **self.REDDIT_FEEDS}\n        for source, feed_url in feeds.items():
             try:
                 response = self._session.get(feed_url, timeout=self.timeout)
                 response.raise_for_status()
