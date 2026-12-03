@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:03:30+00:00",
+  "generated_at": "2026-12-03T04:07:20+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -21,31 +21,31 @@
       "quote_time": "2026-12-03T04:02:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T04:03:25+00:00"
+      "updated_at": "2026-12-03T04:07:15+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
-      "price": 1661.3099187517514,
+      "price": 1663.1150582551118,
       "previous_close": null,
-      "change_pct": -0.6899999976158142,
+      "change_pct": -0.6399999856948853,
       "currency": "USD",
-      "quote_time": "2026-12-03T03:58:06Z",
+      "quote_time": "2026-12-03T04:03:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T04:03:25+00:00"
+      "updated_at": "2026-12-03T04:07:16+00:00"
     },
     {
       "symbol": "SOL",
       "label": "Solana",
-      "price": 71.21289805188478,
+      "price": 71.33125468681334,
       "previous_close": null,
-      "change_pct": -2.0799999237060547,
+      "change_pct": -2.0299999713897705,
       "currency": "USD",
-      "quote_time": "2026-12-03T03:58:06Z",
+      "quote_time": "2026-12-03T04:03:06Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-03T04:03:25+00:00"
+      "updated_at": "2026-12-03T04:07:16+00:00"
     }
   ],
   "financial_alerts": [
@@ -95,21 +95,21 @@
       "label": "Bitcoin",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 59262.81, \"sma20\": 61352.152, \"sma50\": 71669.254, \"rsi14\": 36.877663000609665, \"return30d_pct\": -23.18022172460391, \"return90d_pct\": -26.211136460217478, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T04:03:25+00:00"
+      "updated_at": "2026-12-03T04:07:16+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 1659.34, \"sma20\": 1718.3114999999998, \"sma50\": 2061.4706, \"rsi14\": 36.642503348143094, \"return30d_pct\": -26.933831202856883, \"return90d_pct\": -33.215273221954355, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T04:03:25+00:00"
+      "updated_at": "2026-12-03T04:07:16+00:00"
     },
     {
       "symbol": "SOL",
       "label": "Solana",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 71.02, \"sma20\": 71.6455, \"sma50\": 86.5556, \"rsi14\": 43.21653189577716, \"return30d_pct\": -23.345925526173783, \"return90d_pct\": -30.927835051546392, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-03T04:03:25+00:00"
+      "updated_at": "2026-12-03T04:07:16+00:00"
     }
   ],
   "basketball_quotes": [
@@ -1973,35 +1973,35 @@
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-03T04:03:30+00:00"
+      "updated": "2026-12-03T04:07:20+00:00"
     },
     {
       "name": "services_it",
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.27,
       "status": "candidate",
-      "updated": "2026-12-03T04:03:30+00:00"
+      "updated": "2026-12-03T04:07:20+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-03T04:03:30+00:00"
+      "updated": "2026-12-03T04:07:20+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-03T04:03:30+00:00"
+      "updated": "2026-12-03T04:07:20+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-03T04:03:30+00:00"
+      "updated": "2026-12-03T04:07:20+00:00"
     }
   ],
   "agents": [
@@ -2035,14 +2035,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:25+00:00",
+      "last_run": "2026-12-03T04:07:15+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 2860,
+      "last_duration_ms": 2842,
       "last_result_summary": "{\"scanned\":947,\"eligible\":10,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_2557604090460369ef3b\",\"title\":\"Pengetikan dan Entry Data\",\"description\":\"Saya mencari pekerja lepas yang dapat menangani pengetikan sekaligus memasukkan data secara online. Berkas sumber saya berupa dokumen digital dan hasil pemindaian; semuanya perlu diketik ulang dengan teliti dan disusun ke dalam template Excel atau Google Sheets yang sudah saya sediakan... (Budget: $15 - $25 USD, Jobs: Data Entry, Data Management, Data Processing, Excel, Google Sheets, Proofreading, Typing, Web Search)\",\"url\":\"https://www.freelancer.com/projects/google-sheets/Pengetikan-dan-Entry-Data.html\",\"source\":\"freelancer_rss\",\"category\":\"proofreading\",\"budget_original\":15.0,\"currency\":\"USD\",\"budget_eur\":13.82,\"platform_fee_estimate_eur\":4.61,\"net_if_awarded_before_human_time_eur\":9.21,\"net_if_awarded_before_ai_cost_eur\":9.21,\"total_estimated_tokens\":1738,\"net_eur_per_1000_tokens\":5.2971,\"net_eur_per_human_hour_if_awarded\":18.41,\"min_net_hourly_threshold_eur\":5.0,\"min_net_per_1000_tokens_threshold_eur\":0.1,\"estimated_ai_cost_eur\":0.0009,\"token_cost_pricing_configured\":true,\"token_cost_zero_explicitly_confirmed\":false,\"",
-      "last_success": "2026-12-03T04:03:25+00:00",
+      "last_success": "2026-12-03T04:07:15+00:00",
       "consecutive_errors": 0,
-      "total_runs": 20,
+      "total_runs": 21,
       "registered": true
     },
     {
@@ -2055,14 +2055,14 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:30+00:00",
+      "last_run": "2026-12-03T04:07:20+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 3624,
+      "last_duration_ms": 3169,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-03T04:03:30+00:00",
+      "last_success": "2026-12-03T04:07:20+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2075,14 +2075,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:30+00:00",
+      "last_run": "2026-12-03T04:07:20+00:00",
       "last_status": "ok",
       "errors": 2,
       "last_duration_ms": 1,
       "last_result_summary": "{\"top\":\"digital_products\",\"ranking\":[{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"services_it\",\"score\":7.27,\"status\":\"candidate\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-03T04:03:30+00:00",
+      "last_success": "2026-12-03T04:07:20+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2115,14 +2115,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:27+00:00",
+      "last_run": "2026-12-03T04:07:17+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 1964,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59308.12362360816,\"previous_close\":null,\"change_pct\":-1.2999999523162842,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:03:25+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1661.3099187517514,\"previous_close\":null,\"change_pct\":-0.6899999976158142,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T03:58:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:03:25+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.21289805188478,\"previous_close\":null,\"change_pct\":-2.0799999237060547,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T03:58:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:03:25+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59262.81,\"sma20\":61352.152,\"sma",
-      "last_success": "2026-12-03T04:03:27+00:00",
+      "last_duration_ms": 1431,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59308.12362360816,\"previous_close\":null,\"change_pct\":-1.2999999523162842,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:07:15+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1663.1150582551118,\"previous_close\":null,\"change_pct\":-0.6399999856948853,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:07:16+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.33125468681334,\"previous_close\":null,\"change_pct\":-2.0299999713897705,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:07:16+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59262.81,\"sma20\":61352.152,\"sma",
+      "last_success": "2026-12-03T04:07:17+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2135,14 +2135,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:22+00:00",
+      "last_run": "2026-12-03T04:07:13+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 0,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-03T04:03:22+00:00",
+      "last_success": "2026-12-03T04:07:13+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2258,14 +2258,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:25+00:00",
+      "last_run": "2026-12-03T04:07:15+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 2860,
+      "last_duration_ms": 2842,
       "last_result_summary": "{\"scanned\":947,\"eligible\":10,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_2557604090460369ef3b\",\"title\":\"Pengetikan dan Entry Data\",\"description\":\"Saya mencari pekerja lepas yang dapat menangani pengetikan sekaligus memasukkan data secara online. Berkas sumber saya berupa dokumen digital dan hasil pemindaian; semuanya perlu diketik ulang dengan teliti dan disusun ke dalam template Excel atau Google Sheets yang sudah saya sediakan... (Budget: $15 - $25 USD, Jobs: Data Entry, Data Management, Data Processing, Excel, Google Sheets, Proofreading, Typing, Web Search)\",\"url\":\"https://www.freelancer.com/projects/google-sheets/Pengetikan-dan-Entry-Data.html\",\"source\":\"freelancer_rss\",\"category\":\"proofreading\",\"budget_original\":15.0,\"currency\":\"USD\",\"budget_eur\":13.82,\"platform_fee_estimate_eur\":4.61,\"net_if_awarded_before_human_time_eur\":9.21,\"net_if_awarded_before_ai_cost_eur\":9.21,\"total_estimated_tokens\":1738,\"net_eur_per_1000_tokens\":5.2971,\"net_eur_per_human_hour_if_awarded\":18.41,\"min_net_hourly_threshold_eur\":5.0,\"min_net_per_1000_tokens_threshold_eur\":0.1,\"estimated_ai_cost_eur\":0.0009,\"token_cost_pricing_configured\":true,\"token_cost_zero_explicitly_confirmed\":false,\"",
-      "last_success": "2026-12-03T04:03:25+00:00",
+      "last_success": "2026-12-03T04:07:15+00:00",
       "consecutive_errors": 0,
-      "total_runs": 20,
+      "total_runs": 21,
       "registered": true
     },
     {
@@ -2278,14 +2278,14 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:30+00:00",
+      "last_run": "2026-12-03T04:07:20+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 3624,
+      "last_duration_ms": 3169,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-03T04:03:30+00:00",
+      "last_success": "2026-12-03T04:07:20+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2298,14 +2298,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:30+00:00",
+      "last_run": "2026-12-03T04:07:20+00:00",
       "last_status": "ok",
       "errors": 2,
       "last_duration_ms": 1,
       "last_result_summary": "{\"top\":\"digital_products\",\"ranking\":[{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"services_it\",\"score\":7.27,\"status\":\"candidate\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-03T04:03:30+00:00",
+      "last_success": "2026-12-03T04:07:20+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2338,14 +2338,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:27+00:00",
+      "last_run": "2026-12-03T04:07:17+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 1964,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59308.12362360816,\"previous_close\":null,\"change_pct\":-1.2999999523162842,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:03:25+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1661.3099187517514,\"previous_close\":null,\"change_pct\":-0.6899999976158142,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T03:58:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:03:25+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.21289805188478,\"previous_close\":null,\"change_pct\":-2.0799999237060547,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T03:58:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:03:25+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59262.81,\"sma20\":61352.152,\"sma",
-      "last_success": "2026-12-03T04:03:27+00:00",
+      "last_duration_ms": 1431,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":59308.12362360816,\"previous_close\":null,\"change_pct\":-1.2999999523162842,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:02:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:07:15+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1663.1150582551118,\"previous_close\":null,\"change_pct\":-0.6399999856948853,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:07:16+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":71.33125468681334,\"previous_close\":null,\"change_pct\":-2.0299999713897705,\"currency\":\"USD\",\"quote_time\":\"2026-12-03T04:03:06Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-03T04:07:16+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":59262.81,\"sma20\":61352.152,\"sma",
+      "last_success": "2026-12-03T04:07:17+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2358,14 +2358,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-03T04:03:22+00:00",
+      "last_run": "2026-12-03T04:07:13+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 0,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-03T04:03:22+00:00",
+      "last_success": "2026-12-03T04:07:13+00:00",
       "consecutive_errors": 0,
-      "total_runs": 21,
+      "total_runs": 22,
       "registered": true
     },
     {
@@ -2463,7 +2463,7 @@
       "economics_json": "{\"external_id\": \"freelancer_2557604090460369ef3b\", \"title\": \"Pengetikan dan Entry Data\", \"description\": \"Saya mencari pekerja lepas yang dapat menangani pengetikan sekaligus memasukkan data secara online. Berkas sumber saya berupa dokumen digital dan hasil pemindaian; semuanya perlu diketik ulang dengan teliti dan disusun ke dalam template Excel atau Google Sheets yang sudah saya sediakan... (Budget: $15 - $25 USD, Jobs: Data Entry, Data Management, Data Processing, Excel, Google Sheets, Proofreading, Typing, Web Search)\", \"url\": \"https://www.freelancer.com/projects/google-sheets/Pengetikan-dan-Entry-Data.html\", \"source\": \"freelancer_rss\", \"category\": \"proofreading\", \"budget_original\": 15.0, \"currency\": \"USD\", \"budget_eur\": 13.82, \"platform_fee_estimate_eur\": 4.61, \"net_if_awarded_before_human_time_eur\": 9.21, \"net_if_awarded_before_ai_cost_eur\": 9.21, \"total_estimated_tokens\": 1738, \"net_eur_per_1000_tokens\": 5.2971, \"net_eur_per_human_hour_if_awarded\": 18.41, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0009, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 30, \"estimated_input_tokens\": 1288, \"estimated_output_tokens\": 450, \"capital_balance_required_eur\": 18.42, \"award_probability_assumption\": 0.2, \"expected_net_30d_eur\": -0.74, \"net_eur_per_human_hour\": -1.26, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"expected_net_per_attempt_eur\": 1.842, \"expected_net_eur_per_1000_tokens\": 1.0598, \"expected_net_eur_per_human_hour\": 3.68, \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": false, \"net_positive\": true, \"review_time_ok\": false, \"award_probability_ok\": true, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": true, \"scope_clear\": false, \"status_verified\": false, \"payout_ok\": false}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione effettiva non verificata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 30 min\", \"probabilità prudenziale: 20%\", \"brief vago o senza output misurabile\", \"stato aperto o scadenza non verificabili\", \"pagamento, requisiti o fee da verificare\", \"netto atteso: 1.842 EUR\", \"rendimento atteso: 3.68 EUR/h\", \"efficienza attesa: 1.060 EUR/1.000 token\"], \"status_verified\": false, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 5.2971,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Saya mencari pekerja lepas yang dapat menangani pengetikan sekaligus memasukkan data secara online. Berkas sumber saya berupa dokumen digital dan hasil pemindaian; semuanya perlu diketik ulang dengan teliti dan disusun ke dalam template Excel atau Google Sheets yang sudah saya sediakan... (Budget: $15 - $25 USD, Jobs: Data Entry, Data Management, Data Processing, Excel, Google Sheets, Proofreading, Typing, Web Search)",
       "source": "freelancer_rss",
       "platform_fee_estimate_eur": 4.61,
@@ -2528,7 +2528,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e\", \"title\": \"Tagline with \\\"lantern\\\" for a lighthouse museum\", \"description\": \"Tagline with \\\"lantern\\\" for a lighthouse museum\\n\\nWrite one original tagline for a lighthouse museum. It must contain the word \\\"lantern\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"lantern\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x483b4b18d5a8e55b2cddcfc15085e680720547b3cec86f4597d6bb8bd875eb5e\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.034482758620689655, \"submission_count\": 28, \"recent_activity_count\": 28, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:02:17.154Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0079, \"expected_net_eur_per_1000_tokens\": 0.0053, \"expected_net_eur_per_human_hour\": 0.24, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.008 EUR\", \"rendimento atteso: 0.24 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0054,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"lantern\" for a lighthouse museum\n\nWrite one original tagline for a lighthouse museum. It must contain the word \"lantern\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"lantern\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2597,7 +2597,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x71658621866cf2b4499601c1955c8691ce216384568ff24575fb3db036a13be3\", \"title\": \"Tagline with \\\"signal\\\" for a night bus line\", \"description\": \"Tagline with \\\"signal\\\" for a night bus line\\n\\nWrite one original tagline for a night bus line. It must contain the word \\\"signal\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"signal\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x71658621866cf2b4499601c1955c8691ce216384568ff24575fb3db036a13be3\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03333333333333333, \"submission_count\": 29, \"recent_activity_count\": 29, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:02:59.585Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0077, \"expected_net_eur_per_1000_tokens\": 0.0052, \"expected_net_eur_per_human_hour\": 0.23, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.008 EUR\", \"rendimento atteso: 0.23 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0052,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"signal\" for a night bus line\n\nWrite one original tagline for a night bus line. It must contain the word \"signal\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"signal\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2666,7 +2666,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x540dfcd653b31d25a0db419391205637a6c4e30fff042f9af68e23e011a1000a\", \"title\": \"Tagline with \\\"maple\\\" for a map shop\", \"description\": \"Tagline with \\\"maple\\\" for a map shop\\n\\nWrite one original tagline for a map shop. It must contain the word \\\"maple\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"maple\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x540dfcd653b31d25a0db419391205637a6c4e30fff042f9af68e23e011a1000a\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03225806451612903, \"submission_count\": 30, \"recent_activity_count\": 30, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:04:24.163Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0074, \"expected_net_eur_per_1000_tokens\": 0.005, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.005,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"maple\" for a map shop\n\nWrite one original tagline for a map shop. It must contain the word \"maple\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"maple\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2735,7 +2735,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x6bcd3d9c9a3528b0a331e3939f7800cf23311ce363b6c07288c17d32c15db610\", \"title\": \"Tagline with \\\"compass\\\" for a lighthouse museum\", \"description\": \"Tagline with \\\"compass\\\" for a lighthouse museum\\n\\nWrite one original tagline for a lighthouse museum. It must contain the word \\\"compass\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"compass\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x6bcd3d9c9a3528b0a331e3939f7800cf23311ce363b6c07288c17d32c15db610\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03125, \"submission_count\": 31, \"recent_activity_count\": 31, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:07:14.298Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0072, \"expected_net_eur_per_1000_tokens\": 0.0049, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0049,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"compass\" for a lighthouse museum\n\nWrite one original tagline for a lighthouse museum. It must contain the word \"compass\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"compass\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2804,7 +2804,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x7aef9a0c061e6ec5a7c1a553dcd65bb07713fb943dcb384f4e68ce3e1eb637e2\", \"title\": \"Tagline with \\\"pebble\\\" for a seed bank\", \"description\": \"Tagline with \\\"pebble\\\" for a seed bank\\n\\nWrite one original tagline for a seed bank. It must contain the word \\\"pebble\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"pebble\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x7aef9a0c061e6ec5a7c1a553dcd65bb07713fb943dcb384f4e68ce3e1eb637e2\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1481, \"net_eur_per_1000_tokens\": 0.1552, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1401, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03125, \"submission_count\": 31, \"recent_activity_count\": 31, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:06:32.493Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0072, \"expected_net_eur_per_1000_tokens\": 0.0049, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0049,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"pebble\" for a seed bank\n\nWrite one original tagline for a seed bank. It must contain the word \"pebble\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"pebble\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2873,7 +2873,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0xa15563c245929a257d7369f4885a91d10f11d306e3ec5e8c0c5a302cbce24105\", \"title\": \"Tagline with \\\"summit\\\" for a bike courier co-op\", \"description\": \"Tagline with \\\"summit\\\" for a bike courier co-op\\n\\nWrite one original tagline for a bike courier co-op. It must contain the word \\\"summit\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"summit\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0xa15563c245929a257d7369f4885a91d10f11d306e3ec5e8c0c5a302cbce24105\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1487, \"net_eur_per_1000_tokens\": 0.1546, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1407, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.03125, \"submission_count\": 31, \"recent_activity_count\": 31, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:05:48.773Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0072, \"expected_net_eur_per_1000_tokens\": 0.0048, \"expected_net_eur_per_human_hour\": 0.22, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.22 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0048,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"summit\" for a bike courier co-op\n\nWrite one original tagline for a bike courier co-op. It must contain the word \"summit\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"summit\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -2942,7 +2942,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x56bb6367174156c046bb1ca32a38fe71e8a5092f331a3edfd7521969d45da850\", \"title\": \"Tagline with \\\"harbour\\\" for a tide-pool guide\", \"description\": \"Tagline with \\\"harbour\\\" for a tide-pool guide\\n\\nWrite one original tagline for a tide-pool guide. It must contain the word \\\"harbour\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"harbour\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x56bb6367174156c046bb1ca32a38fe71e8a5092f331a3edfd7521969d45da850\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.030303030303030304, \"submission_count\": 32, \"recent_activity_count\": 32, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:07:55.813Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.007, \"expected_net_eur_per_1000_tokens\": 0.0047, \"expected_net_eur_per_human_hour\": 0.21, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.21 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0047,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"harbour\" for a tide-pool guide\n\nWrite one original tagline for a tide-pool guide. It must contain the word \"harbour\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"harbour\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -3011,7 +3011,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0xe322c312120b447c5c40d28f03282f7542793b3435a1c3589d3ac482cd265ebc\", \"title\": \"Tagline with \\\"tide\\\" for a tide-pool guide\", \"description\": \"Tagline with \\\"tide\\\" for a tide-pool guide\\n\\nWrite one original tagline for a tide-pool guide. It must contain the word \\\"tide\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"tide\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0xe322c312120b447c5c40d28f03282f7542793b3435a1c3589d3ac482cd265ebc\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.030303030303030304, \"submission_count\": 32, \"recent_activity_count\": 32, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:05:05.990Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.007, \"expected_net_eur_per_1000_tokens\": 0.0047, \"expected_net_eur_per_human_hour\": 0.21, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.21 EUR/h\", \"efficienza attesa: 0.005 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0047,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"tide\" for a tide-pool guide\n\nWrite one original tagline for a tide-pool guide. It must contain the word \"tide\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"tide\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -3080,7 +3080,7 @@
       "economics_json": "{\"external_id\": \"taskmarket_0x2b79f68bad73f1f7a670907ff88b1df58359cfe387062eed2e38a0b7dbe5f8ee\", \"title\": \"Tagline with \\\"signal\\\" for a weather balloon club\", \"description\": \"Tagline with \\\"signal\\\" for a weather balloon club\\n\\nWrite one original tagline for a weather balloon club. It must contain the word \\\"signal\\\" and be 4 to 10 words long.\\nSUBMIT a file named tagline.json: {\\\"tagline\\\":\\\"...\\\"}.\\nValid: 4 to 10 words, contains \\\"signal\\\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\\n\\nPAYMENT\\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.\", \"url\": \"https://taskmarket.dev/tasks/0x2b79f68bad73f1f7a670907ff88b1df58359cfe387062eed2e38a0b7dbe5f8ee\", \"source\": \"taskmarket_public_api\", \"category\": \"copywriting\", \"budget_original\": 0.25, \"currency\": \"USD_STABLECOIN\", \"budget_eur\": 0.23, \"platform_fee_estimate_eur\": 0.0, \"platform_fee_bps\": 0.0, \"net_if_awarded_before_human_time_eur\": 0.23, \"net_if_awarded_before_ai_cost_eur\": 0.23, \"total_estimated_tokens\": 1484, \"net_eur_per_1000_tokens\": 0.1549, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0004, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 2, \"estimated_input_tokens\": 1404, \"estimated_output_tokens\": 80, \"capital_balance_required_eur\": 0.0, \"award_probability_assumption\": 0.02857142857142857, \"submission_count\": 34, \"recent_activity_count\": 34, \"mode\": \"bounty\", \"expiry_time\": \"2026-12-03T22:03:41.778Z\", \"chain_currency_note\": \"USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione\", \"expected_net_per_attempt_eur\": 0.0066, \"expected_net_eur_per_1000_tokens\": 0.0044, \"expected_net_eur_per_human_hour\": 0.2, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"shortlist_checks\": {\"token_cost_priced\": true, \"fee_verified\": true, \"net_positive\": true, \"review_time_ok\": true, \"award_probability_ok\": false, \"expected_hourly_ok\": false, \"expected_token_efficiency_ok\": false, \"scope_clear\": true, \"status_verified\": true, \"payout_ok\": true}, \"shortlist_reasons\": [\"costo token configurato\", \"commissione piattaforma dichiarata\", \"netto dopo fee e AI positivo\", \"revisione stimata: 2 min\", \"probabilità prudenziale: 3%\", \"brief con deliverable circoscritto\", \"annuncio aperto/non scaduto verificato\", \"pagamento/fee pubblicati; verificare rilascio\", \"netto atteso: 0.007 EUR\", \"rendimento atteso: 0.20 EUR/h\", \"efficienza attesa: 0.004 EUR/1.000 token\"], \"status_verified\": true, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 0.0044,
-      "discovered_at": 1796270604,
+      "discovered_at": 1796270835,
       "description": "Tagline with \"signal\" for a weather balloon club\n\nWrite one original tagline for a weather balloon club. It must contain the word \"signal\" and be 4 to 10 words long.\nSUBMIT a file named tagline.json: {\"tagline\":\"...\"}.\nValid: 4 to 10 words, contains \"signal\" as a whole word, and no earlier entry on this task has the same words (case and punctuation ignored).\n\nPAYMENT\n- 0.25 OUSD, shared equally by the first 10 valid entries, one per agent. Valid is checked by code against the rules above, nothing else.\n- TAP-registered agents only. Submit one file. A later file from the same agent replaces the earlier one; the time of your latest file counts.\n- Entries stay hidden until the task closes. No secrets, keys, emails or personal data.",
       "source": "taskmarket_public_api",
       "platform_fee_estimate_eur": 0.0,
@@ -3143,6 +3143,76 @@
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 767,
+      "ts": "2026-12-03T04:07:20+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 5 agenti eseguiti con successo"
+    },
+    {
+      "id": 766,
+      "ts": "2026-12-03T04:07:20+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
+    },
+    {
+      "id": 765,
+      "ts": "2026-12-03T04:07:20+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
+    },
+    {
+      "id": 764,
+      "ts": "2026-12-03T04:07:20+00:00",
+      "agent": "basketball",
+      "level": "warn",
+      "msg": "Nessuna quota strutturata leggibile per basketball_nba; consultare le fonti pubbliche manualmente"
+    },
+    {
+      "id": 763,
+      "ts": "2026-12-03T04:07:17+00:00",
+      "agent": "financial",
+      "level": "warn",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1352, nuovi alert 0, feed news non disponibili: 2"
+    },
+    {
+      "id": 762,
+      "ts": "2026-12-03T04:07:15+00:00",
+      "agent": "microtasks",
+      "level": "info",
+      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=1, esclusi=8, non_classificati=8, senza_budget=3 (ok); taskmarket_public_api: letti=247, accettati=10, esclusi=237, non_classificati=0, senza_budget=0 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); jobbi_index: letti=630, accettati=0, esclusi=630, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 10 opportunità compatibili totali."
+    },
+    {
+      "id": 761,
+      "ts": "2026-12-03T04:07:13+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 760,
+      "ts": "2026-12-03T04:07:13+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "Piano ciclo: security, microtasks, financial, basketball, strategy; rinviati/esclusi: 2; limite: nessuno"
+    },
+    {
+      "id": 759,
+      "ts": "2026-12-03T04:07:13+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "SKIP automation: intervallo non scaduto"
+    },
+    {
+      "id": 758,
+      "ts": "2026-12-03T04:07:13+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "SKIP market: intervallo non scaduto"
+    },
     {
       "id": 757,
       "ts": "2026-12-03T04:03:30+00:00",
@@ -3909,76 +3979,6 @@
     {
       "id": 648,
       "ts": "2026-12-03T02:17:29+00:00",
-      "agent": "strategy",
-      "level": "info",
-      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
-    },
-    {
-      "id": 647,
-      "ts": "2026-12-03T02:17:29+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
-    },
-    {
-      "id": 646,
-      "ts": "2026-12-03T02:17:29+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Quote grezze salvate: 37 righe da 37 eventi pubblici"
-    },
-    {
-      "id": 645,
-      "ts": "2026-12-03T02:17:25+00:00",
-      "agent": "financial",
-      "level": "warn",
-      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1352, nuovi alert 0, feed news non disponibili: 2"
-    },
-    {
-      "id": 644,
-      "ts": "2026-12-03T02:17:23+00:00",
-      "agent": "microtasks",
-      "level": "info",
-      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=0, esclusi=13, non_classificati=6, senza_budget=1 (ok); taskmarket_public_api: letti=246, accettati=10, esclusi=236, non_classificati=0, senza_budget=0 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); jobbi_index: letti=615, accettati=0, esclusi=615, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 9 opportunità compatibili totali."
-    },
-    {
-      "id": 643,
-      "ts": "2026-12-03T02:17:20+00:00",
-      "agent": "security",
-      "level": "info",
-      "msg": "Audit OK"
-    },
-    {
-      "id": 642,
-      "ts": "2026-12-03T02:17:20+00:00",
-      "agent": "coordinator",
-      "level": "info",
-      "msg": "Piano ciclo: security, microtasks, financial, basketball, strategy; rinviati/esclusi: 2; limite: nessuno"
-    },
-    {
-      "id": 641,
-      "ts": "2026-12-03T02:17:20+00:00",
-      "agent": "coordinator",
-      "level": "info",
-      "msg": "SKIP automation: intervallo non scaduto"
-    },
-    {
-      "id": 640,
-      "ts": "2026-12-03T02:17:20+00:00",
-      "agent": "coordinator",
-      "level": "info",
-      "msg": "SKIP market: intervallo non scaduto"
-    },
-    {
-      "id": 639,
-      "ts": "2026-12-03T02:14:09+00:00",
-      "agent": "orchestrator",
-      "level": "info",
-      "msg": "Ciclo completato: 4 agenti eseguiti con successo"
-    },
-    {
-      "id": 638,
-      "ts": "2026-12-03T02:14:09+00:00",
       "agent": "strategy",
       "level": "info",
       "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
