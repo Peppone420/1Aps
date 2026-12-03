@@ -341,13 +341,18 @@ class MarketResearchAgent:
                 or "business_metrics" in matched_categories
             )
         )
-        if not matched_signals or not (revenue_evidence or demand_evidence):
+        exploration_evidence = bool({"problem_demand", "product_launch", "payment_platform"} & matched_categories)
+        if not matched_signals or not (revenue_evidence or demand_evidence or exploration_evidence):
             return None
 
-        evidence_level = "revenue_signal" if revenue_evidence else "demand_signal"
+        evidence_level = (
+            "revenue_signal" if revenue_evidence
+            else "demand_signal" if demand_evidence
+            else "exploration_signal"
+        )
         score = min(
             100,
-            (35 if revenue_evidence else 22)
+            (35 if revenue_evidence else 22 if demand_evidence else 8)
             + distinct_categories * 12
             + min(len(matched_signals) - 1, 3) * 5
             + min(points, 120) // 6
@@ -401,7 +406,18 @@ class MarketResearchAgent:
                     "created_at": created_at, "discovered_at": now_ts,
                 })
 
-        candidates.sort(key=lambda x: (-x["monetization_score"], -x["points"]))
+        # Fonti aggiuntive: DEV.to e Indie Hackers; i livelli di evidenza restano distinti.
+        for external_item in self._fetch_devto_articles() + self._fetch_rss_items():
+            source = str(external_item.get("_market_source") or "external")
+            candidate = self._candidate_from_external(external_item, source, now_ts)
+            if candidate and candidate["external_id"] not in seen_ids:
+                seen_ids.add(candidate["external_id"])
+                candidates.append(candidate)
+
+        candidates.sort(key=lambda x: (
+            {"revenue_signal": 0, "demand_signal": 1, "exploration_signal": 2}.get(x["evidence_level"], 3),
+            -x["monetization_score"], -x["points"]
+        ))
         own_conn = conn is None
         target = self._get_conn() if own_conn else conn
         try:
@@ -420,11 +436,12 @@ class MarketResearchAgent:
                 cursor = target.execute(
                     """INSERT OR IGNORE INTO opportunities (
                         external_id, title, url, source, niche, monetization_signal,
-                        monetization_score, points, num_comments, created_at, discovered_at
+                        monetization_score, points, num_comments, created_at, discovered_at, evidence_level
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (item["external_id"], item["title"], item["url"], item["source"],
                      item["niche"], item["monetization_signal"], item["monetization_score"],
-                     item["points"], item["num_comments"], item["created_at"], item["discovered_at"]),
+                     item["points"], item["num_comments"], item["created_at"], item["discovered_at"],
+                     item["evidence_level"]),
                 )
                 if cursor.rowcount and cursor.rowcount > 0:
                     new_count += 1
