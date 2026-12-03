@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 class MicrotaskAgent:
     name = "microtasks"
-    interval_min = 360
+    interval_min = 30
     FEED_URL = "https://www.freelancer.com/rss.xml"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
@@ -98,6 +98,32 @@ class MicrotaskAgent:
                 return category, review_minutes, output_tokens
         return None
 
+    def _estimate_scope(self, category: str, text: str, default_minutes: int, default_output_tokens: int):
+        """Conservative human QA estimate scaled to the brief's stated size."""
+        lower = text.lower()
+        words_match = re.search(r"\b([0-9][0-9,]{1,5})\s+words?\b", lower)
+        requested_words = int(words_match.group(1).replace(",", "")) if words_match else 0
+        if category == "transcription":
+            duration = re.search(r"\b([0-9]+(?:\.[0-9]+)?)\s*(hours?|hrs?|h|minutes?|mins?)\b", lower)
+            if duration:
+                value = float(duration.group(1))
+                audio_minutes = value * 60 if duration.group(2).startswith(("hour", "hr", "h")) else value
+                review = max(15, int(audio_minutes * 0.5 + 10))
+            else:
+                review = max(default_minutes, 60)
+        elif category == "copywriting":
+            review = max(default_minutes, int(requested_words / 80) + 15) if requested_words else max(default_minutes, 45)
+        elif category == "translation":
+            review = max(default_minutes, int(requested_words / 100) + 15) if requested_words else max(default_minutes, 45)
+        elif category == "proofreading":
+            review = max(default_minutes, int(requested_words / 150) + 10) if requested_words else max(default_minutes, 30)
+        elif category == "data_entry":
+            count = re.search(r"\b([0-9]{1,5})\s*(?:rows|records|entries|leads|products)\b", lower)
+            review = max(default_minutes, int(count.group(1)) // 2 + 10) if count else max(default_minutes, 40)
+        else:
+            review = max(default_minutes, int(requested_words / 200) + 15) if requested_words else max(default_minutes, 30)
+        output_tokens = max(default_output_tokens, int(requested_words * 1.5)) if requested_words else default_output_tokens
+        return review, output_tokens
     def _economics(self, budget_eur: float, body: str, review_minutes: int, output_tokens: int):
         words = len(re.findall(r"\w+", body))
         input_tokens = max(1200, int(words * 1.5) + 1200)
@@ -165,7 +191,10 @@ class MicrotaskAgent:
             if not classification or not budget:
                 continue
             currency, amount, budget_eur = budget
-            category, review_minutes, output_tokens = classification
+            category, base_review_minutes, base_output_tokens = classification
+            review_minutes, output_tokens = self._estimate_scope(
+                category, text, base_review_minutes, base_output_tokens
+            )
             economics = self._economics(budget_eur, body, review_minutes, output_tokens)
             # Fixed-price listings only; low-value work is filtered by the platform's
             # published minimum commission and the target net return per human hour.
