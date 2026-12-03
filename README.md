@@ -107,3 +107,12 @@ L'esecutore MicrotaskDraftExecutor è separato dal ciclo APS e non viene mai lan
 4. La bozza resta nella cartella locale ignorata da Git private_work/drafts/. Va verificata da una persona prima di qualsiasi consegna.
 
 Se manca il consenso scritto all'uso dell'AI, l'approvazione umana, l'attestazione di dati non sensibili o una tariffa verificabile, l'esecuzione viene bloccata prima della chiamata Gemini. Sono bloccati anche indicatori di dati personali/finanziari/sanitari/credenziali e brief oltre 8.000 caratteri. Il limite di token e il tetto economico sono controlli di preflight, non una garanzia sul prezzo finale del provider: verifica sempre il piano e la fatturazione Gemini. Il modulo non invia candidature, non accetta incarichi, non contatta il cliente e non consegna il risultato.
+
+
+### Criterio micro-commesse: piccoli guadagni, poca AI, poco tempo
+
+Questo modulo non costruisce un'agenzia e non cerca di creare un flusso di lavoro obbligatorio. È un radar opportunistico: segnala lavoretti occasionali e, se trova una fonte che continua a produrre incarichi validi, la monitora. L'obiettivo è il rapporto tra compenso netto, token consumati e minuti di revisione umana, non il fatturato o la continuità a tutti i costi.
+
+Ogni opportunità mostra il netto stimato dopo commissione e costo AI, euro netti per 1.000 token e rendimento netto per ora umana se l'incarico viene assegnato. La graduatoria privilegia prima il netto per 1.000 token e poi il tempo umano. Soglie predefinite, modificabili con i secret/variabili d'ambiente `APS_MICROTASK_MIN_NET_HOURLY_EUR` (5 EUR/ora) e `APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS` (0,10 EUR per 1.000 token). Non esiste un obiettivo minimo di ricavo mensile e non vengono creati abbonamenti, account aziendali, campagne o spese ricorrenti.
+
+Attenzione: il feed Freelancer prevede una commissione minima di 5 USD sui progetti a prezzo fisso. Questo può rendere non convenienti molti incarichi da pochi euro; APS li deve scartare anziché inseguire micro-pagamenti che diventano in perdita. Le soglie sono filtri di convenienza stimata, non garanzie di aggiudicazione o pagamento.
