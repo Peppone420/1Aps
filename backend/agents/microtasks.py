@@ -519,6 +519,15 @@ class MicrotaskAgent:
             source_status["frantic_public_api"] = "unavailable"
             logger.warning("Board pubblico Frantic non disponibile: %s", exc)
 
+        if "frantic_public_api" in source_items:
+            sample_titles = [
+                str(item.get("title") or item.get("name") or "")[:100]
+                for item in source_items["frantic_public_api"][:20]
+                if isinstance(item, dict)
+            ]
+            logger.info("Frantic: %d bounty pubblici; titoli campione: %s",
+                        len(source_items["frantic_public_api"]), " | ".join(sample_titles))
+
         if not source_items:
             return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": source_status}
 
