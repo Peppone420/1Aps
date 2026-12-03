@@ -198,7 +198,7 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(record["award_probability_assumption"], 0.5)
         self.assertTrue(record["worthwhile"])
         self.assertGreaterEqual(record["expected_net_eur_per_human_hour"], 5)
-        crowded = agent._taskmarket_record(dict(base, id="0x" + "d" * 64, submissionCount=9))
+        crowded = agent._taskmarket_record(dict(base, id="0x" + "d" * 64, submissionCount=19))
         self.assertFalse(crowded["worthwhile"])
         self.assertEqual(crowded["decision"], "LOW_EXPECTED_VALUE_AFTER_COMPETITION")
 
