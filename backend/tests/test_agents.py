@@ -329,6 +329,42 @@ class T(unittest.TestCase):
             crowded = dict(base, id="0x" + "a" * 64, submissionCount=19)
             self.assertFalse(agent._apply_shortlist_policy(agent._taskmarket_record(crowded))["shortlist_eligible"])
 
+    def test_microtask_shortlist_enforces_one_euro_floor_and_positive_expected_return(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        from unittest.mock import patch
+        agent = MicrotaskAgent(db_path=None)
+        base = {
+            "source": "taskmarket_public_api",
+            "description": 'Write one original tagline for a lighthouse museum. It must contain "lantern" and be 4 to 10 words long.',
+            "expiry_time": "2099-12-31T23:59:59Z",
+            "platform_fee_bps": 100,
+            "token_cost_pricing_configured": True,
+            "net_if_awarded_before_human_time_eur": 0.50,
+            "award_probability_assumption": 0.20,
+            "total_estimated_tokens": 1000,
+            "estimated_human_review_minutes": 5,
+            "status": "research_only_not_applied",
+        }
+        with patch.dict(os.environ, {
+            "APS_MICROTASK_MIN_BUDGET_EUR": "1.00",
+            "APS_MICROTASK_MIN_NET_HOURLY_EUR": "5",
+            "APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS": "0.10",
+        }):
+            below_floor = agent._apply_shortlist_policy(dict(
+                base, budget_eur=0.99, expected_net_per_attempt_eur=0.10
+            ))
+            self.assertFalse(below_floor["shortlist_eligible"])
+            self.assertFalse(below_floor["shortlist_checks"]["minimum_budget_ok"])
+            self.assertIn("minimum_budget_ok", below_floor["exclusion_reasons"])
+
+            loss_making = agent._apply_shortlist_policy(dict(
+                base, budget_eur=3.00, expected_net_per_attempt_eur=-0.02
+            ))
+            self.assertFalse(loss_making["shortlist_eligible"])
+            self.assertFalse(loss_making["shortlist_checks"]["expected_net_positive"])
+            self.assertLess(loss_making["expected_net_eur_per_human_hour"], 0)
+            self.assertIn("expected_net_positive", loss_making["exclusion_reasons"])
+
     def test_taskmarket_skips_expired_staked_and_non_bounty_tasks(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
