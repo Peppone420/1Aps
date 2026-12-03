@@ -25,7 +25,26 @@ class GeminiProductBuilder:
 
     @property
     def enabled(self):
-        return bool(self.api_key.strip())
+        # APS must be explicitly opted in and have a hard per-call budget.
+        # Merely configuring GEMINI_API_KEY never authorizes automatic token use.
+        try:
+            cap = float(os.getenv("APS_MARKET_MAX_AI_COST_EUR", "0") or 0)
+            input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
+            output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
+        except (TypeError, ValueError):
+            return False
+        return (
+            bool(self.api_key.strip())
+            and os.getenv("APS_MARKET_AI_ENABLED", "").lower() == "true"
+            and cap > 0 and input_rate > 0 and output_rate > 0
+        )
+
+    @staticmethod
+    def estimate_preflight_cost(prompt_text, max_output_tokens, input_rate, output_rate):
+        # Conservative estimate: ~4 UTF-8 characters per input token and the
+        # full configured output-token allowance. Refuse before making a call.
+        input_tokens = max(1, (len(prompt_text.encode("utf-8")) + 3) // 4)
+        return (input_tokens * input_rate + max_output_tokens * output_rate) / 1_000_000
 
     @staticmethod
     def _slug(value):
@@ -84,11 +103,23 @@ class GeminiProductBuilder:
                 "comments": int(opportunity.get("num_comments", 0) or 0)
             }
         }
+        prompt_text = json.dumps(prompt, ensure_ascii=False)
+        cap = float(os.getenv("APS_MARKET_MAX_AI_COST_EUR", "0") or 0)
+        input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
+        output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
+        estimated_cost = self.estimate_preflight_cost(
+            prompt_text, self.max_output_tokens, input_rate, output_rate
+        )
+        if cap <= 0 or estimated_cost > cap:
+            raise PermissionError(
+                f"Market AI preflight bloccato: costo stimato €{estimated_cost:.6f}, "
+                f"limite €{cap:.6f}"
+            )
         response = self.session.post(
             f"{self.API_ROOT}/{self.model}:generateContent",
             headers={"x-goog-api-key": self.api_key, "Content-Type": "application/json"},
             json={
-                "contents": [{"role": "user", "parts": [{"text": json.dumps(prompt, ensure_ascii=False)}]}],
+                "contents": [{"role": "user", "parts": [{"text": prompt_text}]}],
                 "generationConfig": {
                     "temperature": 0.2,
                     "maxOutputTokens": self.max_output_tokens,
@@ -106,7 +137,9 @@ class GeminiProductBuilder:
             "output_tokens": int(usage.get("candidatesTokenCount", 0) or 0) + int(usage.get("thoughtsTokenCount", 0) or 0),
             "thought_tokens": int(usage.get("thoughtsTokenCount", 0) or 0),
             "total_tokens": int(usage.get("totalTokenCount", 0) or 0),
-            "model": payload.get("modelVersion", self.model)
+            "model": payload.get("modelVersion", self.model),
+            "estimated_preflight_cost_eur": estimated_cost,
+            "preflight_cost_cap_eur": cap
         }
 
     def build(self, opportunity, output_dir="products/drafts"):
