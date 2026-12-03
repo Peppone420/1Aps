@@ -23,6 +23,7 @@ class MicrotaskAgent:
     name = "microtasks"
     interval_min = 30
     FEED_URL = "https://www.freelancer.com/rss.xml"
+    TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
         "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy", 30, 1400),
@@ -36,6 +37,8 @@ class MicrotaskAgent:
         r"sales agent|academic essay|write my thesis|exam|impersonat|fake review|"
         r"employment certificate|identity document|passport|bank statement|medical record|"
         r"video editing|video editor|graphic design|logo design|powerpoint|presentation slide|welcome screen|"
+        r"software development|programming|build an app|smart contract|physical task|in.?person|onsite|"
+        r"purchase|buy this|social media like|follow our account|subscribe to channel|"
         r"amazon mcf|fulfillment|warehouse setup)\b",
         re.I,
     )
@@ -127,12 +130,12 @@ class MicrotaskAgent:
             review = max(default_minutes, int(requested_words / 200) + 15) if requested_words else max(default_minutes, 30)
         output_tokens = max(default_output_tokens, int(requested_words * 1.5)) if requested_words else default_output_tokens
         return review, output_tokens
-    def _economics(self, budget_eur: float, body: str, review_minutes: int, output_tokens: int):
+    def _economics(self, budget_eur: float, body: str, review_minutes: int, output_tokens: int, platform_fee_pct: float = 0.10, platform_fee_floor_eur: Optional[float] = None, capital_balance_eur: Optional[float] = None):
         words = len(re.findall(r"\w+", body))
         input_tokens = max(1200, int(words * 1.5) + 1200)
-        fee_floor = 5.0 * self._rates["USD"]
-        platform_fee = max(budget_eur * 0.10, fee_floor)
-        fixed_cost = max(0.0, platform_fee - budget_eur * 0.10)
+        fee_floor = 5.0 * self._rates["USD"] if platform_fee_floor_eur is None else platform_fee_floor_eur
+        platform_fee = max(budget_eur * platform_fee_pct, fee_floor)
+        fixed_cost = max(0.0, platform_fee - budget_eur * platform_fee_pct)
         input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "0"))
         output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "0"))
         pricing_configured = input_rate > 0 and output_rate > 0
@@ -141,7 +144,7 @@ class MicrotaskAgent:
             "price_eur": budget_eur,
             "expected_sales_30d": 1,
             "probability_of_sale": float(os.getenv("APS_MICROTASK_WIN_PROBABILITY", "0.20")),
-            "platform_fee_pct": 0.10,
+            "platform_fee_pct": platform_fee_pct,
             "payment_fee_eur_per_sale": 0.0,
             "fixed_cost_eur": fixed_cost,
             "human_build_minutes": review_minutes,
@@ -154,7 +157,7 @@ class MicrotaskAgent:
         }
         result = evaluate_project(data)
         result["platform_fee_estimate_eur"] = round(platform_fee, 2)
-        result["capital_balance_required_eur"] = round(20.0 * self._rates["USD"], 2)
+        result["capital_balance_required_eur"] = round(20.0 * self._rates["USD"] if capital_balance_eur is None else capital_balance_eur, 2)
         result["estimated_input_tokens"] = input_tokens
         result["estimated_output_tokens"] = output_tokens
         result["estimated_human_review_minutes"] = review_minutes
@@ -218,84 +221,214 @@ class MicrotaskAgent:
             items.append({"title": title, "url": url, "description": description})
         return items
 
+    def _fetch_taskmarket(self):
+        """Read-only public task discovery; no wallet, auth, claims or submissions."""
+        params = {"status": "open", "limit": 50, "sort": "newest"}
+        tasks = []
+        for _ in range(2):
+            response = self.session.get(self.TASKMARKET_API_URL, params=params, timeout=self.timeout)
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict) or not isinstance(payload.get("tasks"), list):
+                raise ValueError("Formato risposta Taskmarket non riconosciuto")
+            tasks.extend(payload["tasks"])
+            cursor = payload.get("nextCursor")
+            if not payload.get("hasMore") or not cursor:
+                break
+            params["cursor"] = cursor
+        return tasks
+
+    @staticmethod
+    def _taskmarket_title(description: str):
+        first = (description or "").strip().splitlines()[0] if description else "Taskmarket microtask"
+        first = re.sub(r"^#+\\s*", "", first).strip()
+        return first[:180] or "Taskmarket microtask"
+
+    def _taskmarket_record(self, task: dict):
+        if task.get("status") != "open" or task.get("mode") not in ("bounty", "benchmark"):
+            return None
+        if task.get("claimedBy") or task.get("stakeRequired"):
+            return None
+        task_id = str(task.get("id") or "").strip()
+        description = str(task.get("description") or "").strip()
+        if not task_id or not description:
+            return None
+        expiry = str(task.get("expiryTime") or "")
+        if expiry:
+            try:
+                from datetime import datetime, timezone
+                expiry_dt = datetime.fromisoformat(expiry.replace("Z", "+00:00"))
+                if expiry_dt <= datetime.now(timezone.utc):
+                    return None
+            except ValueError:
+                return None
+        try:
+            reward_usd = int(str(task.get("reward") or "0")) / 1_000_000
+        except (TypeError, ValueError):
+            return None
+        if reward_usd <= 0 or self._rates["USD"] <= 0:
+            return None
+        tags = task.get("tags") if isinstance(task.get("tags"), list) else []
+        body = description + " " + " ".join(str(tag) for tag in tags)
+        if self.EXCLUDE.search(body):
+            return None
+        classification = self._classify(body)
+        if not classification:
+            return None
+        try:
+            fee_bps = max(0.0, float(task.get("platformFeeBps", 0) or 0))
+        except (TypeError, ValueError):
+            return None
+        budget_eur = reward_usd * self._rates["USD"]
+        category, base_review, base_output = classification
+        review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
+        economics = self._economics(
+            budget_eur, body, review_minutes, output_tokens,
+            platform_fee_pct=fee_bps / 10_000, platform_fee_floor_eur=0.0, capital_balance_eur=0.0,
+        )
+        value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+        submissions = max(0, int(task.get("submissionCount") or 0))
+        win_probability = 1.0 / (submissions + 1.0)
+        title = self._taskmarket_title(description)
+        return {
+            "external_id": "taskmarket_" + task_id,
+            "title": title,
+            "url": "https://taskmarket.dev/tasks/" + task_id,
+            "source": "taskmarket_public_api",
+            "category": category,
+            "budget_original": round(reward_usd, 4),
+            "currency": "USD_STABLECOIN",
+            "budget_eur": round(budget_eur, 2),
+            "platform_fee_estimate_eur": round(budget_eur * fee_bps / 10_000, 4),
+            "platform_fee_bps": fee_bps,
+            "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
+            "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
+            "total_estimated_tokens": value["total_estimated_tokens"],
+            "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
+            "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
+            "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
+            "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
+            "estimated_ai_cost_eur": economics["token_cost_eur"],
+            "token_cost_pricing_configured": value["token_cost_pricing_configured"],
+            "token_cost_zero_explicitly_confirmed": economics["token_cost_zero_explicitly_confirmed"],
+            "estimated_human_review_minutes": review_minutes,
+            "estimated_input_tokens": economics["estimated_input_tokens"],
+            "estimated_output_tokens": output_tokens,
+            "capital_balance_required_eur": 0.0,
+            "award_probability_assumption": win_probability,
+            "submission_count": submissions,
+            "recent_activity_count": int(task.get("recentActivityCount") or 0),
+            "mode": task.get("mode"),
+            "expiry_time": expiry or None,
+            "chain_currency_note": "USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione",
+            "expected_net_per_attempt_eur": round((value["net_if_awarded_after_fee_and_ai_eur"] or value["net_if_awarded_before_ai_cost_eur"]) * win_probability, 2),
+            "decision": value["decision"],
+            "worthwhile": value["worthwhile"],
+            "status": "research_only_not_applied",
+        }
+
     def run(self, conn=None):
         if conn is None:
             raise RuntimeError("MicrotaskAgent richiede la connessione APS condivisa")
         self._ensure_table(conn)
         self._fetch_rates()
+
+        source_items = {}
+        source_status = {}
         try:
-            listings = self._fetch_feed()
+            source_items["freelancer_rss"] = self._fetch_feed()
+            source_status["freelancer_rss"] = "ok"
         except Exception as exc:
+            source_status["freelancer_rss"] = "unavailable"
             logger.warning("Feed Freelancer non disponibile: %s", exc)
-            return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": "unavailable"}
-        # Keep only currently open feed items; do not display stale jobs as active.
-        conn.execute("DELETE FROM microtask_opportunities")
+        try:
+            source_items["taskmarket_public_api"] = self._fetch_taskmarket()
+            source_status["taskmarket_public_api"] = "ok"
+        except Exception as exc:
+            source_status["taskmarket_public_api"] = "unavailable"
+            logger.warning("API pubblica Taskmarket non disponibile: %s", exc)
+
+        if not source_items:
+            return {"scanned": 0, "eligible": 0, "opportunities": [], "source_status": source_status}
+
         now = int(time.time())
-        opportunities = []
-        for item in listings:
-            title, url = item["title"], item["url"]
-            body = item["description"]
-            text = f"{title} {body}"
-            if not title or not url.startswith("https://") or self.EXCLUDE.search(text):
-                continue
-            classification = self._classify(text)
-            budget = self._parse_budget(f"{title} {body}")
-            if not classification or not budget:
-                continue
-            currency, amount, budget_eur = budget
-            category, base_review_minutes, base_output_tokens = classification
-            review_minutes, output_tokens = self._estimate_scope(
-                category, text, base_review_minutes, base_output_tokens
-            )
-            economics = self._economics(budget_eur, body, review_minutes, output_tokens)
-            # Fixed-price listings only; low-value work is filtered by the platform's
-            # published minimum commission and the target net return per human hour.
-            value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
-            score = round(value["net_eur_per_1000_tokens"], 4)
-            decision = value["decision"]
-            external_id = "freelancer_" + __import__("hashlib").sha1(url.encode()).hexdigest()[:20]
-            record = {
-                "external_id": external_id, "title": title, "url": url,
-                "source": "freelancer_rss", "category": category,
-                "budget_original": amount, "currency": currency,
-                "budget_eur": round(budget_eur, 2),
-                "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
-                "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
-                "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
-                "total_estimated_tokens": value["total_estimated_tokens"],
-                "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
-                "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
-                "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
-                "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
-                "estimated_ai_cost_eur": economics["token_cost_eur"],
-                "token_cost_pricing_configured": value["token_cost_pricing_configured"],
-                "token_cost_zero_explicitly_confirmed": economics["token_cost_zero_explicitly_confirmed"],
-                "estimated_human_review_minutes": review_minutes,
-                "estimated_input_tokens": economics["estimated_input_tokens"],
-                "estimated_output_tokens": output_tokens,
-                "capital_balance_required_eur": economics["capital_balance_required_eur"],
-                "award_probability_assumption": economics["award_probability_assumption"],
-                "expected_net_30d_eur": economics["expected_net_30d_eur"],
-                "net_eur_per_human_hour": economics["net_eur_per_human_hour"],
-                "decision": decision,
-                "worthwhile": value["worthwhile"],
-                "status": "research_only_not_applied",
-            }
-            opportunities.append(record)
-            conn.execute(
-                """INSERT OR REPLACE INTO microtask_opportunities
-                (external_id,title,url,category,currency,budget_original,budget_eur,
-                 economics_json,decision,score,discovered_at)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-                (external_id,title,url,category,currency,amount,budget_eur,
-                 json.dumps(record, ensure_ascii=False),decision,score,now),
-            )
+        for source in source_items:
+            prefix = "freelancer_%" if source == "freelancer_rss" else "taskmarket_%"
+            conn.execute("DELETE FROM microtask_opportunities WHERE external_id LIKE ?", (prefix,))
+
+        for source, listings in source_items.items():
+            for item in listings:
+                if source == "taskmarket_public_api":
+                    record = self._taskmarket_record(item)
+                    if not record:
+                        continue
+                    title, url = record["title"], record["url"]
+                    category, currency, amount = record["category"], record["currency"], record["budget_original"]
+                    budget_eur = record["budget_eur"]
+                    economics_json = json.dumps(record, ensure_ascii=False)
+                    score = float(record["net_eur_per_1000_tokens"])
+                    decision = record["decision"]
+                else:
+                    title, url = item["title"], item["url"]
+                    body = item["description"]
+                    text = f"{title} {body}"
+                    if not title or not url.startswith("https://") or self.EXCLUDE.search(text):
+                        continue
+                    classification = self._classify(text)
+                    budget = self._parse_budget(f"{title} {body}")
+                    if not classification or not budget:
+                        continue
+                    currency, amount, budget_eur = budget
+                    category, base_review_minutes, base_output_tokens = classification
+                    review_minutes, output_tokens = self._estimate_scope(category, text, base_review_minutes, base_output_tokens)
+                    economics = self._economics(budget_eur, body, review_minutes, output_tokens)
+                    value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+                    score = round(value["net_eur_per_1000_tokens"], 4)
+                    decision = value["decision"]
+                    record = {
+                        "external_id": "freelancer_" + __import__("hashlib").sha1(url.encode()).hexdigest()[:20],
+                        "title": title, "url": url, "source": "freelancer_rss", "category": category,
+                        "budget_original": amount, "currency": currency, "budget_eur": round(budget_eur, 2),
+                        "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
+                        "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
+                        "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
+                        "total_estimated_tokens": value["total_estimated_tokens"],
+                        "net_eur_per_1000_tokens": value["net_eur_per_1000_tokens"],
+                        "net_eur_per_human_hour_if_awarded": value["net_eur_per_human_hour_if_awarded"],
+                        "min_net_hourly_threshold_eur": value["min_net_hourly_threshold_eur"],
+                        "min_net_per_1000_tokens_threshold_eur": value["min_net_per_1000_tokens_threshold_eur"],
+                        "estimated_ai_cost_eur": economics["token_cost_eur"],
+                        "token_cost_pricing_configured": value["token_cost_pricing_configured"],
+                        "token_cost_zero_explicitly_confirmed": economics["token_cost_zero_explicitly_confirmed"],
+                        "estimated_human_review_minutes": review_minutes,
+                        "estimated_input_tokens": economics["estimated_input_tokens"],
+                        "estimated_output_tokens": output_tokens,
+                        "capital_balance_required_eur": economics["capital_balance_required_eur"],
+                        "award_probability_assumption": economics["award_probability_assumption"],
+                        "expected_net_30d_eur": economics["expected_net_30d_eur"],
+                        "net_eur_per_human_hour": economics["net_eur_per_human_hour"],
+                        "decision": decision, "worthwhile": value["worthwhile"],
+                        "status": "research_only_not_applied",
+                    }
+                    economics_json = json.dumps(record, ensure_ascii=False)
+                conn.execute(
+                    """INSERT OR REPLACE INTO microtask_opportunities
+                    (external_id,title,url,category,currency,budget_original,budget_eur,
+                     economics_json,decision,score,discovered_at)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                    (record["external_id"], title, url, category, currency, amount, budget_eur,
+                     economics_json, decision, score, now),
+                )
         conn.commit()
-        opportunities.sort(key=lambda x: (x["worthwhile"], x["net_eur_per_1000_tokens"], x["net_eur_per_human_hour_if_awarded"]), reverse=True)
-        logger.info("MicrotaskAgent: %d annunci letti, %d incarichi compatibili", len(listings), len(opportunities))
+
+        rows = conn.execute("SELECT economics_json FROM microtask_opportunities").fetchall()
+        opportunities = [json.loads(row[0]) for row in rows]
+        opportunities.sort(key=lambda x: (x.get("worthwhile", False), x.get("net_eur_per_1000_tokens", 0), x.get("net_eur_per_human_hour_if_awarded", 0)), reverse=True)
+        scanned = sum(len(items) for items in source_items.values())
+        logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
         return {
-            "scanned": len(listings), "eligible": len(opportunities),
-            "worthwhile": sum(1 for x in opportunities if x["worthwhile"]),
-            "opportunities": opportunities[:30], "source_status": "ok",
-            "policy": "lavoretti sporadici; priorità a netto per 1.000 token e netto per ora umana; nessuna candidatura, accettazione, messaggio, acquisto o pagamento",
+            "scanned": scanned, "eligible": len(opportunities),
+            "worthwhile": sum(1 for x in opportunities if x.get("worthwhile")),
+            "opportunities": opportunities[:50], "source_status": source_status,
+            "policy": "lavoretti sporadici; priorità a netto per 1.000 token e netto per ora umana; fonti pubbliche in sola lettura; nessuna candidatura, accettazione, messaggio, acquisto o pagamento",
         }
