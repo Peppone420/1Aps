@@ -573,6 +573,15 @@ class MicrotaskAgent:
             expected_net * 1000 / value["total_estimated_tokens"]
             if value["total_estimated_tokens"] else 0.0
         )
+        expected_net_hourly = expected_net * 60 / max(1, review_minutes)
+        expected_worthwhile = (
+            value["worthwhile"]
+            and expected_net_hourly >= value["min_net_hourly_threshold_eur"]
+            and expected_net_per_1000_tokens >= value["min_net_per_1000_tokens_threshold_eur"]
+        )
+        decision = value["decision"]
+        if value["worthwhile"] and not expected_worthwhile:
+            decision = "LOW_EXPECTED_VALUE_AFTER_COMPETITION"
         return {
             "external_id": "taskmarket_" + task_id,
             "title": title,
@@ -606,8 +615,9 @@ class MicrotaskAgent:
             "chain_currency_note": "USD stablecoin; chain/ticker non inclusi nella risposta base API, verificare la pagina prima di qualsiasi azione",
             "expected_net_per_attempt_eur": round(expected_net, 4),
             "expected_net_eur_per_1000_tokens": round(expected_net_per_1000_tokens, 4),
-            "decision": value["decision"],
-            "worthwhile": value["worthwhile"],
+            "expected_net_eur_per_human_hour": round(expected_net_hourly, 2),
+            "decision": decision,
+            "worthwhile": expected_worthwhile,
             "status": "research_only_not_applied",
         }
 
@@ -777,7 +787,7 @@ class MicrotaskAgent:
             if external_id and external_id not in kept_ids:
                 conn.execute("DELETE FROM microtask_opportunities WHERE external_id = ?", (external_id,))
         conn.commit()
-        opportunities.sort(key=lambda x: (x.get("worthwhile", False), x.get("net_eur_per_1000_tokens", 0), x.get("net_eur_per_human_hour_if_awarded", 0)), reverse=True)
+        opportunities.sort(key=lambda x: (x.get("worthwhile", False), x.get("expected_net_eur_per_1000_tokens", x.get("net_eur_per_1000_tokens", 0)), x.get("expected_net_eur_per_human_hour", x.get("net_eur_per_human_hour_if_awarded", 0))), reverse=True)
         scanned = sum(len(items) for items in source_items.values())
         logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
         source_summary = "; ".join(
