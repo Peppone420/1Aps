@@ -223,10 +223,15 @@ async function refreshDashboard(manual=false){
   btn.disabled=false;btn.textContent="↻  Aggiorna";renderAll();
  }
 }
-function renderAll(){renderNavigation();renderTopBar();renderMetrics();renderDetail()}
+function renderAll(){
+ const jobs=[["navigazione",renderNavigation],["stato",renderTopBar],["metriche",renderMetrics],["dettaglio",renderDetail]];
+ const failures=[];
+ for(const [name,fn] of jobs){try{fn()}catch(err){console.error("Errore rendering "+name,err);failures.push(name+": "+String(err?.message||err));}}
+ if(failures.length){const msg="Interfaccia parzialmente caricata — "+failures.join(" | ");const sync=$("syncInfo"),pill=$("livePill");if(sync)sync.textContent=msg;if(pill)pill.textContent="ERRORE INTERFACCIA";}
+}
 
-renderAll();
 refreshDashboard(false);
+renderAll();
 try{
 (function buildOrbit(){
  const stage=$("stageBox");if(!window.THREE||!stage)return;
