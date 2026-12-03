@@ -10,6 +10,7 @@ import re
 import sqlite3
 import time
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -444,6 +445,16 @@ class MicrotaskAgent:
         opportunities.sort(key=lambda x: (x.get("worthwhile", False), x.get("net_eur_per_1000_tokens", 0), x.get("net_eur_per_human_hour_if_awarded", 0)), reverse=True)
         scanned = sum(len(items) for items in source_items.values())
         logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
+        source_summary = "; ".join(
+            f"{source}: {len(items)} letti ({source_status.get(source, 'unknown')})"
+            for source, items in source_items.items()
+        )
+        conn.execute(
+            "INSERT INTO logs(ts,agent,level,msg) VALUES(?,?,?,?)",
+            (datetime.now(timezone.utc).isoformat(timespec="seconds"), "microtasks", "info",
+             f"Scansione completata: {source_summary}; {len(opportunities)} opportunità compatibili totali."),
+        )
+        conn.commit()
         return {
             "scanned": scanned, "eligible": len(opportunities),
             "worthwhile": sum(1 for x in opportunities if x.get("worthwhile")),
