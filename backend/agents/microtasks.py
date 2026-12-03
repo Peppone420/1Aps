@@ -25,15 +25,18 @@ class MicrotaskAgent:
     FEED_URL = "https://www.freelancer.com/rss.xml"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
-        "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ", 30, 1400),
+        "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy", 30, 1400),
         "translation": (r"translat|locali[sz]", 20, 1100),
-        "proofreading": (r"proofread|edit(ing)?|grammar|校正", 15, 700),
-        "data_entry": (r"data entry|data clean|spreadsheet|excel|google sheets|web research|lead list", 20, 900),
+        "proofreading": (r"proofread|grammar correction|grammar check|copy edit|text proofreading|spelling correction", 15, 700),
+        "data_entry": (r"data entry|data clean|spreadsheet|excel|google sheets|web research|lead list|data extraction", 20, 900),
         "summarization": (r"summar(y|ize)|meeting notes|research brief", 15, 700),
     }
     EXCLUDE = re.compile(
         r"\b(hourly|full.?time|part.?time|long.?term|monthly retainer|commission only|"
-        r"sales agent|academic essay|write my thesis|exam|impersonat|fake review)\b",
+        r"sales agent|academic essay|write my thesis|exam|impersonat|fake review|"
+        r"employment certificate|identity document|passport|bank statement|medical record|"
+        r"video editing|video editor|graphic design|logo design|powerpoint design|"
+        r"amazon mcf|fulfillment|warehouse setup)\\b",
         re.I,
     )
     MONEY = re.compile(
