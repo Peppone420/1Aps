@@ -186,6 +186,7 @@ class MarketResearchAgent:
                 "num_comments": "INTEGER DEFAULT 0",
                 "created_at": "INTEGER DEFAULT 0",
                 "discovered_at": "INTEGER DEFAULT 0",
+                "evidence_level": "TEXT DEFAULT 'exploration_signal'",
             }
             for col_name, col_def in extra_columns.items():
                 if col_name not in existing_cols:
@@ -464,22 +465,35 @@ class MarketResearchAgent:
         product_draft = product_drafts[0] if product_drafts else None
         revenue_count = sum(1 for item in candidates if item.get("evidence_level") == "revenue_signal")
         demand_count = sum(1 for item in candidates if item.get("evidence_level") == "demand_signal")
+        exploration_count = sum(1 for item in candidates if item.get("evidence_level") == "exploration_signal")
+        source_counts = {}
+        for item in candidates:
+            source_counts[item["source"]] = source_counts.get(item["source"], 0) + 1
         logger.info(
             "MarketResearchAgent: %d nuove opportunità su %d segnali validi "
-            "(%d ricavi, %d domanda); %d bozze prodotto",
-            new_count, len(candidates), revenue_count, demand_count, len(product_drafts)
+            "(%d ricavi, %d domanda, %d esplorativi); fonti=%s; %d bozze prodotto",
+            new_count, len(candidates), revenue_count, demand_count, exploration_count,
+            source_counts, len(product_drafts)
         )
         if conn is not None:
             try:
                 from ..core import db
                 db.log(conn, self.name, "info",
                        f"Ricerca completata: {len(candidates)} segnali validi "
-                       f"({revenue_count} ricavi, {demand_count} domanda), {new_count} nuovi")
+                       f"({revenue_count} ricavi, {demand_count} domanda, "
+                       f"{exploration_count} esplorativi), fonti={source_counts}, {new_count} nuovi")
             except Exception:
                 pass
         return {
             "new": new_count,
             "matched": len(candidates),
+            "evidence_counts": {"revenue": revenue_count, "demand": demand_count, "exploration": exploration_count},
+            "source_counts": source_counts,
+            "top_opportunities": [
+                {"title": c["title"], "url": c["url"], "source": c["source"],
+                 "score": c["monetization_score"], "evidence_level": c["evidence_level"]}
+                for c in candidates[:10]
+            ],
             "top_niches": [c["niche"] for c in candidates[:5]],
             "product_draft": product_draft,
             "product_drafts": product_drafts,
