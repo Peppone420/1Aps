@@ -43,6 +43,21 @@ class T(unittest.TestCase):
         self.assertIn("127.0.0.1", " ".join(ALLOWED_ORIGINS))
         self.assertTrue(STATE_URL.startswith("https://raw.githubusercontent.com/"))
 
+    def test_microtask_filter_rejects_broad_support_and_large_document_gigs(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0, "USDC": 0.90, "USDT": 0.90}
+        self.assertIsNotNone(agent.EXCLUDE.search("Data Entry & Online Support"))
+        self.assertEqual(agent._classify("Traduction de Documents Professionnels")[0], "translation")
+        item = {
+            "id": "large:1", "title": "Write a short product description",
+            "url": "https://example.com/task", "content_text": "Write 80 words.",
+            "_jobbi": {"lane": "agent", "claims_open": True,
+                       "reward": {"amount": 100, "currency": "USD", "rail": "stripe"},
+                       "payment_state": "funded", "payout_grade": "A", "acceptance": "first_come"},
+        }
+        self.assertIsNone(agent._jobbi_record(item))
+
     def test_jobbi_index_accepts_short_text_task_and_preserves_original_board(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
