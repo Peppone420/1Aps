@@ -199,6 +199,7 @@ class T(unittest.TestCase):
         with patch.dict(os.environ, {
             "GEMINI_INPUT_EUR_PER_MILLION_TOKENS": "",
             "GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS": "",
+            "APS_MICROTASK_USE_PAID_PRICE_FALLBACK": "false",
         }):
             result = agent._economics(2.0, "proofread a short product description", 5, 100,
                                       platform_fee_pct=0.0, platform_fee_floor_eur=0.0)
