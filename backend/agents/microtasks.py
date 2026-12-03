@@ -450,6 +450,8 @@ class MicrotaskAgent:
         if price_usd <= 0 or self._rates["USD"] <= 0:
             return None
         budget_eur = price_usd * self._rates["USD"]
+        if budget_eur > self.max_microtask_budget_eur:
+            return None
         category, base_review, base_output = classification
         if category == "copywriting" and re.search(
             r"\b(taglines?|slogans?|short copy|ad headlines?|meta descriptions?|email subjects?|product blurbs?|captions?)\b",
@@ -576,6 +578,8 @@ class MicrotaskAgent:
         if amount <= 0 or self._rates["USD"] <= 0:
             return None
         budget_eur = amount * self._rates["USD"]
+        if budget_eur > self.max_microtask_budget_eur:
+            return None
         category, base_review, base_output = classification
         review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
         economics = self._economics(
