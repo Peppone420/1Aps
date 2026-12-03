@@ -37,6 +37,22 @@ class T(unittest.TestCase):
         result = agent._value_metrics(3.0, economics, 5, 100)
         self.assertFalse(result["worthwhile"])
         self.assertEqual(result["decision"], "REJECT_OR_REDUNDANT_PLATFORM_FEE")
+    def test_microtask_uses_conservative_paid_provider_price_when_rates_are_missing(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        from unittest.mock import patch
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        with patch.dict(os.environ, {
+            "GEMINI_INPUT_EUR_PER_MILLION_TOKENS": "",
+            "GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS": "",
+            "APS_MICROTASK_USE_PAID_PRICE_FALLBACK": "true",
+        }):
+            result = agent._economics(0.23, "One short tagline for a museum", 2, 80,
+                                      platform_fee_pct=0.0, platform_fee_floor_eur=0.0)
+        self.assertTrue(result["token_cost_pricing_configured"])
+        self.assertEqual(result["token_cost_pricing_source"], "google_paid_standard_fallback")
+        self.assertGreater(result["token_cost_eur"], 0)
+
     def test_microtask_value_score_does_not_assume_unpriced_tokens_are_free(self):
         from backend.agents.microtasks import MicrotaskAgent
         agent = MicrotaskAgent()
