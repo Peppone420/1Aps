@@ -241,7 +241,7 @@ class MicrotaskAgent:
     @staticmethod
     def _taskmarket_title(description: str):
         first = (description or "").strip().splitlines()[0] if description else "Taskmarket microtask"
-        first = re.sub(r"^#+\\s*", "", first).strip()
+        first = re.sub(r"^#+\s*", "", first).strip()
         return first[:180] or "Taskmarket microtask"
 
     def _taskmarket_record(self, task: dict):
@@ -288,7 +288,7 @@ class MicrotaskAgent:
         )
         value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
         submissions = max(0, int(task.get("submissionCount") or 0))
-        win_probability = 1.0 / (submissions + 1.0)
+        win_probability = min(0.50, 1.0 / (submissions + 1.0))
         title = self._taskmarket_title(description)
         return {
             "external_id": "taskmarket_" + task_id,
