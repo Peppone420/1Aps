@@ -204,7 +204,6 @@ class MicrotaskAgent:
         net_for_screen = max(0.0, net_after_ai if net_after_ai is not None else net_before_ai)
         net_per_1000_tokens = net_for_screen * 1000 / total_tokens
         net_per_human_hour = net_for_screen * 60 / max(1, review_minutes)
-        fee_verified = source == "taskmarket_public_api" and record.get("platform_fee_bps") is not None
         min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
         min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
         worthwhile = (
@@ -287,6 +286,7 @@ class MicrotaskAgent:
             status_verified = status_verified and payout_ok
         if source == "clawlancer_public_api":
             payout_ok = False
+        fee_verified = source == "taskmarket_public_api" and record.get("platform_fee_bps") is not None
         min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
         min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
         checks = {"token_cost_priced": priced, "fee_verified": fee_verified, "net_positive": net > 0, "review_time_ok": review <= 15, "award_probability_ok": probability >= 0.15, "expected_hourly_ok": expected_hourly >= min_hourly, "expected_token_efficiency_ok": expected_per_1000 >= min_per_1000, "scope_clear": scope_clear, "status_verified": status_verified, "payout_ok": payout_ok}
