@@ -90,6 +90,9 @@ Il builder AI analizza solo il miglior segnale quotidiano e produce una specific
 
 ## Preparazione bozza con un clic (solo locale)
 
+Il radar mantiene un tetto predefinito di 50 EUR lordi per singola micro-commessa (`APS_MICROTASK_MAX_BUDGET_EUR`), configurabile; incarichi grandi o vaghi restano fuori dalla shortlist.
+
+
 Nella shortlist della dashboard compare **Prepara bozza AI** soltanto per annunci che superano i filtri di convenienza. Il pulsante funziona quando è avviato il bridge locale:
 
 1. Configura sul tuo computer `GEMINI_API_KEY`, `GEMINI_INPUT_EUR_PER_MILLION_TOKENS`, `GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS` e un tetto positivo `APS_MICROTASK_MAX_AI_COST_EUR`. Non inserire mai la chiave nella dashboard o in chat.
