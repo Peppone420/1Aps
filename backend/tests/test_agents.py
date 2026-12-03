@@ -316,7 +316,7 @@ class T(unittest.TestCase):
                 return {"items": [{
                     "title": "Need a better invoice reminder workflow",
                     "html_url": "https://github.com/example/project/issues/42",
-                    "body": "Small agencies still use a spreadsheet and manual process",
+                    "body": "Small agencies still use a spreadsheet and manual process; building a SaaS tool could help",
                     "created_at": "2026-12-02T10:00:00Z",
                     "comments": 7,
                 }]}
