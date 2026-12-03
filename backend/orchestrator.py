@@ -4,6 +4,7 @@ import traceback
 from datetime import datetime, timezone
 from .core import db
 from .agents.market import MarketResearchAgent
+from .agents.microtasks import MicrotaskAgent
 from .agents.basketball import BasketballAgent
 from .agents.strategy import StrategyAgent
 from .agents.automation import AutomationAgent
@@ -14,6 +15,7 @@ from .agents.security import SecurityAgent
 def build_agents():
     return [
         MarketResearchAgent(db_path=None),
+        MicrotaskAgent(),
         BasketballAgent(),
         StrategyAgent(),
         AutomationAgent(),
