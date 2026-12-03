@@ -31,14 +31,14 @@ class MicrotaskAgent:
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
         "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 30, 1400),
-        "translation": (r"translat|locali[sz]", 20, 1100),
+        "translation": (r"translat|locali[sz]|traduction|traduire|traducción|traducir|traduzione|tradurre|tradução|traduzir|übersetzung|übersetzen", 20, 1100),
         "proofreading": (r"proofread|grammar correction|grammar check|copy edit|text proofreading|spelling correction", 10, 450),
         "data_entry": (r"data entry|data clean|spreadsheet|excel|google sheets|web research|lead list|data extraction", 20, 900),
         "summarization": (r"summar(y|ize)|meeting notes|research brief", 15, 700),
     }
     EXCLUDE = re.compile(
         r"\b(hourly|full.?time|part.?time|long.?term|monthly retainer|commission only|"
-        r"sales agent|academic essay|write my thesis|exam|impersonat|fake review|"
+        r"sales agent|online support|virtual assistant|administrative support|customer support|customer service|academic essay|write my thesis|exam|impersonat|fake review|"
         r"employment certificate|identity document|passport|bank statement|medical record|"
         r"video editing|video editor|graphic design|logo design|powerpoint|presentation slide|welcome screen|"
         r"software development|programming|build an app|smart contract|physical task|in.?person|onsite|"
@@ -58,6 +58,7 @@ class MicrotaskAgent:
         self.session = session or requests.Session()
         self.session.headers.update({"User-Agent": "APS-MicrotaskResearch/1.0"})
         self._rates = {"USD": 0.0, "USDC": 0.0, "USDT": 0.0, "GBP": 0.0, "EUR": 1.0}
+        self.max_microtask_budget_eur = float(os.getenv("APS_MICROTASK_MAX_BUDGET_EUR", "50"))
 
     def _ensure_table(self, conn):
         conn.execute("""
@@ -336,6 +337,8 @@ class MicrotaskAgent:
             elif category in ("translation", "proofreading", "summarization"):
                 review_minutes = max(review_minutes, min(30, 5 + requested_words // 100))
         budget_eur = amount * self._rates[currency]
+        if budget_eur > self.max_microtask_budget_eur:
+            return None
         # Jobbi does not publish the original board's fee in a uniform field:
         # reserve a conservative 10% placeholder and require manual fee verification.
         economics = self._economics(
@@ -687,6 +690,8 @@ class MicrotaskAgent:
         except (TypeError, ValueError):
             return None
         budget_eur = reward_usd * self._rates["USD"]
+        if budget_eur > self.max_microtask_budget_eur:
+            return None
         category, base_review, base_output = classification
         review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
         economics = self._economics(
@@ -843,7 +848,7 @@ class MicrotaskAgent:
                     if self.EXCLUDE.search(text):
                         source_stats[source]["excluded"] += 1
                         continue
-                    classification = self._classify(text)
+                    classification = self._classify(title) or self._classify(text)
                     if not classification:
                         source_stats[source]["unclassified"] += 1
                         continue
@@ -852,6 +857,9 @@ class MicrotaskAgent:
                         source_stats[source]["no_budget"] += 1
                         continue
                     currency, amount, budget_eur = budget
+                    if budget_eur > self.max_microtask_budget_eur:
+                        source_stats[source]["excluded"] += 1
+                        continue
                     category, base_review_minutes, base_output_tokens = classification
                     review_minutes, output_tokens = self._estimate_scope(category, text, base_review_minutes, base_output_tokens)
                     economics = self._economics(budget_eur, body, review_minutes, output_tokens)
