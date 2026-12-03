@@ -85,6 +85,8 @@ class T(unittest.TestCase):
         self.assertIsNone(agent._taskmarket_record(expired))
         self.assertIsNone(agent._taskmarket_record(staked))
         self.assertIsNone(agent._taskmarket_record(pitch))
+        self.assertIsNone(agent._classify_taskmarket("Build a chain explorer UI", ["javascript"]))
+        self.assertEqual(agent._classify_taskmarket("Translate product descriptions", [])[0], "translation")
 
     def test_microtask_economics_treats_empty_github_pricing_variables_as_unconfigured(self):
         from backend.agents.microtasks import MicrotaskAgent
