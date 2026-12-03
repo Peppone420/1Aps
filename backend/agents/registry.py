@@ -14,7 +14,16 @@ AGENT_CATALOG = [
 {"name":"public_odds","label":"Public Odds Collector","group":"research","kind":"support","lifecycle":"support","purpose":"Raccoglie dati pubblici usati dal Basketball Agent.","schedule":"Invocato dal BasketballAgent","interval_min":None},
 ]
 def catalog_with_runtime(agent_rows):
-    runtime={str(row.get("name")):dict(row) for row in agent_rows}
+    runtime={}
+    # Normalize a legacy class-name record from earlier APS versions.
+    for source in agent_rows:
+        row=dict(source); name=str(row.get("name") or "")
+        if name=="MarketResearchAgent":
+            row["name"]="market"; current=runtime.get("market")
+            if current is None or str(row.get("last_run") or "")>str(current.get("last_run") or ""):
+                runtime["market"]=row
+        else:
+            runtime[name]=row
     output=[]; known=set()
     for item in AGENT_CATALOG:
         record=dict(item); record.update(runtime.get(item["name"],{}))
