@@ -366,6 +366,7 @@ class T(unittest.TestCase):
         market._fetch_devto_articles = lambda: []
         market._fetch_rss_items = lambda: []
         market._fetch_github_issues = lambda: []
+        market._fetch_stackexchange_questions = lambda: []
         class MarketTestAdapter:
             name = "market"
             interval_min = 1440
