@@ -19,6 +19,32 @@ class T(unittest.TestCase):
     def setUp(self):
         self.conn = db.connect(os.path.join(tempfile.mkdtemp(), "t.db"))
 
+    def test_microtask_executor_requires_human_and_client_approval(self):
+        from backend.agents.microtask_executor import MicrotaskDraftExecutor
+        task = {"human_approved": True, "ai_use_authorized": False,
+                "client_permission_evidence": "client brief line 4",
+                "data_is_non_sensitive": True, "category": "copywriting",
+                "title": "Product description", "description": "Write 100 words"}
+        with self.assertRaises(PermissionError):
+            MicrotaskDraftExecutor.validate(task)
+
+    def test_microtask_executor_blocks_sensitive_briefs(self):
+        from backend.agents.microtask_executor import MicrotaskDraftExecutor
+        task = {"human_approved": True, "ai_use_authorized": True,
+                "client_permission_evidence": "written permission in platform",
+                "data_is_non_sensitive": True, "category": "transcription",
+                "title": "Transcribe passport", "description": "Transcribe passport details"}
+        with self.assertRaises(PermissionError):
+            MicrotaskDraftExecutor.validate(task)
+
+    def test_microtask_executor_rejects_missing_cost_rates_before_api_call(self):
+        from backend.agents.microtask_executor import MicrotaskDraftExecutor
+        executor = MicrotaskDraftExecutor(api_key="test", max_cost_eur=0.02)
+        executor.input_rate = 0
+        executor.output_rate = 0
+        with self.assertRaises(PermissionError):
+            executor._preflight("short brief")
+
     def test_consensus_sums_to_one(self):
         p, best, n = consensus(ev())
         self.assertAlmostEqual(sum(p.values()), 1.0, 6)
