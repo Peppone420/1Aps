@@ -46,6 +46,45 @@ class T(unittest.TestCase):
         self.assertIsNone(result["net_if_awarded_after_fee_and_ai_eur"])
         self.assertEqual(result["decision"], "TOKEN_COST_UNPRICED_REVIEW_REQUIRED")
         self.assertAlmostEqual(result["net_if_awarded_before_ai_cost_eur"], 2.80)
+
+    def test_taskmarket_public_task_is_read_only_eligible_and_uses_actual_fee(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        task = {
+            "id": "0x" + "a" * 64, "status": "open", "mode": "bounty",
+            "description": "# Write 5 product descriptions\\nCreate five short product descriptions, copywriting.",
+            "reward": "3000000", "expiryTime": "2099-12-31T23:59:59Z",
+            "platformFeeBps": 0, "submissionCount": 3, "recentActivityCount": 1,
+            "tags": ["copywriting"], "stakeRequired": False, "claimedBy": None,
+        }
+        record = agent._taskmarket_record(task)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["source"], "taskmarket_public_api")
+        self.assertEqual(record["category"], "copywriting")
+        self.assertEqual(record["url"], "https://taskmarket.dev/tasks/" + task["id"])
+        self.assertEqual(record["platform_fee_estimate_eur"], 0)
+        self.assertEqual(record["budget_eur"], 2.70)
+        self.assertEqual(record["submission_count"], 3)
+        self.assertFalse(record["worthwhile"])  # token rates are not assumed to be zero
+
+    def test_taskmarket_skips_expired_staked_and_non_bounty_tasks(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
+        base = {
+            "id": "0x" + "b" * 64, "status": "open", "mode": "bounty",
+            "description": "Proofread this product description",
+            "reward": "2000000", "expiryTime": "2099-12-31T23:59:59Z",
+            "platformFeeBps": 0, "submissionCount": 0, "tags": [],
+            "stakeRequired": False, "claimedBy": None,
+        }
+        expired = dict(base, expiryTime="2000-01-01T00:00:00Z")
+        staked = dict(base, stakeRequired=True)
+        pitch = dict(base, mode="pitch")
+        self.assertIsNone(agent._taskmarket_record(expired))
+        self.assertIsNone(agent._taskmarket_record(staked))
+        self.assertIsNone(agent._taskmarket_record(pitch))
     def test_microtask_executor_requires_human_and_client_approval(self):
         from backend.agents.microtask_executor import MicrotaskDraftExecutor
         task = {"human_approved": True, "ai_use_authorized": False,
