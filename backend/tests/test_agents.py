@@ -59,10 +59,12 @@ class T(unittest.TestCase):
         agent = MicrotaskAgent()
         agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0}
         item = {
-            "id": "147", "title": "Write a short product description",
+            "number": 147, "title": "Write a short product description",
             "description": "Deliver one original product description under 80 words.",
-            "status": "open", "funded": True, "amount": 2.0, "currency": "USDC",
-            "url": "https://gofrantic.com/bounties/147", "requires": [],
+            "work_status": "open", "funded": True, "price_usd": 2.0,
+            "url": "https://gofrantic.com/bounties/147",
+            "claim_slots": {"capacity": 10, "occupied": 2, "available": 8},
+            "actions": {"claim": {"available": False, "state": "requires_identity", "requires": ["verified identity"], "reason": "identity required"}},
         }
         record = agent._frantic_record(item)
         self.assertIsNotNone(record)
@@ -73,7 +75,7 @@ class T(unittest.TestCase):
         self.assertFalse(record["worthwhile"])
         self.assertTrue(record["access_requires_manual_verification"])
         self.assertIsNone(agent._frantic_record(dict(item, funded=False)))
-        self.assertIsNone(agent._frantic_record(dict(item, private=True)))
+        self.assertIsNone(agent._frantic_record(dict(item, claim_slots={"capacity": 1, "occupied": 1, "available": 0})))
 
 
     def test_taskmarket_public_task_is_read_only_eligible_and_uses_actual_fee(self):
