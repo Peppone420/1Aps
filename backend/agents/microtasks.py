@@ -248,25 +248,33 @@ class MicrotaskAgent:
         response = self.session.get(self.FRANTIC_API_URL, timeout=self.timeout)
         response.raise_for_status()
         payload = response.json()
-        if isinstance(payload, list):
-            items = payload
-        elif isinstance(payload, dict):
-            items = None
-            for key in ("bounties", "items", "open", "tasks", "board"):
-                value = payload.get(key)
-                if isinstance(value, list):
-                    items = value
-                    break
-            if items is None and isinstance(payload.get("data"), dict):
-                nested = payload["data"]
-                for key in ("bounties", "items", "open", "tasks"):
-                    if isinstance(nested.get(key), list):
-                        items = nested[key]
-                        break
-            if items is None:
-                raise ValueError("Formato risposta Frantic non riconosciuto")
-        else:
-            raise ValueError("Formato risposta Frantic non riconosciuto")
+
+        def find_bounty_list(value):
+            if isinstance(value, list):
+                matches = [
+                    row for row in value
+                    if isinstance(row, dict) and
+                    (row.get("title") or row.get("name")) and
+                    (row.get("id") or row.get("bountyId") or row.get("number"))
+                ]
+                return matches if matches else None
+            if isinstance(value, dict):
+                # Prefer board-specific collections before walking arbitrary metadata.
+                for key in ("bounties", "openBounties", "open_bounties", "items", "open", "tasks", "board"):
+                    if key in value:
+                        found = find_bounty_list(value[key])
+                        if found is not None:
+                            return found
+                for nested in value.values():
+                    found = find_bounty_list(nested)
+                    if found is not None:
+                        return found
+            return None
+
+        items = find_bounty_list(payload)
+        if items is None:
+            keys = list(payload.keys())[:20] if isinstance(payload, dict) else [type(payload).__name__]
+            raise ValueError(f"Formato Frantic non riconosciuto; chiavi={keys}")
         return items
 
     def _frantic_record(self, item: dict):
