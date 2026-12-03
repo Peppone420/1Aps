@@ -276,8 +276,31 @@ class MicrotaskAgent:
             raise ValueError("Formato JSON Feed Jobbi non riconosciuto")
         return items
 
+    def _classify_jobbi_title(self, title: str):
+        """Jobbi is noisy: classify from the title only, never incidental body keywords."""
+        text = title.lower()
+        if re.search(r"\\b(tool|software|api|code|script|build|integrat|implement|bug|feature|issue|plugin|developer|repository|github|logs?)\\b", text):
+            return None
+        patterns = {
+            "transcription": r"\\b(transcribe|transcription task|audio transcription)\\b",
+            "copywriting": r"\\b(write|draft|create)\\b.{0,70}\\b(product description|tagline|slogan|short copy|ad headline|meta description|email subject|product blurb|caption)\\b|\\b(product description|tagline|slogan|short copy|ad headline|meta description|email subject|product blurb)\\b",
+            "translation": r"\\b(translate|translation task|locali[sz]e)\\b",
+            "proofreading": r"\\b(proofread|proofreading|grammar correction|spelling correction|copy edit)\\b",
+            "data_entry": r"\\b(data entry|enter data|spreadsheet update|clean spreadsheet|data cleanup|web research|lead list)\\b",
+            "summarization": r"\\b(summarize|summarise|write meeting notes|meeting notes|short summary)\\b",
+        }
+        defaults = {
+            "transcription": (10, 500), "copywriting": (5, 180),
+            "translation": (10, 250), "proofreading": (8, 160),
+            "data_entry": (10, 250), "summarization": (10, 300),
+        }
+        for category, pattern in patterns.items():
+            if re.search(pattern, text, re.I):
+                return category, *defaults[category]
+        return None
+
     def _jobbi_record(self, item: dict):
-        """Convert an indexed public gig only when it is a short text microtask."""
+        """Accept only explicit, short text tasks; treat indexed metadata as unverified."""
         if not isinstance(item, dict):
             return None
         meta = item.get("_jobbi") if isinstance(item.get("_jobbi"), dict) else {}
@@ -285,11 +308,12 @@ class MicrotaskAgent:
         if str(meta.get("lane") or "").lower() != "agent" or meta.get("claims_open") is False:
             return None
         title = str(item.get("title") or "").strip()
+        description = str(item.get("content_text") or "").strip()
         tags = item.get("tags") if isinstance(item.get("tags"), list) else []
-        body = title + " " + str(item.get("content_text") or "") + " " + " ".join(map(str, tags))
+        body = title + " " + description + " " + " ".join(map(str, tags))
         if not title or self.EXCLUDE.search(body):
             return None
-        classification = self._classify(body)
+        classification = self._classify_jobbi_title(title)
         if not classification:
             return None
         currency = str(reward.get("currency") or "").upper()
@@ -302,18 +326,51 @@ class MicrotaskAgent:
         url = str(item.get("url") or "").strip()
         if not url.startswith("https://"):
             return None
-        category, base_review, base_output = classification
-        review_minutes, output_tokens = self._estimate_scope(category, body, base_review, base_output)
+        category, review_minutes, output_tokens = classification
+        words_match = re.search(r"\\b([0-9][0-9,]{0,5})\\s+words?\\b", body, re.I)
+        requested_words = int(words_match.group(1).replace(",", "")) if words_match else 0
+        if requested_words:
+            output_tokens = max(output_tokens, int(requested_words * 1.5))
+            if category == "copywriting":
+                review_minutes = max(5, min(20, 4 + requested_words // 100))
+            elif category in ("translation", "proofreading", "summarization"):
+                review_minutes = max(review_minutes, min(30, 5 + requested_words // 100))
         budget_eur = amount * self._rates[currency]
-        economics = self._economics(budget_eur, body, review_minutes, output_tokens,
-                                     platform_fee_pct=0.0, platform_fee_floor_eur=0.0, capital_balance_eur=0.0)
+        # Jobbi does not publish the original board's fee in a uniform field:
+        # reserve a conservative 10% placeholder and require manual fee verification.
+        economics = self._economics(
+            budget_eur, body, review_minutes, output_tokens,
+            platform_fee_pct=0.10, platform_fee_floor_eur=0.0, capital_balance_eur=0.0,
+        )
         value = self._value_metrics(budget_eur, economics, review_minutes, output_tokens)
+        payment_state = str(meta.get("payment_state") or "unknown").lower()
+        payout_grade = str(meta.get("payout_grade") or "").upper()
+        payout_rail = str(reward.get("rail") or "unspecified")
+        payout_verified = payment_state == "funded" and payout_grade in ("A", "B") and payout_rail != "unspecified"
+        acceptance = str(meta.get("acceptance") or "")
+        win_probability = 0.20 if payout_verified and acceptance.lower() in ("first_come", "first-come") else 0.05
+        awarded_net = value["net_if_awarded_after_fee_and_ai_eur"]
+        expected_net = float(awarded_net or 0.0) * win_probability
+        expected_per_1000 = expected_net * 1000 / max(1, value["total_estimated_tokens"])
+        expected_hourly = expected_net * 60 / max(1, review_minutes)
+        expected_worthwhile = (
+            value["worthwhile"] and payout_verified
+            and expected_hourly >= value["min_net_hourly_threshold_eur"]
+            and expected_per_1000 >= value["min_net_per_1000_tokens_threshold_eur"]
+        )
+        decision = value["decision"]
+        if not payout_verified:
+            decision = "PAYOUT_NOT_VERIFIED"
+        elif value["worthwhile"] and not expected_worthwhile:
+            decision = "LOW_EXPECTED_VALUE_AFTER_COMPETITION"
         return {
-            "external_id": "jobbi_" + str(item.get("id") or url), "title": title, "url": url,
+            "external_id": "jobbi_" + str(item.get("id") or url), "title": title,
+            "description": description, "url": url,
             "source": "jobbi_index", "source_board": str(meta.get("source_name") or meta.get("source") or "unknown"),
             "source_index": "jobbi.org", "category": category, "budget_original": round(amount, 4),
             "currency": currency, "budget_eur": round(budget_eur, 2),
             "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
+            "platform_fee_assumption": "10% provvisorio; verificare tariffa effettiva della bacheca originale",
             "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
             "net_if_awarded_before_ai_cost_eur": value["net_if_awarded_before_ai_cost_eur"],
             "total_estimated_tokens": value["total_estimated_tokens"],
@@ -327,17 +384,16 @@ class MicrotaskAgent:
             "estimated_human_review_minutes": review_minutes,
             "estimated_input_tokens": economics["estimated_input_tokens"],
             "estimated_output_tokens": output_tokens, "capital_balance_required_eur": 0.0,
-            "award_probability_assumption": None, "expected_net_per_attempt_eur": None,
-            "expected_net_eur_per_1000_tokens": None,
-            "acceptance": str(meta.get("acceptance") or ""),
-            "acceptance_type": str(meta.get("acceptance_type") or ""),
-            "payment_state": str(meta.get("payment_state") or "unknown"),
-            "payout_grade": str(meta.get("payout_grade") or "").upper(),
-            "payout_rail": str(reward.get("rail") or "unspecified"),
-            "source_board_url": str(meta.get("source_url") or ""),
-            "decision": value["decision"], "worthwhile": value["worthwhile"],
+            "award_probability_assumption": win_probability,
+            "expected_net_per_attempt_eur": round(expected_net, 4),
+            "expected_net_eur_per_1000_tokens": round(expected_per_1000, 4),
+            "expected_net_eur_per_human_hour": round(expected_hourly, 2),
+            "acceptance": acceptance, "acceptance_type": str(meta.get("acceptance_type") or ""),
+            "payment_state": payment_state, "payout_grade": payout_grade,
+            "payout_rail": payout_rail, "source_board_url": str(meta.get("source_url") or ""),
+            "decision": decision, "worthwhile": expected_worthwhile,
             "status": "research_only_not_applied",
-            "eligibility_note": "Indice aggregato: verificare bando originale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.",
+            "eligibility_note": "Indice aggregato: verificare annuncio originale, fee reale, requisiti, payout rail e idoneità geografica; Jobbi non paga né garantisce il pagamento.",
         }
 
     def _fetch_clawlancer(self):
@@ -660,6 +716,7 @@ class MicrotaskAgent:
         return {
             "external_id": "taskmarket_" + task_id,
             "title": title,
+            "description": description,
             "url": "https://taskmarket.dev/tasks/" + task_id,
             "source": "taskmarket_public_api",
             "category": category,
@@ -803,7 +860,7 @@ class MicrotaskAgent:
                     decision = value["decision"]
                     record = {
                         "external_id": "freelancer_" + __import__("hashlib").sha1(url.encode()).hexdigest()[:20],
-                        "title": title, "url": url, "source": "freelancer_rss", "category": category,
+                        "title": title, "description": body, "url": url, "source": "freelancer_rss", "category": category,
                         "budget_original": amount, "currency": currency, "budget_eur": round(budget_eur, 2),
                         "platform_fee_estimate_eur": economics["platform_fee_estimate_eur"],
                         "net_if_awarded_before_human_time_eur": value["net_if_awarded_after_fee_and_ai_eur"],
