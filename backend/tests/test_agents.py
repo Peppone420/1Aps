@@ -307,6 +307,34 @@ class T(unittest.TestCase):
         b = self.conn.execute("SELECT * FROM paper_bets").fetchone()
         self.assertEqual((b["status"], round(b["pnl"], 2)), ("won", 0.75))
 
+    def test_market_github_issues_source_normalization(self):
+        market = MarketResearchAgent(db_path="", request_delay_sec=0)
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {"items": [{
+                    "title": "Need a better invoice reminder workflow",
+                    "html_url": "https://github.com/example/project/issues/42",
+                    "body": "Small agencies still use a spreadsheet and manual process",
+                    "created_at": "2026-12-02T10:00:00Z",
+                    "comments": 7,
+                }]}
+        class FakeSession:
+            def __init__(self):
+                self.calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return FakeResponse()
+        market._session = FakeSession()
+        items = market._fetch_github_issues()
+        self.assertEqual(len(items), len(market.GITHUB_ISSUE_QUERIES))
+        self.assertEqual(items[0]["_market_source"], "github_issues")
+        candidate = market._candidate_from_external(items[0], "github_issues", 1796200000)
+        self.assertIsNotNone(candidate)
+        self.assertEqual(candidate["source"], "github_issues")
+        self.assertEqual(candidate["evidence_level"], "demand_signal")
+
     def test_market_and_automation_and_throttle(self):
         tmp = tempfile.mkdtemp()
         market = MarketResearchAgent(db_path=os.path.join(tmp, "market.db"), product_output_dir=os.path.join(tmp, "products"))
