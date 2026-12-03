@@ -288,6 +288,7 @@ class MicrotaskAgent:
             payout_ok = False
         fee_verified = source == "taskmarket_public_api" and record.get("platform_fee_bps") is not None
         min_budget = float(os.getenv("APS_MICROTASK_MIN_BUDGET_EUR", "1.00"))
+        min_expected_net = float(os.getenv("APS_MICROTASK_MIN_EXPECTED_NET_EUR", "0.01"))
         min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
         min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
         budget = record.get("budget_eur")
@@ -300,7 +301,7 @@ class MicrotaskAgent:
             "token_cost_priced": priced,
             "fee_verified": fee_verified,
             "net_positive": net > 0,
-            "expected_net_positive": expected_net > 0,
+            "expected_net_positive": expected_net >= min_expected_net,
             "review_time_ok": review <= 15,
             "award_probability_ok": probability >= 0.15,
             "expected_hourly_ok": expected_hourly >= min_hourly,
@@ -314,7 +315,7 @@ class MicrotaskAgent:
             "costo token configurato" if priced else "costo token non verificato",
             "commissione piattaforma dichiarata" if fee_verified else "commissione effettiva non verificata",
             "netto dopo fee e AI positivo" if net > 0 else "margine netto non positivo/non calcolabile",
-            "valore atteso per tentativo positivo" if expected_net > 0 else "valore atteso per tentativo nullo o negativo",
+            f"valore atteso per tentativo almeno {min_expected_net:.2f} EUR" if checks["expected_net_positive"] else f"valore atteso sotto {min_expected_net:.2f} EUR",
             f"revisione stimata: {review} min",
             f"probabilità prudenziale: {probability:.0%}",
             "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile",
@@ -1057,7 +1058,11 @@ class MicrotaskAgent:
         conn.commit()
         opportunities.sort(key=lambda x: (x.get("shortlist_eligible", False), x.get("expected_net_eur_per_1000_tokens", 0), x.get("expected_net_eur_per_human_hour", 0)), reverse=True)
         scanned = sum(len(items) for items in source_items.values())
-        logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
+        eligible_count = sum(1 for item in opportunities if item.get("shortlist_eligible") is True)
+        logger.info(
+            "MicrotaskAgent: %d annunci letti su %d fonti; %d conservati, %d idonei alla shortlist, %d esclusi dai filtri economici/operativi",
+            scanned, len(source_items), len(opportunities), eligible_count, len(opportunities) - eligible_count,
+        )
         source_summary = "; ".join(
             f"{source}: letti={stats['read']}, accettati={stats['accepted']}, esclusi={stats['excluded']}, "
             f"non_classificati={stats['unclassified']}, senza_budget={stats['no_budget']} "
@@ -1085,7 +1090,7 @@ class MicrotaskAgent:
             "excluded_opportunities": excluded_opportunities[:50],
             "screening": {
                 "minimum_budget_eur": float(os.getenv("APS_MICROTASK_MIN_BUDGET_EUR", "1.00")),
-                "minimum_expected_net_eur": 0.01,
+                "minimum_expected_net_eur": float(os.getenv("APS_MICROTASK_MIN_EXPECTED_NET_EUR", "0.01")),
                 "minimum_expected_hourly_eur": float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5")),
                 "total": len(opportunities),
                 "eligible": len(eligible_opportunities),
