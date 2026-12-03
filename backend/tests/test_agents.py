@@ -95,6 +95,11 @@ class T(unittest.TestCase):
         self.assertIsNone(agent._taskmarket_record(pitch))
         self.assertIsNone(agent._classify_taskmarket("Build a chain explorer UI", ["javascript"]))
         self.assertEqual(agent._classify_taskmarket("Translate product descriptions", [])[0], "translation")
+        tiny_copy = agent._classify_taskmarket('Tagline with "harbour" for a tide-pool guide', [])
+        self.assertEqual(tiny_copy, ("copywriting", 5, 180))
+        spam = "Grow US Social Media Following for Brand Accounts on Instagram and TikTok"
+        self.assertIsNotNone(agent.EXCLUDE.search(spam))
+        self.assertIsNone(agent._classify_taskmarket(spam, []))
 
     def test_microtask_economics_treats_empty_github_pricing_variables_as_unconfigured(self):
         from backend.agents.microtasks import MicrotaskAgent
