@@ -25,7 +25,7 @@ class MicrotaskAgent:
     interval_min = 30
     FEED_URL = "https://www.freelancer.com/rss.xml"
     TASKMARKET_API_URL = "https://api.taskmarket.dev/api/tasks"
-    FRANTIC_API_URL = "https://api.gofrantic.com/v1/board"
+    FRANTIC_API_URL = "https://gofrantic.com/v1/board"
     CATEGORIES = {
         "transcription": (r"transcri|audio to text|speech to text|subtitl|caption", 20, 900),
         "copywriting": (r"copywrit|product description|blog post|landing page|email copy|content writ|product listing copy|tagline|slogan|short copy|ad headline|meta description|email subject|call to action|product blurb|social media caption", 30, 1400),
