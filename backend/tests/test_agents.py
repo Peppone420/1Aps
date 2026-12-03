@@ -335,6 +335,28 @@ class T(unittest.TestCase):
         self.assertEqual(candidate["source"], "github_issues")
         self.assertEqual(candidate["evidence_level"], "demand_signal")
 
+    def test_market_stackexchange_source_normalization(self):
+        market = MarketResearchAgent(db_path="", request_delay_sec=0)
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {"items": [{
+                    "title": "How can I automate a repetitive invoice workflow?",
+                    "link": "https://stackoverflow.com/questions/123/example",
+                    "body": "<p>We use a manual process and spreadsheet; looking for a tool.</p>",
+                    "creation_date": 1796200000,
+                    "answer_count": 4,
+                }]}
+        class FakeSession:
+            def get(self, *args, **kwargs):
+                return FakeResponse()
+        market._session = FakeSession()
+        items = market._fetch_stackexchange_questions()
+        self.assertEqual(len(items), len(market.STACKEXCHANGE_QUERIES))
+        self.assertEqual(items[0]["_market_source"], "stackoverflow")
+        self.assertIn("manual process", items[0]["description"])
+
     def test_market_and_automation_and_throttle(self):
         tmp = tempfile.mkdtemp()
         market = MarketResearchAgent(db_path=os.path.join(tmp, "market.db"), product_output_dir=os.path.join(tmp, "products"))
