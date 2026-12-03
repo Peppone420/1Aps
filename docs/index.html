@@ -106,6 +106,7 @@ function sectionHead(title,desc,tools=""){return `<div class="content-head"><div
 function row(title,right,sub){return `<article class="row-card"><div class="row-head"><span>${esc(title)}</span><span>${esc(right)}</span></div><div class="row-sub">${sub}</div></article>`}
 function empty(msg){return `<div class="empty-box">${msg}</div>`}
 async function prepareMicrotask(externalId){
+ externalId=decodeURIComponent(externalId);
  const task=(state.microtask_opportunities||[]).find(x=>x.external_id===externalId);
  if(!task||!task.worthwhile||!task.token_cost_pricing_configured||!task.description){toast("Incarico non idoneo alla preparazione AI");return}
  const evidence=prompt("Indica dove il cliente autorizza esplicitamente l'uso dell'AI (URL o riferimento preciso). Non inserire dati personali.");
