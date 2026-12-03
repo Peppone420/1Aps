@@ -287,12 +287,59 @@ class MicrotaskAgent:
         if source == "clawlancer_public_api":
             payout_ok = False
         fee_verified = source == "taskmarket_public_api" and record.get("platform_fee_bps") is not None
+        min_budget = float(os.getenv("APS_MICROTASK_MIN_BUDGET_EUR", "1.00"))
         min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
         min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
-        checks = {"token_cost_priced": priced, "fee_verified": fee_verified, "net_positive": net > 0, "review_time_ok": review <= 15, "award_probability_ok": probability >= 0.15, "expected_hourly_ok": expected_hourly >= min_hourly, "expected_token_efficiency_ok": expected_per_1000 >= min_per_1000, "scope_clear": scope_clear, "status_verified": status_verified, "payout_ok": payout_ok}
-        reasons = ["costo token configurato" if priced else "costo token non verificato", "commissione piattaforma dichiarata" if fee_verified else "commissione effettiva non verificata", "netto dopo fee e AI positivo" if net > 0 else "margine netto non positivo/non calcolabile", f"revisione stimata: {review} min", f"probabilità prudenziale: {probability:.0%}", "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile", "annuncio aperto/non scaduto verificato" if status_verified else "stato aperto o scadenza non verificabili", "pagamento/fee pubblicati; verificare rilascio" if payout_ok else "pagamento, requisiti o fee da verificare", f"netto atteso: {expected_net:.3f} EUR", f"rendimento atteso: {expected_hourly:.2f} EUR/h", f"efficienza attesa: {expected_per_1000:.3f} EUR/1.000 token"]
+        budget = record.get("budget_eur")
+        try:
+            budget = float(budget)
+        except (TypeError, ValueError):
+            budget = 0.0
+        checks = {
+            "minimum_budget_ok": budget >= min_budget,
+            "token_cost_priced": priced,
+            "fee_verified": fee_verified,
+            "net_positive": net > 0,
+            "expected_net_positive": expected_net > 0,
+            "review_time_ok": review <= 15,
+            "award_probability_ok": probability >= 0.15,
+            "expected_hourly_ok": expected_hourly >= min_hourly,
+            "expected_token_efficiency_ok": expected_per_1000 >= min_per_1000,
+            "scope_clear": scope_clear,
+            "status_verified": status_verified,
+            "payout_ok": payout_ok,
+        }
+        reasons = [
+            f"budget minimo richiesto: {min_budget:.2f} EUR" if checks["minimum_budget_ok"] else f"budget sotto il minimo di {min_budget:.2f} EUR",
+            "costo token configurato" if priced else "costo token non verificato",
+            "commissione piattaforma dichiarata" if fee_verified else "commissione effettiva non verificata",
+            "netto dopo fee e AI positivo" if net > 0 else "margine netto non positivo/non calcolabile",
+            "valore atteso per tentativo positivo" if expected_net > 0 else "valore atteso per tentativo nullo o negativo",
+            f"revisione stimata: {review} min",
+            f"probabilità prudenziale: {probability:.0%}",
+            "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile",
+            "annuncio aperto/non scaduto verificato" if status_verified else "stato aperto o scadenza non verificabili",
+            "pagamento/fee pubblicati; verificare rilascio" if payout_ok else "pagamento, requisiti o fee da verificare",
+            f"netto atteso: {expected_net:.3f} EUR",
+            f"rendimento atteso: {expected_hourly:.2f} EUR/h",
+            f"efficienza attesa: {expected_per_1000:.3f} EUR/1.000 token",
+        ]
         eligible = all(checks.values())
-        record.update({"expected_net_per_attempt_eur": round(expected_net, 4), "expected_net_eur_per_1000_tokens": round(expected_per_1000, 4), "expected_net_eur_per_human_hour": round(expected_hourly, 2), "shortlist_checks": checks, "shortlist_reasons": reasons, "status_verified": status_verified, "shortlist_eligible": eligible, "worthwhile": eligible, "decision": "SHORT_TASK_WORTH_REVIEWING" if eligible else "EXCLUDED_STRICT_FILTER"})
+        failed_checks = [name for name, passed in checks.items() if not passed]
+        record.update({
+            "min_budget_threshold_eur": min_budget,
+            "expected_net_per_attempt_eur": round(expected_net, 4),
+            "expected_net_eur_per_1000_tokens": round(expected_per_1000, 4),
+            "expected_net_eur_per_human_hour": round(expected_hourly, 2),
+            "shortlist_checks": checks,
+            "shortlist_reasons": reasons,
+            "exclusion_reasons": failed_checks,
+            "screening_status": "eligible" if eligible else "excluded",
+            "status_verified": status_verified,
+            "shortlist_eligible": eligible,
+            "worthwhile": eligible,
+            "decision": "SHORT_TASK_WORTH_REVIEWING" if eligible else "EXCLUDED_STRICT_FILTER",
+        })
         return record
 
     def _fetch_feed(self):
@@ -962,6 +1009,7 @@ class MicrotaskAgent:
                     economics_json = json.dumps(record, ensure_ascii=False)
                 record = self._apply_shortlist_policy(record)
                 economics_json = json.dumps(record, ensure_ascii=False)
+                decision = record["decision"]
                 source_stats[source]["accepted"] += 1
                 conn.execute(
                     """INSERT OR REPLACE INTO microtask_opportunities
@@ -1022,9 +1070,28 @@ class MicrotaskAgent:
              f"Scansione completata: {source_summary}; {len(opportunities)} opportunità compatibili totali."),
         )
         conn.commit()
+        eligible_opportunities = [x for x in opportunities if x.get("shortlist_eligible") is True]
+        excluded_opportunities = [x for x in opportunities if x.get("shortlist_eligible") is not True]
+        exclusion_counts = {}
+        for item in excluded_opportunities:
+            for reason in item.get("exclusion_reasons", []):
+                exclusion_counts[reason] = exclusion_counts.get(reason, 0) + 1
         return {
-            "scanned": scanned, "eligible": len(opportunities),
-            "worthwhile": sum(1 for x in opportunities if x.get("worthwhile")),
-            "opportunities": opportunities[:50], "source_status": source_status,
-            "policy": "lavoretti sporadici; priorità a netto per 1.000 token e netto per ora umana; fonti pubbliche in sola lettura; nessuna candidatura, accettazione, messaggio, acquisto o pagamento",
+            "scanned": scanned,
+            "eligible": len(eligible_opportunities),
+            "worthwhile": len(eligible_opportunities),
+            "opportunities": opportunities[:50],
+            "eligible_opportunities": eligible_opportunities[:50],
+            "excluded_opportunities": excluded_opportunities[:50],
+            "screening": {
+                "minimum_budget_eur": float(os.getenv("APS_MICROTASK_MIN_BUDGET_EUR", "1.00")),
+                "minimum_expected_net_eur": 0.01,
+                "minimum_expected_hourly_eur": float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5")),
+                "total": len(opportunities),
+                "eligible": len(eligible_opportunities),
+                "excluded": len(excluded_opportunities),
+                "exclusion_counts": exclusion_counts,
+            },
+            "source_status": source_status,
+            "policy": "lavoretti sporadici; budget minimo 1 EUR; netto atteso positivo; rendimento atteso almeno 5 EUR/h e costi verificati; fonti pubbliche in sola lettura; nessuna candidatura, accettazione, messaggio, acquisto o pagamento",
         }
