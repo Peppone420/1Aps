@@ -37,6 +37,42 @@ class T(unittest.TestCase):
         result = agent._value_metrics(3.0, economics, 5, 100)
         self.assertFalse(result["worthwhile"])
         self.assertEqual(result["decision"], "REJECT_OR_REDUNDANT_PLATFORM_FEE")
+    def test_jobbi_index_accepts_short_text_task_and_preserves_original_board(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0, "USDC": 0.90}
+        item = {
+            "id": "algora:123", "title": "Write a short product description",
+            "url": "https://algora.io/bounties/123",
+            "content_text": "Write 80 words for a small product page.",
+            "tags": ["writing", "copywriting"],
+            "_jobbi": {"lane": "agent", "claims_open": True, "source": "algora",
+                       "source_name": "Algora", "source_url": "https://algora.io",
+                       "reward": {"amount": 4, "currency": "USD", "rail": "stripe"},
+                       "acceptance": "first_come", "acceptance_type": "claim",
+                       "payment_state": "funded", "payout_grade": "B"},
+        }
+        record = agent._jobbi_record(item)
+        self.assertIsNotNone(record)
+        self.assertEqual(record["source"], "jobbi_index")
+        self.assertEqual(record["source_board"], "Algora")
+        self.assertEqual(record["payout_grade"], "B")
+        self.assertEqual(record["payout_rail"], "stripe")
+        self.assertEqual(record["budget_eur"], 3.6)
+        self.assertEqual(record["url"], "https://algora.io/bounties/123")
+
+    def test_jobbi_index_rejects_non_agent_lane_and_unrelated_technical_tasks(self):
+        from backend.agents.microtasks import MicrotaskAgent
+        agent = MicrotaskAgent()
+        agent._rates = {"USD": 0.90, "GBP": 1.15, "EUR": 1.0, "USDC": 0.90}
+        base = {"id": "issuehunt:1", "title": "Build a software development API",
+                "url": "https://example.com/task/1", "content_text": "Programming task",
+                "_jobbi": {"lane": "agent", "claims_open": True,
+                           "reward": {"amount": 5, "currency": "USD"}}}
+        self.assertIsNone(agent._jobbi_record(base))
+        human = dict(base, title="Transcribe a short audio", _jobbi=dict(base["_jobbi"], lane="human"))
+        self.assertIsNone(agent._jobbi_record(human))
+
     def test_microtask_uses_conservative_paid_provider_price_when_rates_are_missing(self):
         from backend.agents.microtasks import MicrotaskAgent
         from unittest.mock import patch
