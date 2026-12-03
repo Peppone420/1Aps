@@ -752,6 +752,12 @@ class MicrotaskAgent:
             if previous is None or rank > previous_rank:
                 deduplicated[key] = opportunity
         opportunities = list(deduplicated.values())
+        kept_ids = {str(item.get("external_id")) for item in opportunities}
+        for item in raw_opportunities:
+            external_id = str(item.get("external_id") or "")
+            if external_id and external_id not in kept_ids:
+                conn.execute("DELETE FROM microtask_opportunities WHERE external_id = ?", (external_id,))
+        conn.commit()
         opportunities.sort(key=lambda x: (x.get("worthwhile", False), x.get("net_eur_per_1000_tokens", 0), x.get("net_eur_per_human_hour_if_awarded", 0)), reverse=True)
         scanned = sum(len(items) for items in source_items.values())
         logger.info("MicrotaskAgent: %d annunci letti su %d fonti, %d compatibili", scanned, len(source_items), len(opportunities))
