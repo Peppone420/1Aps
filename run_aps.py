@@ -87,6 +87,10 @@ def export_state(conn, out_path: Path):
         conn,
         "SELECT * FROM opportunities ORDER BY id DESC LIMIT 30",
     )
+    microtask_opportunities = rows_to_dicts(
+        conn,
+        "SELECT * FROM microtask_opportunities ORDER BY score DESC, discovered_at DESC LIMIT 50",
+    )
     paper_bets = rows_to_dicts(
         conn,
         "SELECT * FROM paper_bets ORDER BY id DESC LIMIT 100",
@@ -127,6 +131,7 @@ def export_state(conn, out_path: Path):
         "strategies": strategies,
         "agents": agents,
         "opportunities": opportunities,
+        "microtask_opportunities": [dict(row, **(json.loads(row.get("economics_json") or "{}"))) for row in microtask_opportunities],
         "product_drafts": product_drafts,
         "paper_bets": paper_bets,
         "approvals": approvals,
