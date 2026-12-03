@@ -39,7 +39,7 @@ class MicrotaskAgent:
         r"employment certificate|identity document|passport|bank statement|medical record|"
         r"video editing|video editor|graphic design|logo design|powerpoint|presentation slide|welcome screen|"
         r"software development|programming|build an app|smart contract|physical task|in.?person|onsite|"
-        r"purchase|buy this|social media like|follow our account|subscribe to channel|"
+        r"purchase|buy this|social media like|social media following|followers|instagram growth|tiktok growth|engagement farming|follow our account|subscribe to channel|"
         r"amazon mcf|fulfillment|warehouse setup)\b",
         re.I,
     )
