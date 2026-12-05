@@ -1,4 +1,4 @@
-# Report APS - 2026-12-04T18:40:04+00:00
+# Report APS - 2026-12-05T01:27:29+00:00
 
 ## Finanza (valori reali)
 - **Capitale iniziale:** 20.00 EUR
