@@ -811,6 +811,23 @@ class T(unittest.TestCase):
         })
         self.assertGreater(economics["estimated_input_tokens"], 0)
 
+    def test_product_factory_profiles_hospitality_market_signals(self):
+        from backend.agents.product_factory import infer_product_profile
+        profile = infer_product_profile({
+            "title": "Airbnb host guest check-in cleaning turnover checklist",
+            "niche": "Hospitality", "evidence_level": "demand_signal",
+        })
+        self.assertEqual(profile["product_profile"], "hospitality_operations")
+        self.assertIn("case vacanza", profile["buyer_segment"])
+        self.assertGreaterEqual(profile["product_fit_score"], 50)
+        self.assertEqual(profile["product_validation_status"], "hypothesis_unvalidated")
+
+    def test_product_factory_keeps_generic_signal_unvalidated(self):
+        from backend.agents.product_factory import infer_product_profile
+        profile = infer_product_profile({"title": "SaaS MRR and one-time payments", "niche": "Web"})
+        self.assertEqual(profile["product_fit_score"], 0)
+        self.assertEqual(profile["product_validation_status"], "insufficient_product_specificity")
+
     def test_market_and_automation_and_throttle(self):
         tmp = tempfile.mkdtemp()
         market = MarketResearchAgent(db_path=os.path.join(tmp, "market.db"), product_output_dir=os.path.join(tmp, "products"))
