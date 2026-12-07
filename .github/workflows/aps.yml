@@ -8,7 +8,7 @@ on:
       action:
         type: choice
         default: run
-        options: [run, bootstrap, prepare_microtask]
+        options: [run, bootstrap, prepare_microtask, prepare_manual_microtask]
       force_market:
         description: "Forza una ricerca Market immediata (massimo una chiamata Gemini)"
         type: boolean
@@ -29,6 +29,32 @@ on:
         description: "Confermo che il brief non contiene dati personali o sensibili"
         type: boolean
         default: false
+      manual_platform:
+        description: "Marketplace dell'incarico manuale"
+        type: choice
+        options: [fiverr, etsy, other]
+        default: fiverr
+      manual_title:
+        description: "Titolo della commissione singola"
+        type: string
+        required: false
+      manual_category:
+        description: "Tipo di lavoro da preparare con Gemini"
+        type: choice
+        options: [transcription, copywriting, translation, proofreading, data_entry, summarization]
+        default: data_entry
+      manual_description:
+        description: "Brief completo: risultato, formato, quantità, lingua e vincoli"
+        type: string
+        required: false
+      manual_net_payout_eur:
+        description: "Compenso netto in EUR dopo le fee della piattaforma"
+        type: number
+        default: 0
+      manual_task_url:
+        description: "Link all'ordine Etsy/Fiverr (facoltativo)"
+        type: string
+        required: false
   schedule:
     - cron: "*/30 * * * *"
 
@@ -67,7 +93,7 @@ jobs:
         run: python -m unittest discover -s backend/tests -t .
 
       - name: Prepare one approved microtask draft with Gemini
-        if: github.event_name == 'workflow_dispatch' && inputs.action == 'prepare_microtask'
+        if: github.event_name == 'workflow_dispatch' && (inputs.action == 'prepare_microtask' || inputs.action == 'prepare_manual_microtask')
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.1-flash-lite
@@ -78,11 +104,17 @@ jobs:
           APS_MICROTASK_EXTERNAL_ID: ${{ inputs.external_id }}
           APS_MICROTASK_CLIENT_AI_AUTHORIZED: ${{ inputs.client_ai_authorized }}
           APS_MICROTASK_DATA_NON_SENSITIVE: ${{ inputs.data_non_sensitive }}
+          APS_MICROTASK_MANUAL_PLATFORM: ${{ inputs.manual_platform }}
+          APS_MICROTASK_MANUAL_TITLE: ${{ inputs.manual_title }}
+          APS_MICROTASK_MANUAL_CATEGORY: ${{ inputs.manual_category }}
+          APS_MICROTASK_MANUAL_DESCRIPTION: ${{ inputs.manual_description }}
+          APS_MICROTASK_MANUAL_NET_PAYOUT_EUR: ${{ inputs.manual_net_payout_eur }}
+          APS_MICROTASK_MANUAL_URL: ${{ inputs.manual_task_url }}
         run: |
           python tools/prepare_microtask_from_state.py
 
       - name: Upload private microtask draft
-        if: github.event_name == 'workflow_dispatch' && inputs.action == 'prepare_microtask' && success()
+        if: github.event_name == 'workflow_dispatch' && (inputs.action == 'prepare_microtask' || inputs.action == 'prepare_manual_microtask') && success()
         uses: actions/upload-artifact@v4
         with:
           name: aps-microtask-draft
@@ -91,7 +123,7 @@ jobs:
           retention-days: 7
 
       - name: Run APS cycle and export state.json
-        if: github.event.inputs.action != 'prepare_microtask'
+        if: github.event.inputs.action != 'prepare_microtask' && github.event.inputs.action != 'prepare_manual_microtask'
         env:
           ODSS_API_KEY: ${{ secrets.ODSS_API_KEY }}
           ODSS_PRIVATE_MODE: ${{ secrets.ODSS_PRIVATE_MODE }}
