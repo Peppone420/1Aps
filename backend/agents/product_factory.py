@@ -47,6 +47,7 @@ def infer_product_profile(opportunity):
             "buyer_segment": "Da identificare con interviste",
             "product_type": "Toolkit di validazione cliente (ricerca, non prodotto finale)",
             "product_hypothesis": "Il segnale non identifica ancora un compratore o un formato specifico; serve ricerca qualitativa.",
+            "hypothesis": "Il segnale non identifica ancora un compratore o un formato specifico; serve ricerca qualitativa.",
             "product_fit_score": 0,
             "product_validation_status": "insufficient_product_specificity",
             "matched_terms": [],
@@ -63,7 +64,7 @@ def infer_product_profile(opportunity):
     return {
         "product_profile": key, "buyer_segment": profile["buyer_segment"],
         "product_type": profile["product_type"], "product_hypothesis": profile["hypothesis"],
-        "product_fit_score": score, "product_validation_status": "hypothesis_unvalidated",
+        "hypothesis": profile["hypothesis"], "product_fit_score": score, "product_validation_status": "hypothesis_unvalidated",
         "matched_terms": matches,
     }
 
