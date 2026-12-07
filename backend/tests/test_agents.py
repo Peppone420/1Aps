@@ -678,7 +678,7 @@ class T(unittest.TestCase):
         scout._fetch_remotive = lambda: [{
             "id": 77, "title": "Freelance SEO copywriter",
             "description": "Write landing pages and blog content",
-            "salary": "€28/hour", "job_type": "contract",
+            "salary": "€75 fixed project", "job_type": "freelance project",
             "url": "https://remotive.com/remote-jobs/marketing/77",
             "company_name": "Example Co", "candidate_required_location": "Europe"
         }]
