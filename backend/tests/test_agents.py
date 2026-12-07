@@ -462,6 +462,44 @@ class T(unittest.TestCase):
         self.assertGreater(executor.output_rate, 0)
         self.assertEqual(executor.pricing_source, "conservative_paid_price_fallback")
 
+    def test_microtask_executor_generates_and_returns_private_draft_preview(self):
+        import json
+        import tempfile
+        from backend.agents.microtask_executor import MicrotaskDraftExecutor
+
+        class FakeResponse:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return {
+                    "candidates": [{"content": {"parts": [{"text": json.dumps({
+                        "draft": "A concise, original tagline.",
+                        "qa_checklist": ["Check the requested tone"],
+                        "uncertainties": []
+                    })}]}}],
+                    "usageMetadata": {"promptTokenCount": 500, "candidatesTokenCount": 80}
+                }
+
+        class FakeSession:
+            def post(self, *args, **kwargs):
+                return FakeResponse()
+
+        task = {
+            "human_approved": True, "ai_use_authorized": True,
+            "client_permission_evidence": "Client gave permission for this task",
+            "data_is_non_sensitive": True, "category": "copywriting",
+            "title": "One tagline", "description": "Write one original tagline in English."
+        }
+        executor = MicrotaskDraftExecutor(
+            api_key="test", session=FakeSession(), max_output_tokens=128, max_cost_eur=0.01
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            result = executor.prepare(task, output_dir=tmp)
+            self.assertEqual(result["draft_preview"], "A concise, original tagline.")
+            self.assertTrue(os.path.isfile(result["draft_path"]))
+            self.assertFalse(result["submitted"])
+            self.assertEqual(result["qa_checklist"], ["Check the requested tone"])
+
     def test_consensus_sums_to_one(self):
         p, best, n = consensus(ev())
         self.assertAlmostEqual(sum(p.values()), 1.0, 6)
