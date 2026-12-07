@@ -1,6 +1,6 @@
-"""Discover paid remote contract opportunities from permitted public feeds.
+"""Discover bounded, fixed-price one-off tasks from permitted public feeds.
 
-Marketplace search URLs are offered as manual entry points only: this agent does
+Etsy and Fiverr are manual marketplace entry points only: this agent does
 not scrape Fiverr/Upwork, log in, send proposals, or accept contracts.
 """
 import logging
@@ -15,15 +15,13 @@ logger = logging.getLogger(__name__)
 
 
 MARKETPLACE_SEARCHES = [
-    {"name": "Fiverr", "url": "https://www.fiverr.com/search/gigs?query=copywriting"},
-    {"name": "Upwork", "url": "https://www.upwork.com/nx/search/jobs/?q=copywriting"},
-    {"name": "Freelancer", "url": "https://www.freelancer.com/jobs/copywriting/"},
-    {"name": "PeoplePerHour", "url": "https://www.peopleperhour.com/freelance-copywriters"},
+    {"name": "Fiverr", "url": "https://www.fiverr.com/search/gigs?query=excel%20spreadsheet"},
+    {"name": "Etsy", "url": "https://www.etsy.com/search?q=custom%20excel%20spreadsheet"},
 ]
 
 
 class PaidWorkScout:
-    """Collect contract/part-time leads; never applies or spends money."""
+    """Collect only individually scoped fixed-price deliverables; never applies or spends money."""
 
     name = "paid_work"
     interval_min = 360
@@ -38,7 +36,8 @@ class PaidWorkScout:
         "customer_support": ("customer support", "customer service", "chat support", "community moderator"),
         "design_content": ("social media", "newsletter", "email marketing", "content creator"),
     }
-    CONTRACT_TERMS = ("freelance", "contract", "part-time", "part time", "project", "temporary")
+    FIXED_TERMS = ("fixed price", "fixed-price", "fixed project", "freelance project", "one-off", "one off", "single task", "per project", "project-based")
+    RECURRING_TERMS = ("hourly", "per hour", "/hour", "monthly", "weekly", "retainer", "ongoing", "long-term", "long term", "part-time", "full-time", "continuous support", "subscription")
 
     def __init__(self, db_path=None, timeout=18, session=None):
         self.db_path = db_path
@@ -121,8 +120,9 @@ class PaidWorkScout:
         text = (str(title) + " " + str(description) + " " + str(contract_type)).lower()
         category = next((name for name, terms in cls.SKILLS.items()
                          if any(term in text for term in terms)), None)
-        contract = any(term in text for term in cls.CONTRACT_TERMS)
-        return category, contract
+        contract = any(term in text for term in cls.FIXED_TERMS)
+        recurring = any(term in text for term in cls.RECURRING_TERMS)
+        return category, contract and not recurring
 
     @classmethod
     def _score(cls, title, description, salary, contract_type):
@@ -131,23 +131,18 @@ class PaidWorkScout:
             return None
         hourly = cls._hourly_eur(salary)
         project_fee = cls._project_fee(salary, contract_type)
-        verified_pay = hourly is not None or (project_fee is not None and project_fee >= 100)
-        score = 35 + (20 if verified_pay else 0)
-        if hourly is not None:
-            score += min(25, max(0, int((hourly - 15) * 1.25)))
-            if hourly < 18:
-                score -= 25
-        elif project_fee is not None:
-            score += min(25, max(0, int(project_fee / 100 * 5)))
-            if project_fee < 100:
-                score -= 25
-        else:
-            score -= 8  # compensation must be checked before considering the lead
+        # Reject hourly compensation even if the role is labelled freelance.
+        if hourly is not None or project_fee is None or project_fee < 1:
+            return None
+        verified_pay = True
+        score = 55 + min(35, max(0, int(project_fee / 10)))
         if any(x in (str(title) + " " + str(description)).lower()
                for x in ("portfolio", "writing sample", "experience required")):
             score += 5
-        if any(x in (str(title) + " " + str(description)).lower()
-               for x in ("unpaid", "commission only", "pay to apply", "training fee")):
+        if any(x in (str(title) + " " + str(description) + " " + str(contract_type)).lower()
+               for x in ("unpaid", "commission only", "pay to apply", "training fee",
+                         "monthly retainer", "ongoing support", "long-term", "long term",
+                         "weekly management", "hourly", "per hour", "subscription")):
             return None
         return max(0, min(100, score)), category, hourly, verified_pay
 
@@ -231,7 +226,7 @@ class PaidWorkScout:
                 "top_opportunities": rows[:20],
                 "marketplace_searches": MARKETPLACE_SEARCHES,
                 "errors": errors,
-                "policy": "Ricerca automatica solo su feed pubblici autorizzati; Fiverr/Upwork sono link di ricerca manuale. Nessuna candidatura, messaggio, accettazione o spesa automatica.",
+                "policy": "Solo incarichi singoli a prezzo fisso con deliverable delimitato. Etsy e Fiverr sono link di ricerca manuale: nessuna lettura automatica dei loro ordini, candidatura, messaggio, accettazione o spesa.",
             }
         finally:
             if own:
