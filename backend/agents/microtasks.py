@@ -280,6 +280,16 @@ class MicrotaskAgent:
             status_verified = record.get("is_active") is True and str(record.get("status") or "").lower() not in ("closed", "completed", "cancelled", "expired")
         scope_pattern = re.compile(r"\b(\d+\s+words?|one\s+(?:original\s+)?(?:tagline|caption|description|summary|email)|single\s+(?:tagline|caption|description|summary)|\d+\s+(?:rows|records|entries|minutes|hours)|deliver(?:able|ables)|output format|submit (?:a|the)|must contain|between \d+ and \d+ words?)\b", re.I)
         scope_clear = len(description) >= 35 and bool(scope_pattern.search(description))
+        one_off_pattern = re.compile(
+            r"\b(one[- ]off|single (?:task|delivery|deliverable|file|document)|"
+            r"fixed[- ]price|fixed fee|deliver(?:able|ables)|\d+\s+(?:rows|records|entries|words?|minutes|hours))\b",
+            re.I,
+        )
+        recurring_pattern = re.compile(
+            r"\b(ongoing|recurring|monthly|weekly|retainer|long[- ]term|subscription|"
+            r"continuous support|manage (?:our|the) (?:account|store|social|website))\b", re.I
+        )
+        one_off_scope_ok = bool(one_off_pattern.search(description)) and not recurring_pattern.search(description)
         payout_ok = source in ("taskmarket_public_api", "frantic_public_api")
         if source == "jobbi_index":
             payout_ok = str(record.get("payment_state") or "").lower() == "funded" and str(record.get("payout_grade") or "").upper() in ("A", "B") and str(record.get("payout_rail") or "unspecified") != "unspecified"
@@ -307,6 +317,7 @@ class MicrotaskAgent:
             "expected_hourly_ok": expected_hourly >= min_hourly,
             "expected_token_efficiency_ok": expected_per_1000 >= min_per_1000,
             "scope_clear": scope_clear,
+            "one_off_scope_ok": one_off_scope_ok,
             "status_verified": status_verified,
             "payout_ok": payout_ok,
         }
@@ -319,6 +330,7 @@ class MicrotaskAgent:
             f"revisione stimata: {review} min",
             f"probabilità prudenziale: {probability:.0%}",
             "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile",
+            "incarico singolo, non ricorrente" if one_off_scope_ok else "incarico ricorrente o senza chiusura singola verificabile",
             "annuncio aperto/non scaduto verificato" if status_verified else "stato aperto o scadenza non verificabili",
             "pagamento/fee pubblicati; verificare rilascio" if payout_ok else "pagamento, requisiti o fee da verificare",
             f"netto atteso: {expected_net:.3f} EUR",
