@@ -155,6 +155,10 @@ class MicrotaskDraftExecutor:
             "token_usage": {"input": actual_in, "output": actual_out},
             "max_ai_cost_eur": self.max_cost_eur,
             "draft_file": str(draft_path),
+            "draft_path": str(draft_path),
+            "draft_preview": result["draft"].strip(),
+            "qa_checklist": [str(x) for x in qa],
+            "uncertainties": [str(x) for x in uncertainties],
             "submitted": False,
         }
         metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
