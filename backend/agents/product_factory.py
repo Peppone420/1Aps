@@ -1,85 +1,162 @@
-"""Create local, unpublished digital-product drafts from market research leads."""
+"""Create local, unpublished product-research drafts from market leads."""
 import csv
+import json
 import re
 from pathlib import Path
 
+PRODUCT_PROFILES = {
+    "hospitality_operations": {
+        "keywords": ("airbnb", "vacation rental", "short term rental", "guest", "host", "property manager", "check-in", "check out", "b&b", "hotel"),
+        "buyer_segment": "Gestori di B&B, case vacanza e property manager",
+        "product_type": "Kit operativo per ospitalita: guida ospiti, checklist e inventario",
+        "hypothesis": "Ridurre il tempo speso a preparare gli alloggi e gestire le informazioni ricorrenti degli ospiti.",
+    },
+    "ecommerce_operations": {
+        "keywords": ("shopify", "ecommerce", "e-commerce", "inventory", "stock", "sku", "product catalog", "product description", "order management"),
+        "buyer_segment": "Piccoli negozi online e venditori indipendenti",
+        "product_type": "Kit operativo e-commerce: inventario, catalogo e margini",
+        "hypothesis": "Ridurre errori e lavoro manuale nella gestione di prodotti, scorte e margini.",
+    },
+    "small_business_operations": {
+        "keywords": ("small business", "invoice", "spreadsheet", "cash flow", "booking", "appointment", "client follow-up", "crm", "quotation", "quote"),
+        "buyer_segment": "Piccole imprese e professionisti indipendenti",
+        "product_type": "Modello operativo per piccole imprese: foglio di calcolo e checklist",
+        "hypothesis": "Semplificare un'attivita amministrativa o organizzativa ripetitiva con uno strumento modificabile.",
+    },
+    "creator_assets": {
+        "keywords": ("canva", "creator", "newsletter", "digital product", "template", "planner", "content calendar"),
+        "buyer_segment": "Creator e micro-attivita che producono contenuti",
+        "product_type": "Bundle di template e risorse digitali modificabili",
+        "hypothesis": "Far risparmiare tempo nella creazione e nell'organizzazione di contenuti ricorrenti.",
+    },
+}
+
+
+def infer_product_profile(opportunity):
+    """Turn a market signal into a buyer/product hypothesis, not a demand claim."""
+    text = " ".join(str(opportunity.get(key) or "") for key in
+                    ("title", "niche", "monetization_signal", "description")).lower()
+    ranked = []
+    for key, profile in PRODUCT_PROFILES.items():
+        matches = [word for word in profile["keywords"] if word in text]
+        if matches:
+            ranked.append((len(matches), key, profile, matches))
+    if not ranked:
+        return {
+            "product_profile": "general_validation",
+            "buyer_segment": "Da identificare con interviste",
+            "product_type": "Toolkit di validazione cliente (ricerca, non prodotto finale)",
+            "product_hypothesis": "Il segnale non identifica ancora un compratore o un formato specifico; serve ricerca qualitativa.",
+            "product_fit_score": 0,
+            "product_validation_status": "insufficient_product_specificity",
+            "matched_terms": [],
+        }
+    count, key, profile, matches = sorted(ranked, key=lambda row: (-row[0], row[1]))[0]
+    evidence = str(opportunity.get("evidence_level") or "exploration_signal")
+    evidence_bonus = {"revenue_signal": 20, "demand_signal": 15, "exploration_signal": 5}.get(evidence, 0)
+    format_terms = ("template", "spreadsheet", "checklist", "guide", "planner", "tool", "dashboard", "kit")
+    problem_terms = ("manual", "repetitive", "workflow", "problem", "struggle", "need", "time-consuming")
+    score = min(100, 25 + min(count, 3) * 10
+                + (15 if any(term in text for term in format_terms) else 0)
+                + (10 if any(term in text for term in problem_terms) else 0)
+                + evidence_bonus)
+    return {
+        "product_profile": key, "buyer_segment": profile["buyer_segment"],
+        "product_type": profile["product_type"], "product_hypothesis": profile["hypothesis"],
+        "product_fit_score": score, "product_validation_status": "hypothesis_unvalidated",
+        "matched_terms": matches,
+    }
+
 
 def create_product_draft(opportunity, output_dir="products/drafts"):
-    """Build a small, editable customer-discovery toolkit and Payhip listing draft."""
+    """Build an evidence-first product validation pack; never auto-publish."""
+    profile = infer_product_profile(opportunity)
     niche = str(opportunity.get("niche") or "General")
-    slug = re.sub(r"[^a-z0-9]+", "-", niche.lower()).strip("-") or "general"
-    folder = Path(output_dir) / f"customer-validation-kit-{slug}"
-    folder.mkdir(parents=True, exist_ok=True)
-    title = f"{niche} Customer Validation Kit"
     source_title = str(opportunity.get("title") or "Market research signal")
     source_url = str(opportunity.get("url") or "")
     score = int(opportunity.get("monetization_score") or 0)
     signal = str(opportunity.get("monetization_signal") or "Demand signal to validate")
-
+    title = profile["product_type"]
+    external_id = str(opportunity.get("external_id") or source_title)
+    slug_source = profile["product_profile"] + "-" + external_id
+    slug = re.sub(r"[^a-z0-9]+", "-", slug_source.lower()).strip("-")[:64] or "general-validation"
+    folder = Path(output_dir) / f"validation-{slug}"
+    folder.mkdir(parents=True, exist_ok=True)
+    metadata = {
+        **profile, "title": title, "niche": niche, "source_title": source_title,
+        "source_url": source_url, "market_signal_score": score,
+        "evidence_level": str(opportunity.get("evidence_level") or "unknown"),
+        "status": "draft_unpublished", "price_hypothesis_eur": None,
+        "price_note": "Prezzo non assegnato: prima confrontare concorrenti e disponibilita a pagare.",
+    }
+    (folder / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
     readme = f"""# {title}
 
-**Status:** draft for human review — not published, not yet validated commercially.
+**Stato:** bozza di ricerca, non pubblicata e non validata commercialmente.
 
-## Why this draft exists
-The Market agent found a possible monetization signal in the **{niche}** niche.
-This is a research lead, not proof of willingness to pay.
-
-- Source headline: {source_title}
-- Source: {source_url}
-- Internal signal score: {score}/100 (heuristic, not a probability)
-- Extracted signal: {signal}
-
-## Included files
-- `validation_tracker.csv`: editable tracker for customer interviews and willingness-to-pay evidence.
-- `payhip_listing.md`: ready-to-edit product page copy and a cautious suggested price.
-- `research_brief.md`: validation plan before spending time on a full product.
-
-## Before selling
-1. Interview at least 5 people in the target segment.
-2. Collect 3 independent examples of the problem and current workaround.
-3. Test the offer with a waitlist or manual pre-sale; do not claim demand from this one signal.
-4. Check legal, tax, privacy and platform requirements.
-5. Review and approve the files and listing manually.
-"""
-    brief = f"""# Validation brief — {niche}
-
-## Hypothesis
-People in this niche may pay for a practical toolkit that helps them document a recurring workflow, compare options and make a decision faster.
-
-## Evidence available
-- Headline: {source_title}
+- Compratore ipotizzato: {profile['buyer_segment']}
+- Problema/soluzione ipotizzati: {profile['product_hypothesis']}
+- Fonte: {source_title}
 - URL: {source_url}
-- Signal: {signal}
-- Heuristic score: {score}/100
+- Segnale di monetizzazione: {signal}
+- Punteggio segnale: {score}/100 (euristico, non probabilita)
+- Product-fit: {profile['product_fit_score']}/100 (euristico)
+- Stato validazione: {profile['product_validation_status']}
 
-## Validation steps
-- Identify a narrow buyer role and one costly/repeated task.
-- Conduct 5–10 short interviews; ask about past behaviour, not hypothetical interest.
-- Record existing tools, workaround, frequency, cost and urgency.
-- Build only the smallest useful template/checklist after repeated evidence.
-- Test a €9–€19 one-time offer with a clear refund policy.
-- Proceed only if people outside the research sample show genuine willingness to pay.
+Un post, una ricerca o una dichiarazione di ricavi non dimostrano che questo prodotto vendera.
 
-## Decision rule
-Do not label the idea validated until at least 3 independent target customers confirm the same problem and at least 1 makes a real purchase or paid pilot commitment.
+## File inclusi
+- research_brief.md: ipotesi e piano di validazione.
+- validation_tracker.csv: registro di interviste e prove di disponibilita a pagare.
+- payhip_listing.md: bozza di posizionamento, non pronta per la pubblicazione.
+- metadata.json: profilo, buyer ipotizzato e stato di validazione.
+
+## Gate prima della produzione
+1. Intervistare almeno 5 persone del segmento ipotizzato.
+2. Raccogliere 3 esempi indipendenti dello stesso problema e del workaround attuale.
+3. Confrontare almeno 10 offerte concorrenti, prezzi e contenuti.
+4. Verificare disponibilita a pagare con un acquisto o pilot pagato reale.
+5. Testare i file e verificare licenze, privacy, imposte e regole della piattaforma.
 """
-    listing = f"""# Payhip listing draft — {title}
+    brief = f"""# Product validation brief — {title}
 
-**Suggested test price:** €9.90 (hypothesis only; adjust after validation)
+## Compratore ipotizzato
+{profile['buyer_segment']}
 
-## Short description
-A practical, editable customer-validation pack for professionals working in {niche.lower()}. Organise discovery conversations, document real pain points and decide what is worth building.
+## Ipotesi
+{profile['hypothesis']}
 
-## What the buyer receives
-- Customer interview and problem-validation tracker (CSV)
-- Step-by-step validation brief (Markdown)
-- Simple evidence-based go/no-go checklist
+## Evidenza disponibile (non prova di domanda)
+- Fonte: {source_title}
+- URL: {source_url}
+- Segnale: {signal}
+- Punteggio di mercato: {score}/100 (euristico)
+- Product-fit: {profile['product_fit_score']}/100 (euristico)
+- Stato: {profile['product_validation_status']}
 
-## Full description
-Stop building from guesses. Use this lightweight toolkit to capture customer conversations, compare current workarounds and test whether a problem is urgent enough to pay for. Designed as a starting point: adapt the questions and workflow to your own business.
+## Ricerca
+- [ ] Individuare 5–10 persone che corrispondono al compratore.
+- [ ] Chiedere di un episodio recente, frequenza, workaround e costo del problema.
+- [ ] Registrare 3 esempi indipendenti dello stesso problema.
+- [ ] Analizzare 10 offerte concorrenti: prezzo, recensioni, contenuto, lingua e differenziazione.
+- [ ] Definire il prototipo minimo e misurare il tempo reale di produzione.
+- [ ] Testare un pilot pagato prima di stimare vendite.
 
-## Important
-This is a draft listing. Do not publish until the content is reviewed, the files are tested with real users, and the product's claims and price are validated.
+## Regola decisionale
+L'idea resta un'ipotesi finche almeno 3 compratori indipendenti confermano lo stesso problema e almeno 1 effettua un acquisto o un pilot pagato.
+"""
+    listing = f"""# Listing hypothesis — {title}
+
+**Prezzo:** da definire dopo analisi concorrenti e disponibilita a pagare.
+
+## Compratore
+{profile['buyer_segment']}
+
+## Risultato ipotizzato
+{profile['hypothesis']}
+
+## Stato
+Bozza di ricerca. Non pubblicare e non dichiarare risultati o funzionalita non ancora verificati.
 """
     (folder / "README.md").write_text(readme, encoding="utf-8")
     (folder / "research_brief.md").write_text(brief, encoding="utf-8")
@@ -88,5 +165,6 @@ This is a draft listing. Do not publish until the content is reviewed, the files
         writer = csv.writer(handle)
         writer.writerow(["date", "customer_segment", "role", "problem_in_their_words",
                          "frequency", "current_workaround", "cost_of_problem",
-                         "willingness_to_pay_evidence", "follow_up", "status"])
-    return {"slug": folder.name, "path": str(folder), "title": title, "status": "draft_unpublished"}
+                         "willingness_to_pay_evidence", "competitor_reference", "follow_up", "status"])
+    return {"slug": folder.name, "path": str(folder), "title": title,
+            "status": "draft_unpublished", **profile}
