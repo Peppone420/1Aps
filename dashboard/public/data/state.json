@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:31:15+00:00",
+  "generated_at": "2026-12-07T17:31:59+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -21,7 +21,7 @@
       "quote_time": "2026-12-07T17:30:05Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-07T17:31:10+00:00"
+      "updated_at": "2026-12-07T17:31:54+00:00"
     },
     {
       "symbol": "ETH",
@@ -33,7 +33,7 @@
       "quote_time": "2026-12-07T17:29:05Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-07T17:31:10+00:00"
+      "updated_at": "2026-12-07T17:31:54+00:00"
     },
     {
       "symbol": "SOL",
@@ -45,7 +45,7 @@
       "quote_time": "2026-12-07T17:29:05Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-07T17:31:11+00:00"
+      "updated_at": "2026-12-07T17:31:54+00:00"
     }
   ],
   "financial_alerts": [
@@ -95,21 +95,21 @@
       "label": "Bitcoin",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 47366.28, \"sma20\": 57462.33, \"sma50\": 68795.9646, \"rsi14\": 23.620753003590565, \"return30d_pct\": -37.532040917418705, \"return90d_pct\": -39.754082722347405, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-07T17:31:10+00:00"
+      "updated_at": "2026-12-07T17:31:54+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 1471.02, \"sma20\": 1639.7329999999997, \"sma50\": 1983.1001999999999, \"rsi14\": 30.204335492483423, \"return30d_pct\": -34.31744203180047, \"return90d_pct\": -40.77351714363937, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-07T17:31:11+00:00"
+      "updated_at": "2026-12-07T17:31:54+00:00"
     },
     {
       "symbol": "SOL",
       "label": "Solana",
       "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 61.58, \"sma20\": 69.169, \"sma50\": 83.038, \"rsi14\": 33.572496263079216, \"return30d_pct\": -31.440659095969714, \"return90d_pct\": -40.42759020992551, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-07T17:31:11+00:00"
+      "updated_at": "2026-12-07T17:31:54+00:00"
     }
   ],
   "basketball_quotes": [
@@ -143,9 +143,9 @@
       "away_odds": 2.3,
       "outcomes_json": "[{\"name\": \"Chicago Bulls\", \"price\": 1.625}, {\"name\": \"Brooklyn Nets\", \"price\": 2.3}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6953,
@@ -228,9 +228,9 @@
       "away_odds": 1.641,
       "outcomes_json": "[{\"name\": \"New Orleans Pelicans\", \"price\": 2.25}, {\"name\": \"Golden State Warriors\", \"price\": 1.641}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6952,
@@ -561,16 +561,16 @@
       "event_id": "scanodds-toronto-raptors-charlotte-hornets",
       "home_team": "Toronto Raptors",
       "away_team": "Charlotte Hornets",
-      "commence_time": "2026-12-07T17:31:14.024562+00:00",
+      "commence_time": "2026-12-07T17:31:56.931007+00:00",
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.4,
       "away_odds": 2.95,
       "outcomes_json": "[{\"name\": \"Toronto Raptors\", \"price\": 1.4}, {\"name\": \"Charlotte Hornets\", \"price\": 2.95}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6723,
@@ -2081,9 +2081,9 @@
       "away_odds": 4.75,
       "outcomes_json": "[{\"name\": \"Concord Mountain Lions\", \"price\": 1.1499}, {\"name\": \"Salem (WV) Tigers\", \"price\": 4.75}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6823,
@@ -2111,13 +2111,13 @@
       "commence_time": null,
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 2.12,
-      "away_odds": 1.6711,
-      "outcomes_json": "[{\"name\": \"Coppin State Eagles\", \"price\": 2.12}, {\"name\": \"Mercyhurst Lakers\", \"price\": 1.6711}]",
+      "home_odds": 2.1,
+      "away_odds": 1.6897,
+      "outcomes_json": "[{\"name\": \"Coppin State Eagles\", \"price\": 2.1}, {\"name\": \"Mercyhurst Lakers\", \"price\": 1.6897}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6645,
@@ -2880,9 +2880,9 @@
       "away_odds": 10.5,
       "outcomes_json": "[{\"name\": \"Fordham Rams\", \"price\": 1.03}, {\"name\": \"Fairleigh Dickinson Knights\", \"price\": 10.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 5958,
@@ -3271,9 +3271,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Hawaii Pacific Sharks\", \"price\": 1.4695}, {\"name\": \"Biola Eagles\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 5950,
@@ -3641,13 +3641,13 @@
       "commence_time": null,
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 1.7407,
+      "home_odds": 1.7519,
       "away_odds": 2.02,
-      "outcomes_json": "[{\"name\": \"Iowa Hawkeyes\", \"price\": 1.7407}, {\"name\": \"Indiana Hoosiers\", \"price\": 2.02}]",
+      "outcomes_json": "[{\"name\": \"Iowa Hawkeyes\", \"price\": 1.7519}, {\"name\": \"Indiana Hoosiers\", \"price\": 2.02}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6739,
@@ -3900,9 +3900,9 @@
       "away_odds": 1.5,
       "outcomes_json": "[{\"name\": \"Lafayette Leopards\", \"price\": 2.47}, {\"name\": \"Penn Quakers\", \"price\": 1.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6815,
@@ -3951,9 +3951,9 @@
       "away_odds": 5.0,
       "outcomes_json": "[{\"name\": \"Lamar Cardinals\", \"price\": 1.16}, {\"name\": \"East Texas A&M Lions\", \"price\": 5.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 64,
@@ -4257,9 +4257,9 @@
       "away_odds": 3.45,
       "outcomes_json": "[{\"name\": \"Loyola Marymount Lions\", \"price\": 1.2801}, {\"name\": \"Florida Gulf Coast Eagles\", \"price\": 3.45}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 6869,
@@ -4478,9 +4478,9 @@
       "away_odds": 12.0,
       "outcomes_json": "[{\"name\": \"McNeese State Cowboys\", \"price\": 1.02}, {\"name\": \"Incarnate Word Cardinals\", \"price\": 12.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 5987,
@@ -4835,9 +4835,9 @@
       "away_odds": 24.5,
       "outcomes_json": "[{\"name\": \"Mississippi State Bulldogs\", \"price\": 1.01}, {\"name\": \"Alabama A&M Bulldogs\", \"price\": 24.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T17:31:14.024562+00:00",
+      "observed_at": "2026-12-07T17:31:56.931007+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T17:31:15+00:00"
+      "updated_at": "2026-12-07T17:31:58+00:00"
     },
     {
       "id": 95,
@@ -5220,35 +5220,35 @@
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.37,
       "status": "candidate",
-      "updated": "2026-12-07T17:31:15+00:00"
+      "updated": "2026-12-07T17:31:59+00:00"
     },
     {
       "name": "digital_products",
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-07T17:31:15+00:00"
+      "updated": "2026-12-07T17:31:59+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-07T17:31:15+00:00"
+      "updated": "2026-12-07T17:31:59+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-07T17:31:15+00:00"
+      "updated": "2026-12-07T17:31:59+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-07T17:31:15+00:00"
+      "updated": "2026-12-07T17:31:59+00:00"
     }
   ],
   "agents": [
@@ -5282,12 +5282,12 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:10+00:00",
+      "last_run": "2026-12-07T17:31:54+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 6828,
-      "last_result_summary": "{\"scanned\":942,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_40d4c603bfb715b9f564\",\"title\":\"Knowledge Hub Data Entry Support\",\"description\":\"Data Entry Specialist – Knowledge Hub Application (Copy-Paste Work) We are looking for reliable and detail-oriented freelancers to assist with a data entry project for our Knowledge Hub application. ... (Budget: $10 - $30 CAD, Jobs: Copy Typing, Copywriting, Data Annotation, Data Cleansing, Data Entry, Data Management, Data Processing, Excel)\",\"url\":\"https://www.freelancer.com/projects/data-management/Knowledge-Hub-Data-Entry-Support.html\",\"source\":\"freelancer_rss\",\"category\":\"data_entry\",\"budget_original\":10.0,\"currency\":\"USD\",\"budget_eur\":9.2,\"platform_fee_estimate_eur\":4.6,\"net_if_awarded_before_human_time_eur\":4.602365,\"net_if_awarded_before_ai_cost_eur\":4.6039,\"total_estimated_tokens\":2173,\"net_eur_per_1000_tokens\":2.118,\"net_eur_per_human_hour_if_awarded\":6.9,\"min_net_hourly_threshold_eur\":0.05,\"min_net_per_1000_tokens_threshold_eur\":0.001,\"estimated_ai_cost_eur\":0.001535,\"token_cost_pricing_configured\":true,\"token_cost_zero_explicitly_confirmed\":false,\"estimated_human_review_minutes\":40,\"estimated_input_tokens\"",
-      "last_success": "2026-12-07T17:31:10+00:00",
+      "last_duration_ms": 7360,
+      "last_result_summary": "{\"scanned\":942,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_b0831868b61e5f558c16\",\"title\":\"Live Arabic-English Call Interpreter\",\"description\":\"I need live Arabic-to-English translation during phone or video calls for personal conversations or interviews. The interpreter should translate clearly and accurately in real time, helping both sides... (Budget: £10 - £20 GBP, Jobs: Arabic Translator, English (UK) Translator, English Translation)\",\"url\":\"https://www.freelancer.com/projects/english-translation/Live-Arabic-English-Call-Interpreter.html\",\"source\":\"freelancer_rss\",\"category\":\"translation\",\"budget_original\":10.0,\"currency\":\"GBP\",\"budget_eur\":11.95,\"platform_fee_estimate_eur\":4.6,\"net_if_awarded_before_human_time_eur\":7.349911,\"net_if_awarded_before_ai_cost_eur\":7.35172,\"total_estimated_tokens\":2363,\"net_eur_per_1000_tokens\":3.1104,\"net_eur_per_human_hour_if_awarded\":9.8,\"min_net_hourly_threshold_eur\":0.05,\"min_net_per_1000_tokens_threshold_eur\":0.001,\"estimated_ai_cost_eur\":0.001809,\"token_cost_pricing_configured\":true,\"token_cost_zero_explicitly_confirmed\":false,\"estimated_human_review_minutes\":45,\"estimated_input_tokens\":1263,\"estimated_output_token",
+      "last_success": "2026-12-07T17:31:54+00:00",
       "consecutive_errors": 0,
       "total_runs": 44,
       "registered": true
@@ -5302,12 +5302,12 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:15+00:00",
+      "last_run": "2026-12-07T17:31:59+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 1795,
+      "last_duration_ms": 3434,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-07T17:31:15+00:00",
+      "last_success": "2026-12-07T17:31:59+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -5322,12 +5322,12 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:15+00:00",
+      "last_run": "2026-12-07T17:31:59+00:00",
       "last_status": "ok",
       "errors": 2,
       "last_duration_ms": 0,
       "last_result_summary": "{\"top\":\"services_it\",\"ranking\":[{\"name\":\"services_it\",\"score\":7.37,\"status\":\"candidate\"},{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-07T17:31:15+00:00",
+      "last_success": "2026-12-07T17:31:59+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -5362,12 +5362,12 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:13+00:00",
+      "last_run": "2026-12-07T17:31:55+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 2595,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47252.5127341814,\"previous_close\":null,\"change_pct\":2.740000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:30:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:10+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1452.391677189173,\"previous_close\":null,\"change_pct\":0.9300000071525574,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:10+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":60.22803266327471,\"previous_close\":null,\"change_pct\":-2.490000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:11+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47366.28,\"sma20\":57462.33,\"sma50\":687",
-      "last_success": "2026-12-07T17:31:13+00:00",
+      "last_duration_ms": 1285,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47252.5127341814,\"previous_close\":null,\"change_pct\":2.740000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:30:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:54+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1452.391677189173,\"previous_close\":null,\"change_pct\":0.9300000071525574,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:54+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":60.22803266327471,\"previous_close\":null,\"change_pct\":-2.490000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:54+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47366.28,\"sma20\":57462.33,\"sma50\":687",
+      "last_success": "2026-12-07T17:31:55+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -5382,12 +5382,12 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:04+00:00",
+      "last_run": "2026-12-07T17:31:46+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 2,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-07T17:31:04+00:00",
+      "last_success": "2026-12-07T17:31:46+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -5505,12 +5505,12 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:10+00:00",
+      "last_run": "2026-12-07T17:31:54+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 6828,
-      "last_result_summary": "{\"scanned\":942,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_40d4c603bfb715b9f564\",\"title\":\"Knowledge Hub Data Entry Support\",\"description\":\"Data Entry Specialist – Knowledge Hub Application (Copy-Paste Work) We are looking for reliable and detail-oriented freelancers to assist with a data entry project for our Knowledge Hub application. ... (Budget: $10 - $30 CAD, Jobs: Copy Typing, Copywriting, Data Annotation, Data Cleansing, Data Entry, Data Management, Data Processing, Excel)\",\"url\":\"https://www.freelancer.com/projects/data-management/Knowledge-Hub-Data-Entry-Support.html\",\"source\":\"freelancer_rss\",\"category\":\"data_entry\",\"budget_original\":10.0,\"currency\":\"USD\",\"budget_eur\":9.2,\"platform_fee_estimate_eur\":4.6,\"net_if_awarded_before_human_time_eur\":4.602365,\"net_if_awarded_before_ai_cost_eur\":4.6039,\"total_estimated_tokens\":2173,\"net_eur_per_1000_tokens\":2.118,\"net_eur_per_human_hour_if_awarded\":6.9,\"min_net_hourly_threshold_eur\":0.05,\"min_net_per_1000_tokens_threshold_eur\":0.001,\"estimated_ai_cost_eur\":0.001535,\"token_cost_pricing_configured\":true,\"token_cost_zero_explicitly_confirmed\":false,\"estimated_human_review_minutes\":40,\"estimated_input_tokens\"",
-      "last_success": "2026-12-07T17:31:10+00:00",
+      "last_duration_ms": 7360,
+      "last_result_summary": "{\"scanned\":942,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_b0831868b61e5f558c16\",\"title\":\"Live Arabic-English Call Interpreter\",\"description\":\"I need live Arabic-to-English translation during phone or video calls for personal conversations or interviews. The interpreter should translate clearly and accurately in real time, helping both sides... (Budget: £10 - £20 GBP, Jobs: Arabic Translator, English (UK) Translator, English Translation)\",\"url\":\"https://www.freelancer.com/projects/english-translation/Live-Arabic-English-Call-Interpreter.html\",\"source\":\"freelancer_rss\",\"category\":\"translation\",\"budget_original\":10.0,\"currency\":\"GBP\",\"budget_eur\":11.95,\"platform_fee_estimate_eur\":4.6,\"net_if_awarded_before_human_time_eur\":7.349911,\"net_if_awarded_before_ai_cost_eur\":7.35172,\"total_estimated_tokens\":2363,\"net_eur_per_1000_tokens\":3.1104,\"net_eur_per_human_hour_if_awarded\":9.8,\"min_net_hourly_threshold_eur\":0.05,\"min_net_per_1000_tokens_threshold_eur\":0.001,\"estimated_ai_cost_eur\":0.001809,\"token_cost_pricing_configured\":true,\"token_cost_zero_explicitly_confirmed\":false,\"estimated_human_review_minutes\":45,\"estimated_input_tokens\":1263,\"estimated_output_token",
+      "last_success": "2026-12-07T17:31:54+00:00",
       "consecutive_errors": 0,
       "total_runs": 44,
       "registered": true
@@ -5525,12 +5525,12 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:15+00:00",
+      "last_run": "2026-12-07T17:31:59+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 1795,
+      "last_duration_ms": 3434,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-07T17:31:15+00:00",
+      "last_success": "2026-12-07T17:31:59+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -5545,12 +5545,12 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:15+00:00",
+      "last_run": "2026-12-07T17:31:59+00:00",
       "last_status": "ok",
       "errors": 2,
       "last_duration_ms": 0,
       "last_result_summary": "{\"top\":\"services_it\",\"ranking\":[{\"name\":\"services_it\",\"score\":7.37,\"status\":\"candidate\"},{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-07T17:31:15+00:00",
+      "last_success": "2026-12-07T17:31:59+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -5585,12 +5585,12 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:13+00:00",
+      "last_run": "2026-12-07T17:31:55+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 2595,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47252.5127341814,\"previous_close\":null,\"change_pct\":2.740000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:30:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:10+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1452.391677189173,\"previous_close\":null,\"change_pct\":0.9300000071525574,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:10+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":60.22803266327471,\"previous_close\":null,\"change_pct\":-2.490000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:11+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47366.28,\"sma20\":57462.33,\"sma50\":687",
-      "last_success": "2026-12-07T17:31:13+00:00",
+      "last_duration_ms": 1285,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47252.5127341814,\"previous_close\":null,\"change_pct\":2.740000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:30:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:54+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1452.391677189173,\"previous_close\":null,\"change_pct\":0.9300000071525574,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:54+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":60.22803266327471,\"previous_close\":null,\"change_pct\":-2.490000009536743,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:29:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:31:54+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47366.28,\"sma20\":57462.33,\"sma50\":687",
+      "last_success": "2026-12-07T17:31:55+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -5605,12 +5605,12 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T17:31:04+00:00",
+      "last_run": "2026-12-07T17:31:46+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 2,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-07T17:31:04+00:00",
+      "last_success": "2026-12-07T17:31:46+00:00",
       "consecutive_errors": 0,
       "total_runs": 45,
       "registered": true
@@ -6241,6 +6241,87 @@
   ],
   "microtask_opportunities": [
     {
+      "external_id": "freelancer_b0831868b61e5f558c16",
+      "title": "Live Arabic-English Call Interpreter",
+      "url": "https://www.freelancer.com/projects/english-translation/Live-Arabic-English-Call-Interpreter.html",
+      "category": "translation",
+      "currency": "GBP",
+      "budget_original": 10.0,
+      "budget_eur": 11.95,
+      "economics_json": "{\"external_id\": \"freelancer_b0831868b61e5f558c16\", \"title\": \"Live Arabic-English Call Interpreter\", \"description\": \"I need live Arabic-to-English translation during phone or video calls for personal conversations or interviews. The interpreter should translate clearly and accurately in real time, helping both sides... (Budget: £10 - £20 GBP, Jobs: Arabic Translator, English (UK) Translator, English Translation)\", \"url\": \"https://www.freelancer.com/projects/english-translation/Live-Arabic-English-Call-Interpreter.html\", \"source\": \"freelancer_rss\", \"category\": \"translation\", \"budget_original\": 10.0, \"currency\": \"GBP\", \"budget_eur\": 11.95, \"platform_fee_estimate_eur\": 4.6, \"net_if_awarded_before_human_time_eur\": 7.349911, \"net_if_awarded_before_ai_cost_eur\": 7.35172, \"total_estimated_tokens\": 2363, \"net_eur_per_1000_tokens\": 3.1104, \"net_eur_per_human_hour_if_awarded\": 9.8, \"min_net_hourly_threshold_eur\": 0.05, \"min_net_per_1000_tokens_threshold_eur\": 0.001, \"estimated_ai_cost_eur\": 0.001809, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 45, \"estimated_input_tokens\": 1263, \"estimated_output_tokens\": 1100, \"capital_balance_required_eur\": 18.41, \"award_probability_assumption\": 0.2, \"expected_net_30d_eur\": -1.257278, \"net_eur_per_human_hour\": -1.5087, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"min_budget_threshold_eur\": 0.01, \"expected_net_per_attempt_eur\": 1.47, \"expected_net_eur_per_1000_tokens\": 0.6221, \"expected_net_eur_per_human_hour\": 1.96, \"shortlist_checks\": {\"minimum_budget_ok\": true, \"token_cost_priced\": true, \"fee_verified\": false, \"net_positive\": true, \"expected_net_positive\": true, \"review_time_ok\": false, \"award_probability_ok\": true, \"expected_hourly_ok\": true, \"expected_token_efficiency_ok\": true, \"scope_clear\": false, \"one_off_scope_ok\": false, \"status_verified\": false, \"payout_ok\": false}, \"shortlist_reasons\": [\"budget minimo richiesto: 0.01 EUR\", \"costo token configurato\", \"commissione effettiva non verificata\", \"netto dopo fee e AI positivo\", \"valore atteso per tentativo almeno 0.0010 EUR\", \"revisione stimata: 45 min\", \"probabilità prudenziale: 20%\", \"brief vago o senza output misurabile\", \"incarico ricorrente o senza chiusura singola verificabile\", \"stato aperto o scadenza non verificabili\", \"pagamento, requisiti o fee da verificare\", \"netto atteso: 1.470 EUR\", \"rendimento atteso: 1.96 EUR/h\", \"efficienza attesa: 0.622 EUR/1.000 token\"], \"exclusion_reasons\": [\"fee_verified\", \"review_time_ok\", \"scope_clear\", \"one_off_scope_ok\", \"status_verified\", \"payout_ok\"], \"screening_status\": \"excluded\", \"status_verified\": false, \"shortlist_eligible\": false}",
+      "decision": "EXCLUDED_STRICT_FILTER",
+      "score": 3.1104,
+      "discovered_at": 1796664713,
+      "description": "I need live Arabic-to-English translation during phone or video calls for personal conversations or interviews. The interpreter should translate clearly and accurately in real time, helping both sides... (Budget: £10 - £20 GBP, Jobs: Arabic Translator, English (UK) Translator, English Translation)",
+      "source": "freelancer_rss",
+      "platform_fee_estimate_eur": 4.6,
+      "net_if_awarded_before_human_time_eur": 7.349911,
+      "net_if_awarded_before_ai_cost_eur": 7.35172,
+      "total_estimated_tokens": 2363,
+      "net_eur_per_1000_tokens": 3.1104,
+      "net_eur_per_human_hour_if_awarded": 9.8,
+      "min_net_hourly_threshold_eur": 0.05,
+      "min_net_per_1000_tokens_threshold_eur": 0.001,
+      "estimated_ai_cost_eur": 0.001809,
+      "token_cost_pricing_configured": true,
+      "token_cost_zero_explicitly_confirmed": false,
+      "estimated_human_review_minutes": 45,
+      "estimated_input_tokens": 1263,
+      "estimated_output_tokens": 1100,
+      "capital_balance_required_eur": 18.41,
+      "award_probability_assumption": 0.2,
+      "expected_net_30d_eur": -1.257278,
+      "net_eur_per_human_hour": -1.5087,
+      "worthwhile": false,
+      "status": "research_only_not_applied",
+      "min_budget_threshold_eur": 0.01,
+      "expected_net_per_attempt_eur": 1.47,
+      "expected_net_eur_per_1000_tokens": 0.6221,
+      "expected_net_eur_per_human_hour": 1.96,
+      "shortlist_checks": {
+        "minimum_budget_ok": true,
+        "token_cost_priced": true,
+        "fee_verified": false,
+        "net_positive": true,
+        "expected_net_positive": true,
+        "review_time_ok": false,
+        "award_probability_ok": true,
+        "expected_hourly_ok": true,
+        "expected_token_efficiency_ok": true,
+        "scope_clear": false,
+        "one_off_scope_ok": false,
+        "status_verified": false,
+        "payout_ok": false
+      },
+      "shortlist_reasons": [
+        "budget minimo richiesto: 0.01 EUR",
+        "costo token configurato",
+        "commissione effettiva non verificata",
+        "netto dopo fee e AI positivo",
+        "valore atteso per tentativo almeno 0.0010 EUR",
+        "revisione stimata: 45 min",
+        "probabilità prudenziale: 20%",
+        "brief vago o senza output misurabile",
+        "incarico ricorrente o senza chiusura singola verificabile",
+        "stato aperto o scadenza non verificabili",
+        "pagamento, requisiti o fee da verificare",
+        "netto atteso: 1.470 EUR",
+        "rendimento atteso: 1.96 EUR/h",
+        "efficienza attesa: 0.622 EUR/1.000 token"
+      ],
+      "exclusion_reasons": [
+        "fee_verified",
+        "review_time_ok",
+        "scope_clear",
+        "one_off_scope_ok",
+        "status_verified",
+        "payout_ok"
+      ],
+      "screening_status": "excluded",
+      "status_verified": false,
+      "shortlist_eligible": false
+    },
+    {
       "external_id": "freelancer_40d4c603bfb715b9f564",
       "title": "Knowledge Hub Data Entry Support",
       "url": "https://www.freelancer.com/projects/data-management/Knowledge-Hub-Data-Entry-Support.html",
@@ -6248,10 +6329,10 @@
       "currency": "USD",
       "budget_original": 10.0,
       "budget_eur": 9.2,
-      "economics_json": "{\"external_id\": \"freelancer_40d4c603bfb715b9f564\", \"title\": \"Knowledge Hub Data Entry Support\", \"description\": \"Data Entry Specialist – Knowledge Hub Application (Copy-Paste Work) We are looking for reliable and detail-oriented freelancers to assist with a data entry project for our Knowledge Hub application. ... (Budget: $10 - $30 CAD, Jobs: Copy Typing, Copywriting, Data Annotation, Data Cleansing, Data Entry, Data Management, Data Processing, Excel)\", \"url\": \"https://www.freelancer.com/projects/data-management/Knowledge-Hub-Data-Entry-Support.html\", \"source\": \"freelancer_rss\", \"category\": \"data_entry\", \"budget_original\": 10.0, \"currency\": \"USD\", \"budget_eur\": 9.2, \"platform_fee_estimate_eur\": 4.6, \"net_if_awarded_before_human_time_eur\": 4.602365, \"net_if_awarded_before_ai_cost_eur\": 4.6039, \"total_estimated_tokens\": 2173, \"net_eur_per_1000_tokens\": 2.118, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 0.05, \"min_net_per_1000_tokens_threshold_eur\": 0.001, \"estimated_ai_cost_eur\": 0.001535, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1273, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 18.41, \"award_probability_assumption\": 0.2, \"expected_net_30d_eur\": -2.026393, \"net_eur_per_human_hour\": -2.7019, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"min_budget_threshold_eur\": 0.01, \"expected_net_per_attempt_eur\": 0.9205, \"expected_net_eur_per_1000_tokens\": 0.4236, \"expected_net_eur_per_human_hour\": 1.38, \"shortlist_checks\": {\"minimum_budget_ok\": true, \"token_cost_priced\": true, \"fee_verified\": false, \"net_positive\": true, \"expected_net_positive\": true, \"review_time_ok\": false, \"award_probability_ok\": true, \"expected_hourly_ok\": true, \"expected_token_efficiency_ok\": true, \"scope_clear\": false, \"one_off_scope_ok\": false, \"status_verified\": false, \"payout_ok\": false}, \"shortlist_reasons\": [\"budget minimo richiesto: 0.01 EUR\", \"costo token configurato\", \"commissione effettiva non verificata\", \"netto dopo fee e AI positivo\", \"valore atteso per tentativo almeno 0.00 EUR\", \"revisione stimata: 40 min\", \"probabilità prudenziale: 20%\", \"brief vago o senza output misurabile\", \"incarico ricorrente o senza chiusura singola verificabile\", \"stato aperto o scadenza non verificabili\", \"pagamento, requisiti o fee da verificare\", \"netto atteso: 0.920 EUR\", \"rendimento atteso: 1.38 EUR/h\", \"efficienza attesa: 0.424 EUR/1.000 token\"], \"exclusion_reasons\": [\"fee_verified\", \"review_time_ok\", \"scope_clear\", \"one_off_scope_ok\", \"status_verified\", \"payout_ok\"], \"screening_status\": \"excluded\", \"status_verified\": false, \"shortlist_eligible\": false}",
+      "economics_json": "{\"external_id\": \"freelancer_40d4c603bfb715b9f564\", \"title\": \"Knowledge Hub Data Entry Support\", \"description\": \"Data Entry Specialist – Knowledge Hub Application (Copy-Paste Work) We are looking for reliable and detail-oriented freelancers to assist with a data entry project for our Knowledge Hub application. ... (Budget: $10 - $30 CAD, Jobs: Copy Typing, Copywriting, Data Annotation, Data Cleansing, Data Entry, Data Management, Data Processing, Excel)\", \"url\": \"https://www.freelancer.com/projects/data-management/Knowledge-Hub-Data-Entry-Support.html\", \"source\": \"freelancer_rss\", \"category\": \"data_entry\", \"budget_original\": 10.0, \"currency\": \"USD\", \"budget_eur\": 9.2, \"platform_fee_estimate_eur\": 4.6, \"net_if_awarded_before_human_time_eur\": 4.602365, \"net_if_awarded_before_ai_cost_eur\": 4.6039, \"total_estimated_tokens\": 2173, \"net_eur_per_1000_tokens\": 2.118, \"net_eur_per_human_hour_if_awarded\": 6.9, \"min_net_hourly_threshold_eur\": 0.05, \"min_net_per_1000_tokens_threshold_eur\": 0.001, \"estimated_ai_cost_eur\": 0.001535, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1273, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 18.41, \"award_probability_assumption\": 0.2, \"expected_net_30d_eur\": -2.026393, \"net_eur_per_human_hour\": -2.7019, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"min_budget_threshold_eur\": 0.01, \"expected_net_per_attempt_eur\": 0.9205, \"expected_net_eur_per_1000_tokens\": 0.4236, \"expected_net_eur_per_human_hour\": 1.38, \"shortlist_checks\": {\"minimum_budget_ok\": true, \"token_cost_priced\": true, \"fee_verified\": false, \"net_positive\": true, \"expected_net_positive\": true, \"review_time_ok\": false, \"award_probability_ok\": true, \"expected_hourly_ok\": true, \"expected_token_efficiency_ok\": true, \"scope_clear\": false, \"one_off_scope_ok\": false, \"status_verified\": false, \"payout_ok\": false}, \"shortlist_reasons\": [\"budget minimo richiesto: 0.01 EUR\", \"costo token configurato\", \"commissione effettiva non verificata\", \"netto dopo fee e AI positivo\", \"valore atteso per tentativo almeno 0.0010 EUR\", \"revisione stimata: 40 min\", \"probabilità prudenziale: 20%\", \"brief vago o senza output misurabile\", \"incarico ricorrente o senza chiusura singola verificabile\", \"stato aperto o scadenza non verificabili\", \"pagamento, requisiti o fee da verificare\", \"netto atteso: 0.920 EUR\", \"rendimento atteso: 1.38 EUR/h\", \"efficienza attesa: 0.424 EUR/1.000 token\"], \"exclusion_reasons\": [\"fee_verified\", \"review_time_ok\", \"scope_clear\", \"one_off_scope_ok\", \"status_verified\", \"payout_ok\"], \"screening_status\": \"excluded\", \"status_verified\": false, \"shortlist_eligible\": false}",
       "decision": "EXCLUDED_STRICT_FILTER",
       "score": 2.118,
-      "discovered_at": 1796664670,
+      "discovered_at": 1796664713,
       "description": "Data Entry Specialist – Knowledge Hub Application (Copy-Paste Work) We are looking for reliable and detail-oriented freelancers to assist with a data entry project for our Knowledge Hub application. ... (Budget: $10 - $30 CAD, Jobs: Copy Typing, Copywriting, Data Annotation, Data Cleansing, Data Entry, Data Management, Data Processing, Excel)",
       "source": "freelancer_rss",
       "platform_fee_estimate_eur": 4.6,
@@ -6298,7 +6379,7 @@
         "costo token configurato",
         "commissione effettiva non verificata",
         "netto dopo fee e AI positivo",
-        "valore atteso per tentativo almeno 0.00 EUR",
+        "valore atteso per tentativo almeno 0.0010 EUR",
         "revisione stimata: 40 min",
         "probabilità prudenziale: 20%",
         "brief vago o senza output misurabile",
@@ -6337,70 +6418,70 @@
   "logs": [
     {
       "id": 983,
-      "ts": "2026-12-07T17:31:15+00:00",
+      "ts": "2026-12-07T17:31:59+00:00",
       "agent": "orchestrator",
       "level": "info",
       "msg": "Ciclo completato: 5 agenti eseguiti con successo"
     },
     {
       "id": 982,
-      "ts": "2026-12-07T17:31:15+00:00",
+      "ts": "2026-12-07T17:31:59+00:00",
       "agent": "strategy",
       "level": "info",
       "msg": "Ranking aggiornato, migliore: services_it (7.37)"
     },
     {
       "id": 981,
-      "ts": "2026-12-07T17:31:15+00:00",
+      "ts": "2026-12-07T17:31:59+00:00",
       "agent": "basketball",
       "level": "info",
       "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
     },
     {
       "id": 980,
-      "ts": "2026-12-07T17:31:15+00:00",
+      "ts": "2026-12-07T17:31:58+00:00",
       "agent": "basketball",
       "level": "info",
       "msg": "Quote grezze salvate: 20 righe da 20 eventi pubblici"
     },
     {
       "id": 979,
-      "ts": "2026-12-07T17:31:13+00:00",
+      "ts": "2026-12-07T17:31:55+00:00",
       "agent": "financial",
       "level": "warn",
       "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1170, nuovi alert 0, feed news non disponibili: 2"
     },
     {
       "id": 978,
-      "ts": "2026-12-07T17:31:10+00:00",
+      "ts": "2026-12-07T17:31:54+00:00",
       "agent": "microtasks",
       "level": "info",
-      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=1, esclusi=12, non_classificati=5, senza_budget=2 (ok); taskmarket_public_api: letti=250, accettati=0, esclusi=250, non_classificati=0, senza_budget=0 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); jobbi_index: letti=622, accettati=0, esclusi=622, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 1 opportunità compatibili totali."
+      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=2, esclusi=13, non_classificati=4, senza_budget=1 (ok); taskmarket_public_api: letti=250, accettati=0, esclusi=250, non_classificati=0, senza_budget=0 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); jobbi_index: letti=622, accettati=0, esclusi=622, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 2 opportunità compatibili totali."
     },
     {
       "id": 977,
-      "ts": "2026-12-07T17:31:04+00:00",
+      "ts": "2026-12-07T17:31:46+00:00",
       "agent": "security",
       "level": "info",
       "msg": "Audit OK"
     },
     {
       "id": 976,
-      "ts": "2026-12-07T17:31:04+00:00",
+      "ts": "2026-12-07T17:31:46+00:00",
       "agent": "coordinator",
       "level": "info",
       "msg": "Piano ciclo: security, microtasks, financial, basketball, strategy; rinviati/esclusi: 2; limite: nessuno"
     },
     {
       "id": 975,
-      "ts": "2026-12-07T17:31:04+00:00",
+      "ts": "2026-12-07T17:31:46+00:00",
       "agent": "coordinator",
       "level": "info",
       "msg": "SKIP automation: intervallo non scaduto"
     },
     {
       "id": 974,
-      "ts": "2026-12-07T17:31:03+00:00",
+      "ts": "2026-12-07T17:31:46+00:00",
       "agent": "coordinator",
       "level": "info",
       "msg": "SKIP market: intervallo non scaduto"
