@@ -329,7 +329,7 @@ class T(unittest.TestCase):
             crowded = dict(base, id="0x" + "a" * 64, submissionCount=19)
             self.assertFalse(agent._apply_shortlist_policy(agent._taskmarket_record(crowded))["shortlist_eligible"])
 
-    def test_microtask_shortlist_enforces_one_euro_floor_and_positive_expected_return(self):
+    def test_microtask_shortlist_accepts_profitable_cent_level_one_off_tasks(self):
         from backend.agents.microtasks import MicrotaskAgent
         from unittest.mock import patch
         agent = MicrotaskAgent(db_path=None)
@@ -339,19 +339,26 @@ class T(unittest.TestCase):
             "expiry_time": "2099-12-31T23:59:59Z",
             "platform_fee_bps": 100,
             "token_cost_pricing_configured": True,
-            "net_if_awarded_before_human_time_eur": 0.50,
-            "award_probability_assumption": 0.20,
+            "net_if_awarded_before_human_time_eur": 0.015,
+            "award_probability_assumption": 0.50,
             "total_estimated_tokens": 1000,
             "estimated_human_review_minutes": 5,
             "status": "research_only_not_applied",
         }
         with patch.dict(os.environ, {
-            "APS_MICROTASK_MIN_BUDGET_EUR": "1.00",
-            "APS_MICROTASK_MIN_NET_HOURLY_EUR": "5",
-            "APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS": "0.10",
+            "APS_MICROTASK_MIN_BUDGET_EUR": "0.01",
+            "APS_MICROTASK_MIN_EXPECTED_NET_EUR": "0.001",
+            "APS_MICROTASK_MIN_NET_HOURLY_EUR": "0.05",
+            "APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS": "0.001",
         }):
+            accepted = agent._apply_shortlist_policy(dict(
+                base, budget_eur=0.02, expected_net_per_attempt_eur=0.0075
+            ))
+            self.assertTrue(accepted["shortlist_eligible"])
+            self.assertTrue(all(accepted["shortlist_checks"].values()))
+
             below_floor = agent._apply_shortlist_policy(dict(
-                base, budget_eur=0.99, expected_net_per_attempt_eur=0.10
+                base, budget_eur=0.005, expected_net_per_attempt_eur=0.002
             ))
             self.assertFalse(below_floor["shortlist_eligible"])
             self.assertFalse(below_floor["shortlist_checks"]["minimum_budget_ok"])
