@@ -636,7 +636,7 @@ class T(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(result["path"], "payhip_listing.md")))
             self.assertTrue(os.path.exists(os.path.join(result["path"], "validation_tracker.csv")))
             with open(os.path.join(result["path"], "payhip_listing.md"), encoding="utf-8") as f:
-                self.assertIn("Prezzo non assegnato", f.read())
+                self.assertIn("da definire dopo analisi concorrenti", f.read())
 
     def test_paid_work_scout_filters_for_skills_contract_and_adequate_pay(self):
         hourly = PaidWorkScout._score(
