@@ -32,8 +32,18 @@ class MicrotaskDraftExecutor:
         self.timeout = timeout
         self.max_output_tokens = int(max_output_tokens or os.getenv("APS_MICROTASK_MAX_OUTPUT_TOKENS", "1200"))
         self.max_cost_eur = float(max_cost_eur if max_cost_eur is not None else (os.getenv("APS_MICROTASK_MAX_AI_COST_EUR", "0") or "0"))
-        self.input_rate = float(os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
-        self.output_rate = float(os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "0") or 0)
+        input_setting = os.getenv("GEMINI_INPUT_EUR_PER_MILLION_TOKENS", "")
+        output_setting = os.getenv("GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS", "")
+        if input_setting.strip() and output_setting.strip():
+            self.input_rate = float(input_setting)
+            self.output_rate = float(output_setting)
+            self.pricing_source = "explicit_eur_rates"
+        else:
+            # Conservative fallback aligned with MicrotaskAgent's paid-price fallback.
+            # Values are EUR per million tokens; missing rates are never treated as free.
+            self.input_rate = float(os.getenv("APS_MICROTASK_FALLBACK_INPUT_EUR_PER_MILLION", "0.25"))
+            self.output_rate = float(os.getenv("APS_MICROTASK_FALLBACK_OUTPUT_EUR_PER_MILLION", "1.50"))
+            self.pricing_source = "conservative_paid_price_fallback"
 
     @staticmethod
     def validate(task):
@@ -154,6 +164,9 @@ class MicrotaskDraftExecutor:
             "actual_ai_cost_estimate_eur": round(actual_cost, 6),
             "token_usage": {"input": actual_in, "output": actual_out},
             "max_ai_cost_eur": self.max_cost_eur,
+            "token_cost_pricing_source": self.pricing_source,
+            "input_eur_per_million_tokens": self.input_rate,
+            "output_eur_per_million_tokens": self.output_rate,
             "draft_file": str(draft_path),
             "draft_path": str(draft_path),
             "draft_preview": result["draft"].strip(),
