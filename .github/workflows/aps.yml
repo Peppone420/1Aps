@@ -8,7 +8,7 @@ on:
       action:
         type: choice
         default: run
-        options: [run, bootstrap]
+        options: [run, bootstrap, prepare_microtask]
       force_market:
         description: "Forza una ricerca Market immediata (massimo una chiamata Gemini)"
         type: boolean
@@ -17,6 +17,18 @@ on:
         description: "Forza la scansione immediata delle micro-commesse"
         type: boolean
         default: true
+      external_id:
+        description: "ID dell'incarico singolo da preparare con Gemini"
+        type: string
+        required: false
+      client_ai_authorized:
+        description: "Confermo che il cliente ha autorizzato l'uso dell'AI su questo incarico"
+        type: boolean
+        default: false
+      data_non_sensitive:
+        description: "Confermo che il brief non contiene dati personali o sensibili"
+        type: boolean
+        default: false
   schedule:
     - cron: "*/30 * * * *"
 
@@ -54,7 +66,33 @@ jobs:
         if: hashFiles('backend/tests/*.py') != ''
         run: python -m unittest discover -s backend/tests -t .
 
+      - name: Prepare one approved microtask draft with Gemini
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'prepare_microtask'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.1-flash-lite
+          GEMINI_INPUT_EUR_PER_MILLION_TOKENS: ${{ vars.GEMINI_INPUT_EUR_PER_MILLION_TOKENS }}
+          GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS: ${{ vars.GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS }}
+          APS_MICROTASK_MAX_AI_COST_EUR: ${{ vars.APS_MICROTASK_MAX_AI_COST_EUR || '0.01' }}
+          APS_MICROTASK_MAX_OUTPUT_TOKENS: '600'
+        run: |
+          python tools/prepare_microtask_from_state.py
+        env:
+          APS_MICROTASK_EXTERNAL_ID: ${{ inputs.external_id }}
+          APS_MICROTASK_CLIENT_AI_AUTHORIZED: ${{ inputs.client_ai_authorized }}
+          APS_MICROTASK_DATA_NON_SENSITIVE: ${{ inputs.data_non_sensitive }}
+
+      - name: Upload private microtask draft
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'prepare_microtask' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aps-microtask-draft
+          path: private_work/drafts/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Run APS cycle and export state.json
+        if: github.event.inputs.action != 'prepare_microtask'
         env:
           ODSS_API_KEY: ${{ secrets.ODSS_API_KEY }}
           ODSS_PRIVATE_MODE: ${{ secrets.ODSS_PRIVATE_MODE }}
@@ -80,6 +118,7 @@ jobs:
           fi
 
       - name: Save state
+        if: github.event.inputs.action != 'prepare_microtask'
         run: |
           git config user.name aps-bot
           git config user.email aps-bot@users.noreply.github.com
