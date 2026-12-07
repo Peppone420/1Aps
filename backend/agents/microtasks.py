@@ -179,7 +179,7 @@ class MicrotaskAgent:
             "output_tokens": output_tokens,
             "input_eur_per_million_tokens": input_rate,
             "output_eur_per_million_tokens": output_rate,
-            "target_hourly_eur": float(os.getenv("APS_TARGET_HOURLY_EUR", "15")),
+            "target_hourly_eur": float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "0.05")),
         }
         result = evaluate_project(data)
         result["platform_fee_estimate_eur"] = round(platform_fee, 2)
@@ -198,14 +198,14 @@ class MicrotaskAgent:
     def _value_metrics(self, budget_eur: float, economics: dict, review_minutes: int, output_tokens: int):
         """Rank small gigs without pretending unpriced tokens are free."""
         total_tokens = max(1, int(economics["estimated_input_tokens"]) + int(output_tokens))
-        net_before_ai = budget_eur - economics["platform_fee_estimate_eur"]
+        net_before_ai = round(budget_eur - economics["platform_fee_estimate_eur"], 6)
         pricing_configured = bool(economics.get("token_cost_pricing_configured", False))
-        net_after_ai = net_before_ai - float(economics["token_cost_eur"]) if pricing_configured else None
+        net_after_ai = round(net_before_ai - float(economics["token_cost_eur"]), 6) if pricing_configured else None
         net_for_screen = max(0.0, net_after_ai if net_after_ai is not None else net_before_ai)
         net_per_1000_tokens = net_for_screen * 1000 / total_tokens
         net_per_human_hour = net_for_screen * 60 / max(1, review_minutes)
-        min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
-        min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
+        min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "0.05"))
+        min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.001"))
         worthwhile = (
             pricing_configured and net_after_ai is not None and net_after_ai > 0
             and net_per_human_hour >= min_hourly and net_per_1000_tokens >= min_per_1000
@@ -221,8 +221,8 @@ class MicrotaskAgent:
         else:
             decision = "SHORT_TASK_WORTH_REVIEWING"
         return {
-            "net_if_awarded_before_ai_cost_eur": round(net_before_ai, 2),
-            "net_if_awarded_after_fee_and_ai_eur": round(net_after_ai, 2) if net_after_ai is not None else None,
+            "net_if_awarded_before_ai_cost_eur": round(net_before_ai, 6),
+            "net_if_awarded_after_fee_and_ai_eur": round(net_after_ai, 6) if net_after_ai is not None else None,
             "total_estimated_tokens": total_tokens,
             "net_eur_per_1000_tokens": round(net_per_1000_tokens, 4),
             "net_before_ai_eur_per_1000_tokens": round(net_before_ai * 1000 / total_tokens, 4),
@@ -281,7 +281,7 @@ class MicrotaskAgent:
         scope_pattern = re.compile(r"\b(\d+\s+words?|one\s+(?:original\s+)?(?:tagline|caption|description|summary|email)|single\s+(?:tagline|caption|description|summary)|\d+\s+(?:rows|records|entries|minutes|hours)|deliver(?:able|ables)|output format|submit (?:a|the)|must contain|between \d+ and \d+ words?)\b", re.I)
         scope_clear = len(description) >= 35 and bool(scope_pattern.search(description))
         one_off_pattern = re.compile(
-            r"\b(one[- ]off|single (?:task|delivery|deliverable|file|document)|"
+            r"\b(one[- ]off|one (?:original )?(?:tagline|caption|description|summary|email)|single (?:task|delivery|deliverable|file|document)|"
             r"fixed[- ]price|fixed fee|deliver(?:able|ables)|\d+\s+(?:rows|records|entries|words?|minutes|hours))\b",
             re.I,
         )
@@ -297,10 +297,10 @@ class MicrotaskAgent:
         if source == "clawlancer_public_api":
             payout_ok = False
         fee_verified = source == "taskmarket_public_api" and record.get("platform_fee_bps") is not None
-        min_budget = float(os.getenv("APS_MICROTASK_MIN_BUDGET_EUR", "1.00"))
-        min_expected_net = float(os.getenv("APS_MICROTASK_MIN_EXPECTED_NET_EUR", "0.01"))
-        min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "5"))
-        min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.10"))
+        min_budget = float(os.getenv("APS_MICROTASK_MIN_BUDGET_EUR", "0.01"))
+        min_expected_net = float(os.getenv("APS_MICROTASK_MIN_EXPECTED_NET_EUR", "0.001"))
+        min_hourly = float(os.getenv("APS_MICROTASK_MIN_NET_HOURLY_EUR", "0.05"))
+        min_per_1000 = float(os.getenv("APS_MICROTASK_MIN_NET_EUR_PER_1000_TOKENS", "0.001"))
         budget = record.get("budget_eur")
         try:
             budget = float(budget)
