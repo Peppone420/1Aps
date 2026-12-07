@@ -450,6 +450,18 @@ class T(unittest.TestCase):
         with self.assertRaises(PermissionError):
             executor._preflight("short brief")
 
+    def test_microtask_executor_uses_conservative_nonzero_price_fallback(self):
+        from backend.agents.microtask_executor import MicrotaskDraftExecutor
+        from unittest.mock import patch
+        with patch.dict(os.environ, {
+            "GEMINI_INPUT_EUR_PER_MILLION_TOKENS": "",
+            "GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS": "",
+        }, clear=False):
+            executor = MicrotaskDraftExecutor(api_key="test", max_cost_eur=0.01)
+        self.assertGreater(executor.input_rate, 0)
+        self.assertGreater(executor.output_rate, 0)
+        self.assertEqual(executor.pricing_source, "conservative_paid_price_fallback")
+
     def test_consensus_sums_to_one(self):
         p, best, n = consensus(ev())
         self.assertAlmostEqual(sum(p.values()), 1.0, 6)
