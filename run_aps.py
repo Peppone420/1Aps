@@ -103,9 +103,18 @@ def export_state(conn, out_path: Path):
             listing = folder / "payhip_listing.md"
             if folder.is_dir() and readme.exists():
                 heading = next((line[2:].strip() for line in readme.read_text(encoding="utf-8").splitlines() if line.startswith("# ")), folder.name)
+                metadata_file = folder / "metadata.json"
+                metadata = {}
+                if metadata_file.exists():
+                    try:
+                        metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
+                    except (OSError, ValueError):
+                        metadata = {}
                 product_drafts.append({"slug": folder.name, "title": heading,
                     "status": "draft_unpublished", "path": str(folder),
-                    "listing_file": str(listing) if listing.exists() else None})
+                    "listing_file": str(listing) if listing.exists() else None,
+                    "metadata_file": str(metadata_file) if metadata_file.exists() else None,
+                    **metadata})
     approvals = rows_to_dicts(
         conn,
         "SELECT * FROM approvals ORDER BY id DESC LIMIT 50",
