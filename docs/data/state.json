@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:53:22+00:00",
+  "generated_at": "2026-12-07T17:12:28+00:00",
   "finance": {
     "initial_capital": 20.0,
     "costs": 0.0,
@@ -14,38 +14,38 @@
     {
       "symbol": "BTC",
       "label": "Bitcoin",
-      "price": 47669.15433856923,
+      "price": 47512.83389446395,
       "previous_close": null,
-      "change_pct": 2.299999952316284,
+      "change_pct": 2.190000057220459,
       "currency": "USD",
-      "quote_time": "2026-12-07T15:50:05Z",
+      "quote_time": "2026-12-07T17:10:05Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-07T15:53:16+00:00"
+      "updated_at": "2026-12-07T17:12:23+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
-      "price": 1470.6858039358144,
+      "price": 1453.3114516920116,
       "previous_close": null,
-      "change_pct": 1.2999999523162842,
+      "change_pct": 0.5199999809265137,
       "currency": "USD",
-      "quote_time": "2026-12-07T15:48:05Z",
+      "quote_time": "2026-12-07T17:09:05Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-07T15:53:16+00:00"
+      "updated_at": "2026-12-07T17:12:24+00:00"
     },
     {
       "symbol": "SOL",
       "label": "Solana",
-      "price": 61.512665872689105,
+      "price": 60.30337823497914,
       "previous_close": null,
-      "change_pct": -1.440000057220459,
+      "change_pct": -2.690000057220459,
       "currency": "USD",
-      "quote_time": "2026-12-07T15:48:05Z",
+      "quote_time": "2026-12-07T17:09:05Z",
       "source": "CoinPaprika Free API (uso personale)",
       "status": "ok",
-      "updated_at": "2026-12-07T15:53:16+00:00"
+      "updated_at": "2026-12-07T17:12:24+00:00"
     }
   ],
   "financial_alerts": [
@@ -93,23 +93,23 @@
     {
       "symbol": "BTC",
       "label": "Bitcoin",
-      "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 47346.85, \"sma20\": 57461.358499999995, \"sma50\": 68795.576, \"rsi14\": 23.565299110487516, \"return30d_pct\": -37.557665738387854, \"return90d_pct\": -39.77879604525781, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
+      "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 47365.62, \"sma20\": 57462.297, \"sma50\": 68795.95139999999, \"rsi14\": 23.61887066094812, \"return30d_pct\": -37.53291134365851, \"return90d_pct\": -39.7549221867386, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-07T15:53:16+00:00"
+      "updated_at": "2026-12-07T17:12:24+00:00"
     },
     {
       "symbol": "ETH",
       "label": "Ethereum",
-      "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 1472.12, \"sma20\": 1639.788, \"sma50\": 1983.1222, \"rsi14\": 30.320606987627002, \"return30d_pct\": -34.268325898936865, \"return90d_pct\": -40.72922873753885, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
+      "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 1471.3, \"sma20\": 1639.747, \"sma50\": 1983.1057999999998, \"rsi14\": 30.233968672762273, \"return30d_pct\": -34.30493974343519, \"return90d_pct\": -40.76224373117743, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-07T15:53:16+00:00"
+      "updated_at": "2026-12-07T17:12:24+00:00"
     },
     {
       "symbol": "SOL",
       "label": "Solana",
-      "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 61.68, \"sma20\": 69.174, \"sma50\": 83.04, \"rsi14\": 33.77049180327869, \"return30d_pct\": -31.32932531730126, \"return90d_pct\": -40.330850343426526, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
+      "metrics_json": "{\"status\": \"ok\", \"observations\": 181, \"last_price\": 61.6, \"sma20\": 69.17, \"sma50\": 83.0384, \"rsi14\": 33.61219002091424, \"return30d_pct\": -31.418392340236025, \"return90d_pct\": -40.40824223662571, \"trend\": \"negative\", \"risk\": \"elevated\", \"assessment\": \"ATTENDERE / RISCHIO_ELEVATO\", \"rationale\": \"Trend debole o oscillatore estremo: evitare di interpretarlo come occasione sicura.\", \"horizon\": \"1-6 mesi\"}",
       "source": "CoinPaprika daily history",
-      "updated_at": "2026-12-07T15:53:16+00:00"
+      "updated_at": "2026-12-07T17:12:24+00:00"
     }
   ],
   "basketball_quotes": [
@@ -139,13 +139,13 @@
       "commence_time": null,
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 1.6211,
+      "home_odds": 1.625,
       "away_odds": 2.3,
-      "outcomes_json": "[{\"name\": \"Chicago Bulls\", \"price\": 1.6211}, {\"name\": \"Brooklyn Nets\", \"price\": 2.3}]",
+      "outcomes_json": "[{\"name\": \"Chicago Bulls\", \"price\": 1.625}, {\"name\": \"Brooklyn Nets\", \"price\": 2.3}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6953,
@@ -228,9 +228,9 @@
       "away_odds": 1.641,
       "outcomes_json": "[{\"name\": \"New Orleans Pelicans\", \"price\": 2.25}, {\"name\": \"Golden State Warriors\", \"price\": 1.641}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6952,
@@ -554,6 +554,23 @@
       "observed_at": "2026-12-06T16:40:58.886989+00:00",
       "aggregate_odds": 1,
       "updated_at": "2026-12-06T16:41:01+00:00"
+    },
+    {
+      "id": 7064,
+      "league": "basketball_nba",
+      "event_id": "scanodds-toronto-raptors-charlotte-hornets",
+      "home_team": "Toronto Raptors",
+      "away_team": "Charlotte Hornets",
+      "commence_time": "2026-12-07T17:12:27.020638+00:00",
+      "market": "h2h",
+      "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
+      "home_odds": 1.4,
+      "away_odds": 2.95,
+      "outcomes_json": "[{\"name\": \"Toronto Raptors\", \"price\": 1.4}, {\"name\": \"Charlotte Hornets\", \"price\": 2.95}]",
+      "source_url": "https://scanodds.com/en-us/basketball/",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
+      "aggregate_odds": 1,
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6723,
@@ -2064,9 +2081,9 @@
       "away_odds": 4.75,
       "outcomes_json": "[{\"name\": \"Concord Mountain Lions\", \"price\": 1.1499}, {\"name\": \"Salem (WV) Tigers\", \"price\": 4.75}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6823,
@@ -2098,9 +2115,9 @@
       "away_odds": 1.6711,
       "outcomes_json": "[{\"name\": \"Coppin State Eagles\", \"price\": 2.12}, {\"name\": \"Mercyhurst Lakers\", \"price\": 1.6711}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6645,
@@ -2863,9 +2880,9 @@
       "away_odds": 10.5,
       "outcomes_json": "[{\"name\": \"Fordham Rams\", \"price\": 1.03}, {\"name\": \"Fairleigh Dickinson Knights\", \"price\": 10.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 5958,
@@ -3254,9 +3271,9 @@
       "away_odds": 2.51,
       "outcomes_json": "[{\"name\": \"Hawaii Pacific Sharks\", \"price\": 1.4695}, {\"name\": \"Biola Eagles\", \"price\": 2.51}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 5950,
@@ -3624,13 +3641,13 @@
       "commence_time": null,
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 1.7299,
-      "away_odds": 2.03,
-      "outcomes_json": "[{\"name\": \"Iowa Hawkeyes\", \"price\": 1.7299}, {\"name\": \"Indiana Hoosiers\", \"price\": 2.03}]",
+      "home_odds": 1.7407,
+      "away_odds": 2.02,
+      "outcomes_json": "[{\"name\": \"Iowa Hawkeyes\", \"price\": 1.7407}, {\"name\": \"Indiana Hoosiers\", \"price\": 2.02}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6739,
@@ -3879,13 +3896,13 @@
       "commence_time": null,
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 2.43,
-      "away_odds": 1.5291,
-      "outcomes_json": "[{\"name\": \"Lafayette Leopards\", \"price\": 2.43}, {\"name\": \"Penn Quakers\", \"price\": 1.5291}]",
+      "home_odds": 2.47,
+      "away_odds": 1.5,
+      "outcomes_json": "[{\"name\": \"Lafayette Leopards\", \"price\": 2.47}, {\"name\": \"Penn Quakers\", \"price\": 1.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6815,
@@ -3930,13 +3947,13 @@
       "commence_time": null,
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 1.1499,
-      "away_odds": 5.25,
-      "outcomes_json": "[{\"name\": \"Lamar Cardinals\", \"price\": 1.1499}, {\"name\": \"East Texas A&M Lions\", \"price\": 5.25}]",
+      "home_odds": 1.16,
+      "away_odds": 5.0,
+      "outcomes_json": "[{\"name\": \"Lamar Cardinals\", \"price\": 1.16}, {\"name\": \"East Texas A&M Lions\", \"price\": 5.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 64,
@@ -4237,12 +4254,12 @@
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
       "home_odds": 1.2801,
-      "away_odds": 3.46,
-      "outcomes_json": "[{\"name\": \"Loyola Marymount Lions\", \"price\": 1.2801}, {\"name\": \"Florida Gulf Coast Eagles\", \"price\": 3.46}]",
+      "away_odds": 3.45,
+      "outcomes_json": "[{\"name\": \"Loyola Marymount Lions\", \"price\": 1.2801}, {\"name\": \"Florida Gulf Coast Eagles\", \"price\": 3.45}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 6869,
@@ -4457,13 +4474,13 @@
       "commence_time": null,
       "market": "h2h",
       "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 1.03,
+      "home_odds": 1.02,
       "away_odds": 12.0,
-      "outcomes_json": "[{\"name\": \"McNeese State Cowboys\", \"price\": 1.03}, {\"name\": \"Incarnate Word Cardinals\", \"price\": 12.0}]",
+      "outcomes_json": "[{\"name\": \"McNeese State Cowboys\", \"price\": 1.02}, {\"name\": \"Incarnate Word Cardinals\", \"price\": 12.0}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 5987,
@@ -4818,9 +4835,9 @@
       "away_odds": 24.5,
       "outcomes_json": "[{\"name\": \"Mississippi State Bulldogs\", \"price\": 1.01}, {\"name\": \"Alabama A&M Bulldogs\", \"price\": 24.5}]",
       "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-07T15:53:20.326912+00:00",
+      "observed_at": "2026-12-07T17:12:27.020638+00:00",
       "aggregate_odds": 1,
-      "updated_at": "2026-12-07T15:53:22+00:00"
+      "updated_at": "2026-12-07T17:12:28+00:00"
     },
     {
       "id": 95,
@@ -5195,23 +5212,6 @@
       "observed_at": "2026-12-06T16:40:58.886989+00:00",
       "aggregate_odds": 1,
       "updated_at": "2026-12-06T16:41:01+00:00"
-    },
-    {
-      "id": 5940,
-      "league": "basketball_ncaab",
-      "event_id": "scanodds-nicholls-state-colonels-utrgv-vaqueros",
-      "home_team": "Nicholls State Colonels",
-      "away_team": "UTRGV Vaqueros",
-      "commence_time": null,
-      "market": "h2h",
-      "bookmaker": "ScanOdds average (multiple sportsbooks; not a single bookmaker)",
-      "home_odds": 2.14,
-      "away_odds": 1.6711,
-      "outcomes_json": "[{\"name\": \"Nicholls State Colonels\", \"price\": 2.14}, {\"name\": \"UTRGV Vaqueros\", \"price\": 1.6711}]",
-      "source_url": "https://scanodds.com/en-us/basketball/",
-      "observed_at": "2026-12-03T19:08:57.744219+00:00",
-      "aggregate_odds": 1,
-      "updated_at": "2026-12-03T19:09:00+00:00"
     }
   ],
   "strategies": [
@@ -5220,35 +5220,35 @@
       "description": "Servizi di automazione/report per piccole attivita' italiane",
       "score": 7.37,
       "status": "candidate",
-      "updated": "2026-12-07T15:53:22+00:00"
+      "updated": "2026-12-07T17:12:28+00:00"
     },
     {
       "name": "digital_products",
       "description": "Prodotti digitali (template, fogli) su marketplace con free tier",
       "score": 7.36,
       "status": "active",
-      "updated": "2026-12-07T15:53:22+00:00"
+      "updated": "2026-12-07T17:12:28+00:00"
     },
     {
       "name": "affiliate_site",
       "description": "Sito di nicchia con affiliazione",
       "score": 6.0,
       "status": "candidate",
-      "updated": "2026-12-07T15:53:22+00:00"
+      "updated": "2026-12-07T17:12:28+00:00"
     },
     {
       "name": "micro_saas",
       "description": "Micro-SaaS",
       "score": 5.68,
       "status": "candidate",
-      "updated": "2026-12-07T15:53:22+00:00"
+      "updated": "2026-12-07T17:12:28+00:00"
     },
     {
       "name": "basketball_paper",
       "description": "Analisi basket (solo paper betting, ricerca)",
       "score": 5.18,
       "status": "paper_only",
-      "updated": "2026-12-07T15:53:22+00:00"
+      "updated": "2026-12-07T17:12:28+00:00"
     }
   ],
   "agents": [
@@ -5282,14 +5282,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:16+00:00",
+      "last_run": "2026-12-07T17:12:23+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 4644,
-      "last_result_summary": "{\"scanned\":939,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_bbee1ea698c7a6674ac4\",\"title\":\"Remote Business Development & Project Support Assistant\",\"description\":\"I need ongoing remote support with client communication and project coordination as my business grows. You will help keep conversations organized, follow up with clients professionally, prepare and track project details, and support smooth coordination across tasks... (Budget: $30 - $250 USD, Jobs: Business Development, Competitor Analysis, Data Analysis, Data Entry, Market Research, Project Management, Report Writing, Research, Research Writing, Time Management)\",\"url\":\"https://www.freelancer.com/projects/competitor-analysis/Remote-Business-Development-Project.html\",\"source\":\"freelancer_rss\",\"category\":\"data_entry\",\"budget_original\":30.0,\"currency\":\"USD\",\"budget_eur\":27.61,\"platform_fee_estimate_eur\":4.6,\"net_if_awarded_before_human_time_eur\":23.01,\"net_if_awarded_before_ai_cost_eur\":23.01,\"total_estimated_tokens\":2191,\"net_eur_per_1000_tokens\":10.5021,\"net_eur_per_human_hour_if_awarded\":34.52,\"min_net_hourly_threshold_eur\":5.0,\"min_net_per_1000_tokens_threshold_eur\":0.1,\"estimated_ai_cost_eur\"",
-      "last_success": "2026-12-07T15:53:16+00:00",
+      "last_duration_ms": 4973,
+      "last_result_summary": "{\"scanned\":692,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[],\"eligible_opportunities\":[],\"excluded_opportunities\":[],\"screening\":{\"minimum_budget_eur\":1.0,\"minimum_expected_net_eur\":0.01,\"minimum_expected_hourly_eur\":5.0,\"total\":0,\"eligible\":0,\"excluded\":0,\"exclusion_counts\":{}},\"source_status\":{\"freelancer_rss\":\"ok\",\"taskmarket_public_api\":\"unavailable\",\"frantic_public_api\":\"ok\",\"jobbi_index\":\"ok\",\"clawlancer_public_api\":\"ok\"},\"policy\":\"lavoretti sporadici; budget minimo 1 EUR; netto atteso positivo; rendimento atteso almeno 5 EUR/h e costi verificati; fonti pubbliche in sola lettura; nessuna candidatura, accettazione, messaggio, acquisto o pagamento\"}",
+      "last_success": "2026-12-07T17:12:23+00:00",
       "consecutive_errors": 0,
-      "total_runs": 39,
+      "total_runs": 40,
       "registered": true
     },
     {
@@ -5302,14 +5302,14 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:22+00:00",
+      "last_run": "2026-12-07T17:12:28+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 3539,
+      "last_duration_ms": 2079,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-07T15:53:22+00:00",
+      "last_success": "2026-12-07T17:12:28+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -5322,14 +5322,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:22+00:00",
+      "last_run": "2026-12-07T17:12:28+00:00",
       "last_status": "ok",
       "errors": 2,
       "last_duration_ms": 1,
       "last_result_summary": "{\"top\":\"services_it\",\"ranking\":[{\"name\":\"services_it\",\"score\":7.37,\"status\":\"candidate\"},{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-07T15:53:22+00:00",
+      "last_success": "2026-12-07T17:12:28+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -5342,14 +5342,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:22+00:00",
+      "last_run": "2026-12-07T17:12:28+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 0,
       "last_result_summary": "{\"report\":\"docs/report.md\",\"open_bets\":0,\"opportunities_shown\":6}",
-      "last_success": "2026-12-07T15:53:22+00:00",
+      "last_success": "2026-12-07T17:12:28+00:00",
       "consecutive_errors": 0,
-      "total_runs": 16,
+      "total_runs": 17,
       "registered": true
     },
     {
@@ -5362,14 +5362,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:18+00:00",
+      "last_run": "2026-12-07T17:12:26+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 2224,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47669.15433856923,\"previous_close\":null,\"change_pct\":2.299999952316284,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T15:50:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T15:53:16+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1470.6858039358144,\"previous_close\":null,\"change_pct\":1.2999999523162842,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T15:48:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T15:53:16+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":61.512665872689105,\"previous_close\":null,\"change_pct\":-1.440000057220459,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T15:48:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T15:53:16+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47346.85,\"sma20\":57461.35849999999",
-      "last_success": "2026-12-07T15:53:18+00:00",
+      "last_duration_ms": 2414,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47512.83389446395,\"previous_close\":null,\"change_pct\":2.190000057220459,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:10:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:12:23+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1453.3114516920116,\"previous_close\":null,\"change_pct\":0.5199999809265137,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:09:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:12:24+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":60.30337823497914,\"previous_close\":null,\"change_pct\":-2.690000057220459,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:09:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:12:24+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47365.62,\"sma20\":57462.297,\"sma50\":",
+      "last_success": "2026-12-07T17:12:26+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -5382,14 +5382,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:12+00:00",
+      "last_run": "2026-12-07T17:12:18+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 1,
+      "last_duration_ms": 0,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-07T15:53:12+00:00",
+      "last_success": "2026-12-07T17:12:18+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -5505,14 +5505,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:16+00:00",
+      "last_run": "2026-12-07T17:12:23+00:00",
       "last_status": "ok",
       "errors": 3,
-      "last_duration_ms": 4644,
-      "last_result_summary": "{\"scanned\":939,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[{\"external_id\":\"freelancer_bbee1ea698c7a6674ac4\",\"title\":\"Remote Business Development & Project Support Assistant\",\"description\":\"I need ongoing remote support with client communication and project coordination as my business grows. You will help keep conversations organized, follow up with clients professionally, prepare and track project details, and support smooth coordination across tasks... (Budget: $30 - $250 USD, Jobs: Business Development, Competitor Analysis, Data Analysis, Data Entry, Market Research, Project Management, Report Writing, Research, Research Writing, Time Management)\",\"url\":\"https://www.freelancer.com/projects/competitor-analysis/Remote-Business-Development-Project.html\",\"source\":\"freelancer_rss\",\"category\":\"data_entry\",\"budget_original\":30.0,\"currency\":\"USD\",\"budget_eur\":27.61,\"platform_fee_estimate_eur\":4.6,\"net_if_awarded_before_human_time_eur\":23.01,\"net_if_awarded_before_ai_cost_eur\":23.01,\"total_estimated_tokens\":2191,\"net_eur_per_1000_tokens\":10.5021,\"net_eur_per_human_hour_if_awarded\":34.52,\"min_net_hourly_threshold_eur\":5.0,\"min_net_per_1000_tokens_threshold_eur\":0.1,\"estimated_ai_cost_eur\"",
-      "last_success": "2026-12-07T15:53:16+00:00",
+      "last_duration_ms": 4973,
+      "last_result_summary": "{\"scanned\":692,\"eligible\":0,\"worthwhile\":0,\"opportunities\":[],\"eligible_opportunities\":[],\"excluded_opportunities\":[],\"screening\":{\"minimum_budget_eur\":1.0,\"minimum_expected_net_eur\":0.01,\"minimum_expected_hourly_eur\":5.0,\"total\":0,\"eligible\":0,\"excluded\":0,\"exclusion_counts\":{}},\"source_status\":{\"freelancer_rss\":\"ok\",\"taskmarket_public_api\":\"unavailable\",\"frantic_public_api\":\"ok\",\"jobbi_index\":\"ok\",\"clawlancer_public_api\":\"ok\"},\"policy\":\"lavoretti sporadici; budget minimo 1 EUR; netto atteso positivo; rendimento atteso almeno 5 EUR/h e costi verificati; fonti pubbliche in sola lettura; nessuna candidatura, accettazione, messaggio, acquisto o pagamento\"}",
+      "last_success": "2026-12-07T17:12:23+00:00",
       "consecutive_errors": 0,
-      "total_runs": 39,
+      "total_runs": 40,
       "registered": true
     },
     {
@@ -5525,14 +5525,14 @@
       "schedule": "Configurabile con BASKET_INTERVAL_MIN",
       "interval_min": null,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:22+00:00",
+      "last_run": "2026-12-07T17:12:28+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 3539,
+      "last_duration_ms": 2079,
       "last_result_summary": "{\"opened\":0,\"prematch_opened\":0,\"live_opened\":0,\"settled\":0}",
-      "last_success": "2026-12-07T15:53:22+00:00",
+      "last_success": "2026-12-07T17:12:28+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -5545,14 +5545,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:22+00:00",
+      "last_run": "2026-12-07T17:12:28+00:00",
       "last_status": "ok",
       "errors": 2,
       "last_duration_ms": 1,
       "last_result_summary": "{\"top\":\"services_it\",\"ranking\":[{\"name\":\"services_it\",\"score\":7.37,\"status\":\"candidate\"},{\"name\":\"digital_products\",\"score\":7.36,\"status\":\"active\"},{\"name\":\"affiliate_site\",\"score\":6.0,\"status\":\"candidate\"},{\"name\":\"micro_saas\",\"score\":5.68,\"status\":\"candidate\"},{\"name\":\"basketball_paper\",\"score\":5.18,\"status\":\"paper_only\"}]}",
-      "last_success": "2026-12-07T15:53:22+00:00",
+      "last_success": "2026-12-07T17:12:28+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -5565,14 +5565,14 @@
       "schedule": "Ogni 60 minuti",
       "interval_min": 60,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:22+00:00",
+      "last_run": "2026-12-07T17:12:28+00:00",
       "last_status": "ok",
       "errors": 0,
       "last_duration_ms": 0,
       "last_result_summary": "{\"report\":\"docs/report.md\",\"open_bets\":0,\"opportunities_shown\":6}",
-      "last_success": "2026-12-07T15:53:22+00:00",
+      "last_success": "2026-12-07T17:12:28+00:00",
       "consecutive_errors": 0,
-      "total_runs": 16,
+      "total_runs": 17,
       "registered": true
     },
     {
@@ -5585,14 +5585,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:18+00:00",
+      "last_run": "2026-12-07T17:12:26+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 2224,
-      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47669.15433856923,\"previous_close\":null,\"change_pct\":2.299999952316284,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T15:50:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T15:53:16+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1470.6858039358144,\"previous_close\":null,\"change_pct\":1.2999999523162842,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T15:48:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T15:53:16+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":61.512665872689105,\"previous_close\":null,\"change_pct\":-1.440000057220459,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T15:48:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T15:53:16+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47346.85,\"sma20\":57461.35849999999",
-      "last_success": "2026-12-07T15:53:18+00:00",
+      "last_duration_ms": 2414,
+      "last_result_summary": "{\"initial_capital\":20.0,\"costs\":0.0,\"revenue\":0.0,\"net_profit\":0.0,\"current_capital\":20.0,\"roi_pct\":null,\"reserve_locked\":10.0,\"experiment_budget_left\":10.0,\"pending_approvals\":0,\"low_capital_alert\":false,\"quotes_updated\":3,\"quotes\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"price\":47512.83389446395,\"previous_close\":null,\"change_pct\":2.190000057220459,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:10:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:12:23+00:00\"},{\"symbol\":\"ETH\",\"label\":\"Ethereum\",\"price\":1453.3114516920116,\"previous_close\":null,\"change_pct\":0.5199999809265137,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:09:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:12:24+00:00\"},{\"symbol\":\"SOL\",\"label\":\"Solana\",\"price\":60.30337823497914,\"previous_close\":null,\"change_pct\":-2.690000057220459,\"currency\":\"USD\",\"quote_time\":\"2026-12-07T17:09:05Z\",\"source\":\"CoinPaprika Free API (uso personale)\",\"status\":\"ok\",\"updated_at\":\"2026-12-07T17:12:24+00:00\"}],\"quote_errors\":[],\"crypto_analysis\":[{\"symbol\":\"BTC\",\"label\":\"Bitcoin\",\"status\":\"ok\",\"observations\":181,\"last_price\":47365.62,\"sma20\":57462.297,\"sma50\":",
+      "last_success": "2026-12-07T17:12:26+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -5605,14 +5605,14 @@
       "schedule": "A ogni ciclo APS",
       "interval_min": 0,
       "enabled": 1,
-      "last_run": "2026-12-07T15:53:12+00:00",
+      "last_run": "2026-12-07T17:12:18+00:00",
       "last_status": "ok",
       "errors": 0,
-      "last_duration_ms": 1,
+      "last_duration_ms": 0,
       "last_result_summary": "{\"issues\":[],\"pending_approvals\":0,\"reserve_ok\":true}",
-      "last_success": "2026-12-07T15:53:12+00:00",
+      "last_success": "2026-12-07T17:12:18+00:00",
       "consecutive_errors": 0,
-      "total_runs": 40,
+      "total_runs": 41,
       "registered": true
     },
     {
@@ -6239,98 +6239,83 @@
       "evidence_level": "exploration_signal"
     }
   ],
-  "microtask_opportunities": [
-    {
-      "external_id": "freelancer_bbee1ea698c7a6674ac4",
-      "title": "Remote Business Development & Project Support Assistant",
-      "url": "https://www.freelancer.com/projects/competitor-analysis/Remote-Business-Development-Project.html",
-      "category": "data_entry",
-      "currency": "USD",
-      "budget_original": 30.0,
-      "budget_eur": 27.61,
-      "economics_json": "{\"external_id\": \"freelancer_bbee1ea698c7a6674ac4\", \"title\": \"Remote Business Development & Project Support Assistant\", \"description\": \"I need ongoing remote support with client communication and project coordination as my business grows. You will help keep conversations organized, follow up with clients professionally, prepare and track project details, and support smooth coordination across tasks... (Budget: $30 - $250 USD, Jobs: Business Development, Competitor Analysis, Data Analysis, Data Entry, Market Research, Project Management, Report Writing, Research, Research Writing, Time Management)\", \"url\": \"https://www.freelancer.com/projects/competitor-analysis/Remote-Business-Development-Project.html\", \"source\": \"freelancer_rss\", \"category\": \"data_entry\", \"budget_original\": 30.0, \"currency\": \"USD\", \"budget_eur\": 27.61, \"platform_fee_estimate_eur\": 4.6, \"net_if_awarded_before_human_time_eur\": 23.01, \"net_if_awarded_before_ai_cost_eur\": 23.01, \"total_estimated_tokens\": 2191, \"net_eur_per_1000_tokens\": 10.5021, \"net_eur_per_human_hour_if_awarded\": 34.52, \"min_net_hourly_threshold_eur\": 5.0, \"min_net_per_1000_tokens_threshold_eur\": 0.1, \"estimated_ai_cost_eur\": 0.0015, \"token_cost_pricing_configured\": true, \"token_cost_zero_explicitly_confirmed\": false, \"estimated_human_review_minutes\": 40, \"estimated_input_tokens\": 1291, \"estimated_output_tokens\": 900, \"capital_balance_required_eur\": 18.41, \"award_probability_assumption\": 0.2, \"expected_net_30d_eur\": 3.13, \"net_eur_per_human_hour\": 4.17, \"decision\": \"EXCLUDED_STRICT_FILTER\", \"worthwhile\": false, \"status\": \"research_only_not_applied\", \"min_budget_threshold_eur\": 1.0, \"expected_net_per_attempt_eur\": 4.602, \"expected_net_eur_per_1000_tokens\": 2.1004, \"expected_net_eur_per_human_hour\": 6.9, \"shortlist_checks\": {\"minimum_budget_ok\": true, \"token_cost_priced\": true, \"fee_verified\": false, \"net_positive\": true, \"expected_net_positive\": true, \"review_time_ok\": false, \"award_probability_ok\": true, \"expected_hourly_ok\": true, \"expected_token_efficiency_ok\": true, \"scope_clear\": false, \"status_verified\": false, \"payout_ok\": false}, \"shortlist_reasons\": [\"budget minimo richiesto: 1.00 EUR\", \"costo token configurato\", \"commissione effettiva non verificata\", \"netto dopo fee e AI positivo\", \"valore atteso per tentativo almeno 0.01 EUR\", \"revisione stimata: 40 min\", \"probabilità prudenziale: 20%\", \"brief vago o senza output misurabile\", \"stato aperto o scadenza non verificabili\", \"pagamento, requisiti o fee da verificare\", \"netto atteso: 4.602 EUR\", \"rendimento atteso: 6.90 EUR/h\", \"efficienza attesa: 2.100 EUR/1.000 token\"], \"exclusion_reasons\": [\"fee_verified\", \"review_time_ok\", \"scope_clear\", \"status_verified\", \"payout_ok\"], \"screening_status\": \"excluded\", \"status_verified\": false, \"shortlist_eligible\": false}",
-      "decision": "EXCLUDED_STRICT_FILTER",
-      "score": 10.5021,
-      "discovered_at": 1796658796,
-      "description": "I need ongoing remote support with client communication and project coordination as my business grows. You will help keep conversations organized, follow up with clients professionally, prepare and track project details, and support smooth coordination across tasks... (Budget: $30 - $250 USD, Jobs: Business Development, Competitor Analysis, Data Analysis, Data Entry, Market Research, Project Management, Report Writing, Research, Research Writing, Time Management)",
-      "source": "freelancer_rss",
-      "platform_fee_estimate_eur": 4.6,
-      "net_if_awarded_before_human_time_eur": 23.01,
-      "net_if_awarded_before_ai_cost_eur": 23.01,
-      "total_estimated_tokens": 2191,
-      "net_eur_per_1000_tokens": 10.5021,
-      "net_eur_per_human_hour_if_awarded": 34.52,
-      "min_net_hourly_threshold_eur": 5.0,
-      "min_net_per_1000_tokens_threshold_eur": 0.1,
-      "estimated_ai_cost_eur": 0.0015,
-      "token_cost_pricing_configured": true,
-      "token_cost_zero_explicitly_confirmed": false,
-      "estimated_human_review_minutes": 40,
-      "estimated_input_tokens": 1291,
-      "estimated_output_tokens": 900,
-      "capital_balance_required_eur": 18.41,
-      "award_probability_assumption": 0.2,
-      "expected_net_30d_eur": 3.13,
-      "net_eur_per_human_hour": 4.17,
-      "worthwhile": false,
-      "status": "research_only_not_applied",
-      "min_budget_threshold_eur": 1.0,
-      "expected_net_per_attempt_eur": 4.602,
-      "expected_net_eur_per_1000_tokens": 2.1004,
-      "expected_net_eur_per_human_hour": 6.9,
-      "shortlist_checks": {
-        "minimum_budget_ok": true,
-        "token_cost_priced": true,
-        "fee_verified": false,
-        "net_positive": true,
-        "expected_net_positive": true,
-        "review_time_ok": false,
-        "award_probability_ok": true,
-        "expected_hourly_ok": true,
-        "expected_token_efficiency_ok": true,
-        "scope_clear": false,
-        "status_verified": false,
-        "payout_ok": false
-      },
-      "shortlist_reasons": [
-        "budget minimo richiesto: 1.00 EUR",
-        "costo token configurato",
-        "commissione effettiva non verificata",
-        "netto dopo fee e AI positivo",
-        "valore atteso per tentativo almeno 0.01 EUR",
-        "revisione stimata: 40 min",
-        "probabilità prudenziale: 20%",
-        "brief vago o senza output misurabile",
-        "stato aperto o scadenza non verificabili",
-        "pagamento, requisiti o fee da verificare",
-        "netto atteso: 4.602 EUR",
-        "rendimento atteso: 6.90 EUR/h",
-        "efficienza attesa: 2.100 EUR/1.000 token"
-      ],
-      "exclusion_reasons": [
-        "fee_verified",
-        "review_time_ok",
-        "scope_clear",
-        "status_verified",
-        "payout_ok"
-      ],
-      "screening_status": "excluded",
-      "status_verified": false,
-      "shortlist_eligible": false
-    }
-  ],
+  "microtask_opportunities": [],
   "product_drafts": [
     {
       "slug": "customer-validation-kit-web-dev-to",
       "title": "Web (dev.to) Customer Validation Kit",
       "status": "draft_unpublished",
       "path": "/home/runner/work/1Aps/1Aps/products/drafts/customer-validation-kit-web-dev-to",
-      "listing_file": "/home/runner/work/1Aps/1Aps/products/drafts/customer-validation-kit-web-dev-to/payhip_listing.md"
+      "listing_file": "/home/runner/work/1Aps/1Aps/products/drafts/customer-validation-kit-web-dev-to/payhip_listing.md",
+      "metadata_file": null
     }
   ],
   "paper_bets": [],
   "approvals": [],
   "logs": [
+    {
+      "id": 943,
+      "ts": "2026-12-07T17:12:28+00:00",
+      "agent": "orchestrator",
+      "level": "info",
+      "msg": "Ciclo completato: 6 agenti eseguiti con successo"
+    },
+    {
+      "id": 942,
+      "ts": "2026-12-07T17:12:28+00:00",
+      "agent": "strategy",
+      "level": "info",
+      "msg": "Ranking aggiornato, migliore: services_it (7.37)"
+    },
+    {
+      "id": 941,
+      "ts": "2026-12-07T17:12:28+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
+    },
+    {
+      "id": 940,
+      "ts": "2026-12-07T17:12:28+00:00",
+      "agent": "basketball",
+      "level": "info",
+      "msg": "Quote grezze salvate: 20 righe da 20 eventi pubblici"
+    },
+    {
+      "id": 939,
+      "ts": "2026-12-07T17:12:26+00:00",
+      "agent": "financial",
+      "level": "warn",
+      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1170, nuovi alert 0, feed news non disponibili: 2"
+    },
+    {
+      "id": 938,
+      "ts": "2026-12-07T17:12:23+00:00",
+      "agent": "microtasks",
+      "level": "info",
+      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=0, esclusi=13, non_classificati=6, senza_budget=1 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); jobbi_index: letti=622, accettati=0, esclusi=622, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 0 opportunità compatibili totali."
+    },
+    {
+      "id": 937,
+      "ts": "2026-12-07T17:12:18+00:00",
+      "agent": "security",
+      "level": "info",
+      "msg": "Audit OK"
+    },
+    {
+      "id": 936,
+      "ts": "2026-12-07T17:12:18+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "Piano ciclo: security, microtasks, financial, basketball, strategy, automation; rinviati/esclusi: 1; limite: nessuno"
+    },
+    {
+      "id": 935,
+      "ts": "2026-12-07T17:12:18+00:00",
+      "agent": "coordinator",
+      "level": "info",
+      "msg": "SKIP market: intervallo non scaduto"
+    },
     {
       "id": 934,
       "ts": "2026-12-07T15:53:22+00:00",
@@ -7107,69 +7092,6 @@
       "agent": "basketball",
       "level": "info",
       "msg": "Aperte 0 (prematch: 0, live: 0), chiuse 0"
-    },
-    {
-      "id": 823,
-      "ts": "2026-12-03T16:01:19+00:00",
-      "agent": "basketball",
-      "level": "info",
-      "msg": "Quote grezze salvate: 96 righe da 96 eventi pubblici"
-    },
-    {
-      "id": 822,
-      "ts": "2026-12-03T16:01:17+00:00",
-      "agent": "financial",
-      "level": "warn",
-      "msg": "Capitale 20.00 EUR (iniziale 20.00), costi 0.00, ricavi 0.00, netto +0.00; crypto aggiornate 3/3; news ufficiali viste 1150, nuovi alert 0, feed news non disponibili: 2"
-    },
-    {
-      "id": 821,
-      "ts": "2026-12-03T16:01:15+00:00",
-      "agent": "microtasks",
-      "level": "info",
-      "msg": "Scansione completata: freelancer_rss: letti=20, accettati=1, esclusi=11, non_classificati=6, senza_budget=2 (ok); taskmarket_public_api: letti=250, accettati=0, esclusi=250, non_classificati=0, senza_budget=0 (ok); frantic_public_api: letti=0, accettati=0, esclusi=0, non_classificati=0, senza_budget=0 (ok); jobbi_index: letti=561, accettati=0, esclusi=561, non_classificati=0, senza_budget=0 (ok); clawlancer_public_api: letti=50, accettati=0, esclusi=50, non_classificati=0, senza_budget=0 (ok); 1 opportunità compatibili totali."
-    },
-    {
-      "id": 820,
-      "ts": "2026-12-03T16:00:55+00:00",
-      "agent": "security",
-      "level": "info",
-      "msg": "Audit OK"
-    },
-    {
-      "id": 819,
-      "ts": "2026-12-03T16:00:55+00:00",
-      "agent": "coordinator",
-      "level": "info",
-      "msg": "Piano ciclo: security, microtasks, financial, basketball, strategy; rinviati/esclusi: 2; limite: nessuno"
-    },
-    {
-      "id": 818,
-      "ts": "2026-12-03T16:00:55+00:00",
-      "agent": "coordinator",
-      "level": "info",
-      "msg": "SKIP automation: intervallo non scaduto"
-    },
-    {
-      "id": 817,
-      "ts": "2026-12-03T16:00:55+00:00",
-      "agent": "coordinator",
-      "level": "info",
-      "msg": "SKIP market: intervallo non scaduto"
-    },
-    {
-      "id": 816,
-      "ts": "2026-12-03T15:59:40+00:00",
-      "agent": "orchestrator",
-      "level": "info",
-      "msg": "Ciclo completato: 5 agenti eseguiti con successo"
-    },
-    {
-      "id": 815,
-      "ts": "2026-12-03T15:59:40+00:00",
-      "agent": "strategy",
-      "level": "info",
-      "msg": "Ranking aggiornato, migliore: digital_products (7.36)"
     }
   ]
 }
