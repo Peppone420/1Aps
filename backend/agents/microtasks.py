@@ -37,7 +37,7 @@ class MicrotaskAgent:
         "summarization": (r"summar(y|ize)|meeting notes|research brief", 15, 700),
     }
     EXCLUDE = re.compile(
-        r"\b(hourly|full.?time|part.?time|long.?term|monthly retainer|commission only|"
+        r"\b(hourly|full.?time|part.?time|long.?term|monthly retainer|weekly retainer|commission only|ongoing|recurring|subscription|continuous support|ongoing management|weekly management|"
         r"sales agent|online support|virtual assistant|administrative support|customer support|customer service|email marketing|marketing strategy|marketing automation|klaviyo|shopify|google adwords|adwords|sales funnel|campaign|academic essay|write my thesis|exam|impersonat|fake review|"
         r"employment certificate|identity document|passport|bank statement|medical record|"
         r"video editing|video editor|graphic design|logo design|powerpoint|presentation slide|welcome screen|"
