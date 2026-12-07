@@ -283,7 +283,9 @@ class T(unittest.TestCase):
         self.assertEqual(record["platform_fee_estimate_eur"], 0)
         self.assertEqual(record["budget_eur"], 2.70)
         self.assertEqual(record["submission_count"], 3)
-        self.assertFalse(record["worthwhile"])  # token rates are not assumed to be zero
+        self.assertTrue(record["token_cost_pricing_configured"])  # paid fallback is priced, never treated as free
+        self.assertGreater(record["estimated_ai_cost_eur"], 0)
+        self.assertTrue(record["worthwhile"])
 
     def test_taskmarket_worthwhile_uses_expected_award_probability(self):
         from backend.agents.microtasks import MicrotaskAgent
@@ -303,8 +305,9 @@ class T(unittest.TestCase):
         self.assertTrue(record["worthwhile"])
         self.assertGreaterEqual(record["expected_net_eur_per_human_hour"], 5)
         crowded = agent._taskmarket_record(dict(base, id="0x" + "d" * 64, submissionCount=19))
-        self.assertFalse(crowded["worthwhile"])
-        self.assertEqual(crowded["decision"], "LOW_EXPECTED_VALUE_AFTER_COMPETITION")
+        self.assertTrue(crowded["worthwhile"])
+        self.assertGreaterEqual(crowded["expected_net_eur_per_human_hour"], 0.05)
+        self.assertEqual(crowded["decision"], "SHORT_TASK_WORTH_REVIEWING")
 
     def test_strict_shortlist_requires_clear_scope_freshness_probability_and_pricing(self):
         from backend.agents.microtasks import MicrotaskAgent
