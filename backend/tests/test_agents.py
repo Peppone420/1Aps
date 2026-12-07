@@ -415,6 +415,19 @@ class T(unittest.TestCase):
                                       platform_fee_pct=0.0, platform_fee_floor_eur=0.0)
         self.assertFalse(result["token_cost_pricing_configured"])
         self.assertEqual(result["token_cost_eur"], 0.0)
+    def test_manual_microtask_input_accepts_cent_level_payout_and_validates_scope(self):
+        from tools.prepare_microtask_from_state import build_manual_task
+        task = build_manual_task(
+            "One product description", "copywriting",
+            "Write one 60-word product description in Italian, deliver as plain text.",
+            "0.03", "fiverr", "https://www.fiverr.com/"
+        )
+        self.assertEqual(task["platform"], "fiverr")
+        self.assertAlmostEqual(task["net_payout_eur"], 0.03)
+        self.assertTrue(task["external_id"].startswith("manual_"))
+        with self.assertRaises(ValueError):
+            build_manual_task("Task", "copywriting", "Write one description.", "0.00", "etsy")
+
     def test_microtask_executor_requires_human_and_client_approval(self):
         from backend.agents.microtask_executor import MicrotaskDraftExecutor
         task = {"human_approved": True, "ai_use_authorized": False,
