@@ -75,12 +75,11 @@ jobs:
           GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS: ${{ vars.GEMINI_OUTPUT_EUR_PER_MILLION_TOKENS }}
           APS_MICROTASK_MAX_AI_COST_EUR: ${{ vars.APS_MICROTASK_MAX_AI_COST_EUR || '0.01' }}
           APS_MICROTASK_MAX_OUTPUT_TOKENS: '600'
-        run: |
-          python tools/prepare_microtask_from_state.py
-        env:
           APS_MICROTASK_EXTERNAL_ID: ${{ inputs.external_id }}
           APS_MICROTASK_CLIENT_AI_AUTHORIZED: ${{ inputs.client_ai_authorized }}
           APS_MICROTASK_DATA_NON_SENSITIVE: ${{ inputs.data_non_sensitive }}
+        run: |
+          python tools/prepare_microtask_from_state.py
 
       - name: Upload private microtask draft
         if: github.event_name == 'workflow_dispatch' && inputs.action == 'prepare_microtask' && success()
