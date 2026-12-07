@@ -636,28 +636,32 @@ class T(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(result["path"], "payhip_listing.md")))
             self.assertTrue(os.path.exists(os.path.join(result["path"], "validation_tracker.csv")))
             with open(os.path.join(result["path"], "payhip_listing.md"), encoding="utf-8") as f:
-                self.assertIn("€9.90", f.read())
+                self.assertIn("Prezzo non assegnato", f.read())
 
     def test_paid_work_scout_filters_for_skills_contract_and_adequate_pay(self):
-        good = PaidWorkScout._score(
+        hourly = PaidWorkScout._score(
             "Freelance copywriter", "Create SEO content for a client",
-            "€30/hour", "contract"
+            "€30/hour", "freelance"
         )
-        self.assertIsNotNone(good)
-        self.assertEqual(good[1], "copywriting")
-        self.assertGreaterEqual(good[0], 60)
+        self.assertIsNone(hourly)
         fixed = PaidWorkScout._score(
-            "Freelance copywriter", "Write a landing page for a client",
-            "€250 fixed project", "freelance project"
+            "Freelance copywriter", "Write one landing page for a client",
+            "€75 fixed project", "freelance project"
         )
         self.assertIsNotNone(fixed)
+        self.assertEqual(fixed[1], "copywriting")
         self.assertTrue(fixed[3])
         self.assertGreaterEqual(fixed[0], 60)
-        low = PaidWorkScout._score(
-            "Freelance copywriter", "Write product descriptions",
-            "€10/hour", "freelance"
+        recurring = PaidWorkScout._score(
+            "Freelance copywriter", "Manage our blog every week",
+            "€300 fixed project", "monthly retainer"
         )
-        self.assertLess(low[0], 40)
+        self.assertIsNone(recurring)
+        low = PaidWorkScout._score(
+            "Freelance copywriter", "Write one product description",
+            "€10 fixed project", "freelance project"
+        )
+        self.assertIsNotNone(low)
         unpaid = PaidWorkScout._score(
             "Freelance translator", "Unpaid trial project",
             "€25/hour", "freelance"
@@ -685,7 +689,7 @@ class T(unittest.TestCase):
         self.assertEqual(row["source"], "remotive")
         self.assertEqual(row["compensation_verified"], 1)
         self.assertEqual(row["category"], "copywriting")
-        self.assertTrue(any(x["name"] == "Fiverr" for x in result["marketplace_searches"]))
+        self.assertEqual({x["name"] for x in result["marketplace_searches"]}, {"Etsy", "Fiverr"})
 
     def test_financial_agent_persists_public_quotes(self):
         agent = FinancialAgent(symbols=["SPY"], feeds=[])
