@@ -280,16 +280,13 @@ class MicrotaskAgent:
             status_verified = record.get("is_active") is True and str(record.get("status") or "").lower() not in ("closed", "completed", "cancelled", "expired")
         scope_pattern = re.compile(r"\b(\d+\s+words?|one\s+(?:original\s+)?(?:tagline|caption|description|summary|email)|single\s+(?:tagline|caption|description|summary)|\d+\s+(?:rows|records|entries|minutes|hours)|deliver(?:able|ables)|output format|submit (?:a|the)|must contain|between \d+ and \d+ words?)\b", re.I)
         scope_clear = len(description) >= 35 and bool(scope_pattern.search(description))
-        one_off_pattern = re.compile(
-            r"\b(one[- ]off|one (?:original )?(?:tagline|caption|description|summary|email)|single (?:task|delivery|deliverable|file|document)|"
-            r"fixed[- ]price|fixed fee|deliver(?:able|ables)|\d+\s+(?:rows|records|entries|words?|minutes|hours))\b",
-            re.I,
-        )
+        # A measurable single deliverable is enough; don't require clients to
+        # use the literal phrase "one-off" in their brief.
         recurring_pattern = re.compile(
             r"\b(ongoing|recurring|monthly|weekly|retainer|long[- ]term|subscription|"
             r"continuous support|manage (?:our|the) (?:account|store|social|website))\b", re.I
         )
-        one_off_scope_ok = bool(one_off_pattern.search(description)) and not recurring_pattern.search(description)
+        one_off_scope_ok = scope_clear and not recurring_pattern.search(description)
         payout_ok = source in ("taskmarket_public_api", "frantic_public_api")
         if source == "jobbi_index":
             payout_ok = str(record.get("payment_state") or "").lower() == "funded" and str(record.get("payout_grade") or "").upper() in ("A", "B") and str(record.get("payout_rail") or "unspecified") != "unspecified"
@@ -326,7 +323,7 @@ class MicrotaskAgent:
             "costo token configurato" if priced else "costo token non verificato",
             "commissione piattaforma dichiarata" if fee_verified else "commissione effettiva non verificata",
             "netto dopo fee e AI positivo" if net > 0 else "margine netto non positivo/non calcolabile",
-            f"valore atteso per tentativo almeno {min_expected_net:.2f} EUR" if checks["expected_net_positive"] else f"valore atteso sotto {min_expected_net:.2f} EUR",
+            f"valore atteso per tentativo almeno {min_expected_net:.4f} EUR" if checks["expected_net_positive"] else f"valore atteso sotto {min_expected_net:.4f} EUR",
             f"revisione stimata: {review} min",
             f"probabilità prudenziale: {probability:.0%}",
             "brief con deliverable circoscritto" if scope_clear else "brief vago o senza output misurabile",
