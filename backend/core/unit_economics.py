@@ -75,12 +75,12 @@ def evaluate_project(data):
 
     return {
         "expected_sales_30d": round(expected_sales, 3),
-        "net_per_sale_eur": round(net_per_sale, 2),
-        "token_cost_eur": round(token_cost, 4),
-        "expected_net_30d_eur": round(expected_net, 2),
+        "net_per_sale_eur": round(net_per_sale, 6),
+        "token_cost_eur": round(token_cost, 6),
+        "expected_net_30d_eur": round(expected_net, 6),
         "human_hours_30d": round(hours, 2),
-        "net_eur_per_human_hour": round(net_per_hour, 2) if net_per_hour is not None else None,
-        "break_even_sales": round(break_even_sales, 2) if break_even_sales is not None else None,
+        "net_eur_per_human_hour": round(net_per_hour, 4) if net_per_hour is not None else None,
+        "break_even_sales": round(break_even_sales, 4) if break_even_sales is not None else None,
         "target_hourly_eur": x.target_hourly_eur,
         "worthwhile": worthwhile,
         "decision": decision,
